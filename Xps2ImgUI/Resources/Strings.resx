@@ -1,0 +1,807 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="UserSwitchStoppedConversion" xml:space="preserve">
+    <value>User switch was detected. It tends to produce empty images.&#xA;&#xA;Please restart conversion.</value>
+    <comment>User switch was detected. It tends to produce empty images.&#xA;&#xA;Please restart conversion.</comment>
+  </data>
+  <data name="ShowCommandLine" xml:space="preserve">
+    <value>Show Command Line</value>
+    <comment>Show Command Line</comment>
+  </data>
+  <data name="HideCommandLine" xml:space="preserve">
+    <value>Hide Command Line</value>
+    <comment>Hide Command Line</comment>
+  </data>
+  <data name="Launch" xml:space="preserve">
+    <value>&amp;Convert</value>
+    <comment>&amp;Convert</comment>
+  </data>
+  <data name="Stop" xml:space="preserve">
+    <value>&amp;Stop</value>
+    <comment>&amp;Stop</comment>
+  </data>
+  <data name="Resume" xml:space="preserve">
+    <value>&amp;Resume</value>
+    <comment>&amp;Resume</comment>
+  </data>
+  <data name="DeleteImages" xml:space="preserve">
+    <value>&amp;Delete Images</value>
+    <comment>&amp;Delete Images</comment>
+  </data>
+  <data name="ClosingConfirmation" xml:space="preserve">
+    <value>Currently executing conversion will be aborted.</value>
+    <comment>Currently executing conversion will be aborted.</comment>
+  </data>
+  <data name="SpecifyValueFormat" xml:space="preserve">
+    <value>{0} parameter is required.</value>
+    <comment>{0} parameter is required.</comment>
+  </data>
+  <data name="Xps2ImgNotFountFormat" xml:space="preserve">
+    <value>{1}{0}{0}Please make sure that xps2img.exe utility is present into the application folder.</value>
+    <comment>{1}{0}{0}Please make sure that xps2img.exe utility is present into the application folder.</comment>
+  </data>
+  <data name="BrowseImages" xml:space="preserve">
+    <value>Browse Images</value>
+    <comment>Browse Images</comment>
+  </data>
+  <data name="BrowseXPSFile" xml:space="preserve">
+    <value>Browse &amp;XPS Document</value>
+    <comment>Browse &amp;XPS Document</comment>
+  </data>
+  <data name="WindowTitleLaunchingFormat" xml:space="preserve">
+    <value>Launching xps2img... - {0}</value>
+    <comment>Launching xps2img... - {0}</comment>
+  </data>
+  <data name="Reset" xml:space="preserve">
+    <value>Reset Parameters and Options</value>
+    <comment>Reset Parameters and Options</comment>
+  </data>
+  <data name="ClipboardCopy" xml:space="preserve">
+    <value>&amp;Copy</value>
+    <comment>&amp;Copy</comment>
+  </data>
+  <data name="ClipboardSelectAll" xml:space="preserve">
+    <value>Select &amp;All</value>
+    <comment>Select &amp;All</comment>
+  </data>
+  <data name="CopyCommandLineToClipboard" xml:space="preserve">
+    <value>C&amp;opy Command Line to Clipboard</value>
+    <comment>C&amp;opy Command Line to Clipboard</comment>
+  </data>
+  <data name="CopyCommandUseFullExePathName" xml:space="preserve">
+    <value>Use &amp;Full Executable Path at Command Line</value>
+    <comment>Use &amp;Full Executable Path at Command Line</comment>
+  </data>
+  <data name="CopyXPSFilePathToClipboard" xml:space="preserve">
+    <value>Copy XP&amp;S Document Path to Clipboard</value>
+    <comment>Copy XP&amp;S Document Path to Clipboard</comment>
+  </data>
+  <data name="CopyImagesFolderPathToClipboard" xml:space="preserve">
+    <value>&amp;Copy Images Folder Path to Clipboard</value>
+    <comment>&amp;Copy Images Folder Path to Clipboard</comment>
+  </data>
+  <data name="Help" xml:space="preserve">
+    <value>Help</value>
+    <comment>Help</comment>
+  </data>
+  <data name="About" xml:space="preserve">
+    <value>&amp;About...</value>
+    <comment>&amp;About...</comment>
+  </data>
+  <data name="LoadSettings" xml:space="preserve">
+    <value>Load Parameters and Options</value>
+    <comment>Load Parameters and Options</comment>
+  </data>
+  <data name="SaveSettings" xml:space="preserve">
+    <value>&amp;Save Parameters and Options...</value>
+    <comment>&amp;Save Parameters and Options...</comment>
+  </data>
+  <data name="FilterXPS2ImgFiles" xml:space="preserve">
+    <value>XPS2Img Files (*.x2i)|*.x2i|</value>
+    <comment>XPS2Img Files (*.x2i)|*.x2i|</comment>
+  </data>
+  <data name="ProcessorHasTerminated" xml:space="preserve">
+    <value>Unexpected: xps2img.exe processor application has been terminated.</value>
+    <comment>Unexpected: xps2img.exe processor application has been terminated.</comment>
+  </data>
+  <data name="DeleteConvertedImagesConfirmation" xml:space="preserve">
+    <value>Converted images will be deleted.</value>
+    <comment>Converted images will be deleted.</comment>
+  </data>
+  <data name="PressToProceedMessage" xml:space="preserve">
+    <value>Press OK to proceed.</value>
+    <comment>Press OK to proceed.</comment>
+  </data>
+  <data name="Preferences" xml:space="preserve">
+    <value>Preferences</value>
+    <comment>Preferences</comment>
+  </data>
+  <data name="ResetToDefaults" xml:space="preserve">
+    <value>Reset Preferences</value>
+    <comment>Reset Preferences</comment>
+  </data>
+  <data name="SaveSettingsTitle" xml:space="preserve">
+    <value>Save Parameters and Options</value>
+    <comment>Save Parameters and Options</comment>
+  </data>
+  <data name="LoadSettingsTitle" xml:space="preserve">
+    <value>Load Parameters and Options</value>
+    <comment>Load Parameters and Options</comment>
+  </data>
+  <data name="ConversionStopConfirmation" xml:space="preserve">
+    <value>Conversion will be stopped.</value>
+    <comment>Conversion will be stopped.</comment>
+  </data>
+  <data name="CopyUICommandLineToClipboard" xml:space="preserve">
+    <value>Copy &amp;UI Command Line to Clipboard</value>
+    <comment>Copy &amp;UI Command Line to Clipboard</comment>
+  </data>
+  <data name="CopyUIBatchCommandLineToClipboard" xml:space="preserve">
+    <value>Copy UI &amp;Batch Command Line to Clipboard</value>
+    <comment>Copy UI &amp;Batch Command Line to Clipboard</comment>
+  </data>
+  <data name="CopyUIBatchCommandLineWithoutErrorHandlingToClipboard" xml:space="preserve">
+    <value>Copy UI Batch Command Line Without &amp;Error Handling to Clipboard</value>
+    <comment>Copy UI Batch Command Line Without &amp;Error Handling to Clipboard</comment>
+  </data>
+  <data name="ResumeLastConversionSuggestion" xml:space="preserve">
+    <value>Would you like to resume last conversion instead of starting new one?</value>
+    <comment>Would you like to resume last conversion instead of starting new one?</comment>
+  </data>
+  <data name="CancelToUsePreviousValidValue" xml:space="preserve">
+    <value>\n\n● Cancel reverts to previous valid value.\n● OK returns to value editing.</value>
+    <comment>\n\n● Cancel reverts to previous valid value.\n● OK returns to value editing.</comment>
+  </data>
+  <data name="AutoSaveSettings" xml:space="preserve">
+    <value>A&amp;uto Save Parameters and Options</value>
+    <comment>A&amp;uto Save Parameters and Options</comment>
+  </data>
+  <data name="ValidationErrorFormat" xml:space="preserve">
+    <value>{0} Validation Error</value>
+    <comment>{0} Validation Error</comment>
+  </data>
+  <data name="ValueEdit" xml:space="preserve">
+    <value>&amp;Edit Value</value>
+    <comment>&amp;Edit Value</comment>
+  </data>
+  <data name="ValueRevert" xml:space="preserve">
+    <value>&amp;Revert Value</value>
+    <comment>&amp;Revert Value</comment>
+  </data>
+  <data name="DeleteImagesConfirmation" xml:space="preserve">
+    <value>Delete Images Confirmation</value>
+    <comment>Delete Images Confirmation</comment>
+  </data>
+  <data name="WouldYouLikeToDeleteImages" xml:space="preserve">
+    <value>Would you like to delete images?</value>
+    <comment>Would you like to delete images?</comment>
+  </data>
+  <data name="YesDeleteImages" xml:space="preserve">
+    <value>&amp;Yes, Delete Images</value>
+    <comment>&amp;Yes, Delete Images</comment>
+  </data>
+  <data name="NoBackToApplication" xml:space="preserve">
+    <value>&amp;No, Back to Application</value>
+    <comment>&amp;No, Back to Application</comment>
+  </data>
+  <data name="StopConversionConfirmation" xml:space="preserve">
+    <value>Stop Conversion Confirmation</value>
+    <comment>Stop Conversion Confirmation</comment>
+  </data>
+  <data name="WouldYouLikeToStopConversion" xml:space="preserve">
+    <value>Would you like to stop conversion?</value>
+    <comment>Would you like to stop conversion?</comment>
+  </data>
+  <data name="YesStopConversion" xml:space="preserve">
+    <value>&amp;Yes, Stop Conversion</value>
+    <comment>&amp;Yes, Stop Conversion</comment>
+  </data>
+  <data name="CloseApplicationConfirmation" xml:space="preserve">
+    <value>Close Application Confirmation</value>
+    <comment>Close Application Confirmation</comment>
+  </data>
+  <data name="WouldYouLikeToAbortConversionAndCloseApplication" xml:space="preserve">
+    <value>Would you like to abort conversion and close application?</value>
+    <comment>Would you like to abort conversion and close application?</comment>
+  </data>
+  <data name="YesAbortAndClose" xml:space="preserve">
+    <value>&amp;Yes, Abort and Close</value>
+    <comment>&amp;Yes, Abort and Close</comment>
+  </data>
+  <data name="AlwaysConfirmAndDoNotAskAgain" xml:space="preserve">
+    <value>Al&amp;ways confirm and do not ask again</value>
+    <comment>Al&amp;ways confirm and do not ask again</comment>
+  </data>
+  <data name="EditParameter" xml:space="preserve">
+    <value>&amp;Edit Parameter</value>
+    <comment>&amp;Edit Parameter</comment>
+  </data>
+  <data name="ParameterIsRequired" xml:space="preserve">
+    <value>This parameter is required and could not be empty.</value>
+    <comment>This parameter is required and could not be empty.</comment>
+  </data>
+  <data name="ConversionFailed" xml:space="preserve">
+    <value>Conversion Failed</value>
+    <comment>Conversion Failed</comment>
+  </data>
+  <data name="BackToApplication" xml:space="preserve">
+    <value>&amp;Back to Application</value>
+    <comment>&amp;Back to Application</comment>
+  </data>
+  <data name="ResumeConversionConfirmation" xml:space="preserve">
+    <value>Resume Conversion Confirmation</value>
+    <comment>Resume Conversion Confirmation</comment>
+  </data>
+  <data name="YesResumeConversion" xml:space="preserve">
+    <value>&amp;Yes, Resume Conversion</value>
+    <comment>&amp;Yes, Resume Conversion</comment>
+  </data>
+  <data name="NoStartConversionOver" xml:space="preserve">
+    <value>&amp;No, Start Conversion Over</value>
+    <comment>&amp;No, Start Conversion Over</comment>
+  </data>
+  <data name="UnexpectedResumeIsNotAvailable" xml:space="preserve">
+    <value>Unexpected: Resume is not available.</value>
+    <comment>Unexpected: Resume is not available.</comment>
+  </data>
+  <data name="UnexpectedConversionIsInProgress" xml:space="preserve">
+    <value>Unexpected: Conversion is in progress.</value>
+    <comment>Unexpected: Conversion is in progress.</comment>
+  </data>
+  <data name="UnexpectedErrorOccured" xml:space="preserve">
+    <value>Unexpected Error Occured</value>
+    <comment>Unexpected Error Occured</comment>
+  </data>
+  <data name="HideDetails" xml:space="preserve">
+    <value>Hide &amp;Details</value>
+    <comment>Hide &amp;Details</comment>
+  </data>
+  <data name="ShowDetails" xml:space="preserve">
+    <value>Show &amp;Details</value>
+    <comment>Show &amp;Details</comment>
+  </data>
+  <data name="NoExceptionDetailsPresent" xml:space="preserve">
+    <value>No exception details present.</value>
+    <comment>No exception details present.</comment>
+  </data>
+  <data name="RememberChoiceAndDoNotAskAgain" xml:space="preserve">
+    <value>&amp;Remember choice and do not ask again</value>
+    <comment>&amp;Remember choice and do not ask again</comment>
+  </data>
+  <data name="CheckForUpdates" xml:space="preserve">
+    <value>Check for &amp;Updates</value>
+    <comment>Check for &amp;Updates</comment>
+  </data>
+  <data name="UpdateNoNewVersionAvailable" xml:space="preserve">
+    <value>There is no new version available at this time.</value>
+    <comment>There is no new version available at this time.</comment>
+  </data>
+  <data name="UpdatesCheckFailedWarning" xml:space="preserve">
+    <value>Check for updates failed. Application Web site will be opened.</value>
+    <comment>Check for updates failed. Application Web site will be opened.</comment>
+  </data>
+  <data name="UpdatesCheckFailed" xml:space="preserve">
+    <value>Updates Check Failed</value>
+    <comment>Updates Check Failed</comment>
+  </data>
+  <data name="WouldYouLikeToCheckForUpdatesManually" xml:space="preserve">
+    <value>Would you like to check for updates manually?</value>
+    <comment>Would you like to check for updates manually?</comment>
+  </data>
+  <data name="YesCheckForUpdatesManually" xml:space="preserve">
+    <value>&amp;Yes, Check for Updates Manually</value>
+    <comment>&amp;Yes, Check for Updates Manually</comment>
+  </data>
+  <data name="DownloadFailedWarning" xml:space="preserve">
+    <value>Download failed. Application Web site will be opened.</value>
+    <comment>Download failed. Application Web site will be opened.</comment>
+  </data>
+  <data name="DownloadFailed" xml:space="preserve">
+    <value>Download Failed</value>
+    <comment>Download Failed</comment>
+  </data>
+  <data name="WouldYouLikeToDownloadUpdateManually" xml:space="preserve">
+    <value>Would you like to download update manually?</value>
+    <comment>Would you like to download update manually?</comment>
+  </data>
+  <data name="YesDownloadManually" xml:space="preserve">
+    <value>&amp;Yes, Download Update Manually</value>
+    <comment>&amp;Yes, Download Update Manually</comment>
+  </data>
+  <data name="UpdateFailedWarning" xml:space="preserve">
+    <value>Update failed. Application Web site will be opened.</value>
+    <comment>Update failed. Application Web site will be opened.</comment>
+  </data>
+  <data name="UpdateFailed" xml:space="preserve">
+    <value>Update Failed</value>
+    <comment>Update Failed</comment>
+  </data>
+  <data name="WouldYouLikeToDownloadAndUpdateManually" xml:space="preserve">
+    <value>Would you like to download and update manually?</value>
+    <comment>Would you like to download and update manually?</comment>
+  </data>
+  <data name="YesDownloadAndUpdateManually" xml:space="preserve">
+    <value>&amp;Yes, Download and Update Manually</value>
+    <comment>&amp;Yes, Download and Update Manually</comment>
+  </data>
+  <data name="NewUpdateIsAvailable" xml:space="preserve">
+    <value>New version is available. Application will be updated.</value>
+    <comment>New version is available. Application will be updated.</comment>
+  </data>
+  <data name="NewUpdateAvailable" xml:space="preserve">
+    <value>New Version Available</value>
+    <comment>New Version Available</comment>
+  </data>
+  <data name="WouldYouLikeToDownloadItAndUpdateApplication" xml:space="preserve">
+    <value>Would you like to download it and update application?</value>
+    <comment>Would you like to download it and update application?</comment>
+  </data>
+  <data name="YesDownloadAndUpdate" xml:space="preserve">
+    <value>&amp;Yes, Download and Update</value>
+    <comment>&amp;Yes, Download and Update</comment>
+  </data>
+  <data name="VisitDownloadPage" xml:space="preserve">
+    <value>&lt;a href="http://sourceforge.net/projects/xps2img/files/"&gt;Visit download page&lt;/a&gt;</value>
+    <comment>&lt;a href="http://sourceforge.net/projects/xps2img/files/"&gt;Visit download page&lt;/a&gt;</comment>
+  </data>
+  <data name="WhatsNewFormat" xml:space="preserve">
+    <value>
+
+What's new:
+
+{0}
+</value>
+    <comment>What's new: {0}</comment>
+  </data>
+  <!-- ReSharper disable MarkupTextTypo -->
+  <data name="ShortenImageExtension" xml:space="preserve">
+    <value>S&amp;horten Image Extension</value>
+    <comment>S&amp;horten Image Extension</comment>
+  </data>
+  <!-- ReSharper enable MarkupTextTypo -->
+  <data name="ConversionWasAbortedByUser" xml:space="preserve">
+    <value>Conversion was aborted by user.</value>
+    <comment>Conversion was aborted by user.</comment>
+  </data>
+  <data name="BrowseImagesFolder" xml:space="preserve">
+    <value>Browse I&amp;mages Folder</value>
+    <comment>Browse I&amp;mages Folder</comment>
+  </data>
+  <data name="DocumentHasNoPages" xml:space="preserve">
+    <value>Document has no pages. Nothing to convert.</value>
+    <comment>Document has no pages. Nothing to convert.</comment>
+  </data>
+  <data name="PagesSpecifiedAreOutOfRangeFormat" xml:space="preserve">
+    <value>Pages specified are out of document pages range. #{0} is the last one.</value>
+    <comment>Pages specified are out of document pages range. #{0} is the last one.</comment>
+  </data>
+  <data name="PressTheButtonFormat" xml:space="preserve">
+    <value>Press the button to {0} immediately.</value>
+    <comment>Press the button to {0} immediately.</comment>
+  </data>
+  <data name="DoItNowFormat" xml:space="preserve">
+    <value>{0} Now!</value>
+    <comment>{0} Now!</comment>
+  </data>
+  <data name="GoingToActionInFormat" xml:space="preserve">
+    <value>{0} in {1}...</value>
+    <comment>{0} in {1}...</comment>
+  </data>
+  <data name="UpdatePageFailedStatus" xml:space="preserve">
+    <value>Page #{0} conversion failed: {1}</value>
+    <comment>Page #{0} conversion failed: {1}</comment>
+  </data>
+  <data name="ConversionCompletedWithErrors" xml:space="preserve">
+    <value>Conversion completed with errors.</value>
+    <comment>Conversion completed with errors.</comment>
+  </data>
+  <data name="NotConvertedPageNumbers" xml:space="preserve">
+    <value> Not converted page numbers: {0}.</value>
+    <comment> Not converted page numbers: {0}.</comment>
+  </data>
+  <data name="NotConvertedPageNumbersConfirmToCopy" xml:space="preserve">
+    <value> Not converted page numbers: {0}. Confirm to copy them to clipboard.&#xA;&#xA;</value>
+    <comment> Not converted page numbers: {0}. Confirm to copy them to clipboard.&#xA;&#xA;</comment>
+  </data>
+  <data name="CompletedWithErrors" xml:space="preserve">
+    <value>Completed with Errors</value>
+    <comment>Completed with Errors</comment>
+  </data>
+  <data name="WouldYouLikeToCopyPageNumbersToClipboard" xml:space="preserve">
+    <value>Would you like to copy page numbers to clipboard?</value>
+    <comment>Would you like to copy page numbers to clipboard?</comment>
+  </data>
+  <data name="YesCopyToClipboard" xml:space="preserve">
+    <value>&amp;Yes, Copy to Clipboard</value>
+    <comment>&amp;Yes, Copy to Clipboard</comment>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>Close</value>
+    <comment>Close</comment>
+  </data>
+  <data name="HelpAbout_CheckForUpdatesLinkLabel" xml:space="preserve">
+    <value>Check for Updates</value>
+    <comment>Check for Updates</comment>
+  </data>
+  <data name="HelpAbout_HistoryLinkLabel" xml:space="preserve">
+    <value>View Revision History</value>
+    <comment>View Revision History</comment>
+  </data>
+  <data name="HelpAbout_SiteLinkLabel" xml:space="preserve">
+    <value>Visit Web Site</value>
+    <comment>Visit Web Site</comment>
+  </data>
+  <data name="HelpAbout_Title" xml:space="preserve">
+    <value>About {0} {1}</value>
+    <comment>About {0} {1}</comment>
+  </data>
+  <data name="Preferences_Title" xml:space="preserve">
+    <value>Preferences</value>
+    <comment>Preferences</comment>
+  </data>
+  <data name="Downloading" xml:space="preserve">
+    <value>{0}% - Downloading Update</value>
+    <comment>{0}% - Downloading Update</comment>
+  </data>
+  <data name="Preferences_ApplicationLanguageName" xml:space="preserve">
+    <value>Application Language: {0}</value>
+    <comment>Application Language: {0}</comment>
+  </data>
+  <data name="Preferences_ApplicationLanguageDescription" xml:space="preserve">
+    <value>User interface language.</value>
+    <comment>User interface language.</comment>
+  </data>
+  <data name="Preferences_AutoCompleteFilenamesName" xml:space="preserve">
+    <value>Auto Complete Filenames</value>
+    <comment>Auto Complete Filenames</comment>
+  </data>
+  <data name="Preferences_AutoCompleteFilenamesDescription" xml:space="preserve">
+    <value>Auto complete filenames in edit boxes. No by default.</value>
+    <comment>Auto complete filenames in edit boxes. No by default.</comment>
+  </data>
+  <data name="Preferences_AutoSaveSettingsName" xml:space="preserve">
+    <value>Auto Save Parameters and Options</value>
+    <comment>Auto Save Parameters and Options</comment>
+  </data>
+  <data name="Preferences_AutoSaveSettingsDescription" xml:space="preserve">
+    <value>Auto save parameters and options on exit. Yes by default. If not set default parameters and options will be used next time.</value>
+    <comment>Auto save parameters and options on exit. Yes by default. If not set default parameters and options will be used next time.</comment>
+  </data>
+  <data name="Preferences_ClassicLookName" xml:space="preserve">
+    <value>Classic Look</value>
+    <comment>Classic Look</comment>
+  </data>
+  <data name="Preferences_ClassicLookDescription" xml:space="preserve">
+    <value>Use application system look. No by default.</value>
+    <comment>Use application system look. No by default.</comment>
+  </data>
+  <data name="Preferences_ShowElapsedTimeAndStatisticsName" xml:space="preserve">
+    <value>Show Elapsed Time and Statistics</value>
+    <comment>Show Elapsed Time and Statistics</comment>
+  </data>
+  <data name="Preferences_ShowElapsedTimeAndStatisticsDescription" xml:space="preserve">
+    <value>Show last operation elapsed time and conversion statistics in application title. Yes by default.</value>
+    <comment>Show last operation elapsed time and conversion statistics in application title. Yes by default.</comment>
+  </data>
+  <data name="Preferences_FlashWhenCompletedName" xml:space="preserve">
+    <value>Flash When Completed</value>
+    <comment>Flash When Completed</comment>
+  </data>
+  <data name="Preferences_FlashWhenCompletedDescription" xml:space="preserve">
+    <value>Flash application window when conversion is completed. Yes by default.</value>
+    <comment>Flash application window when conversion is completed. Yes by default.</comment>
+  </data>
+  <data name="Preferences_UseFullExePathName" xml:space="preserve">
+    <value>Use Full Executable Path at Command Line</value>
+    <comment>Use Full Executable Path at Command Line</comment>
+  </data>
+  <data name="Preferences_UseFullExePathDescription" xml:space="preserve">
+    <value>Use full executable path at command line. Yes by default.</value>
+    <comment>Use full executable path at command line. Yes by default.</comment>
+  </data>
+  <data name="Preferences_ConfirmOnAfterConversionName" xml:space="preserve">
+    <value>Confirm After Conversion</value>
+    <comment>Confirm After Conversion</comment>
+  </data>
+  <data name="Preferences_ConfirmOnAfterConversionDescription" xml:space="preserve">
+    <value>Ask confirmation on after conversion action. Yes by default.</value>
+    <comment>Ask confirmation on after conversion action. Yes by default.</comment>
+  </data>
+  <data name="Preferences_ConfirmOnDeleteName" xml:space="preserve">
+    <value>Confirm Delete</value>
+    <comment>Confirm Delete</comment>
+  </data>
+  <data name="Preferences_ConfirmOnDeleteDescription" xml:space="preserve">
+    <value>Ask confirmation on images deletion. Yes by default.</value>
+    <comment>Ask confirmation on images deletion. Yes by default.</comment>
+  </data>
+  <data name="Preferences_ConfirmOnExitName" xml:space="preserve">
+    <value>Confirm Exit</value>
+    <comment>Confirm Exit</comment>
+  </data>
+  <data name="Preferences_ConfirmOnExitDescription" xml:space="preserve">
+    <value>Ask confirmation on application exit if conversion is in progress. Yes by default.</value>
+    <comment>Ask confirmation on application exit if conversion is in progress. Yes by default.</comment>
+  </data>
+  <data name="Preferences_ConfirmOnStopName" xml:space="preserve">
+    <value>Confirm Stop Conversion</value>
+    <comment>Confirm Stop Conversion</comment>
+  </data>
+  <data name="Preferences_ConfirmOnStopDescription" xml:space="preserve">
+    <value>Ask confirmation on conversion stop. No by default.</value>
+    <comment>Ask confirmation on conversion stop. No by default.</comment>
+  </data>
+  <data name="Preferences_AlwaysResumeName" xml:space="preserve">
+    <value>Always Resume</value>
+    <comment>Always Resume</comment>
+  </data>
+  <data name="Preferences_AlwaysResumeDescription" xml:space="preserve">
+    <value>Always resume last conversion if applicable instead of starting new one. No by default.</value>
+    <comment>Always resume last conversion if applicable instead of starting new one. No by default.</comment>
+  </data>
+  <data name="Preferences_SuggestResumeName" xml:space="preserve">
+    <value>Suggest Resume</value>
+    <comment>Suggest Resume</comment>
+  </data>
+  <data name="Preferences_SuggestResumeDescription" xml:space="preserve">
+    <value>Suggest resuming last conversion if applicable instead of starting new one. Yes by default.</value>
+    <comment>Suggest resuming last conversion if applicable instead of starting new one. Yes by default.</comment>
+  </data>
+  <data name="Preferences_ShortenExtensionName" xml:space="preserve">
+    <value>Shorten Image Extension</value>
+    <comment>Shorten Image Extension</comment>
+  </data>
+  <data name="Preferences_ShortenExtensionDescription" xml:space="preserve">
+    <value>Shorten image extension down to three characters. No by default.</value>
+    <comment>Shorten image extension down to three characters. No by default.</comment>
+  </data>
+  <data name="Preferences_CheckForUpdatesName" xml:space="preserve">
+    <value>Check for Updates</value>
+    <comment>Check for Updates</comment>
+  </data>
+  <data name="Preferences_CheckForUpdatesDescription" xml:space="preserve">
+    <value>Updates check interval. Monthly by default.</value>
+    <comment>Updates check interval. Monthly by default.</comment>
+  </data>
+  <data name="Preferences_InterfaceCategory" xml:space="preserve">
+    <value>&#9;&#9;&#9;Interface</value>
+    <comment>&#9;&#9;&#9;Interface</comment>
+  </data>
+  <data name="Preferences_ConversionCategory" xml:space="preserve">
+    <value>&#9;&#9;Conversion</value>
+    <comment>&#9;&#9;Conversion</comment>
+  </data>
+  <data name="Preferences_ConfirmationsCategory" xml:space="preserve">
+    <value>&#9;Confirmations</value>
+    <comment>&#9;Confirmations</comment>
+  </data>
+  <data name="Preferences_UpdatesCategory" xml:space="preserve">
+    <value>Updates</value>
+    <comment>Updates</comment>
+  </data>
+  <data name="CheckInterval_NeverValue" xml:space="preserve">
+    <value>Never</value>
+    <comment>Never</comment>
+  </data>
+  <data name="CheckInterval_WeeklyValue" xml:space="preserve">
+    <value>Weekly</value>
+    <comment>Weekly</comment>
+  </data>
+  <data name="CheckInterval_MonthlyValue" xml:space="preserve">
+    <value>Monthly</value>
+    <comment>Monthly</comment>
+  </data>
+  <data name="PropertyGrid_ResetItem" xml:space="preserve">
+    <value>Reset {0}</value>
+    <comment>Reset {0}</comment>
+  </data>
+  <data name="PropertyGrid_ResetAllItem" xml:space="preserve">
+    <value>&amp;Reset {0}</value>
+    <comment>&amp;Reset {0}</comment>
+  </data>
+  <data name="PropertyGrid_ResetAllUIOptions" xml:space="preserve">
+    <value>Parameters and Options</value>
+    <comment>Parameters and Options</comment>
+  </data>
+  <data name="PropertyGrid_ResetAllPreferences" xml:space="preserve">
+    <value>Preferences</value>
+    <comment>Preferences</comment>
+  </data>
+  <data name="PropertyGrid_Categorized" xml:space="preserve">
+    <value>Categorized</value>
+    <comment>Categorized</comment>
+  </data>
+  <data name="PropertyGrid_Alphabetical" xml:space="preserve">
+    <value>Alphabetical</value>
+    <comment>Alphabetical</comment>
+  </data>
+  <data name="SettingsManager_NamePartAllPages" xml:space="preserve">
+    <value>All</value>
+    <comment>All</comment>
+  </data>
+  <data name="SettingsManager_NamePartSomePages" xml:space="preserve">
+    <value>Some</value>
+    <comment>Some</comment>
+  </data>
+  <data name="SettingsManager_NamePartSize" xml:space="preserve">
+    <value>Sz</value>
+    <comment>Sz</comment>
+  </data>
+  <!-- ReSharper disable NotOverriddenInSpecificCulture -->
+  <data name="SettingsManager_NamePartDpi" xml:space="preserve">
+    <value>Dpi</value>
+    <comment>NON LOCALIZABLE</comment>
+  </data>
+  <data name="SettingsManager_NamePartTimestamp" xml:space="preserve">
+    <value>yyMMdd-HHmmss</value>
+    <comment>NON LOCALIZABLE</comment>
+  </data>
+  <data name="SettingsManager_NamePartSeparator" xml:space="preserve">
+    <value>+</value>
+    <comment>NON LOCALIZABLE</comment>
+  </data>
+  <data name="WindowTitle" xml:space="preserve">
+    <value>XPS to Images Converter</value>
+    <comment>NON LOCALIZABLE</comment>
+  </data>
+  <data name="WindowTitleProgressFormat" xml:space="preserve">
+    <value>{1}% ● {4}/{5} ● {2} ● {3} ● {6} - {0}</value>
+    <comment>NON LOCALIZABLE</comment>
+  </data>
+  <data name="XPS2ImgFileExtension" xml:space="preserve">
+    <value>.x2i</value>
+    <comment>NON LOCALIZABLE</comment>
+  </data>
+  <data name="ElapsedTimeTextTemplate" xml:space="preserve">
+    <value> ● {0:00}:{1:00}:{2:00} ● {6}/{7} ● {3}{4}/{5} ●</value>
+    <comment>NON LOCALIZABLE</comment>
+  </data>
+  <data name="ElapsedTimeTextTemplateShort" xml:space="preserve">
+    <value> ● {0:00}:{1:00}:{2:00} ● {6}/{7} ●</value>
+    <comment>NON LOCALIZABLE</comment>
+  </data>
+  <!-- ReSharper disable once MarkupTextTypo -->
+  <data name="WhatsNewDateFormat" xml:space="preserve">
+    <value>{0} {1:'('d MMMM yyyy')'}</value>
+    <comment>NON LOCALIZABLE</comment>
+  </data>
+  <data name="WhatsNewBullet" xml:space="preserve">
+    <value>● </value>
+    <comment>NON LOCALIZABLE</comment>
+  </data>
+  <data name="UIBatchCommandLineFormat" xml:space="preserve">
+    <value>start/wait "xps2imgUI batch" {0} -b</value>
+    <comment>NON LOCALIZABLE</comment>
+  </data>
+  <!-- ReSharper disable once MarkupTextTypo -->
+  <data name="UIBatchCommandLineErrorHandling" xml:space="preserve">
+    <value> &amp; if errorlevel 1 exit /b</value>
+    <comment>NON LOCALIZABLE</comment>
+  </data>
+  <data name="PageOfPagesFormat" xml:space="preserve">
+    <value>{0}/{1}</value>
+    <comment>NON LOCALIZABLE</comment>
+  </data>
+  <data name="HelpAbout_Description" xml:space="preserve">
+    <value>XPS to Images Converter.</value>
+    <comment>NON LOCALIZABLE</comment>
+  </data>
+  <!-- ReSharper enable NotOverriddenInSpecificCulture -->
+</root>
