@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Drawing;
+using System.ComponentModel;
 using System.Windows.Forms;
 
 using Xps2Img.Shared.Localization.Forms;
@@ -32,12 +33,14 @@ namespace Xps2ImgUI
             textLabel.Text = string.Format(Resources.Strings.GoingToActionInFormat, _headerText.ToUpperFirst(), value);
         }
 
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public string OKText
         {
             get => okButton.Text;
             set => okButton.Text = value.Contains(HotKeyMarker) ? value : HotKeyMarker + value;
         }
 
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public bool ConfirmChecked
         {
             get => confirmCheckBox.Checked;

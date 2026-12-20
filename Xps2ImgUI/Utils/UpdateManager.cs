@@ -73,7 +73,7 @@ namespace Xps2ImgUI.Utils
         }
 
         private UpdateManager() =>
-            ServicePointManager.SecurityProtocol |= SecurityProtocolType.Ssl3 | SecurityProtocolType.Tls | SecurityProtocolType.Tls11 | SecurityProtocolType.Tls12;
+            ServicePointManager.SecurityProtocol |= SecurityProtocolType.Tls12 | SecurityProtocolType.Tls13;
 
         public void CheckAsync(string version, bool silent = false)
         {
@@ -311,7 +311,7 @@ namespace Xps2ImgUI.Utils
                 var writeAllow = false;
                 var writeDeny = false;
 
-                var accessRules = Directory.GetAccessControl(path).GetAccessRules(true, true, typeof(System.Security.Principal.NTAccount));
+                var accessRules = new DirectoryInfo(path).GetAccessControl().GetAccessRules(true, true, typeof(System.Security.Principal.NTAccount));
 
                 foreach (var rule in accessRules.Cast<FileSystemAccessRule>().Where(rule => (FileSystemRights.Write & rule.FileSystemRights) == FileSystemRights.Write))
                 {

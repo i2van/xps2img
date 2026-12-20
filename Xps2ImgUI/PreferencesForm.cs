@@ -13,6 +13,7 @@ using Xps2Img.Shared.Localization.Forms;
 
 using Xps2ImgLib.Utils.Disposables;
 
+using Xps2ImgUI.Controls;
 using Xps2ImgUI.Controls.PropertyGridEx.ToolStripEx;
 
 using Xps2ImgUI.Model;
@@ -33,8 +34,16 @@ namespace Xps2ImgUI
 
         private readonly Xps2ImgModel _model;
 
-        private ToolStripButton _resetToolStripButton;
+        private ToolStripSplitButton _resetToolStripButton;
         private ToolStripSplitButton _languageToolStripSplitButton;
+
+        private static readonly (string Category, Func<string> Label)[] ResetCategories =
+        {
+            (Preferences.Categories.Interface,     () => Resources.Strings.Preferences_InterfaceCategory),
+            (Preferences.Categories.Conversion,    () => Resources.Strings.Preferences_ConversionCategory),
+            (Preferences.Categories.Confirmations, () => Resources.Strings.Preferences_ConfirmationsCategory),
+            (Preferences.Categories.Updates,       () => Resources.Strings.Preferences_UpdatesCategory)
+        };
 
         private bool IsRunning =>
             _model.IsStopPending || _model.IsRunning;
@@ -99,11 +108,13 @@ namespace Xps2ImgUI
             preferencesPropertyGrid.ModernLook = !Preferences.ClassicLook;
             preferencesPropertyGrid.RemoveLastToolStripItem();
 
-            // Reset.
-            _resetToolStripButton = preferencesPropertyGrid.AddToolStripButton(
-                Resources.Images.Eraser, 
-                () => Resources.Strings.ResetToDefaults, 
-                delegate { preferencesPropertyGrid.ResetAllAction(); });
+            // Reset: the default click clears all preferences, the drop-down clears a single section.
+            _resetToolStripButton = preferencesPropertyGrid.AddToolStripSplitButton(
+                Resources.Images.Eraser,
+                () => Resources.Strings.ResetToDefaults,
+                delegate { preferencesPropertyGrid.ResetAllAction(); },
+                ResetCategoryItems());
+            _resetToolStripButton.DropDownOpening += delegate { UpdateResetCategoryItems(); };
 
             // Languages.
             _languageToolStripSplitButton = preferencesPropertyGrid.AddToolStripSplitButton(
@@ -184,6 +195,21 @@ namespace Xps2ImgUI
             }
 
             _changesTracker.NotifyIfChanged(resetAll: true);
+        }
+
+        private ToolStripButtonItem[] ResetCategoryItems() =>
+            ResetCategories
+                .Select(category => new ToolStripButtonItem(
+                    () => preferencesPropertyGrid.GetResetCategoryText(category.Category, category.Label()),
+                    delegate { PropertyGridResetGroupCallback(category.Label(), false); }))
+                .ToArray();
+
+        private void UpdateResetCategoryItems()
+        {
+            for (var i = 0; i < ResetCategories.Length; i++)
+            {
+                _resetToolStripButton.DropDownItems[i].Enabled = preferencesPropertyGrid.IsResetByCategoryEnabled(ResetCategories[i].Category);
+            }
         }
 
         private bool PropertyGridResetGroupCallback(string label, bool check)
@@ -297,6 +323,7 @@ namespace Xps2ImgUI
 
         private PropertySort _preferencesPropertySort;
 
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public PropertySort PreferencesPropertySort
         {
             get => preferencesPropertyGrid.PropertySort;

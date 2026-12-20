@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/_Lib/">
+    <Project Path="_Lib/CommandLine/CommandLine.csproj" />
+  </Folder>
+  <Project Path="xps2imgLib/xps2imgLib.csproj" />
+  <Project Path="xps2imgShared/xps2imgShared.csproj" />
+  <Project Path="xps2img/xps2img.csproj" />
+  <Project Path="Xps2ImgUI/Xps2ImgUI.csproj" />
+  <Project Path="xps2imgTests/xps2imgTests.csproj" />
+</Solution>

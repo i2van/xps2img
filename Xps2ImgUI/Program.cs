@@ -6,8 +6,6 @@ using System.Linq;
 using System.Runtime.InteropServices;
 using System.Windows.Forms;
 
-using Microsoft.WindowsAPICodePack.Dialogs;
-
 using CommandLine;
 
 using Windows7.Dialogs;
@@ -161,13 +159,13 @@ namespace Xps2ImgUI
                         Resources.Strings.WindowTitle,
                         Resources.Strings.UnexpectedErrorOccured,
                         (ex?.Message ?? exceptionMessage).AppendDot(),
-                        TaskDialogStandardIcon.Error,
+                        TaskDialogIcon.Error,
                         BeforeShow);
 
-                    void BeforeShow(TaskDialog taskDialog)
+                    void BeforeShow(TaskDialogPage taskDialog)
                     {
                         MainForm.AddExceptionDetails(taskDialog, ex);
-                        taskDialog.StandardButtons = TaskDialogStandardButtons.Close;
+                        taskDialog.Buttons.Add(TaskDialogButton.Close);
                     }
                 }
                 catch

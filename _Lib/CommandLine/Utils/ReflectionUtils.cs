@@ -1,11 +1,10 @@
 ﻿using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.ComponentModel;
-using System.IO;
 using System.Linq;
 using System.Linq.Expressions;
 using System.Reflection;
-using System.Runtime.Serialization.Formatters.Binary;
 
 namespace CommandLine.Utils
 {
@@ -93,20 +92,66 @@ namespace CommandLine.Utils
                 : (MemberExpression) propertyExpression.Body
             ).Member.Name;
 
-        public static T DeepClone<T>(this T obj)
+        public static T DeepClone<T>(this T obj) =>
+            (T)DeepCloneObject(obj, new Dictionary<object, object>(ReferenceEqualityComparer.Instance));
+
+        private static readonly MethodInfo MemberwiseCloneMethod = typeof(object).GetMethod("MemberwiseClone", BindingFlags.Instance | BindingFlags.NonPublic);
+
+        private static object DeepCloneObject(object obj, IDictionary<object, object> clones)
         {
-            using (var memoryStream = new MemoryStream())
+            if (obj == null || obj is string || obj.GetType().IsValueType)
             {
-                var binaryFormatter = new BinaryFormatter();
-
-                binaryFormatter.Serialize(memoryStream, obj);
-                memoryStream.Position = 0;
-
-                return (T)binaryFormatter.Deserialize(memoryStream);
+                return obj;
             }
+
+            if (clones.TryGetValue(obj, out var existingClone))
+            {
+                return existingClone;
+            }
+
+            switch (obj)
+            {
+                case Array array:
+                    var clonedArray = Array.CreateInstance(array.GetType().GetElementType(), array.Length);
+                    clones[obj] = clonedArray;
+                    for (var i = 0; i < array.Length; i++)
+                    {
+                        clonedArray.SetValue(DeepCloneObject(array.GetValue(i), clones), i);
+                    }
+                    return clonedArray;
+
+                case IList list:
+                    var clonedList = (IList)Activator.CreateInstance(obj.GetType());
+                    clones[obj] = clonedList;
+                    foreach (var item in list)
+                    {
+                        clonedList.Add(DeepCloneObject(item, clones));
+                    }
+                    return clonedList;
+            }
+
+            var clone = MemberwiseCloneMethod.Invoke(obj, null);
+            clones[obj] = clone;
+
+            for (var type = obj.GetType(); type != null && type != typeof(object); type = type.BaseType)
+            {
+                foreach (var field in type.GetFields(BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.DeclaredOnly))
+                {
+                    if (!field.FieldType.IsValueType)
+                    {
+                        field.SetValue(clone, DeepCloneObject(field.GetValue(obj), clones));
+                    }
+                }
+            }
+
+            return clone;
         }
 
         // ReSharper restore UnusedMember.Global
+
+        private static readonly FieldInfo ReadOnlyBackingField =
+            typeof(ReadOnlyAttribute).GetField("isReadOnly", BindingFlags.NonPublic | BindingFlags.Instance) ??
+            typeof(ReadOnlyAttribute).GetField("<IsReadOnly>k__BackingField", BindingFlags.NonPublic | BindingFlags.Instance);
 
         public static void SetReadOnly<T>(bool readOnly, string propertyName)
         {
@@ -117,7 +162,7 @@ namespace CommandLine.Utils
                 return;
             }
 
-            readOnlyAttribute.GetType().GetField("isReadOnly", BindingFlags.NonPublic | BindingFlags.Instance)?.SetValue(readOnlyAttribute, readOnly);
+            ReadOnlyBackingField?.SetValue(readOnlyAttribute, readOnly);
         }
     }
 }

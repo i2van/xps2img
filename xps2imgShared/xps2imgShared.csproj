@@ -1,242 +1,29 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
-<Project ToolsVersion="12.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+<Project Sdk="Microsoft.NET.Sdk">
+
   <PropertyGroup>
-    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
-    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
-    <ProductVersion>9.0.30729</ProductVersion>
-    <SchemaVersion>2.0</SchemaVersion>
-    <ProjectGuid>{98F3CD20-A620-41BE-AA20-DF8568620DEB}</ProjectGuid>
     <OutputType>Library</OutputType>
-    <AppDesignerFolder>Properties</AppDesignerFolder>
     <RootNamespace>Xps2Img.Shared</RootNamespace>
     <AssemblyName>xps2imgShared</AssemblyName>
-    <TargetFrameworkVersion>v4.5</TargetFrameworkVersion>
-    <FileAlignment>512</FileAlignment>
-    <TargetFrameworkProfile />
-    <Deterministic>true</Deterministic>
+    <UseWindowsForms>true</UseWindowsForms>
   </PropertyGroup>
-  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
-    <DebugSymbols>true</DebugSymbols>
-    <DebugType>full</DebugType>
-    <Optimize>false</Optimize>
-    <OutputPath>..\_bin\Debug\</OutputPath>
-    <DefineConstants>TRACE;DEBUG</DefineConstants>
-    <ErrorReport>prompt</ErrorReport>
-    <WarningLevel>4</WarningLevel>
-    <LangVersion>latest</LangVersion>
-    <Prefer32Bit>false</Prefer32Bit>
-  </PropertyGroup>
-  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
-    <DebugType>pdbonly</DebugType>
-    <Optimize>true</Optimize>
-    <OutputPath>..\_bin\Release\</OutputPath>
-    <ErrorReport>prompt</ErrorReport>
-    <WarningLevel>4</WarningLevel>
-    <LangVersion>latest</LangVersion>
-    <Prefer32Bit>false</Prefer32Bit>
-  </PropertyGroup>
+
   <ItemGroup>
     <Reference Include="PerCederberg.Grammatica.Runtime">
       <HintPath>..\_Lib\_Bin\PerCederberg.Grammatica.Runtime.dll</HintPath>
     </Reference>
-    <Reference Include="System" />
-    <Reference Include="System.Core">
-      <RequiredTargetFramework>3.5</RequiredTargetFramework>
-    </Reference>
-    <Reference Include="System.Drawing" />
-    <Reference Include="System.Management" />
-    <Reference Include="System.Windows.Forms" />
+    <PackageReference Include="System.Management" Version="10.0.0" />
   </ItemGroup>
+
   <ItemGroup>
-    <Compile Include="..\xps2imgLib\Properties\AssemblyInfo.cs">
-      <Link>Properties\AssemblyInfo.cs</Link>
-    </Compile>
-    <Compile Include="Attributes\UI\DynamicPropertyFilterAttribute.cs" />
-    <Compile Include="Attributes\Options\BaseOptionAttribute.cs" />
-    <Compile Include="Attributes\Options\NamedOptionAttribute.cs" />
-    <Compile Include="Attributes\Options\UnnamedOptionAttribute.cs" />
-    <Compile Include="CommandLine\IntervalParser.cs" />
-    <Compile Include="CommandLine\Generated\IntervalAnalyzer.cs" />
-    <Compile Include="CommandLine\Generated\IntervalConstants.cs" />
-    <Compile Include="CommandLine\Generated\IntervalParser.cs" />
-    <Compile Include="CommandLine\Generated\IntervalTokenizer.cs" />
-    <Compile Include="CommandLine\Validators\IntervalValidator.cs" />
-    <Compile Include="CommandLine\Validators\FolderPathValidator.cs" />
-    <Compile Include="CommandLine\Validators\FilePathValidator.cs" />
-    <Compile Include="CommandLine\Validators\CpuAffinityValidator.cs" />
-    <Compile Include="CommandLine\Validators\PathValidator.cs" />
-    <Compile Include="CommandLine\Validators\PagesValidator.cs" />
-    <Compile Include="Controls\Settings\Dpi.cs" />
-    <Compile Include="CommandLine\Options.cs" />
-    <Compile Include="CommandLine\Options.Properties.cs">
-      <DependentUpon>Options.cs</DependentUpon>
-    </Compile>
-    <Compile Include="CommandLine\Options.Categories.cs">
-      <DependentUpon>Options.cs</DependentUpon>
-    </Compile>
-    <Compile Include="CommandLine\Options.Defaults.cs">
-      <DependentUpon>Options.cs</DependentUpon>
-    </Compile>
-    <Compile Include="CommandLine\Options.Excludes.cs">
-      <DependentUpon>Options.cs</DependentUpon>
-    </Compile>
-    <Compile Include="CommandLine\Options.Internal.cs">
-      <DependentUpon>Options.cs</DependentUpon>
-    </Compile>
-    <Compile Include="CommandLine\Options.Names.cs">
-      <DependentUpon>Options.cs</DependentUpon>
-    </Compile>
-    <Compile Include="CommandLine\Options.ShortOptions.cs">
-      <DependentUpon>Options.cs</DependentUpon>
-    </Compile>
-    <Compile Include="CommandLine\Options.Safe.cs">
-      <DependentUpon>Options.cs</DependentUpon>
-    </Compile>
-    <Compile Include="CommandLine\Options.ValidationExpressions.cs">
-      <DependentUpon>Options.cs</DependentUpon>
-    </Compile>
-    <Compile Include="CommandLine\Interval.cs" />
-    <Compile Include="CommandLine\IntervalUtils.cs" />
-    <Compile Include="CommandLine\ReturnCode.cs" />
-    <Compile Include="Controls\CustomCheckedListBox.cs">
-      <SubType>Component</SubType>
-    </Compile>
-    <Compile Include="Controls\IntControl.cs">
-      <SubType>UserControl</SubType>
-    </Compile>
-    <Compile Include="Controls\IntControl.Designer.cs">
-      <DependentUpon>IntControl.cs</DependentUpon>
-    </Compile>
-    <Compile Include="Diagnostics\ValidateProperties.cs" />
-    <Compile Include="Dialogs\BaseForm.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="Dialogs\IntForm.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="Dialogs\IntForm.Designer.cs">
-      <DependentUpon>IntForm.cs</DependentUpon>
-    </Compile>
-    <Compile Include="Dialogs\IFormValue.cs" />
-    <Compile Include="Enums\Profile.cs" />
-    <Compile Include="Localization\Forms\FormLocalizationManager.cs" />
-    <Compile Include="Localization\Forms\IFormLocalization.cs" />
-    <Compile Include="Progress\Estimated.cs" />
-    <Compile Include="TypeConverters\CheckedPageCropMarginTypeConverter.cs" />
-    <Compile Include="TypeConverters\FolderPathTypeConverter.cs" />
-    <Compile Include="TypeConverters\PageCropMarginTypeConverter.cs" />
-    <Compile Include="TypeConverters\FilePathTypeConverter.cs" />
-    <Compile Include="TypeConverters\SizeTypeConverter.cs" />
-    <Compile Include="TypeEditors\Dialogs\SelectFileFolderEditorBase.cs" />
-    <Compile Include="TypeEditors\Dialogs\FormEditorBase.cs" />
-    <Compile Include="TypeEditors\Dialogs\JpegQualityEditor.cs" />
-    <Compile Include="TypeEditors\Dialogs\DpiEditor.cs" />
-    <Compile Include="TypeEditors\Dialogs\IntEditor.cs" />
-    <Compile Include="TypeEditors\Dialogs\SelectExecutableFileEditor.cs" />
-    <Compile Include="TypeEditors\Dialogs\SelectFileEditor.cs" />
-    <Compile Include="TypeEditors\Dialogs\SelectFolderEditor.cs" />
-    <Compile Include="TypeEditors\Dialogs\SelectXpsFileEditor.cs" />
-    <Compile Include="TypeEditors\Dialogs\SelectXpsFolderEditor.cs" />
-    <Compile Include="Enums\LanguagesSupported.cs" />
-    <Compile Include="Internal\ProcessOutput.cs" />
-    <Compile Include="Localization\DefaultLocalizablePropertyDescriptorStrategy.cs" />
-    <Compile Include="Localization\FilterableCustomTypeDescriptor.cs" />
-    <Compile Include="Localization\FilterableLocalizablePropertyDescriptor.cs" />
-    <Compile Include="Localization\ILocalizablePropertyDescriptorStrategy.cs" />
-    <Compile Include="Localization\LocalizablePropertyDescriptor.cs" />
-    <Compile Include="Localization\LocalizableTypeDescriptionProvider.cs" />
-    <Compile Include="Localization\LocalizableTypeDescriptionProviderInstaller.cs" />
-    <Compile Include="Localization\LocalizableTypeDescriptor.cs" />
-    <Compile Include="Localization\LocalizationManager.cs" />
-    <Compile Include="Properties\ProjectAssemblyInfo.cs" />
-    <Compile Include="Resources\Images.Designer.cs">
-      <AutoGen>True</AutoGen>
-      <DesignTime>True</DesignTime>
-      <DependentUpon>Images.resx</DependentUpon>
-    </Compile>
-    <Compile Include="TypeConverters\CheckedFirstPageIndexTypeConverter.cs" />
-    <Compile Include="TypeConverters\FilterableEnumConverter.cs" />
-    <Compile Include="TypeConverters\OptionsEnumConverter.cs" />
-    <Compile Include="Enums\PostAction.cs" />
-    <Compile Include="TypeConverters\TiffCompressOptionEnumConverter.cs" />
-    <Compile Include="Localization\TypeConverters\LocalizableEnumConverter.cs" />
-    <Compile Include="TypeConverters\IntervalTypeConverter.cs" />
-    <Compile Include="TypeConverters\RequiredSizeTypeConverter.cs" />
-    <Compile Include="TypeEditors\CheckedListBoxEditor.cs" />
-    <Compile Include="TypeEditors\CheckBoxGlyphEditor.cs" />
-    <Compile Include="TypeEditors\CpuAffinityEditor.cs" />
-    <Compile Include="TypeEditors\Utils.cs" />
-    <Compile Include="Utils\ReflectionUtils.cs" />
-    <Compile Include="Utils\PathUtils.cs" />
-    <Compile Include="Utils\InterlockedUtils.cs" />
-    <Compile Include="Utils\SystemManagementUtils.cs" />
-    <Compile Include="Utils\System\AssemblyInformation.cs" />
-    <Compile Include="Setup\SetupGuard.cs" />
-    <Compile Include="Utils\System\SystemManagement.cs" />
-    <Compile Include="Utils\System\SystemManagement.Native.cs">
-      <DependentUpon>SystemManagement.cs</DependentUpon>
-    </Compile>
-    <Compile Include="Utils\UI\ModalGuard.cs" />
-    <Compile Include="Resources\Strings.Designer.cs">
-      <DependentUpon>Strings.resx</DependentUpon>
-      <AutoGen>True</AutoGen>
-      <DesignTime>True</DesignTime>
-    </Compile>
-    <Compile Include="Utils\StringUtils.cs" />
-    <Compile Include="TypeConverters\CheckedDpiTypeConverter.cs" />
-    <Compile Include="TypeConverters\CheckedRequiredSizeTypeConverter.cs" />
-    <Compile Include="TypeConverters\CheckedImageNameTypeConverter.cs" />
-    <Compile Include="TypeConverters\CheckedNullableIntTypeConverter.cs" />
-    <Compile Include="TypeConverters\CheckedPrelimsPrefixTypeConverter.cs" />
-    <Compile Include="TypeConverters\CpuAffinityTypeConverter.cs" />
-    <Compile Include="TypeConverters\DpiTypeConverter.cs" />
-    <Compile Include="TypeConverters\ErrorReporterTypeConverter.cs" />
-    <Compile Include="TypeConverters\JpegNullableIntTypeConverter.cs" />
-    <Compile Include="TypeConverters\NullableIntTypeConverter.cs" />
-    <Compile Include="TypeConverters\PagesTypeConverter.cs" />
-    <Compile Include="TypeConverters\PostActionTypeConverter.cs" />
-    <Compile Include="TypeConverters\ProcessorsNumberTypeConverter.cs" />
-    <Compile Include="TypeConverters\ProcessPriorityClassTypeConverter.cs" />
-    <Compile Include="TypeConverters\PathTypeConverter.cs" />
-    <Compile Include="TypeConverters\YesNoConverter.cs" />
-    <Compile Include="TypeEditors\OrdinalEditor.cs" />
-    <Compile Include="CommandLine\Validation.cs" />
+    <ProjectReference Include="..\xps2imgLib\xps2imgLib.csproj" />
+    <ProjectReference Include="..\_Lib\CommandLine\CommandLine.csproj" />
   </ItemGroup>
+
   <ItemGroup>
-    <ProjectReference Include="..\xps2imgLib\xps2imgLib.csproj">
-      <Project>{71EDCEFE-20CC-4662-BC11-1E4F18D16012}</Project>
-      <Name>xps2imgLib</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\_Lib\CommandLine\CommandLine.csproj">
-      <Project>{33D069F8-1FB0-475D-B19F-51979CB3E9DD}</Project>
-      <Name>CommandLine</Name>
-    </ProjectReference>
-  </ItemGroup>
-  <ItemGroup>
-    <EmbeddedResource Include="Resources\Images.resx">
-      <Generator>ResXFileCodeGenerator</Generator>
-      <LastGenOutput>Images.Designer.cs</LastGenOutput>
-      <SubType>Designer</SubType>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Resources\Strings.resx">
-      <Generator>PublicResXFileCodeGenerator</Generator>
-      <LastGenOutput>Strings.Designer.cs</LastGenOutput>
-      <SubType>Designer</SubType>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Resources\Strings.uk.resx">
-      <SubType>Designer</SubType>
-    </EmbeddedResource>
-  </ItemGroup>
-  <ItemGroup>
-    <Content Include="Resources\Png\Checked.png" />
-    <Content Include="Resources\Png\CheckedDefault.png" />
-    <Content Include="Resources\Png\Unchecked.png" />
-    <Content Include="Resources\Png\UncheckedDefault.png" />
-  </ItemGroup>
-  <ItemGroup>
+    <EmbeddedResource Update="Resources\Strings.resx" />
+    <EmbeddedResource Update="Resources\Strings.uk.resx" />
+    <None Remove="CommandLine\Generated\interval.grammar" />
     <None Include="CommandLine\Generated\interval.grammar" />
   </ItemGroup>
-  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
-  <Import Project="$(SolutionDir)_Build\Common.targets" />
-  <Target Name="BeforeBuild" DependsOnTargets="ReplaceResourceManager" />
+
 </Project>

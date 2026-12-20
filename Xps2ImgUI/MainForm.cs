@@ -382,6 +382,7 @@ namespace Xps2ImgUI
 
         private Xps2ImgModel _model;
 
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public Xps2ImgModel Model
         {
             get => _model;

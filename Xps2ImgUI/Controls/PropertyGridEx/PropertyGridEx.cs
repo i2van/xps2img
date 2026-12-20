@@ -4,12 +4,15 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.Diagnostics;
 using System.Drawing;
+using System.Drawing.Design;
 using System.Linq;
 using System.Reflection;
 using System.Resources;
 using System.Windows.Forms;
 
 using CommandLine.Utils;
+
+using Xps2Img.Shared.TypeEditors;
 
 using Xps2ImgUI.Controls.PropertyGridEx.ToolStripEx;
 using Xps2ImgUI.Utils.UI;
@@ -20,6 +23,9 @@ namespace Xps2ImgUI.Controls.PropertyGridEx
     {
         private const bool         UseAutoToolTip    = false;
         private const string       ExtendedCategory  = "Extended";
+        private const int          LabelColumn       = 1;
+        private const int          ValueColumn       = 2;
+        private const long         PreviousKeyStateFlag = 1L << 30;
         private const BindingFlags InstanceNonPublic = BindingFlags.Instance | BindingFlags.NonPublic;
         private const ToolStripItemImageScaling ItemImageScaling = ToolStripItemImageScaling.SizeToFit;
 
@@ -30,13 +36,15 @@ namespace Xps2ImgUI.Controls.PropertyGridEx
             _toolStrip = (ToolStrip)controls.FirstOrDefault(c => c is ToolStrip);
             Debug.Assert(_toolStrip != null);
 
-            var toolStripType = _toolStrip.GetType();
-
-            _updateToolTipMethodInfo = toolStripType.GetMethod("UpdateToolTip", InstanceNonPublic);
+            _updateToolTipMethodInfo = typeof(ToolStrip).GetMethod("UpdateToolTip", InstanceNonPublic);
             Debug.Assert(_updateToolTipMethodInfo != null);
 
-            _docComment = controls.FirstOrDefault(c => c.GetType().Name == "DocComment");
+            _docComment = controls.FirstOrDefault(c => c.GetType().Name == "HelpPane");
             Debug.Assert(_docComment != null);
+
+            // WinForms re-initializes the description pane when it is shown, which resets its line count.
+            _docComment.HandleCreated += delegate { ScheduleDocLines(); };
+            _docComment.VisibleChanged += delegate { ScheduleDocLines(); };
 
             // ReSharper disable once PossibleNullReferenceException
             var docCommentType = _docComment.GetType();
@@ -44,11 +52,9 @@ namespace Xps2ImgUI.Controls.PropertyGridEx
             _docLinesPropertyInfo = docCommentType.GetProperty("Lines");
             _docFontPropertyInfo  = docCommentType.GetProperty("Font");
 
-            var docUserSizedField = docCommentType.GetField("userSized", InstanceNonPublic);
-            if (docUserSizedField != null)
-            {
-                docUserSizedField.SetValue(_docComment, true);
-            }
+            // Without UserSized the grid layout resets the description pane to its optimal height.
+            _docUserSizedPropertyInfo = docCommentType.GetProperty("UserSized", InstanceNonPublic);
+            Debug.Assert(_docUserSizedPropertyInfo != null);
 
             _propertyGridView = controls.FirstOrDefault(c => c.GetType().Name == "PropertyGridView");
             Debug.Assert(_propertyGridView != null);
@@ -56,10 +62,25 @@ namespace Xps2ImgUI.Controls.PropertyGridEx
             // ReSharper disable once PossibleNullReferenceException
             var propertyGridViewType = _propertyGridView.GetType();
 
-            Editor = (TextBox)propertyGridViewType.GetProperty("Edit", InstanceNonPublic)?.GetValue(_propertyGridView, null);
+            Editor = (TextBox)propertyGridViewType.GetProperty("EditTextBox", InstanceNonPublic)?.GetValue(_propertyGridView, null);
             Debug.Assert(Editor != null);
 
-            _propertyGridViewEnsurePendingChangesCommittedMethodInfo = propertyGridViewType.GetMethod("EnsurePendingChangesCommitted", BindingFlags.Instance | BindingFlags.Public);
+            // Check box rows show only the check box: the in-place text editor is kept hidden for them.
+            Editor.VisibleChanged += delegate
+            {
+                if (Editor.Visible && IsCheckBoxGridItem(GetGridItemAt(new Point(Editor.Left, Editor.Top + Editor.Height / 2))))
+                {
+                    Editor.Visible = false;
+                }
+            };
+
+            _propertyGridViewGetRectangleMethodInfo = propertyGridViewType.GetMethod("GetRectangle", BindingFlags.Instance | BindingFlags.Public, null, new[] { typeof(int), typeof(int) }, null);
+            Debug.Assert(_propertyGridViewGetRectangleMethodInfo != null);
+
+            _propertyGridViewValuePaintIndentPropertyInfo = propertyGridViewType.GetProperty("ValuePaintIndent", BindingFlags.Instance | BindingFlags.Public);
+            Debug.Assert(_propertyGridViewValuePaintIndentPropertyInfo != null);
+
+            _propertyGridViewEnsurePendingChangesCommittedMethodInfo = propertyGridViewType.GetMethod("EnsurePendingChangesCommitted", InstanceNonPublic | BindingFlags.Public);
             Debug.Assert(_propertyGridViewEnsurePendingChangesCommittedMethodInfo != null);
 
             _propertyGridViewFindPositionMethodInfo = propertyGridViewType.GetMethod("FindPosition", InstanceNonPublic);
@@ -72,7 +93,7 @@ namespace Xps2ImgUI.Controls.PropertyGridEx
             Debug.Assert(_propertyGridViewSplitterInsideMethodInfo != null);
 
             // Add a custom service provider to give us control over the property value error dialog shown to the user.
-            propertyGridViewType.GetField("serviceProvider", InstanceNonPublic)?.SetValue(_propertyGridView, new PropertyGridExServiceProvider(this));
+            propertyGridViewType.GetProperty("ServiceProvider", InstanceNonPublic | BindingFlags.Public)?.SetValue(_propertyGridView, new PropertyGridExServiceProvider(this));
         }
 
         protected override void OnSystemColorsChanged(EventArgs e)
@@ -85,6 +106,39 @@ namespace Xps2ImgUI.Controls.PropertyGridEx
             base.OnHandleCreated(e);
 
             _backColorOriginal = BackColor;
+
+            AddMessageFilter(true);
+            ScheduleDocLines();
+        }
+
+        protected override void OnVisibleChanged(EventArgs e)
+        {
+            base.OnVisibleChanged(e);
+
+            ScheduleDocLines();
+        }
+
+        private void ScheduleDocLines()
+        {
+            if (IsHandleCreated)
+            {
+                BeginInvoke(new Action(ApplyDocLines));
+            }
+        }
+
+        private void ApplyDocLines()
+        {
+            if (!(_pendingDocLines is int lines) || !_docComment.IsHandleCreated)
+            {
+                return;
+            }
+
+            _docUserSizedPropertyInfo?.SetValue(_docComment, true);
+
+            if (DocLines != lines)
+            {
+                _docLinesPropertyInfo.SetValue(_docComment, lines, null);
+            }
         }
 
         protected override void OnHandleDestroyed(EventArgs e)
@@ -316,13 +370,20 @@ namespace Xps2ImgUI.Controls.PropertyGridEx
         public override bool Focused =>
             base.Focused || _propertyGridView.Focused || Editor.Focused;
 
+        private int? _pendingDocLines;
+        private readonly PropertyInfo _docUserSizedPropertyInfo;
+
         [Browsable(false)]
         [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public int DocLines
         {
             // ReSharper disable once UnusedMember.Global
             get => (int)_docLinesPropertyInfo.GetValue(_docComment, null);
-            set => _docLinesPropertyInfo.SetValue(_docComment, value, null);
+            set
+            {
+                _pendingDocLines = value;
+                ApplyDocLines();
+            }
         }
 
         private readonly PropertyInfo _docFontPropertyInfo;
@@ -477,7 +538,7 @@ namespace Xps2ImgUI.Controls.PropertyGridEx
         }
 
         private void UpdateToolTip(object obj) =>
-            _updateToolTipMethodInfo.Invoke(_toolStrip, new[] { obj });
+            _updateToolTipMethodInfo.Invoke(_toolStrip, new object[] { obj, true });
 
         public void UpdateToolStripToolTip()
         {
@@ -496,6 +557,7 @@ namespace Xps2ImgUI.Controls.PropertyGridEx
         [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public bool HasSelectedObject => SelectedObject != null;
 
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public new object SelectedObject
         {
             get => base.SelectedObject;
@@ -507,6 +569,7 @@ namespace Xps2ImgUI.Controls.PropertyGridEx
         }
 
         // ReSharper disable once UnusedMember.Global
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public new object[] SelectedObjects
         {
             get => base.SelectedObjects;
@@ -593,6 +656,24 @@ namespace Xps2ImgUI.Controls.PropertyGridEx
                 return false;
             }
 
+            var isLeftDown = m.Msg == Win32Utils.Messages.WM_LBUTTONDOWN;
+            var isLeftDoubleClick = m.Msg == Win32Utils.Messages.WM_LBUTTONDBLCLK;
+
+            if ((isLeftDown || isLeftDoubleClick) && HandleCheckBoxClick(m.LParam.GetPoint(), isLeftDoubleClick))
+            {
+                return true;
+            }
+
+            if (m.Msg == Win32Utils.Messages.WM_KEYDOWN && m.WParam.ToInt32() == Win32Utils.Keys.VK_SPACE && IsCheckBoxGridItem(SelectedGridItem))
+            {
+                if ((m.LParam.ToInt64() & PreviousKeyStateFlag) == 0)
+                {
+                    ToggleCheckBox(SelectedGridItem);
+                }
+
+                return true;
+            }
+
             if (IsSplitterFixed && m.Msg == Win32Utils.Messages.WM_LBUTTONDOWN && IsInsideSplitter(m.LParam.GetPoint()))
             {
                 return false;
@@ -611,7 +692,93 @@ namespace Xps2ImgUI.Controls.PropertyGridEx
             return false;
 
             bool IsInsideSplitter(Point point) =>
-                (bool)_propertyGridViewSplitterInsideMethodInfo.Invoke(_propertyGridView, new object[] { point.X, point.Y });
+                (bool)_propertyGridViewSplitterInsideMethodInfo.Invoke(_propertyGridView, new object[] { point.X });
+        }
+
+        // Check box rows handle their own clicks: a press over the glyph toggles it, and a double-click on the label toggles it.
+        private bool HandleCheckBoxClick(Point point, bool doubleClick)
+        {
+            if ((bool)_propertyGridViewSplitterInsideMethodInfo.Invoke(_propertyGridView, new object[] { point.X }))
+            {
+                return false;
+            }
+
+            var position = (Point)_propertyGridViewFindPositionMethodInfo.Invoke(_propertyGridView, new object[] { point.X, point.Y });
+            if (position == InvalidPosition)
+            {
+                return false;
+            }
+
+            var gridItem = GetGridItemAtRow(position.Y);
+            if (!IsCheckBoxGridItem(gridItem))
+            {
+                return false;
+            }
+
+            if (position.X == LabelColumn)
+            {
+                if (!doubleClick)
+                {
+                    return false;
+                }
+
+                SelectedGridItem = gridItem;
+                ToggleCheckBox(gridItem);
+
+                return true;
+            }
+
+            if (position.X != ValueColumn)
+            {
+                return false;
+            }
+
+            _propertyGridView.Focus();
+            SelectedGridItem = gridItem;
+
+            var cell = (Rectangle)_propertyGridViewGetRectangleMethodInfo.Invoke(_propertyGridView, new object[] { position.Y, ValueColumn });
+            var glyphWidth = (int)_propertyGridViewValuePaintIndentPropertyInfo.GetValue(_propertyGridView);
+
+            if (!doubleClick && point.X >= cell.X && point.X < cell.X + glyphWidth)
+            {
+                ToggleCheckBox(gridItem);
+            }
+
+            return true;
+        }
+
+        private GridItem GetGridItemAt(Point point)
+        {
+            var position = (Point)_propertyGridViewFindPositionMethodInfo.Invoke(_propertyGridView, new object[] { point.X, point.Y });
+            return position == InvalidPosition ? null : GetGridItemAtRow(position.Y);
+        }
+
+        private GridItem GetGridItemAtRow(int row) =>
+            _propertyGridViewGetGridEntryFromRowMethodInfo.Invoke(_propertyGridView, new object[] { row }) as GridItem;
+
+        private static bool IsCheckBoxGridItem(GridItem gridItem)
+        {
+            var propertyDescriptor = gridItem?.PropertyDescriptor;
+
+            return propertyDescriptor != null &&
+                   propertyDescriptor.PropertyType == typeof(bool) &&
+                   propertyDescriptor.GetEditor(typeof(UITypeEditor)) is CheckBoxGlyphEditor;
+        }
+
+        private void ToggleCheckBox(GridItem gridItem)
+        {
+            if (!HasSelectedObject || ReadOnly || !IsCheckBoxGridItem(gridItem) || gridItem.PropertyDescriptor.IsReadOnly)
+            {
+                return;
+            }
+
+            var propertyDescriptor = gridItem.PropertyDescriptor;
+            var oldValue = propertyDescriptor.GetValue(SelectedObject);
+            propertyDescriptor.SetValue(SelectedObject, !(bool)oldValue);
+
+            Refresh();
+
+            OnPropertyValueChanged(new PropertyValueChangedEventArgs(gridItem, oldValue));
         }
 
         private void AddMessageFilter(bool add)
@@ -650,6 +817,8 @@ namespace Xps2ImgUI.Controls.PropertyGridEx
         private readonly MethodInfo _propertyGridViewFindPositionMethodInfo;
         private readonly MethodInfo _propertyGridViewGetGridEntryFromRowMethodInfo;
         private readonly MethodInfo _propertyGridViewSplitterInsideMethodInfo;
+        private readonly MethodInfo _propertyGridViewGetRectangleMethodInfo;
+        private readonly PropertyInfo _propertyGridViewValuePaintIndentPropertyInfo;
 
         private readonly MethodInfo _updateToolTipMethodInfo;
 
@@ -659,6 +828,6 @@ namespace Xps2ImgUI.Controls.PropertyGridEx
         private HashSet<string> _useF4OnDoubleClickForProperties;
 
         private FieldInfo CurrentlyActiveTooltipItem =>
-            _toolStrip.GetType().GetField("currentlyActiveTooltipItem", InstanceNonPublic);
+            typeof(ToolStrip).GetField("_currentlyActiveTooltipItem", InstanceNonPublic);
     }
 }

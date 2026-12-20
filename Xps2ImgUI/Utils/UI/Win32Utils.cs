@@ -33,6 +33,7 @@ namespace Xps2ImgUI.Utils.UI
         public static class Keys
         {
             public const int VK_DELETE = 0x2E;
+            public const int VK_SPACE = 0x20;
         }
 
         public static Point GetPoint(this IntPtr intPtr) =>

@@ -180,10 +180,17 @@ namespace Xps2ImgUI
 
         private void UpdateCategoryReset()
         {
-            if (_resetToolStripButton != null)
+            if (_resetToolStripButton == null)
             {
-                _resetToolStripButton.Enabled = settingsPropertyGrid.IsResetByCategoryEnabled(Options.Categories.Options) || settingsPropertyGrid.IsResetByCategoryEnabled(Options.Categories.Parameters);
+                return;
             }
+
+            for (var i = 0; i < ResetCategories.Length; i++)
+            {
+                _resetToolStripButton.DropDownItems[i].Enabled = !settingsPropertyGrid.ReadOnly && settingsPropertyGrid.IsResetByCategoryEnabled(ResetCategories[i].Category);
+            }
+
+            _resetToolStripButton.Enabled = ResetCategories.Any(category => settingsPropertyGrid.IsResetByCategoryEnabled(category.Category));
         }
         
         private void SettingsPropertyGridPropertyValueChanged(object sender, PropertyValueChangedEventArgs e)

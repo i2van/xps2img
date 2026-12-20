@@ -6,6 +6,13 @@ namespace Xps2Img.Shared.TypeConverters
 {
     public class YesNoConverter : BooleanConverter
     {
+        // No standard values (no drop-down) yet not exclusive, so the grid treats the value as editable and keeps the label enabled.
+        public override bool GetStandardValuesSupported(ITypeDescriptorContext context) =>
+            false;
+
+        public override bool GetStandardValuesExclusive(ITypeDescriptorContext context) =>
+            false;
+
         public override object ConvertTo(ITypeDescriptorContext context, CultureInfo culture, object value, Type destinationType)
         {
             if (value is bool b && destinationType == typeof(string))

@@ -4,8 +4,6 @@ using System.Reflection;
 using System.Windows.Forms;
 using System.Windows.Forms.Design;
 
-using Microsoft.WindowsAPICodePack.Dialogs;
-
 using Windows7.Dialogs;
 
 using Xps2Img.Shared.Utils;
@@ -28,9 +26,8 @@ namespace Xps2ImgUI.Controls.PropertyGridEx
             {
                 var propertyDescriptor = _propertyGrid.SelectedGridItem.PropertyDescriptor;
 
-                // Extract the error details from the GridErrorDlg instance.
-                var detailsField = form.GetType().GetField("details", BindingFlags.NonPublic | BindingFlags.Instance);
-                var detailsTextBox = (TextBox)detailsField?.GetValue(form);
+                // Extract the error details from the GridErrorDialog instance.
+                var detailsTextBox = (TextBox)form.GetType().GetField("_detailsTextBox", BindingFlags.NonPublic | BindingFlags.Instance)?.GetValue(form);
                 var displayName = propertyDescriptor?.DisplayName;
 
                 var title = string.Format(Resources.Strings.ValidationErrorFormat, displayName);
@@ -41,10 +38,10 @@ namespace Xps2ImgUI.Controls.PropertyGridEx
                                     title,
                                     displayName,
                                     message,
-                                    TaskDialogStandardIcon.Error,
+                                    TaskDialogIcon.Error,
                                     null,
-                                    new TaskDialogCommandInfo(TaskDialogResult.Ok, Resources.Strings.ValueEdit), 
-                                    new TaskDialogCommandInfo(TaskDialogResult.Cancel, Resources.Strings.ValueRevert));
+                                    new TaskDialogCommandInfo(DialogResult.OK, Resources.Strings.ValueEdit),
+                                    new TaskDialogCommandInfo(DialogResult.Cancel, Resources.Strings.ValueRevert));
 
                 if (dialogResult == TaskDialogUtils.NotSupported)
                 {
