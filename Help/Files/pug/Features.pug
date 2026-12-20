@@ -1,0 +1,20 @@
+﻿extends Layout
+
+block vars
+
+  - var title = 'Features'
+  - var seeAlso = { 'About XPS to Images Converter': 'About', 'Hints&Tips': 'Hints', 'GUI Frontend': 'GUI' }
+
+block content
+
+  ul
+    li Includes #[a(href="Options.html") CLI] and #[a(href="GUI.html") GUI Frontend] with full #[a(href="Options.html") command-line] support.
+    li Supports main #[a(href="Options.html#filetype") image formats].
+    li Converts images to specified #[a(href="Options.html#requiredsize") size] or #[a(href="Options.html#dpi") DPI].
+    li Uses different #[a(href="Options.html#imagePixelFormat") image pixel formats].
+    li Processes #[a(href="Options.html#pages") page numbers or page number intervals].
+    li Saves images named after #[a(href="Options.html#imagename") file name template] to user specified #[a(href="Options.html#outdir") store path].
+    li #[a(href="Options.html#pageCrop") Crops] or #[a(href="Options.html#pageCrop") fits] images.
+    li Supports conversion #[a(href="Options.html#profile") profiles].
+    li Speedups conversion by using multiple #[a(href="OptionsGUI.html#processors") document processors].
+    li Requires #[a.external(onclick="this.target='_blank'" href="http://wikipedia.org/wiki/Windows_Vista") Windows Vista] with #[a.external(onclick="this.target='_blank'" href="http://en.wikipedia.org/wiki/.NET_Framework") Microsoft.NET Framework] #[a.external(onclick="this.target='_blank'" href="https://www.microsoft.com/en-us/download/details.aspx?id=42643") 4.5] or higher.

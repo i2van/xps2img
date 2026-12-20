@@ -1,0 +1,161 @@
+#ifndef __ISM_WIN_VER_ISI__
+#define __ISM_WIN_VER_ISI__
+
+//
+// Windows Versions.
+//
+
+#define private VersionWithoutBuild(v)  (Local[0] = RPos('.', v)) ? Copy(v, 1, Local[0] - 1) : v
+
+// Windows 95
+#define Windows95Exact                  '4.0.950'
+#define Windows95                       VersionWithoutBuild(Windows95Exact)
+
+// Windows 95 OSR 2
+#define Windows95OSR2Exact              '4.0.1111'
+#define Windows95OSR2                   VersionWithoutBuild(Windows95OSR2Exact)
+
+// Windows 95 OSR 2.1
+#define Windows95OSR2_1Exact            '4.0.1111'
+#define Windows95OSR2_1                 VersionWithoutBuild(Windows95OSR2_1Exact)
+
+// Windows 95 OSR 2.5
+#define Windows95OSR2_5Exact            '4.0.1212'
+#define Windows95OSR2_5                 VersionWithoutBuild(Windows95OSR2_5Exact)
+
+// Windows 98
+#define Windows98Exact                  '4.1.1998'
+#define Windows98                       VersionWithoutBuild(Windows98Exact)
+
+// Windows 98 Second Edition
+#define Windows98SEExact                '4.1.2222'
+#define Windows98SE                     VersionWithoutBuild(Windows98SEExact)
+
+// Windows Me
+#define WindowsMEExact                  '4.9.3000'
+#define WindowsME                       VersionWithoutBuild(WindowsMEExact)
+
+// Windows NT 4.0
+#define WindowsNT4_0Exact               '4.0.1381'
+#define WindowsNT4_0                    VersionWithoutBuild(WindowsNT4_0Exact)
+
+// Windows 2000
+#define Windows2000Exact                '5.0.2195'
+#define Windows2000                     VersionWithoutBuild(Windows2000Exact)
+
+// Windows XP
+#define WindowsXPExact                  '5.1.2600'
+#define WindowsXP                       VersionWithoutBuild(WindowsXPExact)
+
+// Windows XP 64-Bit Edition Version 2002 (Itanium)
+#define WindowsXPx64v2002Exact          '5.1.2600'
+#define WindowsXPx64v2002               VersionWithoutBuild(WindowsXPx64v2002Exact)
+
+// Windows Server 2003
+#define Windows2003Exact                '5.2.3790'
+#define Windows2003                     VersionWithoutBuild(Windows2003Exact)
+
+// Windows XP x64 Edition (AMD64/EM64T)
+#define WindowsXPx64Exact               '5.2.3790'
+#define WindowsXPx64                    VersionWithoutBuild(WindowsXPx64Exact)
+
+// Windows XP 64-Bit Edition Version 2003 (Itanium)
+#define WindowsXPx64v2003Exact          '5.2.3790'
+#define WindowsXPx64v2003               VersionWithoutBuild(WindowsXPx64v2003Exact)
+
+// Windows Vista
+#define WindowsVistaExact               '6.0.6000'
+#define WindowsVista                    VersionWithoutBuild(WindowsVistaExact)
+
+// Windows Vista SP1
+#define WindowsVistaSP1Exact            '6.0.6001'
+#define WindowsVistaSP1                 VersionWithoutBuild(WindowsVistaSP1Exact)
+
+// Windows 7
+#define Windows7Exact                   '6.1.7600'
+#define Windows7                        VersionWithoutBuild(Windows7Exact)
+
+// Windows Server 2008 R2
+#define WindowsServer2008R2Exact        Windows7Exact
+#define WindowsServer2008R2             Windows7
+
+// Windows 7 with Service Pack 1
+#define Windows7SP1Exact                '6.1.7601'
+#define Windows7SP1                     VersionWithoutBuild(Windows7SP1Exact)
+
+// Windows Server 2008 R2 with Service Pack 1
+#define WindowsServer2008R2SP1Exact     Windows7SP1Exact
+#define WindowsServer2008R2SP1          Windows7SP1
+
+// Windows 8
+#define Windows8Exact                   '6.2.9200'
+#define Windows8                        VersionWithoutBuild(Windows8Exact)
+
+// Windows Server 2012
+#define WindowsServer2012Exact          Windows8Exact
+#define WindowsServer2012               Windows8
+
+// Windows 8.1
+#define Windows8_1Exact                 '6.3.9200'
+#define Windows8_1                      VersionWithoutBuild(Windows8_1Exact)
+
+// Windows Server 2012
+#define WindowsServer2012R2Exact        Windows8_1Exact
+#define WindowsServer2012R2             Windows8_1
+
+// Windows 8.1 with Update 1
+#define Windows8_1Update1Exact          '6.3.9600'
+#define Windows8_1Update1               VersionWithoutBuild(Windows8_1Update1Exact)
+
+// Windows 10
+#define Windows10Exact                  '10.0.10240'
+#define Windows10                       VersionWithoutBuild(Windows10Exact)
+
+// Windows 10 Version 1511 (November Update)
+#define Windows10_1511Exact             '10.0.10586'
+#define Windows10_1511                  VersionWithoutBuild(Windows10_1511Exact)
+
+// Windows 10 Version 1607 (Anniversary Update)
+#define Windows10_1607Exact             '10.0.14393'
+#define Windows10_1607                  VersionWithoutBuild(Windows10_1607Exact)
+
+// Windows Server 2016
+#define WindowsServer2016Exact          Windows10_1607Exact
+#define WindowsServer2016               Windows10_1607
+
+// Windows 10 Version 1703 (Creators Update)
+#define Windows10_1703Exact             '10.0.15063'
+#define Windows10_1703                  VersionWithoutBuild(Windows10_1703Exact)
+
+// Windows 10 Version 1709 (Fall Creators Update)
+#define Windows10_1709Exact             '10.0.16299'
+#define Windows10_1709                  VersionWithoutBuild(Windows10_1709Exact)
+
+// Windows 10 Version 1803 (April 2018 Update)
+#define Windows10_1803Exact             '10.0.17134'
+#define Windows10_1803                  VersionWithoutBuild(Windows10_1803Exact)
+
+// Windows 10 Version 1809 (October 2018 Update)
+#define Windows10_1809Exact             '10.0.17763'
+#define Windows10_1809                  VersionWithoutBuild(Windows10_1809Exact)
+
+// Windows Server 2019
+#define WindowsServer2019Exact          Windows10_1809Exact
+#define WindowsServer2019               Windows10_1809
+
+// Windows 10 Version 1903 (May 2019 Update)
+#define Windows10_1903Exact             '10.0.18362'
+#define Windows10_1903                  VersionWithoutBuild(Windows10_1903Exact)
+
+//
+// Windows Service Packs.
+//
+
+#define WindowsSP1          'sp1'
+#define WindowsSP2          'sp2'
+#define WindowsSP3          'sp3'
+#define WindowsSP4          'sp4'
+#define WindowsSP5          'sp5'
+#define WindowsSP6          'sp6'
+
+#endif

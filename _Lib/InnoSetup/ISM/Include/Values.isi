@@ -1,0 +1,93 @@
+#ifndef __ISM_VALUES_ISI__
+#define __ISM_VALUES_ISI__
+
+//
+// Setup directives values
+//
+
+//
+// PrivilegesRequiredOverridesAllowed
+//
+
+#define commandline 'commandline '
+#define dialog      'dialog '
+
+//
+// None
+//
+
+#define none    'none'
+
+//
+// PrivilegesRequired
+//
+
+#define admin    'admin'
+#define lowest   'lowest '
+
+//
+// Yes/No
+//
+
+#define yes     'yes'
+#define no      'no'
+
+//
+// ArchitecturesAllowed, ArchitecturesInstallIn64BitMode
+//
+
+#define x86         'x86 '
+#define x64         'x64 '
+#define arm64       'arm64 '
+#define ia64        'ia64 '
+
+//
+// Compression level
+//
+
+#define fast      'fast'
+#define normal    'normal'
+#define max       'max'
+#define ultra     'ultra'
+#define ultra64   'ultra64'
+
+//
+// Compression
+//
+
+#define private AppendCompressionLevel(str type, str level) type + '/' + level
+
+#define zip             'zip'
+#define zip_1           AppendCompressionLevel(zip, '1')
+#define zip_2           AppendCompressionLevel(zip, '2')
+#define zip_3           AppendCompressionLevel(zip, '3')
+#define zip_4           AppendCompressionLevel(zip, '4')
+#define zip_5           AppendCompressionLevel(zip, '5')
+#define zip_6           AppendCompressionLevel(zip, '6')
+#define zip_7           AppendCompressionLevel(zip, '7')
+#define zip_8           AppendCompressionLevel(zip, '8')
+#define zip_9           AppendCompressionLevel(zip, '9')
+#define bzip            'bzip'
+#define bzip_1          AppendCompressionLevel(bzip, '1')
+#define bzip_2          AppendCompressionLevel(bzip, '2')
+#define bzip_3          AppendCompressionLevel(bzip, '3')
+#define bzip_4          AppendCompressionLevel(bzip, '4')
+#define bzip_5          AppendCompressionLevel(bzip, '5')
+#define bzip_6          AppendCompressionLevel(bzip, '6')
+#define bzip_7          AppendCompressionLevel(bzip, '7')
+#define bzip_8          AppendCompressionLevel(bzip, '8')
+#define bzip_9          AppendCompressionLevel(bzip, '9')
+#define lzma            'lzma'
+#define lzma_fast       AppendCompressionLevel(lzma, fast)
+#define lzma_normal     AppendCompressionLevel(lzma, normal)
+#define lzma_max        AppendCompressionLevel(lzma, max)
+#define lzma_ultra      AppendCompressionLevel(lzma, ultra)
+#define lzma_ultra64    AppendCompressionLevel(lzma, ultra64)
+#define lzma2           'lzma2'
+#define lzma2_fast      AppendCompressionLevel(lzma2, fast)
+#define lzma2_normal    AppendCompressionLevel(lzma2, normal)
+#define lzma2_max       AppendCompressionLevel(lzma2, max)
+#define lzma2_ultra     AppendCompressionLevel(lzma2, ultra)
+#define lzma2_ultra64   AppendCompressionLevel(lzma2, ultra64)
+
+#endif

@@ -1,0 +1,51 @@
+#ifndef __ISM_DEFAULTS_ISI__
+#define __ISM_DEFAULTS_ISI__
+
+#include "Values.isi"
+
+#ifndef OutputDir
+    #define OutputDir   '..\_Output'
+#endif
+
+#ifndef WizardImageStretch
+    #define WizardImageStretch no
+#endif
+
+#ifdef DEBUG
+    #ifndef SetupLogging
+        #define SetupLogging            yes
+    #endif
+    #ifndef Compression
+        #define Compression             none
+    #endif
+    #ifndef InternalCompressLevel
+        #define InternalCompressLevel   none
+    #endif
+#else
+    #ifndef Compression
+        #define Compression             lzma2_ultra64
+    #endif
+    #ifndef SolidCompression
+        #define SolidCompression        yes
+    #endif
+    #ifndef InternalCompressLevel
+        #define InternalCompressLevel   ultra64
+    #endif
+#endif
+
+#ifdef DiskSpanning
+    #if YesNo(DiskSpanning)
+        #define   ISM_OnDiskSpanning
+    #else
+        #undef    ISM_OnDiskSpanning
+    #endif
+#endif
+
+#ifdef ISM_OnDiskSpanning
+    #define DiskSpanning    yes
+    #ifndef SlicesPerDisk
+        #define SlicesPerDisk   1
+    #endif
+#endif
+
+#endif

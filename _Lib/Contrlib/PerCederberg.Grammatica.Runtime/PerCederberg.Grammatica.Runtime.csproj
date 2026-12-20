@@ -1,0 +1,70 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{3C14E172-8A6F-42DA-BB45-EED65CD7FFAE}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>PerCederberg.Grammatica.Runtime</RootNamespace>
+    <AssemblyName>PerCederberg.Grammatica.Runtime</AssemblyName>
+    <TargetFrameworkVersion>v4.5</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="PerCederberg.Grammatica.Runtime.RE\AlternativeElement.cs" />
+    <Compile Include="PerCederberg.Grammatica.Runtime.RE\CharacterSetElement.cs" />
+    <Compile Include="PerCederberg.Grammatica.Runtime.RE\CombineElement.cs" />
+    <Compile Include="PerCederberg.Grammatica.Runtime.RE\Element.cs" />
+    <Compile Include="PerCederberg.Grammatica.Runtime.RE\Matcher.cs" />
+    <Compile Include="PerCederberg.Grammatica.Runtime.RE\RegExp.cs" />
+    <Compile Include="PerCederberg.Grammatica.Runtime.RE\RegExpException.cs" />
+    <Compile Include="PerCederberg.Grammatica.Runtime.RE\RepeatElement.cs" />
+    <Compile Include="PerCederberg.Grammatica.Runtime.RE\StringElement.cs" />
+    <Compile Include="PerCederberg.Grammatica.Runtime\Analyzer.cs" />
+    <Compile Include="PerCederberg.Grammatica.Runtime\LookAheadSet.cs" />
+    <Compile Include="PerCederberg.Grammatica.Runtime\Node.cs" />
+    <Compile Include="PerCederberg.Grammatica.Runtime\ParseException.cs" />
+    <Compile Include="PerCederberg.Grammatica.Runtime\Parser.cs" />
+    <Compile Include="PerCederberg.Grammatica.Runtime\ParserCreationException.cs" />
+    <Compile Include="PerCederberg.Grammatica.Runtime\ParserLogException.cs" />
+    <Compile Include="PerCederberg.Grammatica.Runtime\Production.cs" />
+    <Compile Include="PerCederberg.Grammatica.Runtime\ProductionPattern.cs" />
+    <Compile Include="PerCederberg.Grammatica.Runtime\ProductionPatternAlternative.cs" />
+    <Compile Include="PerCederberg.Grammatica.Runtime\ProductionPatternElement.cs" />
+    <Compile Include="PerCederberg.Grammatica.Runtime\ReaderBuffer.cs" />
+    <Compile Include="PerCederberg.Grammatica.Runtime\RecursiveDescentParser.cs" />
+    <Compile Include="PerCederberg.Grammatica.Runtime\Token.cs" />
+    <Compile Include="PerCederberg.Grammatica.Runtime\Tokenizer.cs" />
+    <Compile Include="PerCederberg.Grammatica.Runtime\TokenMatch.cs" />
+    <Compile Include="PerCederberg.Grammatica.Runtime\TokenNFA.cs" />
+    <Compile Include="PerCederberg.Grammatica.Runtime\TokenPattern.cs" />
+    <Compile Include="PerCederberg.Grammatica.Runtime\TokenRegExpParser.cs" />
+    <Compile Include="PerCederberg.Grammatica.Runtime\TokenStringDFA.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>

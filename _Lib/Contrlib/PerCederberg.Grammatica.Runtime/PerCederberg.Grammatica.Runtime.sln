@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio 15
+VisualStudioVersion = 15.0.28307.852
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PerCederberg.Grammatica.Runtime", "PerCederberg.Grammatica.Runtime.csproj", "{3C14E172-8A6F-42DA-BB45-EED65CD7FFAE}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{3C14E172-8A6F-42DA-BB45-EED65CD7FFAE}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{3C14E172-8A6F-42DA-BB45-EED65CD7FFAE}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{3C14E172-8A6F-42DA-BB45-EED65CD7FFAE}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{3C14E172-8A6F-42DA-BB45-EED65CD7FFAE}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {39E78523-B499-4F71-9DB5-0F79DC7E5F6A}
+	EndGlobalSection
+EndGlobal

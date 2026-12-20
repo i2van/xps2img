@@ -1,0 +1,726 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="ValueIsNotValidIntegerNumber" xml:space="preserve">
+    <value>Value is not valid integer number</value>
+    <comment>Value is not valid integer number</comment>
+  </data>
+  <data name="ValueIsNotValidGeneric" xml:space="preserve">
+    <value>Value is not valid. Please refer help for details</value>
+    <comment>Value is not valid. Please refer help for details</comment>
+  </data>
+  <data name="FolderPathIsNotValid" xml:space="preserve">
+    <value>Value is not valid folder name</value>
+    <comment>Value is not valid folder name</comment>
+  </data>
+  <data name="FilePathIsNotValid" xml:space="preserve">
+    <value>Value is not valid file name</value>
+    <comment>Value is not valid file name</comment>
+  </data>
+  <data name="FilterAllFiles" xml:space="preserve">
+    <value>All Files (*.*)|*.*</value>
+    <comment>All Files (*.*)|*.*</comment>
+  </data>
+  <data name="FilterXPSFiles" xml:space="preserve">
+    <value>XPS Documents (*.xps)|*.xps|</value>
+    <comment>XPS Documents (*.xps)|*.xps|</comment>
+  </data>
+  <data name="FilterExeFiles" xml:space="preserve">
+    <value>Executable Files (*.exe)|*.exe|</value>
+    <comment>Executable Files (*.exe)|*.exe|</comment>
+  </data>
+  <data name="SelectXpsFile" xml:space="preserve">
+    <value>Select XPS Document</value>
+    <comment>Select XPS Document</comment>
+  </data>
+  <data name="SelectExecutableFile" xml:space="preserve">
+    <value>Select Executable File</value>
+    <comment>Select Executable File</comment>
+  </data>
+  <data name="SpecifyImagesFolder" xml:space="preserve">
+    <value>Specify folder to store images. If not set new folder named as document will be created next to it.</value>
+    <comment>Specify folder to store images. If not set new folder named as document will be created in folder where document is.</comment>
+  </data>
+  <data name="Auto" xml:space="preserve">
+    <value>Auto</value>
+    <comment>Auto</comment>
+  </data>
+  <data name="TiffCompressOption_NoneValue" xml:space="preserve">
+    <value>None</value>
+    <comment>None</comment>
+  </data>
+  <data name="PostAction_DoNothingValue" xml:space="preserve">
+    <value>Do nothing</value>
+    <comment>Do nothing</comment>
+  </data>
+  <data name="PostAction_ShutdownValue" xml:space="preserve">
+    <value>Shutdown</value>
+    <comment>Shutdown</comment>
+  </data>
+  <data name="PostAction_RebootValue" xml:space="preserve">
+    <value>Reboot</value>
+    <comment>Reboot</comment>
+  </data>
+  <data name="PostAction_SleepValue" xml:space="preserve">
+    <value>Sleep</value>
+    <comment>Sleep</comment>
+  </data>
+  <data name="PostAction_HibernateValue" xml:space="preserve">
+    <value>Hibernate</value>
+    <comment>Hibernate</comment>
+  </data>
+  <data name="PostAction_LogOffValue" xml:space="preserve">
+    <value>Log off</value>
+    <comment>Log off</comment>
+  </data>
+  <data name="PostAction_ExitValue" xml:space="preserve">
+    <value>Exit</value>
+    <comment>Exit</comment>
+  </data>
+  <data name="ProcessPriorityClass_AutoValue" xml:space="preserve">
+    <value>Auto</value>
+    <comment>Auto</comment>
+  </data>
+  <data name="ProcessPriorityClass_IdleValue" xml:space="preserve">
+    <value>Idle</value>
+    <comment>Idle</comment>
+  </data>
+  <data name="ProcessPriorityClass_BelowNormalValue" xml:space="preserve">
+    <value>Below normal</value>
+    <comment>Below normal</comment>
+  </data>
+  <data name="ProcessPriorityClass_NormalValue" xml:space="preserve">
+    <value>Normal</value>
+    <comment>Normal</comment>
+  </data>
+  <data name="ProcessPriorityClass_AboveNormalValue" xml:space="preserve">
+    <value>Above normal</value>
+    <comment>Above normal</comment>
+  </data>
+  <data name="ProcessPriorityClass_HighValue" xml:space="preserve">
+    <value>High</value>
+    <comment>High</comment>
+  </data>
+  <data name="Options_Description" xml:space="preserve">
+    <value>&#xA;Converts XPS (XML Paper Specification) document to set of images.</value>
+    <comment>&#xA;Converts XPS (XML Paper Specification) document to set of images.</comment>
+  </data>
+  <data name="Options_SrcFileName" xml:space="preserve">
+    <value>XPS Document</value>
+    <comment>XPS Document</comment>
+  </data>
+  <data name="Options_SrcFileDescription" xml:space="preserve">
+    <value>Document to process.</value>
+    <comment>Document to process.</comment>
+  </data>
+  <data name="Options_SrcFileCmdDescription" xml:space="preserve">
+    <value>Document to process</value>
+    <comment>Document to process</comment>
+  </data>
+  <data name="Options_ProfileName" xml:space="preserve">
+    <value>Profile</value>
+    <comment>Profile</comment>
+  </data>
+  <data name="Options_ProfileDescription" xml:space="preserve">
+    <value>Conversion profile. Quality by default.</value>
+    <comment>Conversion profile. Quality by default.</comment>
+  </data>
+  <data name="Options_ProfileCmdDescription" xml:space="preserve">
+    <value>Conversion profile</value>
+    <comment>Conversion profile</comment>
+  </data>
+  <data name="Profile_DefaultValue" xml:space="preserve">
+    <value>Default</value>
+    <comment>Default</comment>
+  </data>
+  <data name="Profile_QualityValue" xml:space="preserve">
+    <value>Quality</value>
+    <comment>Quality</comment>
+  </data>
+  <data name="Options_OutDirName" xml:space="preserve">
+    <value>Output Folder</value>
+    <comment>Output Folder</comment>
+  </data>
+  <data name="Options_OutDirDescription" xml:space="preserve">
+    <value>Folder to store images to. Empty by default. If empty new folder named as document will be created next to it.</value>
+    <comment>Folder to store images to. Empty by default. If empty new folder named as document will be created next to it.</comment>
+  </data>
+  <data name="Options_OutDirCmdDescription" xml:space="preserve">
+    <value>Output folder&#xA;  new document named folder will be created next to document by default</value>
+    <comment>Output folder&#xA;  new document named folder will be created next to document by default</comment>
+  </data>
+  <data name="Options_PostActionName" xml:space="preserve">
+    <value>After Conversion</value>
+    <comment>After Conversion</comment>
+  </data>
+  <data name="Options_PostActionDescription" xml:space="preserve">
+    <value>Action to execute after conversion succeeded. Do nothing by default.</value>
+    <comment>Action to execute after conversion succeeded. Do nothing by default.</comment>
+  </data>
+  <data name="Options_PostActionCmdDescription" xml:space="preserve">
+    <value>Action to execute after conversion succeeded</value>
+    <comment>Action to execute after conversion succeeded</comment>
+  </data>
+  <data name="Options_PagesName" xml:space="preserve">
+    <value>Pages</value>
+    <comment>Pages</comment>
+  </data>
+  <data name="Options_PagesDescription" xml:space="preserve">
+    <value>Space or comma separated set of page numbers, page ranges or page parities. All pages by default.&#xA;&#xA;Page number for single page, e.g. 3 is 3rd page.&#xA;Page number followed by asterisk (*) character for parity pages, e.g. 1* is each odd page.&#xA;Minus (-) character followed by page number for inclusive pages range starting from the first page, e.g. -10 are pages from 1 to 10.&#xA;Page number followed by minus (-) character for inclusive pages range up to the last page, e.g. 10- are pages from 10 to last.&#xA;Page numbers separated by minus (-) character for inclusive pages range, e.g. 1-10 are pages from 1 to 10.</value>
+    <comment>>Space or comma separated set of page numbers, page ranges or page parities. All pages by default.&#xA;&#xA;Page number for single page, e.g. 3 is 3rd page.&#xA;Page number followed by asterisk (*) character for parity pages, e.g. 1* is each odd page.&#xA;Minus (-) character followed by page number for inclusive pages range starting from the first page, e.g. -10 are pages from 1 to 10.&#xA;Page number followed by minus (-) character for inclusive pages range up to the last page, e.g. 10- are pages from 10 to last.&#xA;Page numbers separated by minus (-) character for inclusive pages range, e.g. 1-10 are pages from 1 to 10.</comment>
+  </data>
+  <data name="Options_PagesCmdDescription" xml:space="preserve">
+    <value>Pages&#xA;  all by default&#xA;Syntax:&#xA;  all:      1-&#xA;  single:   3&#xA;  parity:   1*&#xA;  set:      1,3&#xA;  range:    1-10 or -10 or 10-&#xA;  combined: 2*,-3,5,7-9,15-</value>
+    <comment>Pages&#xA;  all by default&#xA;Syntax:&#xA;  all:      1-&#xA;  single:   3&#xA;  parity:   1*&#xA;  set:      1,3&#xA;  range:    1-10 or -10 or 10-&#xA;  combined: 2*,-3,5,7-9,15-</comment>
+  </data>
+  <data name="Options_FileTypeName" xml:space="preserve">
+    <value>Image Type</value>
+    <comment>Image Type</comment>
+  </data>
+  <data name="Options_FileTypeDescription" xml:space="preserve">
+    <value>Image type. PNG by default.</value>
+    <comment>Image type PNG by default.</comment>
+  </data>
+  <data name="Options_FileTypeCmdDescription" xml:space="preserve">
+    <value>Image type</value>
+    <comment>Image type</comment>
+  </data>
+  <data name="Options_JpegQualityName" xml:space="preserve">
+    <value>JPEG Quality</value>
+    <comment>JPEG Quality</comment>
+  </data>
+  <data name="Options_JpegQualityDescription" xml:space="preserve">
+    <value>JPEG quality percentage. 85 by default.</value>
+    <comment>JPEG quality percentage. 85 by default.</comment>
+  </data>
+  <data name="Options_JpegQualityCmdDescription" xml:space="preserve">
+    <value>JPEG quality percentage (10-100)</value>
+    <comment>JPEG quality percentage (10-100)</comment>
+  </data>
+  <data name="Options_TiffCompressionName" xml:space="preserve">
+    <value>TIFF Compression</value>
+    <comment>TIFF Compression</comment>
+  </data>
+  <!-- ReSharper disable MarkupTextTypo -->
+  <data name="Options_TiffCompressionDescription" xml:space="preserve">
+    <value>TIFF compression method. ZIP by default. CCITT G3, CCITT G4 produce black and white images.</value>
+    <comment>TIFF compression method. ZIP by default. CCITT G3, CCITT G4 produce black and white images.</comment>
+  </data>
+  <data name="Options_TiffCompressionCmdDescription" xml:space="preserve">
+    <value>TIFF compression method&#xA;  CCITT G3, CCITT G4 produce black and white images</value>
+    <comment>TIFF compression method&#xA;  CCITT G3, CCITT G4 produce black and white images</comment>
+  </data>
+  <!-- ReSharper restore MarkupTextTypo -->
+  <data name="Options_PreferDpiOverSizeName" xml:space="preserve">
+    <value>Image DPI Instead of Size</value>
+    <comment>Image DPI Instead of Size</comment>
+  </data>
+  <data name="Options_PreferDpiOverSizeDescription" xml:space="preserve">
+    <value>Use image DPI instead of size. Yes by default.</value>
+    <comment>Use image DPI instead of size. Yes by default.</comment>
+  </data>
+  <data name="Options_RequiredSizeName" xml:space="preserve">
+    <value>Image Size</value>
+    <comment>Image Size</comment>
+  </data>
+  <data name="Options_RequiredSizeDescription" xml:space="preserve">
+    <value>Image width or height.&#xA;&#xA;Width size for width only, e.g. 2000.&#xA;X character (x) followed by height size for height only, e.g. x1000.</value>
+    <comment>Image width or height.&#xA;&#xA;Width size for width only, e.g. 2000.&#xA;X character (x) followed by height size for height only, e.g. x1000.</comment>
+  </data>
+  <data name="Options_RequiredSizeCmdDescription" xml:space="preserve">
+    <value>Image width or height (greater or equal 10)&#xA;  DPI is ignored when specified&#xA;Syntax:&#xA;  width only:  2000&#xA;  height only: x1000</value>
+    <comment>Image width or height (greater or equal 10)&#xA;  DPI is ignored when specified&#xA;Syntax:&#xA;  width only:  2000&#xA;  height only: x1000</comment>
+  </data>
+  <data name="Options_DpiName" xml:space="preserve">
+    <value>Image DPI</value>
+    <comment>Image DPI</comment>
+  </data>
+  <data name="Options_DpiDescription" xml:space="preserve">
+    <value>Image DPI. 120 by default.</value>
+    <comment>Image DPI. 120 by default.</comment>
+  </data>
+  <data name="Options_DpiCmdDescription" xml:space="preserve">
+    <value>Image DPI (16-2350)&#xA;  Ignored when image size is specified</value>
+    <comment>Image DPI (16-2350)&#xA;  Ignored when image size is specified</comment>
+  </data>
+  <data name="Options_PageCropName" xml:space="preserve">
+    <value>Crop White Margins</value>
+    <comment>Crop White Margins</comment>
+  </data>
+  <data name="Options_PageCropDescription" xml:space="preserve">
+    <value>Crop white margins. No by default.</value>
+    <comment>Crop white margins. No by default.</comment>
+  </data>
+  <data name="Options_PageCropCmdDescription" xml:space="preserve">
+    <value>Crop white margins</value>
+    <comment>Crop white margins</comment>
+  </data>
+  <data name="PageCrop_NoneValue" xml:space="preserve">
+    <value>No</value>
+    <comment>No</comment>
+  </data>
+  <data name="PageCrop_CropValue" xml:space="preserve">
+    <value>Crop</value>
+    <comment>Crop</comment>
+  </data>
+  <data name="PageCrop_FitValue" xml:space="preserve">
+    <value>Fit content</value>
+    <comment>Fit content</comment>
+  </data>
+  <data name="Options_PageCropThresholdName" xml:space="preserve">
+    <value>Crop White Threshold</value>
+    <comment>Crop White Threshold</comment>
+  </data>
+  <data name="Options_PageCropThresholdDescription" xml:space="preserve">
+    <value>Crop white color threshold. Normal by default.</value>
+    <comment>Crop white color threshold. Normal by default.</comment>
+  </data>
+  <data name="Options_PageCropThresholdCmdDescription" xml:space="preserve">
+    <value>Crop white color threshold</value>
+    <comment>Crop white color threshold</comment>
+  </data>
+  <data name="PageCropThreshold_ExactValue" xml:space="preserve">
+    <value>Exact</value>
+    <comment>Exact</comment>
+  </data>
+  <data name="PageCropThreshold_NormalValue" xml:space="preserve">
+    <value>Normal</value>
+    <comment>Normal</comment>
+  </data>
+  <data name="PageCropThreshold_AggressiveValue" xml:space="preserve">
+    <value>Aggressive</value>
+    <comment>Aggressive</comment>
+  </data>
+  <data name="Options_ImagePixelFormatName" xml:space="preserve">
+    <value>Image Pixel Format</value>
+    <comment>Image Pixel Format</comment>
+  </data>
+  <data name="Options_ImagePixelFormatDescription" xml:space="preserve">
+    <value>Image pixel format. Auto by default.</value>
+    <comment>Image pixel format. Auto by default.</comment>
+  </data>
+  <data name="Options_ImagePixelFormatCmdDescription" xml:space="preserve">
+    <value>Image pixel format</value>
+    <comment>Image pixel format</comment>
+  </data>
+  <data name="ImagePixelFormat_AutoValue" xml:space="preserve">
+    <value>Auto</value>
+    <comment>Auto</comment>
+  </data>
+  <data name="ImagePixelFormat_Bgr565Value" xml:space="preserve">
+    <value>Color, 16 bits, 6 bits green</value>
+    <comment>Color, 16 bits, 6 bits green</comment>
+  </data>
+  <data name="ImagePixelFormat_Bgr555Value" xml:space="preserve">
+    <value>Color, 16 bits</value>
+    <comment>Color, 16 bits</comment>
+  </data>
+  <data name="ImagePixelFormat_Palette8Value" xml:space="preserve">
+    <value>Palette, 256 colors</value>
+    <comment>Palette, 256 colors</comment>
+  </data>
+  <data name="ImagePixelFormat_Palette4Value" xml:space="preserve">
+    <value>Palette, 16 colors</value>
+    <comment>Palette, 16 colors</comment>
+  </data>
+  <data name="ImagePixelFormat_Palette2Value" xml:space="preserve">
+    <value>Palette, 4 colors</value>
+    <comment>Palette, 4 colors</comment>
+  </data>
+  <data name="ImagePixelFormat_Palette1Value" xml:space="preserve">
+    <value>Palette, 2 colors</value>
+    <comment>Palette, 2 colors</comment>
+  </data>
+  <data name="ImagePixelFormat_Gray32Value" xml:space="preserve">
+    <value>Gray, over 4 billion shades</value>
+    <comment>Gray, over 4 billion shades</comment>
+  </data>
+  <data name="ImagePixelFormat_Gray16Value" xml:space="preserve">
+    <value>Gray, 65536 shades</value>
+    <comment>Gray, 65536 shades</comment>
+  </data>
+  <data name="ImagePixelFormat_Gray8Value" xml:space="preserve">
+    <value>Gray, 256 shades</value>
+    <comment>Gray, 256 shades</comment>
+  </data>
+  <data name="ImagePixelFormat_Gray4Value" xml:space="preserve">
+    <value>Gray, 16 shades</value>
+    <comment>Gray, 16 shades</comment>
+  </data>
+  <data name="ImagePixelFormat_Gray2Value" xml:space="preserve">
+    <value>Gray, 4 shades</value>
+    <comment>Gray, 4 shades</comment>
+  </data>
+  <data name="Options_PageCropMarginName" xml:space="preserve">
+    <value>Cropped Margins</value>
+    <comment>Cropped Margins</comment>
+  </data>
+  <data name="Options_PageCropMarginDescription" xml:space="preserve">
+    <value>Cropped margins width and height. 3x3 by default.&#xA;&#xA;Margin size for left and right margins, e.g. 20.&#xA;X character (x) followed by margin size for top and bottom margins, e.g. x10.&#xA;Margin sizes separated by X character (x) for both, e.g. 20x10.</value>
+    <comment>Cropped margins width and height. 3x3 by default.&#xA;&#xA;Margin size for left and right margins, e.g. 20.&#xA;X character (x) followed by margin size for top and bottom margins, e.g. x10.&#xA;Margin sizes separated by X character (x) for both, e.g. 20x10.</comment>
+  </data>
+  <data name="Options_PageCropMarginCmdDescription" xml:space="preserve">
+    <value>Cropped margins&#xA;  3x3 by default&#xA;Syntax:&#xA;  left and right: 20&#xA;  top and bottom: x10&#xA;  both:           20x10</value>
+    <comment>Cropped margins&#xA;  3x3 by default&#xA;Syntax:&#xA;  left and right: 20&#xA;  top and bottom: x10&#xA;  both:           20x10</comment>
+  </data>
+  <data name="Options_UseFileNameAsImageNameName" xml:space="preserve">
+    <value>Image Prefix Includes Document Name</value>
+    <comment>Image Prefix Includes Document Name</comment>
+  </data>
+  <data name="Options_UseFileNameAsImageNameDescription" xml:space="preserve">
+    <value>Use document name as image prefix, e.g. DocumentName-01.png. No by default.</value>
+    <comment>Use document name as image prefix, e.g. DocumentName-01.png. No by default.</comment>
+  </data>
+  <data name="Options_UseFileNameAsImageNameCmdDescription" xml:space="preserve">
+    <value>Use document name as image prefix, e.g. DocumentName-01.png</value>
+    <comment>Use document name as image prefix, e.g. DocumentName-01.png</comment>
+  </data>
+  <data name="Options_ImageNameName" xml:space="preserve">
+    <value>Image Prefix</value>
+    <comment>Image Prefix</comment>
+  </data>
+  <data name="Options_ImageNameDescription" xml:space="preserve">
+    <value>Image name prefix. Empty by default. &lt;&gt;:&quot;/\|?* characters are not allowed.</value>
+    <comment>Image name prefix. Empty by default. &lt;&gt;:&quot;/\|?* characters are not allowed.</comment>
+  </data>
+  <data name="Options_ImageNameCmdDescription" xml:space="preserve">
+    <value>Image name prefix. &lt;&gt;:&quot;/\|?* characters are not allowed&#xA;  none if omitted: 01.png&#xA;  name of document if empty (-i &quot;&quot;): DocumentName-01.png</value>
+    <comment>Image name prefix. &lt;&gt;:&quot;/\|?* characters are not allowed&#xA;  none if omitted: 01.png&#xA;  name of document if empty (-i &quot;&quot;): DocumentName-01.png</comment>
+  </data>
+  <data name="Options_FirstPageIndexName" xml:space="preserve">
+    <value>First Page Index</value>
+    <comment>First Page Index</comment>
+  </data>
+  <data name="Options_FirstPageIndexDescription" xml:space="preserve">
+    <value>Document start page or desired and actual page numbers in any order. 1 by default.&#xA;&#xA;Page number, e.g. 5.&#xA;Desired and actual page numbers separated by space ( ) or minus (-) character in any order, e.g. &quot;96 100&quot; or 96-100.</value>
+    <comment>Document start page or desired and actual page numbers in any order. 1 by default.&#xA;&#xA;Page number, e.g. 5.&#xA;Desired and actual page numbers separated by space ( ) or minus (-) character in any order, e.g. &quot;96 100&quot; or 96-100.</comment>
+  </data>
+  <data name="Options_FirstPageIndexCmdDescription" xml:space="preserve">
+    <value>Document start page or desired and actual page numbers in any order&#xA;  1 by default&#xA;Syntax:&#xA;  numeric: 5&#xA;  desired and actual page numbers: &quot;96 100&quot; or 96-100</value>
+    <comment>Document start page or desired and actual page numbers in any order&#xA;  1 by default&#xA;Syntax:&#xA;  numeric: 5&#xA;  desired and actual page numbers: &quot;96 100&quot; or 96-100</comment>
+  </data>
+  <data name="Options_PrelimsPrefixName" xml:space="preserve">
+    <value>Preliminaries Prefix</value>
+    <comment>Preliminaries Prefix</comment>
+  </data>
+  <data name="Options_PrelimsPrefixDescription" xml:space="preserve">
+    <value>Preliminaries prefix. $ by default. &lt;&gt;:&quot;/\|?* characters are not allowed.</value>
+    <comment>Preliminaries prefix. $ by default. &lt;&gt;:&quot;/\|?* characters are not allowed.</comment>
+  </data>
+  <data name="Options_PrelimsPrefixCmdDescription" xml:space="preserve">
+    <value>Preliminaries prefix. &lt;&gt;:&quot;/\|?* characters are not allowed</value>
+    <comment>Preliminaries prefix. &lt;&gt;:&quot;/\|?* characters are not allowed</comment>
+  </data>
+  <data name="Options_ShortenExtensionDescription" xml:space="preserve">
+    <value>Shorten image extension down to three characters</value>
+    <comment>Shorten image extension down to three characters</comment>
+  </data>
+  <data name="Options_ProcessorsNumberName" xml:space="preserve">
+    <value>Processors</value>
+    <comment>Processors</comment>
+  </data>
+  <data name="Options_ProcessorsNumberDescription" xml:space="preserve">
+    <value>Number of simultaneously running document processors. Number of logical CPUs by default.</value>
+    <comment>Number of simultaneously running document processors. Number of logical CPUs by default.</comment>
+  </data>
+  <data name="Options_ProcessPriorityName" xml:space="preserve">
+    <value>Processors Priority</value>
+    <comment>Processors Priority</comment>
+  </data>
+  <data name="Options_ProcessPriorityDescription" xml:space="preserve">
+    <value>Document processors priority. Normal by default.</value>
+    <comment>Document processors priority. Normal by default.</comment>
+  </data>
+  <data name="Options_ProcessPriorityCmdDescription" xml:space="preserve">
+    <value>Document processors priority&#xA;  normal by default</value>
+    <comment>Document processors priority&#xA;  normal by default</comment>
+  </data>
+  <data name="Options_CpuAffinityName" xml:space="preserve">
+    <value>Processors Affinity</value>
+    <comment>Processors Affinity</comment>
+  </data>
+  <data name="Options_CpuAffinityDescription" xml:space="preserve">
+    <value>Space or comma separated set of CPUs, CPU ranges or CPU parities process will be executed on. All CPUs by default.&#xA;&#xA;CPU number for single CPU, e.g. 0 is 1st CPU.&#xA;CPU number followed by asterisk (*) character for parity CPUs, e.g. 1* is each odd CPU.&#xA;Minus (-) character followed by CPU number for inclusive CPUs range starting from the zero CPU, e.g. -7 are CPUs from 0 to 7.&#xA;CPU number followed by minus (-) character for inclusive CPUs range up to the last page, e.g. 1- are CPUs from 1st to last.&#xA;CPU numbers separated by minus (-) character for inclusive CPUs range, e.g. 0-7 are CPUs from 0 to 7.</value>
+    <comment>Space or comma separated set of CPUs, CPU ranges or CPU parities process will be executed on. All CPUs by default.&#xA;&#xA;CPU number for single CPU, e.g. 0 is 1st CPU.&#xA;CPU number followed by asterisk (*) character for parity CPUs, e.g. 1* is each odd CPU.&#xA;Minus (-) character followed by CPU number for inclusive CPUs range starting from the zero CPU, e.g. -7 are CPUs from 0 to 7.&#xA;CPU number followed by minus (-) character for inclusive CPUs range up to the last page, e.g. 1- are CPUs from 1st to last.&#xA;CPU numbers separated by minus (-) character for inclusive CPUs range, e.g. 0-7 are CPUs from 0 to 7.</comment>
+  </data>
+  <data name="Options_CpuAffinityCmdDescription" xml:space="preserve">
+    <value>CPUs process will be executed on&#xA;  all by default&#xA;Syntax:&#xA;  all:      0-&#xA;  single:   0&#xA;  parity:   1*&#xA;  set:      0,3&#xA;  range:    1-7 or -7 or 1-&#xA;  combined: 1*,-2,3-4,5-</value>
+    <comment>CPUs process will be executed on&#xA;  all by default&#xA;Syntax:&#xA;  all:      0-&#xA;  single:   0&#xA;  parity:   1*&#xA;  set:      0,3&#xA;  range:    1-7 or -7 or 1-&#xA;  combined: 1*,-2,3-4,5-</comment>
+  </data>
+  <data name="Options_IgnoreExistingName" xml:space="preserve">
+    <value>Ignore Existing Images</value>
+    <comment>Ignore Existing Images</comment>
+  </data>
+  <data name="Options_IgnoreExistingDescription" xml:space="preserve">
+    <value>Do not overwrite existing images. No by default. Will be reset if any image related option is changed.</value>
+    <comment>Do not overwrite existing images. No by default. Will be reset if any image related option is changed.</comment>
+  </data>
+  <data name="Options_IgnoreExistingCmdDescription" xml:space="preserve">
+    <value>Do not overwrite existing images</value>
+    <comment>Do not overwrite existing images</comment>
+  </data>
+  <data name="Options_IgnoreErrorsName" xml:space="preserve">
+    <value>Ignore Conversion Errors</value>
+    <comment>Ignore Conversion Errors</comment>
+  </data>
+  <data name="Options_IgnoreErrorsDescription" xml:space="preserve">
+    <value>Ignore conversion errors. No by default.</value>
+    <comment>Ignore conversion errors. No by default.</comment>
+  </data>
+  <data name="Options_IgnoreErrorsCmdDescription" xml:space="preserve">
+    <value>Ignore conversion errors</value>
+    <comment>Ignore conversion errors</comment>
+  </data>
+  <data name="Options_SilentName" xml:space="preserve">
+    <value>Silent</value>
+    <comment>Silent</comment>
+  </data>
+  <data name="Options_SilentDescription" xml:space="preserve">
+    <value>Silent mode: shown no progress</value>
+    <comment>Silent mode: shown no progress</comment>
+  </data>
+  <data name="Options_TestName" xml:space="preserve">
+    <value>Test Mode</value>
+    <comment>Test Mode</comment>
+  </data>
+  <data name="Options_TestDescription" xml:space="preserve">
+    <value>Test mode: write no files. No by default.</value>
+    <comment>Test mode: write no files. No by default.</comment>
+  </data>
+  <data name="Options_TestCmdDescription" xml:space="preserve">
+    <value>Test mode: write no files</value>
+    <comment>Test mode: write no files</comment>
+  </data>
+  <data name="Options_CleanDescription" xml:space="preserve">
+    <value>Clean: delete images</value>
+    <comment>Clean: delete images</comment>
+  </data>
+  <data name="Options_ParametersCategory" xml:space="preserve">
+    <value>&#9;Parameters</value>
+    <comment>&#9;Parameters</comment>
+  </data>
+  <data name="Options_OptionsCategory" xml:space="preserve">
+    <value>Options</value>
+    <comment>Options</comment>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>Cancel</value>
+    <comment>Cancel</comment>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>Close</value>
+    <comment>Close</comment>
+  </data>
+  <data name="OK" xml:space="preserve">
+    <value>OK</value>
+    <comment>OK</comment>
+  </data>
+  <data name="Apply" xml:space="preserve">
+    <value>&amp;Apply</value>
+    <comment>&amp;Apply</comment>
+  </data>
+  <data name="PaperSize" xml:space="preserve">
+    <value>Paper Size</value>
+    <comment>Paper Size</comment>
+  </data>
+  <data name="AbbrevSeconds" xml:space="preserve">
+    <value>sec</value>
+    <comment>sec</comment>
+  </data>
+  <data name="AbbrevMinutes" xml:space="preserve">
+    <value>min</value>
+    <comment>min</comment>
+  </data>
+  <data name="AbbrevHours" xml:space="preserve">
+    <value>hr</value>
+    <comment>hr</comment>
+  </data>
+  <data name="AbbrevDays" xml:space="preserve">
+    <value>d</value>
+    <comment>d</comment>
+  </data>
+  <data name="AbbrevPages" xml:space="preserve">
+    <value>pp</value>
+    <comment>pp</comment>
+  </data>
+  <data name="AbbrevPage" xml:space="preserve">
+    <value>p</value>
+    <comment>p</comment>
+  </data>
+  <!-- ReSharper disable NotOverriddenInSpecificCulture -->
+  <data name="Yes" xml:space="preserve">
+    <value>&#8203;</value>
+    <comment>NON LOCALIZABLE</comment>
+  </data>
+  <data name="No" xml:space="preserve">
+    <value>&#8203;&#8203;</value>
+    <comment>NON LOCALIZABLE</comment>
+  </data>
+  <data name="ImageType_PngValue" xml:space="preserve">
+    <value>PNG</value>
+    <comment>NON LOCALIZABLE</comment>
+  </data>
+  <data name="ImageType_JpegValue" xml:space="preserve">
+    <value>JPEG</value>
+    <comment>NON LOCALIZABLE</comment>
+  </data>
+  <data name="ImageType_TiffValue" xml:space="preserve">
+    <value>TIFF</value>
+    <comment>NON LOCALIZABLE</comment>
+  </data>
+  <data name="ImageType_BmpValue" xml:space="preserve">
+    <value>BMP</value>
+    <comment>NON LOCALIZABLE</comment>
+  </data>
+  <data name="ImageType_GifValue" xml:space="preserve">
+    <value>GIF</value>
+    <comment>NON LOCALIZABLE</comment>
+  </data>
+  <!-- ReSharper disable once MarkupTextTypo -->
+  <data name="TiffCompressOption_Ccitt3Value" xml:space="preserve">
+    <value>CCITT G3</value>
+    <comment>NON LOCALIZABLE</comment>
+  </data>
+  <!-- ReSharper disable once MarkupTextTypo -->
+  <data name="TiffCompressOption_Ccitt4Value" xml:space="preserve">
+    <value>CCITT G4</value>
+    <comment>NON LOCALIZABLE</comment>
+  </data>
+  <data name="TiffCompressOption_LzwValue" xml:space="preserve">
+    <value>LZW</value>
+    <comment>NON LOCALIZABLE</comment>
+  </data>
+  <data name="TiffCompressOption_RleValue" xml:space="preserve">
+    <value>RLE</value>
+    <comment>NON LOCALIZABLE</comment>
+  </data>
+  <data name="TiffCompressOption_ZipValue" xml:space="preserve">
+    <value>ZIP</value>
+    <comment>NON LOCALIZABLE</comment>
+  </data>
+  <data name="LanguagesSupported_EnglishValue" xml:space="preserve">
+    <value>English</value>
+    <comment>NON LOCALIZABLE</comment>
+  </data>
+  <data name="LanguagesSupported_UkrainianValue" xml:space="preserve">
+    <value>Українська - Ukrainian</value>
+    <comment>NON LOCALIZABLE</comment>
+  </data>
+  <!-- ReSharper enable NotOverriddenInSpecificCulture -->
+</root>

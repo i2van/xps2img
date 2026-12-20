@@ -1,0 +1,36 @@
+﻿extends Layout
+
+block vars
+
+  - var title = 'GUI Frontend Command-line Options'
+  - var seeAlso = { 'Command-line Options': 'Options', 'Exit Codes': 'ExitCodes' }
+
+block content
+
+  +h2anchor('batch', 'Batch Mode')
+  h3 -b, --batch
+  p Starts GUI Frontend in batch mode.
+  p Features:
+  ul
+    li Application is started minimized.
+    li All #[a(href='Options.html') CLI options] are supported.
+    li Error messages are printed to parent process console.
+    li On success, error or cancel/close application returns corresponding #[a(href='ExitCodes.html') exit code].
+    li Copy and use batch command-line in #[a.external(onclick="this.target='_blank'" href='http://en.wikipedia.org/wiki/Windows_batch_file') batch] script as is.
+      div
+        img.list(src='img/Xps2ImgUI-Copy-Batch.png' width='433' height='149' alt='Copy UI Batch Command Line To Clipboard' title='Copy UI Batch Command Line To Clipboard')
+
+  +h2anchor('fileNameAsImagePrefix', 'Image Prefix Includes Document Name')
+  p Use document name as image prefix, e.g. DocumentName-01.png
+
+  +h2anchor('preferDpiOverSize', 'Image DPI Instead of Size')
+  p Use image DPI instead of size.
+
+  +h2anchor('processors', 'Processors')
+  h3 --processors-number=number
+  p Number of simultaneously running document processors.
+  p.default Number of logical CPUs by default.
+  p One of:
+  ul
+    li auto
+    li up to number of logical CPUs

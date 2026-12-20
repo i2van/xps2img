@@ -1,0 +1,14 @@
+#ifndef __ISM_COMMON_UNITTEST_ISI__
+#define __ISM_COMMON_UNITTEST_ISI__
+
+#define UnitTest_MsgFailed "[ERR] Test failed"
+#define UnitTest_MsgPassed "[MSG] All OK"
+
+#define UnitTest_Equal(any a, any b) \
+    a == b
+
+#define UnitTest_NotEqual(any a, any b) \
+    a != b
+
+#endif
+

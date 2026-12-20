@@ -1,0 +1,177 @@
+body
+{
+	color: black;
+	background: white;
+	font: 0.875em sans-serif,Arial;
+}
+
+img.list
+{
+	margin-top: 0.4em;
+	margin-left: 1em;
+}
+
+h1
+{
+	font-style: italic;
+	font-size: 28.8pt;
+	font-weight: 400;
+	margin-top: 0;
+}
+
+h2
+{
+	font-size: 1.5em;
+	font-weight: 400;
+}
+
+h1, h2
+{
+	font-family: 'Georgia','Times',serif;
+	border-bottom-color: rgb(162, 169, 177);
+	border-bottom-style: solid;
+	border-bottom-width: 1px;
+}
+
+h3
+{
+	font-family: sans-serif;
+	font-weight: 700;
+	font-size: 1.2em;
+}
+
+dt
+{
+	font-weight: bold;
+}
+
+dd
+{
+	margin-top: 1pt;
+	margin-bottom: 1pt;
+}
+
+p.default, p.note
+{
+	font-style: italic;
+}
+
+a:link, a:visited, a:hover, a:active
+{
+	color: rgb(51, 102, 187);
+	text-decoration: none;
+}
+
+a:hover, a:active
+{
+	text-decoration: underline;
+}
+
+table, th, td
+{
+	border-color: rgb(170, 170, 170);
+	border-collapse: collapse;
+	border-style: solid;
+	border-width: 1px;
+	border-spacing: 2px;
+}
+
+table
+{
+	margin-bottom: 13pt;
+}
+
+th, td
+{
+	padding: 5px;
+	vertical-align: middle;
+}
+
+th
+{
+	background-color: rgb(234, 236, 240);
+	text-align: left;
+}
+
+th:first-child, td:first-child
+{
+	text-align: right;
+}
+
+tr:nth-child(even)
+{
+	background-color: white;
+}
+
+tr:nth-child(odd)
+{
+	background-color: rgb(248, 249, 250);
+}
+
+pre
+{
+	font-family: Consolas, 'Lucida Sans Typewriter', 'Courier New', 'Lucida Console';
+	white-space: pre-wrap;
+	background-color: rgb(249, 249, 249);
+	padding: 12px;
+	border: 1px dashed rgb(47, 111, 171);
+}
+
+span.kwd
+{
+	color: #800000;
+	font-weight: bold;
+}
+
+span.sym
+{
+	color: #808030;
+}
+
+span.var
+{
+	color: #797997;
+}
+
+span.num
+{
+	color: #008c00;
+}
+
+span.str
+{
+	color: #0000e6;
+}
+
+input[type="button"]
+{
+	border: 1px solid rgb(160, 160, 160);
+	background-color: rgb(240, 240, 240);
+	padding: 4px 6px;
+}
+
+a.anchor:link, a.anchor:visited, a.anchor:hover, a.anchor:active
+{
+	color: black;
+	text-decoration: none;
+}
+
+a.external
+{
+	padding-right: 13px;
+	background-image: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAoAAAAKCAYAAACNMs+9AAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAAFZJREFUeF59z4EJADEIQ1F36k7u5E7ZKXeUQPACJ3wK7UNokVxVk9kHnQH7bY9hbDyDhNXgjpRLqFlo4M2GgfyJHhjq8V4agfrgPQX3JtJQGbofmCHgA/nAKks+JAjFAAAAAElFTkSuQmCC");
+	background-position: 100% 50%;
+	background-repeat: no-repeat;
+}
+
+ul
+{
+	list-style: none;
+}
+
+ul li:before
+{
+	content: "\25CF";
+	margin-right: 0.4em;
+	font-size: 1em;
+}

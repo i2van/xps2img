@@ -1,0 +1,666 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <!-- ReSharper disable MarkupTextTypo -->
+  <data name="ValueIsNotValidIntegerNumber" xml:space="preserve">
+    <value>Значення не є цілим числом</value>
+    <comment>Value is not valid integer number</comment>
+  </data>
+  <data name="ValueIsNotValidGeneric" xml:space="preserve">
+    <value>Неприпустиме значення. Перегляньте довідку, буть ласка</value>
+    <comment>Value is not valid. Please refer help for details</comment>
+  </data>
+  <data name="FolderPathIsNotValid" xml:space="preserve">
+    <value>Значення не є дозволеним ім'ям папки</value>
+    <comment>Value is not valid folder name</comment>
+  </data>
+  <data name="FilePathIsNotValid" xml:space="preserve">
+    <value>Значення не є дозволеним ім'ям файла</value>
+    <comment>Value is not valid file name</comment>
+  </data>
+    <data name="FilterAllFiles" xml:space="preserve">
+    <value>Усi файли (*.*)|*.*</value>
+    <comment>All Files (*.*)|*.*</comment>
+  </data>
+  <data name="FilterXPSFiles" xml:space="preserve">
+    <value>XPS документи (*.xps)|*.xps|</value>
+    <comment>XPS Documents (*.xps)|*.xps|</comment>
+  </data>
+  <data name="FilterExeFiles" xml:space="preserve">
+    <value>Виконувані файли (*.exe)|*.exe|</value>
+    <comment>Executable Files (*.exe)|*.exe|</comment>
+  </data>
+  <data name="SelectXpsFile" xml:space="preserve">
+    <value>Оберіть XPS документ</value>
+    <comment>Select XPS Document</comment>
+  </data>
+  <data name="SelectExecutableFile" xml:space="preserve">
+    <value>Оберіть виконуваний файл</value>
+    <comment>Select Executable File</comment>
+  </data>
+  <data name="SpecifyImagesFolder" xml:space="preserve">
+    <value>Оберіть папку, до якої потрібно зберігати зображення. Інакше папка буде створена за місцем знаходження документа та мати його ім'я.</value>
+    <comment>Specify folder to store images. If not set new folder named as document will be created in folder where document is.</comment>
+  </data>
+  <data name="Auto" xml:space="preserve">
+    <value>Автоматично</value>
+    <comment>Auto</comment>
+  </data>
+  <data name="TiffCompressOption_NoneValue" xml:space="preserve">
+    <value>Не стискати</value>
+    <comment>None</comment>
+  </data>
+  <data name="PostAction_DoNothingValue" xml:space="preserve">
+    <value>Нічого не робити</value>
+    <comment>Do nothing</comment>
+  </data>
+  <data name="PostAction_ShutdownValue" xml:space="preserve">
+    <value>Вимкнути комп'ютер</value>
+    <comment>Shutdown</comment>
+  </data>
+  <data name="PostAction_RebootValue" xml:space="preserve">
+    <value>Перезавантажити комп'ютер</value>
+    <comment>Reboot</comment>
+  </data>
+  <data name="PostAction_SleepValue" xml:space="preserve">
+    <value>Перейти до сплячого режиму комп'ютера</value>
+    <comment>Sleep</comment>
+  </data>
+  <data name="PostAction_HibernateValue" xml:space="preserve">
+    <value>Перейти до режиму гібернації комп'ютера</value>
+    <comment>Hibernate</comment>
+  </data>
+  <data name="PostAction_LogOffValue" xml:space="preserve">
+    <value>Залишити систему</value>
+    <comment>Log off</comment>
+  </data>
+  <data name="PostAction_ExitValue" xml:space="preserve">
+    <value>Вийти з програми</value>
+    <comment>Exit</comment>
+  </data>
+  <data name="ProcessPriorityClass_AutoValue" xml:space="preserve">
+    <value>Автоматично</value>
+    <comment>Auto</comment>
+  </data>
+  <data name="ProcessPriorityClass_IdleValue" xml:space="preserve">
+    <value>Найнижчий</value>
+    <comment>Idle</comment>
+  </data>
+  <data name="ProcessPriorityClass_BelowNormalValue" xml:space="preserve">
+    <value>Нижче звичайного</value>
+    <comment>Below normal</comment>
+  </data>
+  <data name="ProcessPriorityClass_NormalValue" xml:space="preserve">
+    <value>Звичайний</value>
+    <comment>Normal</comment>
+  </data>
+  <data name="ProcessPriorityClass_AboveNormalValue" xml:space="preserve">
+    <value>Вище звичайного</value>
+    <comment>Above normal</comment>
+  </data>
+  <data name="ProcessPriorityClass_HighValue" xml:space="preserve">
+    <value>Найвищий</value>
+    <comment>High</comment>
+  </data>
+  <data name="Options_Description" xml:space="preserve">
+    <value>&#xA;Перетворює XPS (XML Paper Specification) документ у зображення.</value>
+    <comment>&#xA;Converts XPS (XML Paper Specification) document to set of images.</comment>
+  </data>
+  <data name="Options_SrcFileName" xml:space="preserve">
+    <value>XPS документ</value>
+    <comment>XPS Document</comment>
+  </data>
+  <data name="Options_SrcFileDescription" xml:space="preserve">
+    <value>Документ до перетворення.</value>
+    <comment>Document to process.</comment>
+  </data>
+  <data name="Options_SrcFileCmdDescription" xml:space="preserve">
+    <value>Документ до перетворення</value>
+    <comment>Document to process</comment>
+  </data>
+  <data name="Options_ProfileName" xml:space="preserve">
+    <value>Профіль</value>
+    <comment>Profile</comment>
+  </data>
+  <data name="Options_ProfileDescription" xml:space="preserve">
+    <value>Профіль перетворення. Якість, якщо не задано.</value>
+    <comment>Conversion profile. Quality by default.</comment>
+  </data>
+  <data name="Options_ProfileCmdDescription" xml:space="preserve">
+    <value>Профіль перетворення</value>
+    <comment>Conversion profile</comment>
+  </data>
+  <data name="Profile_DefaultValue" xml:space="preserve">
+    <value>Звичайний</value>
+    <comment>Default</comment>
+  </data>
+  <data name="Profile_QualityValue" xml:space="preserve">
+    <value>Якість</value>
+    <comment>Quality</comment>
+  </data>
+  <data name="Options_OutDirName" xml:space="preserve">
+    <value>Папка призначення</value>
+    <comment>Output Folder</comment>
+  </data>
+  <data name="Options_OutDirDescription" xml:space="preserve">
+    <value>Папка призначення. Папка буде створена за місцем знаходження документа та мати його ім'я, якщо не задано.</value>
+    <comment>Folder to store images to. Empty by default. If empty new folder named as document will be created next to it.</comment>
+  </data>
+  <data name="Options_OutDirCmdDescription" xml:space="preserve">
+    <value>Папка призначення&#xA;  папка буде створена за місцем знаходження документа та мати його ім'я, якщо не задано</value>
+    <comment>Output folder&#xA;  new document named folder will be created next to document by default</comment>
+  </data>
+  <data name="Options_PostActionName" xml:space="preserve">
+    <value>Дія після перетворення</value>
+    <comment>After Conversion</comment>
+  </data>
+  <data name="Options_PostActionDescription" xml:space="preserve">
+    <value>Дія після успішного завершення перетворення. Не робити нічого, якщо не задано.</value>
+    <comment>Action to execute after conversion succeeded. Do nothing by default.</comment>
+  </data>
+  <data name="Options_PostActionCmdDescription" xml:space="preserve">
+    <value>Дія після успішного завершення перетворення</value>
+    <comment>Action to execute after conversion succeeded</comment>
+  </data>
+  <data name="Options_PagesName" xml:space="preserve">
+    <value>Сторінки</value>
+    <comment>Pages</comment>
+  </data>
+  <data name="Options_PagesDescription" xml:space="preserve">
+    <value>Розділений пробілами або комами набір сторінок, інтервалів сторінок або співвідношення сторінок. Всі сторінки, якщо не задано.&#xA;&#xA;Номер сторінки, наприклад, 3 є третьою сторінкою.&#xA;Номер сторінки з зірочкою (*) опісля - для співвідношення сторінок, наприклад, 1* є кожною непарною сторінкою.&#xA;Мінус (-) поперед номером сторінки - для всіх сторінок включно, починаючи с першої, наприклад, -10 є сторінками з 1 до 10.&#xA;Номер сторінки із мінусом (-) опісля - для останньої сторінки включно, наприклад, 10- є сторінками з 10 до останньої.&#xA;Номери сторінок, розділені мінусом, - для всіх вказанних сторінок включно, наприклад 1-10 є сторінками з 1 по 10.</value>
+    <comment>>Space or comma separated set of page numbers, page ranges or page parities. All pages by default.&#xA;&#xA;Page number for single page, e.g. 3 is 3rd page.&#xA;Page number followed by asterisk (*) character for parity pages, e.g. 1* is each odd page.&#xA;Minus (-) character followed by page number for inclusive pages range starting from the first page, e.g. -10 are pages from 1 to 10.&#xA;Page number followed by minus (-) character for inclusive pages range up to the last page, e.g. 10- are pages from 10 to last.&#xA;Page numbers separated by minus (-) character for inclusive pages range, e.g. 1-10 are pages from 1 to 10.</comment>
+  </data>
+  <data name="Options_PagesCmdDescription" xml:space="preserve">
+    <value>Сторінки&#xA;  всі сторінки, якщо не задано&#xA;Синтаксис:&#xA;  всі:         1-&#xA;  одна:        3&#xA;  співвідношення: 1*&#xA;  декілька:    1,3&#xA;  діапазон:    1-10 або -10 або 10-&#xA;  комбіновано: 2*,-3,5,7-9,15-</value>
+    <comment>Pages&#xA;  all by default&#xA;Syntax:&#xA;  all:      1-&#xA;  single:   3&#xA;  parity:   1*&#xA;  set:      1,3&#xA;  range:    1-10 or -10 or 10-&#xA;  combined: 2*,-3,5,7-9,15-</comment>
+  </data>
+  <data name="Options_FileTypeName" xml:space="preserve">
+    <value>Тип зображення</value>
+    <comment>Image Type</comment>
+  </data>
+  <data name="Options_FileTypeDescription" xml:space="preserve">
+    <value>Тип зображення. PNG, якщо не задано.</value>
+    <comment>Image type PNG by default.</comment>
+  </data>
+  <data name="Options_FileTypeCmdDescription" xml:space="preserve">
+    <value>Тип зображення</value>
+    <comment>Image type</comment>
+  </data>
+  <data name="Options_JpegQualityName" xml:space="preserve">
+    <value>Якість JPEG</value>
+    <comment>JPEG Quality</comment>
+  </data>
+  <data name="Options_JpegQualityDescription" xml:space="preserve">
+    <value>Відсоток якості JPEG (10-100). 85, якщо не задано.</value>
+    <comment>JPEG quality percentage. 85 by default.</comment>
+  </data>
+  <data name="Options_JpegQualityCmdDescription" xml:space="preserve">
+    <value>Відсоток якості JPEG (10-100)</value>
+    <comment>JPEG quality percentage (10-100)</comment>
+  </data>
+  <data name="Options_TiffCompressionName" xml:space="preserve">
+    <value>Метод стиску TIFF</value>
+    <comment>TIFF Compression</comment>
+  </data>
+  <data name="Options_TiffCompressionDescription" xml:space="preserve">
+    <value>Метод стиску TIFF. ZIP, якщо не задано. CCITT G3, CCITT G4 використовуються для створення чорно-білих зображень.</value>
+    <comment>TIFF compression method. ZIP by default. CCITT G3, CCITT G4 produce black and white images.</comment>
+  </data>
+  <data name="Options_TiffCompressionCmdDescription" xml:space="preserve">
+    <value>Метод стиску TIFF&#xA;  CCITT G3, CCITT G4 використовуються для створення чорно-білих зображень</value>
+    <comment>TIFF compression method&#xA;  CCITT G3, CCITT G4 produce black and white images</comment>
+  </data>
+  <data name="Options_PreferDpiOverSizeName" xml:space="preserve">
+    <value>DPI зображення замість розміру</value>
+    <comment>Image DPI Instead of Size</comment>
+  </data>
+  <data name="Options_PreferDpiOverSizeDescription" xml:space="preserve">
+    <value>Використовувати DPI зображення замість розміру. Так, якщо не задано.</value>
+    <comment>Use image DPI instead of size. Yes by default.</comment>
+  </data>
+  <data name="Options_RequiredSizeName" xml:space="preserve">
+    <value>Розмір зображення</value>
+    <comment>Image Size</comment>
+  </data>
+  <data name="Options_RequiredSizeDescription" xml:space="preserve">
+    <value>Ширина або висота зображення.&#xA;&#xA;Число - для ширини, наприклад, 2000.&#xA;Латинська літера X (x) поперед числа - для висоти, наприклад, x1000.</value>
+    <comment>Image width or height.&#xA;&#xA;Width size for width only, e.g. 2000.&#xA;X character (x) followed by height size for height only, e.g. x1000.</comment>
+  </data>
+  <data name="Options_RequiredSizeCmdDescription" xml:space="preserve">
+    <value>Ширина або висота зображення. Мають бути більше або дорівнювати 10&#xA;  DPI зображення ігнорується, якщо розмір зображення задано&#xA;Синтаксис:&#xA;  тільки ширина: 2000&#xA;  тільки висота: x1000</value>
+    <comment>Image width or height (greater or equal 10)&#xA;  DPI is ignored when specified&#xA;Syntax:&#xA;  width only:  2000&#xA;  height only: x1000</comment>
+  </data>
+  <data name="Options_DpiName" xml:space="preserve">
+    <value>DPI зображення</value>
+    <comment>Image DPI</comment>
+  </data>
+  <data name="Options_DpiDescription" xml:space="preserve">
+    <value>DPI зображення. 120, якщо не задано.</value>
+    <comment>Image DPI. 120 by default.</comment>
+  </data>
+  <data name="Options_DpiCmdDescription" xml:space="preserve">
+    <value>DPI зображення (16-2350)&#xA;  DPI зображення ігнорується, якщо розмір зображення задано</value>
+    <comment>Image DPI (16-2350)&#xA;  Ignored when image size is specified</comment>
+  </data>
+  <data name="Options_PageCropName" xml:space="preserve">
+    <value>Обрізати білі поля</value>
+    <comment>Crop White Margins</comment>
+  </data>
+  <data name="Options_PageCropDescription" xml:space="preserve">
+    <value>Обрізати білі поля. Ні, якщо не задано.</value>
+    <comment>Crop white margins. No by default.</comment>
+  </data>
+  <data name="Options_PageCropCmdDescription" xml:space="preserve">
+    <value>Обрізати білі поля</value>
+    <comment>Crop white margins</comment>
+  </data>
+  <data name="PageCrop_NoneValue" xml:space="preserve">
+    <value>Ні</value>
+    <comment>No</comment>
+  </data>
+  <data name="PageCrop_CropValue" xml:space="preserve">
+    <value>Обрізати</value>
+    <comment>Crop</comment>
+  </data>
+  <data name="PageCrop_FitValue" xml:space="preserve">
+    <value>Підігнати зміст сторінки</value>
+    <comment>Fit content</comment>
+  </data>
+  <data name="Options_PageCropThresholdName" xml:space="preserve">
+    <value>Поріг білого</value>
+    <comment>Crop White Threshold</comment>
+  </data>
+  <data name="Options_PageCropThresholdDescription" xml:space="preserve">
+    <value>Поріг білого. Нормальний, якщо не задано.</value>
+    <comment>Crop white color threshold. Normal by default.</comment>
+  </data>
+  <data name="Options_PageCropThresholdCmdDescription" xml:space="preserve">
+    <value>Поріг білого</value>
+    <comment>Crop white color threshold</comment>
+  </data>
+  <data name="PageCropThreshold_ExactValue" xml:space="preserve">
+    <value>Точний</value>
+    <comment>Exact</comment>
+  </data>
+  <data name="PageCropThreshold_NormalValue" xml:space="preserve">
+    <value>Нормальний</value>
+    <comment>Normal</comment>
+  </data>
+  <data name="PageCropThreshold_AggressiveValue" xml:space="preserve">
+    <value>Аргесивний</value>
+    <comment>Aggressive</comment>
+  </data>
+  <data name="Options_ImagePixelFormatName" xml:space="preserve">
+    <value>Формат пікселів зображення</value>
+    <comment>Image Pixel Format</comment>
+  </data>
+  <data name="Options_ImagePixelFormatDescription" xml:space="preserve">
+    <value>Формат пікселів зображення. Автоматично, якщо не задано.</value>
+    <comment>Image pixel format. Auto by default.</comment>
+  </data>
+  <data name="Options_ImagePixelFormatCmdDescription" xml:space="preserve">
+    <value>Формат пікселів зображення</value>
+    <comment>Image pixel format</comment>
+  </data>
+  <data name="ImagePixelFormat_AutoValue" xml:space="preserve">
+    <value>Автоматично</value>
+    <comment>Auto</comment>
+  </data>
+  <data name="ImagePixelFormat_Bgr565Value" xml:space="preserve">
+    <value>Кольоровий, 16 біт, зелений 6 біт</value>
+    <comment>Color, 16 bits, 6 bits green</comment>
+  </data>
+  <data name="ImagePixelFormat_Bgr555Value" xml:space="preserve">
+    <value>Кольоровий, 16 біт</value>
+    <comment>Color, 16 bits</comment>
+  </data>
+  <data name="ImagePixelFormat_Palette8Value" xml:space="preserve">
+    <value>Палітра, 256 кольорів</value>
+    <comment>Palette, 256 colors</comment>
+  </data>
+  <data name="ImagePixelFormat_Palette4Value" xml:space="preserve">
+    <value>Палітра, 16 кольорів</value>
+    <comment>Palette, 16 colors</comment>
+  </data>
+  <data name="ImagePixelFormat_Palette2Value" xml:space="preserve">
+    <value>Палітра, 4 кольори</value>
+    <comment>Palette, 4 colors</comment>
+  </data>
+  <data name="ImagePixelFormat_Palette1Value" xml:space="preserve">
+    <value>Палітра, 2 кольори</value>
+    <comment>Palette, 2 colors</comment>
+  </data>
+  <data name="ImagePixelFormat_Gray32Value" xml:space="preserve">
+    <value>Cірий, понад 4 мільярди відтинків</value>
+    <comment>Gray, over 4 billion shades</comment>
+  </data>
+  <data name="ImagePixelFormat_Gray16Value" xml:space="preserve">
+    <value>Cірий, 65536 відтинків</value>
+    <comment>Gray, 65536 shades</comment>
+  </data>
+  <data name="ImagePixelFormat_Gray8Value" xml:space="preserve">
+    <value>Cірий, 256 відтинків</value>
+    <comment>Gray, 256 shades</comment>
+  </data>
+  <data name="ImagePixelFormat_Gray4Value" xml:space="preserve">
+    <value>Cірий, 16 відтинків</value>
+    <comment>Gray, 16 shades</comment>
+  </data>
+  <data name="ImagePixelFormat_Gray2Value" xml:space="preserve">
+    <value>Сірий, 4 відтинки</value>
+    <comment>Gray, 4 shades</comment>
+  </data>
+  <data name="Options_PageCropMarginName" xml:space="preserve">
+    <value>Розмір полів після обрізу</value>
+    <comment>Cropped Margins</comment>
+  </data>
+  <data name="Options_PageCropMarginDescription" xml:space="preserve">
+    <value>Pозміри полів після обрізу. 3x3, якщо не задано.&#xA;&#xA;Число - для правого та лівого полів, наприклад, 20.&#xA;Латинська літера X (x) поперед числа - для верхньго та нижнього полів, наприклад, x10.&#xA;Числа, розділені латинською літерою X (x), - для всіх полів, наприклад, 20x10.</value>
+    <comment>Cropped margins width and height. 3x3 by default.&#xA;&#xA;Margin size for left and right margins, e.g. 20.&#xA;X character (x) followed by margin size for top and bottom margins, e.g. x10.&#xA;Margin sizes separated by X character (x) for both, e.g. 20x10.</comment>
+  </data>
+  <data name="Options_PageCropMarginCmdDescription" xml:space="preserve">
+    <value>Розмір полів після обрізу&#xA;  3x3, якщо не задано&#xA;Синтаксис:&#xA;  право та ліво: 10&#xA;  верх та низ:   x10&#xA;  всі:           20x10</value>
+    <comment>Cropped margins&#xA;  3x3 by default&#xA;Syntax:&#xA;  left and right: 20&#xA;  top and bottom: x10&#xA;  both:           20x10</comment>
+  </data>
+  <data name="Options_UseFileNameAsImageNameName" xml:space="preserve">
+    <value>Ім'я документа як префікс імені зображення</value>
+    <comment>Image Prefix Includes Document Name</comment>
+  </data>
+  <data name="Options_UseFileNameAsImageNameDescription" xml:space="preserve">
+    <value>Використовувати ім'я документа як префікс імені зображення: DocumentName-01.png. Hі, якщо не задано.</value>
+    <comment>Use document name as image prefix, e.g. DocumentName-01.png. No by default.</comment>
+  </data>
+  <data name="Options_UseFileNameAsImageNameCmdDescription" xml:space="preserve">
+    <value>Використовувати ім'я документа як префікс імені зображення: DocumentName-01.png</value>
+    <comment>Use document name as image prefix, e.g. DocumentName-01.png</comment>
+  </data>
+  <data name="Options_ImageNameName" xml:space="preserve">
+    <value>Префікс імені зображення</value>
+    <comment>Image Prefix</comment>
+  </data>
+  <data name="Options_ImageNameDescription" xml:space="preserve">
+    <value>Префікс, що буде додано до імені зображення. Ні, якщо не задано. Символи &lt;&gt;:&quot;/\|?* неприпустимі.</value>
+    <comment>Image name prefix. Empty by default. &lt;&gt;:&quot;/\|?* characters are not allowed.</comment>
+  </data>
+  <data name="Options_ImageNameCmdDescription" xml:space="preserve">
+    <value>Префікс, що буде додано до імені зображення. Символи &lt;&gt;:&quot;/\|?* неприпустимі&#xA;  ні, якщо не задано: 01.png&#xA;  ім'я документа, якщо пустий рядок (-i &quot;&quot;): document-01.png</value>
+    <comment>Image name prefix. &lt;&gt;:&quot;/\|?* characters are not allowed&#xA;  none if omitted: 01.png&#xA;  name of document if empty (-i &quot;&quot;): DocumentName-01.png</comment>
+  </data>
+  <data name="Options_FirstPageIndexName" xml:space="preserve">
+    <value>Номер першої сторінки</value>
+    <comment>First Page Index</comment>
+  </data>
+  <data name="Options_FirstPageIndexDescription" xml:space="preserve">
+    <value>Cторінка документа з якої починається відлік aбо бажана чи фактична сторінки у будь-який послідовності. 1, якщо не задано.&#xA;&#xA;Номер сторінки, наприклад, 5.&#xA;Бажана чи фактична сторінки у будь-який послідовності, розділені пробілом ( ) або мінусом (-), наприклад, &quot;96 100&quot; або 96-100.</value>
+    <comment>Document start page or desired and actual page numbers in any order. 1 by default.&#xA;&#xA;Page number, e.g. 5.&#xA;Desired and actual page numbers separated by space ( ) or minus (-) character in any order, e.g. &quot;96 100&quot; or 96-100.</comment>
+  </data>
+  <data name="Options_FirstPageIndexCmdDescription" xml:space="preserve">
+    <value>Номер першої сторінки документа aбо бажана чи фактична сторінки у будь-який послідовності&#xA;  1, якщо не задано&#xA;Синтаксис:&#xA;  сторінка: 5&#xA;  бажана та фактична номери сторінок: &quot;96 100&quot; або 96-100</value>
+    <comment>Document start page or desired and actual page numbers in any order&#xA;  1 by default&#xA;Syntax:&#xA;  numeric: 5&#xA;  desired and actual page numbers: &quot;96 100&quot; or 96-100</comment>
+  </data>
+  <data name="Options_PrelimsPrefixName" xml:space="preserve">
+    <value>Префікс попередніх сторінок</value>
+    <comment>Preliminaries Prefix</comment>
+  </data>
+  <data name="Options_PrelimsPrefixDescription" xml:space="preserve">
+    <value>Префікс, що буде додано до імен файлів попередніх сторінок. $, якщо не задано. Символи &lt;&gt;:&quot;/\|?* неприпустимі.</value>
+    <comment>Preliminaries prefix. $ by default. &lt;&gt;:&quot;/\|?* characters are not allowed.</comment>
+  </data>
+  <data name="Options_PrelimsPrefixCmdDescription" xml:space="preserve">
+    <value>Префікс, що буде додано до імен файлів попередніх сторінок. Символи &lt;&gt;:&quot;/\|?* неприпустимі</value>
+    <comment>Preliminaries prefix. &lt;&gt;:&quot;/\|?* characters are not allowed</comment>
+  </data>
+  <data name="Options_ShortenExtensionDescription" xml:space="preserve">
+    <value>Використовувати короткі розширення файлів зображень</value>
+    <comment>Shorten image extension down to three characters</comment>
+  </data>
+  <data name="Options_ProcessorsNumberName" xml:space="preserve">
+    <value>Кількість процесів</value>
+    <comment>Processors</comment>
+  </data>
+  <data name="Options_ProcessorsNumberDescription" xml:space="preserve">
+    <value>Кількість одночасно працюючих процесів перетворення. Кількість логічних процесорів, якщо не задано.</value>
+    <comment>Number of simultaneously running document processors. Number of logical CPUs by default.</comment>
+  </data>
+  <data name="Options_ProcessPriorityName" xml:space="preserve">
+    <value>Пріоритет процесів</value>
+    <comment>Processors Priority</comment>
+  </data>
+  <data name="Options_ProcessPriorityDescription" xml:space="preserve">
+    <value>Пріоритет процесів перетворення. Звичайний, якщо не задано.</value>
+    <comment>Document processors priority. Normal by default.</comment>
+  </data>
+  <data name="Options_ProcessPriorityCmdDescription" xml:space="preserve">
+    <value>Пріоритет процесів перетворення&#xA;  звичайний, якщо не задано</value>
+    <comment>Document processors priority&#xA;  normal by default</comment>
+  </data>
+  <data name="Options_CpuAffinityName" xml:space="preserve">
+    <value>Використовувати процесори</value>
+    <comment>Processors Affinity</comment>
+  </data>
+  <data name="Options_CpuAffinityDescription" xml:space="preserve">
+    <value>Розділений пробілами або комами набір процесорів, інтервалів процесорів або співвідношення процесорів, на яких буде виконуватися перетворення. Всі, якщо не задано.&#xA;&#xA;Номер процесора, наприклад, 0 є першим процесором.&#xA;Номер процесора з зірочкою (*) опісля - для співвідношення процесорів, наприклад, 1* є кожним непарним процесором.&#xA;Мінус (-) поперед номером процесора - для всіх процесорів включно, починаючи с першого, наприклад, -7 є процесорами з 0 до 7.&#xA;Номер процесора із мінусом (-) опісля - для останнього процесора включно, наприклад, 1- є процесорами з 1 до останнього.&#xA;Номери процесорів, розділені мінусом, - для всіх вказанних процесорів включно, наприклад 0-7 є процесорами з 0 по 7.</value>
+    <comment>Space or comma separated set of CPUs, CPU ranges or CPU parities process will be executed on. All CPUs by default.&#xA;&#xA;CPU number for single CPU, e.g. 0 is 1st CPU.&#xA;CPU number followed by asterisk (*) character for parity CPUs, e.g. 1* is each odd CPU.&#xA;Minus (-) character followed by CPU number for inclusive CPUs range starting from the zero CPU, e.g. -7 are CPUs from 0 to 7.&#xA;CPU number followed by minus (-) character for inclusive CPUs range up to the last page, e.g. 1- are CPUs from 1st to last.&#xA;CPU numbers separated by minus (-) character for inclusive CPUs range, e.g. 0-7 are CPUs from 0 to 7.</comment>
+  </data>
+  <data name="Options_CpuAffinityCmdDescription" xml:space="preserve">
+    <value>Процесори, на яких буде виконуватися перетворення&#xA;  всі, якщо не задано&#xA;Синтаксис:&#xA;  всі:         0-&#xA;  один:        0&#xA;  співвідношення: 1*&#xA;  декілька:    0,3&#xA;  діапазон:    1-7 або -7 або 1-&#xA;  комбіновано: 1*,-2,3-4,5-</value>
+    <comment>CPUs process will be executed on&#xA;  all by default&#xA;Syntax:&#xA;  all:      0-&#xA;  single:   0&#xA;  parity:   1*&#xA;  set:      0,3&#xA;  range:    1-7 or -7 or 1-&#xA;  combined: 1*,-2,3-4,5-</comment>
+  </data>
+  <data name="Options_IgnoreExistingName" xml:space="preserve">
+    <value>Ігнорувати існуючі зображення</value>
+    <comment>Ignore Existing Images</comment>
+  </data>
+  <data name="Options_IgnoreExistingDescription" xml:space="preserve">
+    <value>Не перезаписувати існуючі зображення. Опцію буде повернуто в початковий стан у випадку зміни будь якої опції зображення.</value>
+    <comment>Do not overwrite existing images. No by default. Will be reset if any image related option is changed.</comment>
+  </data>
+  <data name="Options_IgnoreExistingCmdDescription" xml:space="preserve">
+    <value>Не перезаписувати існуючі зображення</value>
+    <comment>Do not overwrite existing images</comment>
+  </data>
+  <data name="Options_IgnoreErrorsName" xml:space="preserve">
+    <value>Ігнорувати помилки перетворення</value>
+    <comment>Ignore Conversion Errors</comment>
+  </data>
+  <data name="Options_IgnoreErrorsDescription" xml:space="preserve">
+    <value>Ігнорувати всі можливі помилки, які можуть виникнути під час перетворення. Hі, якщо не задано.</value>
+    <comment>Ignore conversion errors. No by default.</comment>
+  </data>
+  <data name="Options_IgnoreErrorsCmdDescription" xml:space="preserve">
+    <value>Ігнорувати всі можливі помилки, які можуть виникнути під час перетворення</value>
+    <comment>Ignore conversion errors</comment>
+  </data>
+  <data name="Options_SilentName" xml:space="preserve">
+    <value>Робота без повідомлень</value>
+    <comment>Silent</comment>
+  </data>
+  <data name="Options_SilentDescription" xml:space="preserve">
+    <value>Робота без повідомлень - хід перетворення не буде показано</value>
+    <comment>Silent mode: shown no progress</comment>
+  </data>
+  <data name="Options_TestName" xml:space="preserve">
+    <value>Тестовий режим</value>
+    <comment>Test Mode</comment>
+  </data>
+  <data name="Options_TestDescription" xml:space="preserve">
+    <value>Тестовий режим - без створення файлів. Ні, якщо не задано.</value>
+    <comment>Test mode: write no files. No by default.</comment>
+  </data>
+  <data name="Options_TestCmdDescription" xml:space="preserve">
+    <value>Тестовий режим - без створення файлів</value>
+    <comment>Test mode: write no files</comment>
+  </data>
+  <data name="Options_CleanDescription" xml:space="preserve">
+    <value>Видалити зображення</value>
+    <comment>Clean: delete images</comment>
+  </data>
+  <data name="Options_ParametersCategory" xml:space="preserve">
+    <value>&#9;Параметри</value>
+    <comment>&#9;Parameters</comment>
+  </data>
+  <data name="Options_OptionsCategory" xml:space="preserve">
+    <value>Опції</value>
+    <comment>Options</comment>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>Скасувати</value>
+    <comment>Cancel</comment>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>Закрити</value>
+    <comment>Close</comment>
+  </data>
+  <data name="OK" xml:space="preserve">
+    <value>ОК</value>
+    <comment>OK</comment>
+  </data>
+  <data name="Apply" xml:space="preserve">
+    <value>&amp;Вжити</value>
+    <comment>&amp;Apply</comment>
+  </data>
+  <data name="PaperSize" xml:space="preserve">
+    <value>Розмір паперу</value>
+    <comment>Paper Size</comment>
+  </data>
+  <data name="AbbrevSeconds" xml:space="preserve">
+    <value>сек</value>
+    <comment>sec</comment>
+  </data>
+  <data name="AbbrevMinutes" xml:space="preserve">
+    <value>хв</value>
+    <comment>min</comment>
+  </data>
+  <data name="AbbrevHours" xml:space="preserve">
+    <value>год</value>
+    <comment>hr</comment>
+  </data>
+  <data name="AbbrevDays" xml:space="preserve">
+    <value>д</value>
+    <comment>d</comment>
+  </data>
+  <data name="AbbrevPages" xml:space="preserve">
+    <value>с</value>
+    <comment>pp</comment>
+  </data>
+  <data name="AbbrevPage" xml:space="preserve">
+    <value>с</value>
+    <comment>p</comment>
+  </data>
+  <!-- ReSharper restore MarkupTextTypo -->
+</root>

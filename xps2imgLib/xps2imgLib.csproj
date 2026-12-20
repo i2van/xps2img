@@ -1,0 +1,100 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="12.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>9.0.30729</ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{71EDCEFE-20CC-4662-BC11-1E4F18D16012}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>Xps2ImgLib</RootNamespace>
+    <AssemblyName>Xps2ImgLib</AssemblyName>
+    <TargetFrameworkVersion>v4.5</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <TargetFrameworkProfile />
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>..\_bin\Debug\</OutputPath>
+    <DefineConstants>TRACE;DEBUG</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <LangVersion>latest</LangVersion>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>..\_bin\Release\</OutputPath>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <LangVersion>latest</LangVersion>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="PresentationCore" />
+    <Reference Include="PresentationFramework" />
+    <Reference Include="ReachFramework" />
+    <Reference Include="System" />
+    <Reference Include="System.Core">
+      <RequiredTargetFramework>3.5</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="System.Drawing" />
+    <Reference Include="WindowsBase" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="ImagePixelFormatConverter.cs" />
+    <Compile Include="ImagePixelFormat.cs" />
+    <Compile Include="PageCropThreshold.cs" />
+    <Compile Include="PageRenderer.cs" />
+    <Compile Include="IPageRenderer.cs" />
+    <Compile Include="ImageMeasurer.cs" />
+    <Compile Include="ImageCropper.cs" />
+    <Compile Include="PageCrop.cs" />
+    <Compile Include="Utils\Disposables\EmptyDisposable.cs" />
+    <Compile Include="Utils\PresentationCoreUtils.cs" />
+    <Compile Include="ConversionFailedException.cs" />
+    <Compile Include="ConversionCancelledException.cs" />
+    <Compile Include="ConversionException.cs" />
+    <Compile Include="ImageOptions.cs" />
+    <Compile Include="ImageType.cs" />
+    <Compile Include="ImageProcessor.cs" />
+    <Compile Include="ImageProcessor.Parameters.cs">
+      <DependentUpon>ImageProcessor.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Utils\Disposables\DisposableAction.cs" />
+    <Compile Include="Utils\Disposables\DisposableActions.cs" />
+    <Compile Include="Utils\Disposables\EnterLeaveDisposableActions.cs" />
+    <Compile Include="TiffCompressOption.cs" />
+    <Compile Include="ImageWriter.cs" />
+    <Compile Include="Converter.cs" />
+    <Compile Include="Converter.EventArgs.cs">
+      <DependentUpon>Converter.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Converter.IMediator.cs">
+      <DependentUpon>Converter.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Converter.Parameters.cs">
+      <DependentUpon>Converter.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Converter.Mediator.cs">
+      <DependentUpon>Converter.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Converter.MediatorThread.cs">
+      <DependentUpon>Converter.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Converter.State.cs">
+      <DependentUpon>Converter.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Properties\ProjectAssemblyInfo.cs" />
+    <Compile Include="Utils\FormattingUtils.cs" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>
