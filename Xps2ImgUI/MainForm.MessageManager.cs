@@ -3,8 +3,6 @@ using System.Windows.Forms;
 
 using Windows7.Dialogs;
 
-using Microsoft.WindowsAPICodePack.Dialogs;
-
 using Xps2Img.Shared.Utils;
 using Xps2Img.Shared.Utils.UI;
 
@@ -41,9 +39,9 @@ namespace Xps2ImgUI
                                     Resources.Strings.WindowTitle,
                                     taskInstruction,
                                     taskText.AppendDot(),
-                                    error ? TaskDialogStandardIcon.Error : TaskDialogStandardIcon.Warning,
+                                    error ? TaskDialogIcon.Error : TaskDialogIcon.Warning,
                                     t => AddExceptionDetails(t, exception),
-                                    new TaskDialogCommandInfo(TaskDialogResult.Close, closeText));
+                                    new TaskDialogCommandInfo(DialogResult.Cancel, closeText));
 
             if(dialogResult == TaskDialogUtils.NotSupported)
             {
@@ -99,8 +97,8 @@ namespace Xps2ImgUI
                                     noConfirmation == null ? null : Resources.Strings.AlwaysConfirmAndDoNotAskAgain,
                                     out footerCheckBoxChecked,
                                     InitializeTaskDialog,
-                                    new TaskDialogCommandInfo(TaskDialogResult.Ok,      okCommand),
-                                    new TaskDialogCommandInfo(TaskDialogResult.Cancel,  Resources.Strings.NoBackToApplication));
+                                    new TaskDialogCommandInfo(DialogResult.OK,          okCommand),
+                                    new TaskDialogCommandInfo(DialogResult.Cancel,      Resources.Strings.NoBackToApplication));
 
             if (!text.EndsWith("\n"))
             {
@@ -120,7 +118,7 @@ namespace Xps2ImgUI
 
             return result;
 
-            void InitializeTaskDialog(TaskDialog taskDialog)
+            void InitializeTaskDialog(TaskDialogPage taskDialog)
             {
                 AddDetails(taskDialog, messageToAppend);
                 AddExceptionDetails(taskDialog, exception);
@@ -132,7 +130,7 @@ namespace Xps2ImgUI
             string message,
             out string taskInstruction,
             out string taskText,
-            out TaskDialogStandardIcon taskDialogStandardIcon,
+            out TaskDialogIcon taskDialogStandardIcon,
             out bool footerCheckBoxChecked,
             out Action noConfirmation,
             out string footerText,
@@ -140,7 +138,7 @@ namespace Xps2ImgUI
         {
             footerText = null;
 
-            taskDialogStandardIcon = TaskDialogStandardIcon.Warning;
+            taskDialogStandardIcon = TaskDialogIcon.Warning;
 
             noConfirmation = null;
 
@@ -195,7 +193,7 @@ namespace Xps2ImgUI
                 taskText = Resources.Strings.WouldYouLikeToDownloadItAndUpdateApplication;
                 footerText = Resources.Strings.VisitDownloadPage;
                 okCommand = Resources.Strings.YesDownloadAndUpdate;
-                taskDialogStandardIcon = TaskDialogStandardIcon.Information;
+                taskDialogStandardIcon = TaskDialogIcon.Information;
             }
             else if (message == Resources.Strings.ConversionCompletedWithErrors)
             {
@@ -205,10 +203,10 @@ namespace Xps2ImgUI
             }
         }
 
-        private static void AddDetails(TaskDialog taskDialog, string message) =>
+        private static void AddDetails(TaskDialogPage taskDialog, string message) =>
             TaskDialogUtils.AddDetails(taskDialog, message, Resources.Strings.HideDetails, Resources.Strings.ShowDetails);
 
-        public static void AddExceptionDetails(TaskDialog taskDialog, Exception ex) =>
+        public static void AddExceptionDetails(TaskDialogPage taskDialog, Exception ex) =>
             TaskDialogUtils.AddExceptionDetails(taskDialog, ex, Resources.Strings.HideDetails, Resources.Strings.ShowDetails);
     }
 }

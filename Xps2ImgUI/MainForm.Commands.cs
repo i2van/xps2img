@@ -1,7 +1,6 @@
 ﻿using System;
 using System.Windows.Forms;
 
-using Microsoft.WindowsAPICodePack.Dialogs;
 
 using Windows7.DesktopIntegration;
 using Windows7.Dialogs;
@@ -99,13 +98,13 @@ namespace Xps2ImgUI
                 Resources.Strings.WindowTitle,
                 Resources.Strings.ResumeConversionConfirmation,
                 Resources.Strings.ResumeLastConversionSuggestion,
-                TaskDialogStandardIcon.Warning,
+                TaskDialogIcon.Warning,
                 Resources.Strings.RememberChoiceAndDoNotAskAgain,
                 out footerCheckBoxChecked,
                 null,
-                new TaskDialogCommandInfo(TaskDialogResult.Yes, Resources.Strings.YesResumeConversion),
-                new TaskDialogCommandInfo(TaskDialogResult.No, Resources.Strings.NoStartConversionOver),
-                new TaskDialogCommandInfo(TaskDialogResult.Cancel, Resources.Strings.BackToApplication));
+                new TaskDialogCommandInfo(DialogResult.Yes, Resources.Strings.YesResumeConversion),
+                new TaskDialogCommandInfo(DialogResult.No, Resources.Strings.NoStartConversionOver),
+                new TaskDialogCommandInfo(DialogResult.Cancel, Resources.Strings.BackToApplication));
 
             if (dialogResult == TaskDialogUtils.NotSupported)
             {

@@ -75,6 +75,7 @@ namespace Xps2ImgUI
             Close();
         }
 
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public bool CheckForUpdatesEnabled { get; set; }
         public bool CheckForUpdates { get; private set; }
     }

@@ -1,10 +1,8 @@
 ﻿using System.ComponentModel;
 using System.Drawing;
 using System.Drawing.Design;
-using System.Linq;
 using System.Windows.Forms;
-
-using Xps2Img.Shared.Utils;
+using System.Windows.Forms.VisualStyles;
 
 namespace Xps2Img.Shared.TypeEditors
 {
@@ -15,44 +13,26 @@ namespace Xps2Img.Shared.TypeEditors
 
         public override void PaintValue(PaintValueEventArgs e)
         {
-            var bounds   = e.Bounds;
-            var context  = e.Context;
-            var graphics = e.Graphics;
+            var bounds = e.Bounds;
+            var glyphSize = CheckBoxRenderer.GetGlyphSize(e.Graphics, CheckBoxState.UncheckedNormal);
+            var location = new Point(bounds.X, bounds.Y + (bounds.Height - glyphSize.Height) / 2);
 
-            var stateImage = GetStateImage(context, (bool)e.Value);
-
-            if (IsValueEditable(context))
-            {
-                graphics.DrawImage(stateImage, bounds);
-            }
-            else
-            {
-                ControlPaint.DrawImageDisabled(graphics, stateImage, bounds.X, bounds.Y, Color.Transparent);
-            }
+            CheckBoxRenderer.DrawCheckBox(e.Graphics, location, GetState((bool)e.Value, IsReadOnly(e.Context)));
 
             using (var region = new Region(bounds))
             {
-                graphics.ExcludeClip(region);
+                e.Graphics.ExcludeClip(region);
             }
         }
 
-        private static Bitmap GetStateImage(object context, bool value)
-        {
-            var attributeCollection = ReflectionUtils.GetPropertyValue<AttributeCollection>(context, "Attributes");
-            var defaultAttribute = attributeCollection?.OfType<DefaultValueAttribute>().FirstOrDefault();
+        private static CheckBoxState GetState(bool value, bool disabled) =>
+            disabled
+                ? value ? CheckBoxState.CheckedDisabled : CheckBoxState.UncheckedDisabled
+                : value ? CheckBoxState.CheckedNormal : CheckBoxState.UncheckedNormal;
 
-            var grid = ReflectionUtils.GetPropertyValue(context, "OwnerGrid", false);
-            var gridEdit = ReflectionUtils.GetPropertyValue(grid, "Editor", false);
-            var filterOpened = ReflectionUtils.GetPropertyValue<bool>(gridEdit, "Filter", false);
-
-            var defaultValue = filterOpened || defaultAttribute != null && (bool)defaultAttribute.Value == value;
-
-            return value
-                     ? defaultValue ? Resources.Images.CheckedDefault   : Resources.Images.Checked
-                     : defaultValue ? Resources.Images.UncheckedDefault : Resources.Images.Unchecked;
-        }
-
-        private static bool IsValueEditable(object context) =>
-            ReflectionUtils.GetPropertyValue<bool>(context, "IsValueEditable", false);
+        private static bool IsReadOnly(ITypeDescriptorContext context) =>
+            context?.PropertyDescriptor?.IsReadOnly == true ||
+            context?.Instance != null && TypeDescriptor.GetAttributes(context.Instance)[typeof(ReadOnlyAttribute)] is ReadOnlyAttribute { IsReadOnly: true };
     }
 }
+

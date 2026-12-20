@@ -49,7 +49,9 @@ namespace Xps2ImgUI
             // Reset Settings.
             settingsPropertyGrid.ResetAllAction = () => Model.Reset();
 
-            _resetToolStripButton = settingsPropertyGrid.AddToolStripButton(Resources.Images.Eraser, () => Resources.Strings.Reset,delegate { settingsPropertyGrid.ResetAllAction(); });
+            // Reset: the default click resets all options, the drop-down resets a single section.
+            _resetToolStripButton = settingsPropertyGrid.AddToolStripSplitButton(Resources.Images.Eraser, () => Resources.Strings.Reset, delegate { settingsPropertyGrid.ResetAllAction(); }, ResetCategoryItems());
+            _resetToolStripButton.DropDownOpening += delegate { UpdateCategoryReset(); };
 
             // Load/Save Settings.
             _loadToolStripButton = settingsPropertyGrid.AddToolStripSplitButton(Resources.Images.LoadSettings, () => Resources.Strings.LoadSettings, delegate { ModalAction(() => Model = SettingsManager.LoadSettings()); },
@@ -202,11 +204,24 @@ namespace Xps2ImgUI
             }
         }
 
-        private ToolStripItem _resetToolStripButton;
+        private ToolStripSplitButton _resetToolStripButton;
         private ToolStripButtonItem _updatesToolStripButtonItem;
         private ToolStripSplitButton _loadToolStripButton;
         private ToolStripSplitButton _showCommandLineToolStripButton;
         private ToolStripMenuItem _shortenExtensionToolStripMenuItem;
+
+        private static readonly (string Category, Func<string> Label)[] ResetCategories =
+        {
+            (Options.Categories.Parameters, () => Xps2Img.Shared.Resources.Strings.Options_ParametersCategory),
+            (Options.Categories.Options,    () => Xps2Img.Shared.Resources.Strings.Options_OptionsCategory)
+        };
+
+        private ToolStripButtonItem[] ResetCategoryItems() =>
+            ResetCategories
+                .Select(category => new ToolStripButtonItem(
+                    () => settingsPropertyGrid.GetResetCategoryText(category.Category, category.Label()),
+                    delegate { PropertyGridResetGroupCallback(category.Label(), false); }))
+                .ToArray();
 
         private ThumbButtonManager _thumbButtonManager;
 

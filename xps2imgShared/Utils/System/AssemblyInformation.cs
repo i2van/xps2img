@@ -11,7 +11,7 @@ namespace Xps2Img.Shared.Utils.System
 {
     public static class AssemblyInfo
     {
-        public static readonly string ApplicationFolder = Path.GetDirectoryName(GetEntryAssembly().Location);
+        public static readonly string ApplicationFolder = Path.GetDirectoryName(EntryAssemblyLocation);
 
         public static string Title =>
             GetCustomAttribute<AssemblyTitleAttribute>().Title;
@@ -38,7 +38,7 @@ namespace Xps2Img.Shared.Utils.System
             GetEntryAssembly().GetName().Version.ToString();
 
         public static string FileVersion =>
-            FileVersionInfo.GetVersionInfo(GetEntryAssembly().Location).FileVersion;
+            FileVersionInfo.GetVersionInfo(EntryAssemblyLocation).FileVersion;
 
         public static string OriginalFilename =>
             VersionInfo.OriginalFilename;
@@ -51,7 +51,11 @@ namespace Xps2Img.Shared.Utils.System
             (T)Activator.CreateInstance(typeof(T), string.Empty);
 
         private static FileVersionInfo VersionInfo =>
-            FileVersionInfo.GetVersionInfo(GetEntryAssembly().Location);
+            FileVersionInfo.GetVersionInfo(EntryAssemblyLocation);
+
+        // Assembly.Location is empty for single-file publishes; the process path is the exe in that case.
+        private static string EntryAssemblyLocation =>
+            string.IsNullOrEmpty(GetEntryAssembly().Location) ? Environment.ProcessPath : GetEntryAssembly().Location;
 
         private static Assembly GetEntryAssembly() =>
             Assembly.GetEntryAssembly();

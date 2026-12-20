@@ -163,6 +163,9 @@ namespace Xps2ImgUI.Controls.PropertyGridEx
                     : ResetGroupCallback?.Invoke(label, true) == true);
         }
 
+        public string GetResetCategoryText(string categoryName, string categoryLabel) =>
+            string.Format(ResetItemText, GetResetText(categoryName + "Category", categoryLabel));
+
         private static readonly string[] CulturesToSkipLowerStripMenuText = { "English" };
 
         private string GetResetText(string propertyName, string text)

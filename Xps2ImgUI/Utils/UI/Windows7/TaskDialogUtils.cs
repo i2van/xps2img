@@ -1,9 +1,5 @@
 using System;
-using System.Collections.Generic;
-using System.Linq;
 using System.Windows.Forms;
-
-using Microsoft.WindowsAPICodePack.Dialogs;
 
 using Xps2Img.Shared.Utils.UI;
 using Xps2ImgUI.Utils.UI;
@@ -13,136 +9,95 @@ namespace Windows7.Dialogs
 {
     public class TaskDialogCommandInfo
     {
-        public TaskDialogCommandInfo(TaskDialogResult taskDialogResult, string text, string instruction = null)
+        public TaskDialogCommandInfo(DialogResult dialogResult, string text, string instruction = null)
         {
             Text = text;
-            TaskDialogResult = taskDialogResult;
+            DialogResult = dialogResult;
             Instruction = instruction;
         }
 
         public readonly string Text;
         public readonly string Instruction;
-        public readonly TaskDialogResult TaskDialogResult;
+        public readonly DialogResult DialogResult;
     }
 
     public static class TaskDialogUtils
     {
         public const DialogResult NotSupported = DialogResult.None;
 
-        public static DialogResult Show(IntPtr ownerWindowHandle, string caption, string instructionText, string text, TaskDialogStandardIcon icon, Action<TaskDialog> beforeShow, params TaskDialogCommandInfo[] taskDialogCommandInfos) =>
+        public static DialogResult Show(IntPtr ownerWindowHandle, string caption, string instructionText, string text, TaskDialogIcon icon, Action<TaskDialogPage> beforeShow, params TaskDialogCommandInfo[] taskDialogCommandInfos) =>
             Show(ownerWindowHandle, caption, instructionText, text, icon, null, out _, beforeShow, taskDialogCommandInfos);
 
-        public static DialogResult Show(IntPtr ownerWindowHandle, string caption, string instructionText, string text, TaskDialogStandardIcon icon, string footerCheckBoxText, out bool footerCheckBoxChecked, Action<TaskDialog> beforeShow, params TaskDialogCommandInfo[] taskDialogCommandInfos)
+        public static DialogResult Show(IntPtr ownerWindowHandle, string caption, string instructionText, string text, TaskDialogIcon icon, string footerCheckBoxText, out bool footerCheckBoxChecked, Action<TaskDialogPage> beforeShow, params TaskDialogCommandInfo[] taskDialogCommandInfos)
         {
             using (new ModalGuard())
             {
-                if (!TaskDialog.IsPlatformSupported)
+                var page = new TaskDialogPage
                 {
-                    footerCheckBoxChecked = false;
-                    return NotSupported;
-                }
-
-                using (var taskDialog = new TaskDialog
-                {
-                    OwnerWindowHandle = ownerWindowHandle,
                     Caption = caption,
-                    InstructionText = instructionText,
+                    Heading = instructionText,
                     Text = text,
-                    Cancelable = true,
                     Icon = icon,
-                    FooterCheckBoxText = footerCheckBoxText
-                })
+                    AllowCancel = true,
+                    Verification = footerCheckBoxText == null ? null : new TaskDialogVerificationCheckBox(footerCheckBoxText, false)
+                };
+
+                foreach (var taskDialogCommandInfo in taskDialogCommandInfos)
                 {
-                    var taskDialogCommandLinks = new List<TaskDialogCommandLink>();
-                    foreach (var taskDialogCommandLink in taskDialogCommandInfos.Select(taskDialogCommandInfo => new TaskDialogCommandLink(taskDialogCommandInfo.TaskDialogResult.ToString(), taskDialogCommandInfo.Text, taskDialogCommandInfo.Instruction)))
+                    page.Buttons.Add(new TaskDialogCommandLinkButton(taskDialogCommandInfo.Text, taskDialogCommandInfo.Instruction)
                     {
-                        taskDialogCommandLink.Click += CommandLinkClicked;
-                        taskDialog.Controls.Add(taskDialogCommandLink);
-                        taskDialogCommandLinks.Add(taskDialogCommandLink);
-                    }
-
-                    beforeShow?.Invoke(taskDialog);
-
-                    var taskDialogResult = taskDialog.Show();
-
-                    foreach (var taskDialogCommandLink in taskDialogCommandLinks)
-                    {
-                        taskDialogCommandLink.Click -= CommandLinkClicked;
-                    }
-
-                    footerCheckBoxChecked = taskDialog.FooterCheckBoxChecked ?? false;
-
-                    // ReSharper disable once SwitchStatementMissingSomeCases
-                    switch(taskDialogResult)
-                    {
-                        case TaskDialogResult.None:     return DialogResult.None;
-                        case TaskDialogResult.Yes:      return DialogResult.Yes;
-                        case TaskDialogResult.No:       return DialogResult.No;
-                        case TaskDialogResult.Ok:       return DialogResult.OK;
-                        case TaskDialogResult.Cancel:   return DialogResult.Cancel;
-                        case TaskDialogResult.Close:    return DialogResult.Cancel;
-                        case TaskDialogResult.Retry:    return DialogResult.Retry;
-                    }
-
-                    #if DEBUG
-                        throw new InvalidOperationException("Unknown code: " + taskDialogResult);
-                    #else
-                        return NotSupported;
-                    #endif
+                        Tag = taskDialogCommandInfo.DialogResult
+                    });
                 }
+
+                beforeShow?.Invoke(page);
+
+                var taskDialogButton = TaskDialog.ShowDialog(ownerWindowHandle, page, TaskDialogStartupLocation.CenterOwner);
+
+                footerCheckBoxChecked = page.Verification?.Checked ?? false;
+
+                return taskDialogButton?.Tag is DialogResult dialogResult ? dialogResult : DialogResult.Cancel;
             }
         }
 
-        public static void AddFooterText(TaskDialog taskDialog, string footerText)
+        public static void AddFooterText(TaskDialogPage page, string footerText)
         {
             if (string.IsNullOrEmpty(footerText))
             {
                 return;
             }
 
-            taskDialog.HyperlinksEnabled = true;
-            taskDialog.FooterText = footerText;
-            taskDialog.Closing += TaskDialogClosing;
-            taskDialog.HyperlinkClick += TaskDialogHyperlinkClick;
+            page.EnableLinks = true;
+            page.Footnote = new TaskDialogFootnote(footerText);
+            page.LinkClicked += TaskDialogLinkClicked;
         }
 
-        public static void AddDetails(TaskDialog taskDialog, string message, string showLess, string showMore)
+        public static void AddDetails(TaskDialogPage page, string message, string showLess, string showMore)
         {
             if (string.IsNullOrEmpty(message))
             {
                 return;
             }
 
-            taskDialog.ExpansionMode = TaskDialogExpandedDetailsLocation.ExpandFooter;
-            taskDialog.DetailsExpandedLabel = showLess;
-            taskDialog.DetailsCollapsedLabel = showMore;
-            taskDialog.DetailsExpandedText = message.Trim();
+            page.Expander = new TaskDialogExpander(message.Trim())
+            {
+                CollapsedButtonText = showMore,
+                ExpandedButtonText = showLess,
+                Position = TaskDialogExpanderPosition.AfterFootnote
+            };
         }
 
-        public static void AddExceptionDetails(TaskDialog taskDialog, Exception ex, string showLess, string showMore)
+        public static void AddExceptionDetails(TaskDialogPage page, Exception ex, string showLess, string showMore)
         {
             if (ex == null)
             {
                 return;
             }
 
-            AddDetails(taskDialog, ex.ToString(), showLess, showMore);
+            AddDetails(page, ex.ToString(), showLess, showMore);
         }
 
-        private static void CommandLinkClicked(object sender, EventArgs e)
-        {
-            var taskDialogCommandLink = (TaskDialogCommandLink) sender;
-            ((TaskDialog)taskDialogCommandLink.HostingDialog).Close((TaskDialogResult)Enum.Parse(typeof(TaskDialogResult), taskDialogCommandLink.Name));
-        }
-
-        private static void TaskDialogClosing(object sender, TaskDialogClosingEventArgs args)
-        {
-            var taskDialog = (TaskDialog)sender;
-            taskDialog.Closing -= TaskDialogClosing;
-            taskDialog.HyperlinkClick -= TaskDialogHyperlinkClick;
-        }
-
-        private static void TaskDialogHyperlinkClick(object sender, TaskDialogHyperlinkClickedEventArgs args) =>
-            Explorer.ShellExecute(args.LinkText);
+        private static void TaskDialogLinkClicked(object sender, TaskDialogLinkClickedEventArgs args) =>
+            Explorer.ShellExecute(args.LinkHref);
     }
 }

@@ -1,0 +1,18 @@
+## Build output
+bin/
+obj/
+_bin/
+publish/
+TestResults/
+
+## Visual Studio / Rider / JetBrains
+.vs/
+.idea/
+*.user
+*.suo
+*.cache
+*.DotSettings.user
+
+## NuGet packages
+packages/
+*.nupkg

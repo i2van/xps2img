@@ -2,7 +2,6 @@
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Linq;
-using System.Reflection;
 
 using CommandLine.Strings;
 
@@ -15,6 +14,8 @@ namespace Xps2Img.Shared.Localization
         private readonly PropertyDescriptor _propertyDescriptor;
         private readonly ILocalizablePropertyDescriptorStrategy _localizablePropertyDescriptorStrategy;
         private readonly StringsSource _stringsSource;
+        private readonly bool _hasTypedDefaultValue;
+        private readonly object _typedDefaultValue;
 
         private readonly Dictionary<Type, LocalizableEnumConverter> _typeToLocalizableEnumConverter = new Dictionary<Type, LocalizableEnumConverter>();
 
@@ -25,38 +26,13 @@ namespace Xps2Img.Shared.Localization
             _localizablePropertyDescriptorStrategy = localizablePropertyDescriptorStrategy;
             _stringsSource = new StringsSource(stringsSourceType);
 
-            AdjustDefaultValue();
-        }
-
-        private void AdjustDefaultValue()
-        {
-            const BindingFlags bindingFlags = BindingFlags.Instance | BindingFlags.NonPublic;
-
-            var converter = _propertyDescriptor.Converter;
-            if (converter == null)
+            var converter = propertyDescriptor.Converter;
+            var defaultValueAttribute = propertyDescriptor.Attributes[typeof(DefaultValueAttribute)] as DefaultValueAttribute;
+            if (converter != null && defaultValueAttribute?.Value is string defaultValueAsString && PropertyType != typeof(string))
             {
-                return;
+                _typedDefaultValue = converter.ConvertFromInvariantString(defaultValueAsString);
+                _hasTypedDefaultValue = true;
             }
-
-            var defaultValueProperty = _propertyDescriptor.GetType().GetProperty("DefaultValue", bindingFlags);
-            if (defaultValueProperty == null)
-            {
-                return;
-            }
-
-            var defaultValue = defaultValueProperty.GetValue(_propertyDescriptor, null);
-            if (!(defaultValue is string defaultValueAsString) || defaultValue.GetType() == PropertyType)
-            {
-                return;
-            }
-
-            var defaultValueField = _propertyDescriptor.GetType().GetField("defaultValue", bindingFlags);
-            if (defaultValueField == null)
-            {
-                return;
-            }
-
-            defaultValueField.SetValue(_propertyDescriptor, converter.ConvertFromInvariantString(defaultValueAsString));
         }
 
         private string GetLocalizedString(string id)
@@ -66,13 +42,23 @@ namespace Xps2Img.Shared.Localization
         }
 
         public override bool CanResetValue(object component) =>
-            _propertyDescriptor.CanResetValue(component);
+            _hasTypedDefaultValue
+                ? !Equals(GetValue(component), _typedDefaultValue)
+                : _propertyDescriptor.CanResetValue(component);
 
         public override object GetValue(object component) =>
             _propertyDescriptor.GetValue(component);
 
-        public override void ResetValue(object component) =>
+        public override void ResetValue(object component)
+        {
+            if (_hasTypedDefaultValue)
+            {
+                SetValue(component, _typedDefaultValue);
+                return;
+            }
+
             _propertyDescriptor.ResetValue(component);
+        }
 
         public override void SetValue(object component, object value) =>
             _propertyDescriptor.SetValue(component, value);

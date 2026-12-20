@@ -16,7 +16,7 @@ namespace Xps2Img.Shared.TypeEditors
                 .Range(CpuAffinityTypeConverter.FirstProcessorIndex, Environment.ProcessorCount)
                 .Select(x => new ListItem { Item = x.ToString(CultureInfo.InvariantCulture), Checked = check });
 
-        protected CpuAffinityEditor() =>
+        public CpuAffinityEditor() =>
             _items = NewItems();
 
         protected override object DefaultValue => null;
