@@ -13,7 +13,9 @@
     #define DEBUG
 #endif
 
-#define ISM_RootDir             AddBackslash(CompilerPath) + "Include/ISM"
+#ifndef ISM_RootDir
+    #define ISM_RootDir         AddBackslash(CompilerPath) + "Include/ISM"
+#endif
 
 #pragma include __INCLUDE__ + ";" + ISM_RootDir
 
