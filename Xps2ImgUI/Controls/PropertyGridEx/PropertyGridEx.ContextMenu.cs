@@ -137,10 +137,7 @@ namespace Xps2ImgUI.Controls.PropertyGridEx
         {
             if (gridItem == null)
             {
-                resetMenuItem.Text = string.Format(ResetAllItemText,
-                                                   HasSelectedObject
-                                                       ? GetLocalizedString(string.Format(ResetAllTextKeyFormat, SelectedObject.GetType().Name), string.Empty)
-                                                       : string.Empty);
+                resetMenuItem.Text = GetResetAllText();
                 return;
             }
 
@@ -165,6 +162,33 @@ namespace Xps2ImgUI.Controls.PropertyGridEx
 
         public string GetResetCategoryText(string categoryName, string categoryLabel) =>
             string.Format(ResetItemText, GetResetText(categoryName + "Category", categoryLabel));
+
+        public string GetResetAllText() =>
+            string.Format(ResetAllItemText,
+                          HasSelectedObject
+                              ? GetLocalizedString(string.Format(ResetAllTextKeyFormat, SelectedObject.GetType().Name), string.Empty)
+                              : string.Empty);
+
+        private bool IsCategorized =>
+            PropertySort is PropertySort.Categorized or PropertySort.CategorizedAlphabetical;
+
+        // Reset drop-down mirrors the grid context menu: category resets (categorized view only), separator, reset all.
+        public ToolStripButtonItem[] CreateResetToolStripButtonItems(IEnumerable<ToolStripButtonItem> resetCategoryItems) =>
+            [.. resetCategoryItems, new ToolStripButtonItem(), new ToolStripButtonItem(GetResetAllText, delegate { ResetAll(); })];
+
+        public void UpdateResetToolStripSplitButton(ToolStripSplitButton resetToolStripSplitButton)
+        {
+            var items = resetToolStripSplitButton.DropDownItems;
+            var resetAllIndex = items.Count - 1;
+            var isCategorized = IsCategorized;
+
+            for (var i = 0; i < resetAllIndex; i++)
+            {
+                items[i].Visible = isCategorized;
+            }
+
+            items[resetAllIndex].Enabled = HasSelectedObject && !ReadOnly && IsResetAllEnabled();
+        }
 
         private static readonly string[] CulturesToSkipLowerStripMenuText = { "English" };
 

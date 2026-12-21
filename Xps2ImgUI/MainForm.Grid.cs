@@ -49,8 +49,8 @@ namespace Xps2ImgUI
             // Reset Settings.
             settingsPropertyGrid.ResetAllAction = () => Model.Reset();
 
-            // Reset: the default click resets all options, the drop-down resets a single section.
-            _resetToolStripButton = settingsPropertyGrid.AddToolStripSplitButton(Resources.Images.Eraser, () => Resources.Strings.Reset, delegate { settingsPropertyGrid.ResetAllAction(); }, ResetCategoryItems());
+            // Reset: the default click resets all options, the drop-down mirrors the grid context menu.
+            _resetToolStripButton = settingsPropertyGrid.AddToolStripSplitButton(Resources.Images.Eraser, () => Resources.Strings.Reset, delegate { settingsPropertyGrid.ResetAllAction(); }, settingsPropertyGrid.CreateResetToolStripButtonItems(ResetCategoryItems()));
             _resetToolStripButton.DropDownOpening += delegate { UpdateCategoryReset(); };
 
             // Load/Save Settings.
