@@ -21,9 +21,23 @@
     <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
   </PropertyGroup>
 
-  <PropertyGroup Condition="'$(PublishSingleFile)' == 'true'">
+  <PropertyGroup>
+    <Configuration Condition="'$(Configuration)' == ''">Debug</Configuration>
+    <PublishDir>$(BaseOutputPath)$(Configuration)\publish\</PublishDir>
+  </PropertyGroup>
+
+  <!-- _IsPublishing is set by dotnet publish and flows to referenced projects. -->
+  <PropertyGroup Condition="'$(_IsPublishing)' == 'true' and '$(Configuration)' == 'Release'">
     <DebugType>none</DebugType>
     <DebugSymbols>false</DebugSymbols>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(_IsPublishing)' == 'true' and '$(Configuration)' == 'Debug'">
+    <DebugType>embedded</DebugType>
+    <DebugSymbols>true</DebugSymbols>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(_IsPublishing)' == 'true'">
     <!-- .NET 11 WPF's DirectWriteForwarder.dll is mixed-mode and can't load from the in-memory bundle (BadImageFormatException):
          https://github.com/dotnet/wpf/issues/11842, https://github.com/dotnet/sdk/issues/57465 -->
     <IncludeAllContentForSelfExtract>true</IncludeAllContentForSelfExtract>

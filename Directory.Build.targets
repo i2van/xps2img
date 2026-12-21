@@ -1,0 +1,6 @@
+<Project>
+  <!-- The SDK defines TRACE for every configuration (Microsoft.NET.Sdk.CSharp.props); keep tracing for Debug only. -->
+  <PropertyGroup Condition="'$(Configuration)' == 'Release'">
+    <DefineConstants>$([System.Text.RegularExpressions.Regex]::Replace('$(DefineConstants)', '^TRACE;?|;TRACE(?=;|$)', ''))</DefineConstants>
+  </PropertyGroup>
+</Project>

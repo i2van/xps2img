@@ -114,6 +114,7 @@
 <ApplicationFile("xps2imgLib.dll")>
 <ApplicationFile("CommandLine.dll")>
 <ApplicationFile("Gnu.Getopt.dll")>
+<ApplicationFile("PerCederberg.Grammatica.dll")>
 <ApplicationFile("PerCederberg.Grammatica.Runtime.dll")>
 <ApplicationFile("Microsoft.WindowsAPICodePack.dll")>
 <ApplicationFile("xps2img.exe.config")>
