@@ -16,7 +16,7 @@ using System.Runtime.InteropServices;
 namespace TKageyu.Utils
 {
     [SuppressUnmanagedCodeSecurity]
-    public class IconExtractor : IDisposable
+    public partial class IconExtractor : IDisposable
     {
         #region Win32 interop.
 
@@ -46,26 +46,27 @@ namespace TKageyu.Utils
 
         #region API Functions
 
-        [DllImport("kernel32.dll", SetLastError = true, CharSet = CharSet.Auto)]
-        private static extern IntPtr LoadLibraryEx(string lpFileName, IntPtr hFile, int dwFlags);
+        [LibraryImport("kernel32.dll", EntryPoint = "LoadLibraryExW", SetLastError = true, StringMarshalling = StringMarshalling.Utf16)]
+        private static partial IntPtr LoadLibraryEx(string lpFileName, IntPtr hFile, int dwFlags);
 
-        [DllImport("kernel32.dll", SetLastError = true)]
-        private static extern bool FreeLibrary(IntPtr hModule);
+        [LibraryImport("kernel32.dll", SetLastError = true)]
+        [return: MarshalAs(UnmanagedType.Bool)]
+        private static partial bool FreeLibrary(IntPtr hModule);
 
         [DllImport("kernel32.dll", SetLastError = true, CharSet = CharSet.Auto)]
         private static extern bool EnumResourceNames(IntPtr hModule, int lpszType, EnumResNameProc lpEnumFunc, IconResInfo lParam);
 
-        [DllImport("kernel32.dll", SetLastError = true, CharSet = CharSet.Auto)]
-        private static extern IntPtr FindResource(IntPtr hModule, IntPtr lpName, int lpType);
+        [LibraryImport("kernel32.dll", EntryPoint = "FindResourceW", SetLastError = true)]
+        private static partial IntPtr FindResource(IntPtr hModule, IntPtr lpName, int lpType);
 
-        [DllImport("kernel32.dll", SetLastError = true)]
-        private static extern IntPtr LoadResource(IntPtr hModule, IntPtr hResInfo);
+        [LibraryImport("kernel32.dll", SetLastError = true)]
+        private static partial IntPtr LoadResource(IntPtr hModule, IntPtr hResInfo);
 
-        [DllImport("kernel32.dll", SetLastError = true)]
-        private static extern IntPtr LockResource(IntPtr hResData);
+        [LibraryImport("kernel32.dll", SetLastError = true)]
+        private static partial IntPtr LockResource(IntPtr hResData);
 
-        [DllImport("kernel32.dll", SetLastError = true)]
-        private static extern int SizeofResource(IntPtr hModule, IntPtr hResInfo);
+        [LibraryImport("kernel32.dll", SetLastError = true)]
+        private static partial int SizeofResource(IntPtr hModule, IntPtr hResInfo);
 
         #endregion
         #endregion

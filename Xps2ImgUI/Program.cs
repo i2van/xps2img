@@ -27,7 +27,7 @@ using ReturnCode = Xps2Img.Shared.CommandLine.CommandLine.ReturnCode;
 
 namespace Xps2ImgUI
 {
-    static class Program
+    static partial class Program
     {
         public const string ProductName = "xps2img";
         
@@ -115,8 +115,8 @@ namespace Xps2ImgUI
             #endif
         }
 
-        [DllImport("user32.dll")]
-        private static extern IntPtr GetActiveWindow();
+        [LibraryImport("user32.dll")]
+        private static partial IntPtr GetActiveWindow();
 
         private static void HandleException(Exception ex)
         {

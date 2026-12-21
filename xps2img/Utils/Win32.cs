@@ -5,15 +5,16 @@ namespace Xps2Img.Utils
 {
     // ReSharper disable InconsistentNaming
     // ReSharper disable UnusedMember.Local
-    public static class Win32
+    public static partial class Win32
     {
         // Declare the SetConsoleCtrlHandler function
         // as external and receiving a delegate. 
         [DllImport("Kernel32")]
         public static extern bool SetConsoleCtrlHandler(HandlerRoutine HandlerRoutine, bool Add);
 
-        [DllImport("kernel32.dll")]
-        public static extern bool SetConsoleCP(int codePageId);
+        [LibraryImport("kernel32.dll")]
+        [return: MarshalAs(UnmanagedType.Bool)]
+        public static partial bool SetConsoleCP(int codePageId);
 
         // A delegate type to be used as the handler routine 
         // for SetConsoleCtrlHandler.
@@ -48,11 +49,11 @@ namespace Xps2Img.Utils
         }
         // ReSharper restore UnusedMember.Global
 
-        [DllImport("kernel32.dll")]
-        private static extern IntPtr GetStdHandle(StdHandle stdHandle);
+        [LibraryImport("kernel32.dll")]
+        private static partial IntPtr GetStdHandle(StdHandle stdHandle);
 
-        [DllImport("kernel32.dll")]
-        private static extern FileType GetFileType(IntPtr hFile);
+        [LibraryImport("kernel32.dll")]
+        private static partial FileType GetFileType(IntPtr hFile);
 
         public static bool IsOutputRedirected()
         {

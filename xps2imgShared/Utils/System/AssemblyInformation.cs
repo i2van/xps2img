@@ -53,9 +53,9 @@ namespace Xps2Img.Shared.Utils.System
         private static FileVersionInfo VersionInfo =>
             FileVersionInfo.GetVersionInfo(EntryAssemblyLocation);
 
-        // Assembly.Location is empty for single-file publishes; the process path is the exe in that case.
+        // Environment.ProcessPath is the real exe; with self-extracting single-file publishes Assembly.Location points into the extraction folder.
         private static string EntryAssemblyLocation =>
-            string.IsNullOrEmpty(GetEntryAssembly().Location) ? Environment.ProcessPath : GetEntryAssembly().Location;
+            Environment.ProcessPath ?? GetEntryAssembly().Location;
 
         private static Assembly GetEntryAssembly() =>
             Assembly.GetEntryAssembly();

@@ -13,7 +13,7 @@ using System.Windows.Forms;
 namespace Xps2ImgUI.Utils.UI
 {
     [SuppressUnmanagedCodeSecurity]
-    public static class Win32Utils
+    public static partial class Win32Utils
     {
         public static class Messages
         {
@@ -190,40 +190,43 @@ namespace Xps2ImgUI.Utils.UI
             return fi;
         }
 
-        [DllImport("user32.dll")]
-        private static extern bool FlashWindowEx(ref FLASHWINFO pwfi);
+        [LibraryImport("user32.dll")]
+        [return: MarshalAs(UnmanagedType.Bool)]
+        private static partial bool FlashWindowEx(ref FLASHWINFO pwfi);
 
         private const uint SW_RESTORE = 0x09;
 
-        [DllImport("user32.dll")]
-        private static extern int ShowWindow(IntPtr hWnd, uint msg);
+        [LibraryImport("user32.dll")]
+        private static partial int ShowWindow(IntPtr hWnd, uint msg);
 
-        [DllImport("user32.dll")]
-        private static extern IntPtr GetForegroundWindow();
+        [LibraryImport("user32.dll")]
+        private static partial IntPtr GetForegroundWindow();
 
-        [DllImport("user32.dll")]
-        private static extern IntPtr GetSystemMenu(IntPtr hWnd, bool bRevert);
+        [LibraryImport("user32.dll")]
+        private static partial IntPtr GetSystemMenu(IntPtr hWnd, [MarshalAs(UnmanagedType.Bool)] bool bRevert);
 
         private const uint MF_BYPOSITION = 0x00000400;
         private const uint MF_ENABLED    = 0x00000000;
         private const uint MF_GRAYED     = 0x00000001;
 
-        [DllImport("user32.dll")]
-        private static extern bool RemoveMenu(IntPtr hMenu, uint uPosition, uint uFlags);
+        [LibraryImport("user32.dll")]
+        [return: MarshalAs(UnmanagedType.Bool)]
+        private static partial bool RemoveMenu(IntPtr hMenu, uint uPosition, uint uFlags);
 
-        [DllImport("user32.dll")]
-        private static extern int GetMenuItemCount(IntPtr hMenu);
+        [LibraryImport("user32.dll")]
+        private static partial int GetMenuItemCount(IntPtr hMenu);
 
         [DllImport("user32.dll", CharSet = CharSet.Auto)]
         private static extern bool GetMenuItemInfo(IntPtr hMenu, uint uItem, bool fByPosition, ref MENUITEMINFO lpmii);
 
-        [DllImport("user32.dll", CharSet = CharSet.Auto)]
-        private static extern bool PostMessage(IntPtr hWnd, uint msg, IntPtr wParam, IntPtr lParam);
+        [LibraryImport("user32.dll", EntryPoint = "PostMessageW")]
+        [return: MarshalAs(UnmanagedType.Bool)]
+        private static partial bool PostMessage(IntPtr hWnd, uint msg, IntPtr wParam, IntPtr lParam);
 
         private const int SC_CLOSE = 0xF060;
 
-        [DllImport("user32.dll")]
-        private static extern int EnableMenuItem(IntPtr hMenu, int wIDEnableItem, uint wEnable);
+        [LibraryImport("user32.dll")]
+        private static partial int EnableMenuItem(IntPtr hMenu, int wIDEnableItem, uint wEnable);
 
         private const uint MIIM_STATE    = 0x00000001;
         private const uint MIIM_FTYPE    = 0x00000100;
@@ -255,11 +258,13 @@ namespace Xps2ImgUI.Utils.UI
         // ReSharper restore MemberCanBePrivate.Local
         // ReSharper restore FieldCanBeMadeReadOnly.Local
 
-        [DllImport("kernel32.dll")]
-        private static extern bool AttachConsole(uint dwProcessId);
+        [LibraryImport("kernel32.dll")]
+        [return: MarshalAs(UnmanagedType.Bool)]
+        private static partial bool AttachConsole(uint dwProcessId);
 
-        [DllImport("kernel32.dll")]
-        public static extern bool FreeConsole();
+        [LibraryImport("kernel32.dll")]
+        [return: MarshalAs(UnmanagedType.Bool)]
+        public static partial bool FreeConsole();
 
         public static bool AttachConsole() =>
             AttachConsole(ATTACH_PARENT_PROCESS);

@@ -7,8 +7,11 @@ using Xps2Img.Shared.CommandLine;
 
 namespace Xps2Img.Shared.TypeConverters
 {
-    public class CheckedFirstPageIndexTypeConverter : CheckedNullableIntTypeConverter
+    public partial class CheckedFirstPageIndexTypeConverter : CheckedNullableIntTypeConverter
     {
+        [GeneratedRegex(Options.ValidationExpressions.Regexps.FirstPageIndex)]
+        private static partial Regex FirstPageIndexRegex();
+
         public CheckedFirstPageIndexTypeConverter()
             : base(Options.ValidationExpressions.FirstPageIndex)
         {
@@ -22,7 +25,7 @@ namespace Xps2Img.Shared.TypeConverters
 
             if (!string.IsNullOrEmpty(strVal))
             {
-                var match = Regex.Match(strVal, Options.ValidationExpressions.Regexps.FirstPageIndex);
+                var match = FirstPageIndexRegex().Match(strVal);
                 if (match.Success)
                 {
                     var first = int.Parse(match.Groups["first"].Value, CultureInfo.InvariantCulture);

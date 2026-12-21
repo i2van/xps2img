@@ -40,10 +40,10 @@ namespace Xps2ImgLib
         [DllImport("WindowsCodecs.dll", EntryPoint = "IWICBitmap_Lock_Proxy")]
         private static extern int Lock(IntPtr thisPtr, ref Int32Rect prcLock, LockFlags flags, out IntPtr ppILock);
 
-        [DllImport("WindowsCodecs.dll", EntryPoint = "IWICBitmapLock_GetDataPointer_STA_Proxy")]
-        private static extern int GetDataPointer(IntPtr pILock, out uint pcbBufferSize, out IntPtr ppbData);
+        [LibraryImport("WindowsCodecs.dll", EntryPoint = "IWICBitmapLock_GetDataPointer_STA_Proxy")]
+        private static partial int GetDataPointer(IntPtr pILock, out uint pcbBufferSize, out IntPtr ppbData);
 
-        [DllImport("WindowsCodecs.dll", EntryPoint = "IWICBitmapLock_GetStride_Proxy")]
-        private static extern int GetStride(IntPtr pILock, out uint pcbStride);
+        [LibraryImport("WindowsCodecs.dll", EntryPoint = "IWICBitmapLock_GetStride_Proxy")]
+        private static partial int GetStride(IntPtr pILock, out uint pcbStride);
     }
 }

@@ -14,7 +14,7 @@ using Windows7.DesktopIntegration.Interop;
 namespace Windows7.DesktopIntegration
 {
     [SuppressUnmanagedCodeSecurity]
-    public static class Windows7Taskbar
+    public static partial class Windows7Taskbar
     {
         #region Infrastructure
 
@@ -63,11 +63,12 @@ namespace Windows7.DesktopIntegration
 
         public static bool Supported => _supported;
 
-        [DllImport("user32.dll", CharSet = CharSet.Auto)]
-        private static extern uint RegisterWindowMessage(string lpString);
+        [LibraryImport("user32.dll", EntryPoint = "RegisterWindowMessageW", StringMarshalling = StringMarshalling.Utf16)]
+        private static partial uint RegisterWindowMessage(string lpString);
 
-        [DllImport("user32.dll")]
-        private static extern bool ChangeWindowMessageFilter(uint message, uint dwFlag);
+        [LibraryImport("user32.dll")]
+        [return: MarshalAs(UnmanagedType.Bool)]
+        private static partial bool ChangeWindowMessageFilter(uint message, uint dwFlag);
 
         private const uint MSGFLT_ADD = 1;
         private const int  WM_COMMAND = 0x111;

@@ -20,10 +20,10 @@ namespace Xps2Img.Shared.TypeConverters
         private readonly Regex _filter;
         private readonly Supports _supports;
 
-        protected SizeTypeConverter(string validationRegex, Supports supports = Supports.Default)
+        protected SizeTypeConverter(Regex filter, Supports supports = Supports.Default)
         {
             _supports = supports;
-            _filter = new Regex(validationRegex);
+            _filter = filter;
         }
 
         public override bool CanConvertTo(ITypeDescriptorContext context, Type destinationType) =>
