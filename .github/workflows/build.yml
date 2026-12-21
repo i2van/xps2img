@@ -1,0 +1,87 @@
+name: build
+
+permissions:
+  contents: read
+  pull-requests: write
+
+on: [push, pull_request, workflow_dispatch]
+
+env:
+  NAME: xps2img
+  NAME_UI: xps2imgUI
+  CONFIG: Release
+  COMPRESSION_LEVEL: 9
+  RETENTION_DAYS: 30
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+
+    # Check out
+
+    - name: Check out ${{env.NAME}}
+      uses: actions/checkout@v7.0.1
+
+    # Set up
+
+    - name: Setup .NET
+      uses: actions/setup-dotnet@v6.1.0
+      with:
+        global-json-file: global.json
+
+    # Restore
+
+    - name: Restore ${{env.NAME}}.slnx
+      run: dotnet restore ${{env.NAME}}.slnx
+
+    # Build
+
+    - name: Build ${{env.NAME}} ${{env.CONFIG}}
+      run: dotnet build ${{env.NAME}}.slnx --configuration ${{env.CONFIG}} --no-restore
+
+    # Test
+
+    - name: Test ${{env.NAME}} ${{env.CONFIG}}
+      run: dotnet test --solution ${{env.NAME}}.slnx --configuration ${{env.CONFIG}} --no-build --report-trx
+
+    - name: Create ${{env.NAME}} ${{env.CONFIG}} test report
+      uses: dorny/test-reporter@v3.3.1
+      if: ${{success() || failure()}}
+      with:
+        name: tests
+        path: '**/*.trx'
+        reporter: dotnet-trx
+
+    # Publish single-file executables to _bin/<Config>/publish
+
+    - name: Publish ${{env.NAME}} ${{env.CONFIG}}
+      run: dotnet publish ${{env.NAME}}/${{env.NAME}}.csproj --configuration ${{env.CONFIG}}
+
+    - name: Publish ${{env.NAME_UI}} ${{env.CONFIG}}
+      run: dotnet publish Xps2ImgUI/Xps2ImgUI.csproj --configuration ${{env.CONFIG}}
+
+    # Both executables bundle the same runtime, so a solid archive with a dictionary larger than the input (~323 MB) stores it once.
+    # LZMA without BCJ/BCJ2 filters compresses best: the bundles are mostly managed code (~49 MB vs ~63 MB for -mx=9).
+    - name: Compress ${{env.NAME}} ${{env.CONFIG}}
+      run: 7z a -t7z _bin/${{env.CONFIG}}/${{env.NAME}}.7z ./_bin/${{env.CONFIG}}/publish/${{env.NAME}}.exe ./_bin/${{env.CONFIG}}/publish/${{env.NAME_UI}}.exe -mx=9 -m0=LZMA -md=512m -mfb=273 -mmc=1000000 -ms=on -mf=off -bsp0
+
+    # Upload artifacts
+
+    - name: Upload ${{env.NAME}} ${{env.CONFIG}}
+      uses: actions/upload-artifact@v7.0.2
+      with:
+        path: _bin/${{env.CONFIG}}/${{env.NAME}}.7z
+        archive: false
+        retention-days: ${{env.RETENTION_DAYS}}
+
+    - name: Upload ${{env.NAME_UI}} ${{env.CONFIG}} Portable
+      uses: actions/upload-artifact@v7.0.2
+      with:
+        name: ${{env.NAME_UI}}Portable
+        path: |
+          _bin/${{env.CONFIG}}/publish/${{env.NAME_UI}}.exe
+          _bin/${{env.CONFIG}}/publish/${{env.NAME_UI}}.exe.portable
+        compression-level: ${{env.COMPRESSION_LEVEL}}
+        retention-days: ${{env.RETENTION_DAYS}}
