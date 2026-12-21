@@ -1,15 +1,11 @@
 using System.ComponentModel;
-
-using NUnit.Framework;
-
-using FluentAssertions;
+using System.Threading.Tasks;
 
 using Xps2Img.Shared.Localization;
 using Xps2Img.Shared.Resources;
 
 namespace Xps2ImgTests
 {
-    [TestFixture]
     public class LocalizablePropertyDescriptorTests
     {
         public enum Mode
@@ -28,17 +24,26 @@ namespace Xps2ImgTests
             new LocalizablePropertyDescriptor(typeof(Strings), TypeDescriptor.GetProperties(typeof(Settings))["Mode"], DefaultLocalizablePropertyDescriptorStrategy.Instance);
 
         [Test]
-        public void ResetValue_RestoresStringDefaultValueConvertedToEnum()
+        public async Task ResetValue_RestoresStringDefaultValueConvertedToEnum()
         {
             var settings = new Settings { Mode = Mode.First };
             var descriptor = CreateModeDescriptor();
 
-            descriptor.CanResetValue(settings).Should().BeTrue();
+            await Assert.That(descriptor.CanResetValue(settings)).IsTrue();
 
             descriptor.ResetValue(settings);
 
-            settings.Mode.Should().Be(Mode.Second);
-            descriptor.CanResetValue(settings).Should().BeFalse();
+            await Assert.That(settings.Mode).IsEqualTo(Mode.Second);
+            await Assert.That(descriptor.CanResetValue(settings)).IsFalse();
+        }
+
+        [Test]
+        public async Task ShouldSerializeValue_ComparesWithStringDefaultValueConvertedToEnum()
+        {
+            var descriptor = CreateModeDescriptor();
+
+            await Assert.That(descriptor.ShouldSerializeValue(new Settings { Mode = Mode.Second })).IsFalse();
+            await Assert.That(descriptor.ShouldSerializeValue(new Settings { Mode = Mode.First })).IsTrue();
         }
     }
 }
