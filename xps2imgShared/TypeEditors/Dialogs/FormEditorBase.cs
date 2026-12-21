@@ -21,13 +21,13 @@ namespace Xps2Img.Shared.TypeEditors.Dialogs
             {
                 InitForm(form, context, (TV)value);
 
-                form.Closing += FormClosing;
+                form.FormClosing += FormClosing;
                 windowsFormsEditorService.DropDownControl(form);
-                form.Closing -= FormClosing;
+                form.FormClosing -= FormClosing;
 
                 return form.DialogResult == DialogResult.OK ? form.Value : value;
 
-                void FormClosing(object sender, CancelEventArgs e) =>
+                void FormClosing(object sender, FormClosingEventArgs e) =>
                     windowsFormsEditorService.CloseDropDown();
             }
         }

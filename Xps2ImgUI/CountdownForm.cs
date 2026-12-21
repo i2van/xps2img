@@ -62,14 +62,14 @@ namespace Xps2ImgUI
             base.OnLoad(args);
         }
 
-        protected override void OnClosed(EventArgs e)
+        protected override void OnFormClosed(FormClosedEventArgs e)
         {
             iconPictureBox.Image.Dispose();
             countdownTimer.Dispose();
 
             ManageEvents(false);
 
-            base.OnClosed(e);
+            base.OnFormClosed(e);
         }
 
         private void ManageEvents(bool subscribe)
