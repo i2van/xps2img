@@ -23,7 +23,6 @@ namespace wyDay.Controls
         private bool _isSplitMenuVisible;
 
         private ContextMenuStrip _splitMenuStrip;
-        private ContextMenu _splitMenu;
 
         private TextFormatFlags _textFormatFlags = TextFormatFlags.Default;
 
@@ -43,32 +42,6 @@ namespace wyDay.Controls
         {
             get => SplitMenuStrip;
             set => SplitMenuStrip = value;
-        }
-
-        // ReSharper disable once UnusedMember.Global
-        [DefaultValue(null)]
-        public ContextMenu SplitMenu
-        {
-            get => _splitMenu;
-            set
-            {
-                //remove the event handlers for the old SplitMenu
-                if (_splitMenu != null)
-                {
-                    _splitMenu.Popup -= SplitMenu_Popup;
-                }
-
-                //add the event handlers for the new SplitMenu
-                if (value != null)
-                {
-                    ShowSplit = true;
-                    value.Popup += SplitMenu_Popup;
-                }
-                else
-                    ShowSplit = false;
-
-                _splitMenu = value;
-            }
         }
 
         [DefaultValue(null)]
@@ -210,8 +183,6 @@ namespace wyDay.Controls
             }
         }
 
-        private bool _isMouseEntered;
-
         protected override void OnMouseEnter(EventArgs e)
         {
             if (!_showSplit)
@@ -219,8 +190,6 @@ namespace wyDay.Controls
                 base.OnMouseEnter(e);
                 return;
             }
-
-            _isMouseEntered = true;
 
             if (!State.Equals(PushButtonState.Pressed) && !State.Equals(PushButtonState.Disabled))
             {
@@ -237,8 +206,6 @@ namespace wyDay.Controls
                 return;
             }
 
-            _isMouseEntered = false;
-
             if (!State.Equals(PushButtonState.Pressed) && !State.Equals(PushButtonState.Disabled))
             {
                 State = Focused ? PushButtonState.Default : PushButtonState.Normal;
@@ -252,10 +219,6 @@ namespace wyDay.Controls
                 base.OnMouseDown(e);
                 return;
             }
-
-            //handle ContextMenu re-clicking the drop-down region to close the menu
-            if (_splitMenu != null && e.Button == MouseButtons.Left && !_isMouseEntered)
-                _skipNextOpen = true;
 
             if (_dropDownRectangle.Contains(e.Location) && !_isSplitMenuVisible && e.Button == MouseButtons.Left)
             {
@@ -280,7 +243,7 @@ namespace wyDay.Controls
             {
                 ShowContextMenuStrip();
             }
-            else if (_splitMenuStrip == null && _splitMenu == null || !_isSplitMenuVisible)
+            else if (_splitMenuStrip == null || !_isSplitMenuVisible)
             {
                 SetButtonDrawState();
 
@@ -760,14 +723,7 @@ namespace wyDay.Controls
 
             State = PushButtonState.Pressed;
 
-            if (_splitMenu != null)
-            {
-                _splitMenu.Show(this, new Point(0, Height));
-            }
-            else
-            {
-                _splitMenuStrip?.Show(this, new Point(0, Height), ToolStripDropDownDirection.BelowRight);
-            }
+            _splitMenuStrip?.Show(this, new Point(0, Height), ToolStripDropDownDirection.BelowRight);
         }
 
         private void SplitMenuStrip_Opening(object sender, CancelEventArgs e) =>
@@ -783,23 +739,6 @@ namespace wyDay.Controls
             {
                 _skipNextOpen = _dropDownRectangle.Contains(PointToClient(Cursor.Position)) && MouseButtons == MouseButtons.Left;
             }
-        }
-
-
-        private void SplitMenu_Popup(object sender, EventArgs e) =>
-            _isSplitMenuVisible = true;
-
-        protected override void WndProc(ref Message m)
-        {
-            //0x0212 == WM_EXITMENULOOP
-            if (m.Msg == 0x0212)
-            {
-                //this message is only sent when a ContextMenu is closed (not a ContextMenuStrip)
-                _isSplitMenuVisible = false;
-                SetButtonDrawState();
-            }
-
-            base.WndProc(ref m);
         }
 
         private void SetButtonDrawState()
