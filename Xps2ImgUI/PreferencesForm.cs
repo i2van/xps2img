@@ -361,7 +361,7 @@ namespace Xps2ImgUI
         {
             if (!HelpUtils.ShowPropertyHelp(preferencesPropertyGrid))
             {
-                HelpUtils.ShowHelpTopicId(HelpUtils.HelpTopicPreferences);
+                HelpUtils.ShowHelpTopic(HelpUtils.HelpTopicPreferences);
             }
         }
     }
