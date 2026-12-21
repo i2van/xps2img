@@ -66,22 +66,22 @@ namespace Xps2ImgUI
             }
         }
 
-        protected override void OnClosing(CancelEventArgs e)
+        protected override void OnFormClosing(FormClosingEventArgs e)
         {
             if (DialogResult == DialogResult.Cancel)
             {
                 _updateManager.CancelDownload();
             }
 
-            base.OnClosing(e);
+            base.OnFormClosing(e);
         }
 
-        protected override void OnClosed(EventArgs e)
+        protected override void OnFormClosed(FormClosedEventArgs e)
         {
             _updateManager.DownloadFileCompleted -= DownloadFileCompleted;
             _updateManager.DownloadProgressChanged -= DownloadProgressChanged;
 
-            base.OnClosed(e);
+            base.OnFormClosed(e);
         }
 
         public void UICultureChanged()

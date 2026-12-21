@@ -188,7 +188,7 @@ namespace Xps2ImgUI
             base.OnActivated(e);
         }
 
-        protected override void OnClosing(CancelEventArgs e)
+        protected override void OnFormClosing(FormClosingEventArgs e)
         {
             if (Model.IsRunning && !Model.IsStopPending)
             {
@@ -209,13 +209,13 @@ namespace Xps2ImgUI
                 Model.CancelShutdownRequest();
             }
 
-            base.OnClosing(e);
+            base.OnFormClosing(e);
         }
 
-        protected override void OnClosed(EventArgs e)
+        protected override void OnFormClosed(FormClosedEventArgs e)
         {
             SystemEvents.SessionSwitch -= OnSessionSwitch;
-            base.OnClosed(e);
+            base.OnFormClosed(e);
         }
 
         protected override void OnHelpRequested(HelpEventArgs e)
