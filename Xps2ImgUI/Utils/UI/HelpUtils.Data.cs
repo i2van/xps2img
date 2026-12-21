@@ -7,14 +7,16 @@ namespace Xps2ImgUI.Utils.UI
 {
     public static partial class HelpUtils
     {
-        private const string HelpFile = Program.ProductName + ".chm";
+        private const string HelpUrl = "https://github.com/i2van/xps2img#";
 
-        public const string HelpTopicPreferences    = "1000";
-        public const string HelpTopicHistory        = "1001";
-        public const string HelpTopicOptions        = "1002";
+        private const string HelpTopicContents      = "readme";
 
-        private const string HelpTopicXpsFile       = "1200";
-        private const string HelpTopicPageNumbers   = "1203";
+        public const string HelpTopicPreferences    = "preferences";
+        public const string HelpTopicHistory        = "revision-history";
+        public const string HelpTopicOptions        = "command-line-options";
+
+        private const string HelpTopicXpsFile       = "xps-document";
+        private const string HelpTopicPageNumbers   = "pages";
 
         private static readonly Dictionary<string, string> CategoryToTopicMap = new Dictionary<string, string>
         {
@@ -23,55 +25,56 @@ namespace Xps2ImgUI.Utils.UI
             [Options.Categories.Options]            = HelpTopicPageNumbers,
 
             // Preferences.
-            [Preferences.Categories.Interface]      = "1250",
-            [Preferences.Categories.Confirmations]  = "1256",
-            [Preferences.Categories.Conversion]     = "1261",
-            [Preferences.Categories.Updates]        = "1265"
+            [Preferences.Categories.Interface]      = "interface",
+            [Preferences.Categories.Confirmations]  = "confirmations",
+            [Preferences.Categories.Conversion]     = "conversion",
+            [Preferences.Categories.Updates]        = "updates"
         };
 
         private static readonly Dictionary<string, string> PropertyToTopicMap = new Dictionary<string, string>
         { 
             // Options.
             [Options.Properties.SrcFile]                = HelpTopicXpsFile, 
-            [Options.Properties.OutDir]                 = "1201",
-            [Options.Properties.Profile]                = "1276",
-            [Options.Properties.PostAction]             = "1202",
+            [Options.Properties.OutDir]                 = "output-folder",
+            [Options.Properties.Profile]                = "profile",
+            [Options.Properties.PostAction]             = "after-conversion",
             [Options.Properties.Pages]                  = HelpTopicPageNumbers,
-            [Options.Properties.FileType]               = "1204",
-            [Options.Properties.JpegQuality]            = "1205",
-            [Options.Properties.TiffCompression]        = "1206",
-            [Options.Properties.PreferDpiOverSize]      = "1271",
-            [Options.Properties.RequiredSize]           = "1207",
-            [Options.Properties.Dpi]                    = "1208",
-            [Options.Properties.PageCrop]               = "1273",
-            [Options.Properties.PageCropThreshold]      = "1275",
-            [Options.Properties.PageCropMargin]         = "1274",
-            [Options.Properties.ImagePixelFormat]       = "1277",
-            [Options.Properties.UseFileNameAsImageName] = "1270",
-            [Options.Properties.ImageName]              = "1209",
-            [Options.Properties.FirstPageIndex]         = "1210",
-            [Options.Properties.PrelimsPrefix]          = "1211",
-            [Options.Properties.ProcessorsNumber]       = "1212",
-            [Options.Properties.ProcessPriority]        = "1213",
-            [Options.Properties.CpuAffinity]            = "1214",
-            [Options.Properties.IgnoreExisting]         = "1267",
-            [Options.Properties.IgnoreErrors]           = "1268",
+            [Options.Properties.FileType]               = "image-type",
+            [Options.Properties.JpegQuality]            = "jpeg-quality",
+            [Options.Properties.TiffCompression]        = "tiff-compression",
+            [Options.Properties.PreferDpiOverSize]      = "image-dpi-instead-of-size",
+            [Options.Properties.RequiredSize]           = "image-size",
+            [Options.Properties.Dpi]                    = "image-dpi",
+            [Options.Properties.PageCrop]               = "crop-white-margins",
+            [Options.Properties.PageCropThreshold]      = "crop-white-threshold",
+            [Options.Properties.PageCropMargin]         = "cropped-margins",
+            [Options.Properties.ImagePixelFormat]       = "image-pixel-format",
+            [Options.Properties.UseFileNameAsImageName] = "image-prefix-includes-document-name",
+            [Options.Properties.ImageName]              = "image-prefix",
+            [Options.Properties.FirstPageIndex]         = "first-page-index",
+            [Options.Properties.PrelimsPrefix]          = "preliminaries-prefix",
+            [Options.Properties.ProcessorsNumber]       = "processors",
+            [Options.Properties.ProcessPriority]        = "processors-priority",
+            [Options.Properties.CpuAffinity]            = "processors-affinity",
+            [Options.Properties.IgnoreExisting]         = "ignore-existing-images",
+            [Options.Properties.IgnoreErrors]           = "ignore-conversion-errors",
 
             // Preferences.
-            [Preferences.Properties.AutoCompleteFilenames]        = "1251",
-            [Preferences.Properties.AutoSaveSettings]             = "1252",
-            [Preferences.Properties.ClassicLook]                  = "1253",
-            [Preferences.Properties.FlashWhenCompleted]           = "1254",
-            [Preferences.Properties.ShowElapsedTimeAndStatistics] = "1255",
-            [Preferences.Properties.ConfirmOnAfterConversion]     = "1257",
-            [Preferences.Properties.ConfirmOnDelete]              = "1258",
-            [Preferences.Properties.ConfirmOnExit]                = "1259",
-            [Preferences.Properties.ConfirmOnStop]                = "1260",
-            [Preferences.Properties.AlwaysResume]                 = "1262",
-            [Preferences.Properties.SuggestResume]                = "1263",
-            [Preferences.Properties.ShortenExtension]             = "1264",
-            [Preferences.Properties.CheckForUpdates]              = "1266",
-            [Preferences.Properties.UseFullExePath]               = "1272"
+            [Preferences.Properties.AutoCompleteFilenames]        = "auto-complete-filenames",
+            [Preferences.Properties.AutoSaveSettings]             = "auto-save-parameters-and-options",
+            [Preferences.Properties.ClassicLook]                  = "classic-look",
+            [Preferences.Properties.FlashWhenCompleted]           = "flash-when-completed",
+            [Preferences.Properties.ShowElapsedTimeAndStatistics] = "show-elapsed-time-and-statistics",
+            [Preferences.Properties.ConfirmOnAfterConversion]     = "confirm-after-conversion",
+            [Preferences.Properties.ConfirmOnDelete]              = "confirm-delete",
+            [Preferences.Properties.ConfirmOnExit]                = "confirm-exit",
+            [Preferences.Properties.ConfirmOnStop]                = "confirm-stop-conversion",
+            [Preferences.Properties.AlwaysResume]                 = "always-resume",
+            [Preferences.Properties.SuggestResume]                = "suggest-resume",
+            // GitHub suffixes the duplicate heading anchor (the CLI option comes first).
+            [Preferences.Properties.ShortenExtension]             = "shorten-image-extension-1",
+            [Preferences.Properties.CheckForUpdates]              = "check-for-updates",
+            [Preferences.Properties.UseFullExePath]               = "use-full-executable-path-at-command-line"
         };
     }
 }

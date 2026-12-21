@@ -5,16 +5,11 @@ namespace Xps2ImgUI.Utils.UI
 {
     public static partial class HelpUtils
     {
-        private static Form _helpForm;
-
-        private static Form HelpForm =>
-            _helpForm ?? (_helpForm = new Form());
-
         public static void ShowHelpTableOfContents() =>
-            Help.ShowHelp(HelpForm, HelpFile, HelpNavigator.TableOfContents);
+            ShowHelpTopic(HelpTopicContents);
 
-        public static void ShowHelpTopicId(string topicId) =>
-            Help.ShowHelp(HelpForm, HelpFile, HelpNavigator.TopicId, topicId);
+        public static void ShowHelpTopic(string topic) =>
+            Explorer.ShellExecute(HelpUrl + topic);
 
         private static bool ShowPropertyHelp(string text, string fallbackTopicId = null)
         {
@@ -33,7 +28,7 @@ namespace Xps2ImgUI.Utils.UI
                 }
             }
 
-            ShowHelpTopicId(topicId);
+            ShowHelpTopic(topicId);
 
             return true;
         }
