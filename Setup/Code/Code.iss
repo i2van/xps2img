@@ -6,7 +6,6 @@ var
   GroupEditValues: array [0..1] of String;
   TaskDesktopValues: array [0..1] of Boolean;
   TaskExtensionValues: array [0..1] of Boolean;
-  TaskFirewallValues: array [0..1] of Boolean;
   DirValues: array [0..1] of String;
   TaskValuesInit: Boolean;
   NoIconsCheckValuesInit: Boolean;
@@ -47,12 +46,6 @@ begin
   Result := GetTasksListIndex('Task_RegisterFileAssociations');
 end;
 
-function TaskFirewallIndex: Integer;
-begin
-  Result := GetTasksListIndex('Task_AddWindowsFirewallException');
-  TasksList.ItemEnabled[Result] := WindowsFirewall_IsConfigurable;
-end;
-
 function IsInstallableIndex: Integer;
 begin
   Result := Convert_BooleanToInteger(IsInstallable);
@@ -62,7 +55,6 @@ procedure UpdateTaskValues(IsInstallableBoolean: Boolean);
 begin
   TaskDesktopValues[Convert_BooleanToInteger(IsInstallableBoolean)]   := TasksList.Checked[TaskDesktopIndex];
   TaskExtensionValues[Convert_BooleanToInteger(IsInstallableBoolean)] := TasksList.Checked[TaskExtensionIndex];
-  TaskFirewallValues[Convert_BooleanToInteger(IsInstallableBoolean)]  := TasksList.Checked[TaskFirewallIndex] and TasksList.ItemEnabled[TaskFirewallIndex];
 end;
 
 const

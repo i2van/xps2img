@@ -1,9 +1,10 @@
 @echo off
 
-set PFx86=%PROGRAMFILES(x86)%
-if "%PFx86%"=="" set PFx86=%PROGRAMFILES%
+rem Inno Setup 7 is 64-bit; %ProgramW6432% resolves to the 64-bit Program Files even from a 32-bit shell.
+set PF=%ProgramW6432%
+if "%PF%"=="" set PF=%PROGRAMFILES%
 
-set isFolder=%PFx86%\Inno Setup 6
+set isFolder=%PF%\Inno Setup 7
 set ismFolder=%isFolder%\Include\ISM
 
 set slnFolder=%~dp0
@@ -13,7 +14,7 @@ echo on
 
 if exist "%ismFolder%" rmdir /s /q "%ismFolder%"
 
-echo Copying "%ismFolder%" to "%ismFolder%"...
+echo Copying "%libFolder%" to "%ismFolder%"...
 xcopy "%libFolder%" "%ismFolder%" /s /i /h || goto ERROR
 
 @echo off

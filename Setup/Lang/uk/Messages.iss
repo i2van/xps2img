@@ -10,15 +10,9 @@
 #define protected Menu_WebSite                          "%1 в Інтернеті"
 
 #define protected Task_RegisterFileAssociations         "Р&еєструвати файлові асоціації"
-#define protected Task_AddWindowsFirewallException      "Додати &виняток до Windows Firewall"
 #define protected Task_SystemIntegrationTitle           "Системна інтеграція:"
 
 #define protected Msg_InstallToCurrentDirectory         "Встановити у &поточну папку"
-
-#define protected Msg_DotNetTitle                       "Програма потребує встановлення Microsoft.NET 4.5"
-#define protected Msg_DotNetInstruction                 "Чи ви бажаєте завантажити його зараз?%n%nНатисніть «Скасувати» для подальшого встановлення. Зверніть увагу, що роботоздатність програми у такому випадку не гарантується."
-#define protected Msg_DotNetYes                         "Так, перейти на сторінку завантаження"
-#define protected Msg_DotNetNo                          "Ні, завершити встановлення"
 
 #define protected Msg_KeepSettingsTitle                 "Налаштування програми будуть видалені."
 #define protected Msg_KeepSettingsInstruction           "Чи ви бажаєте залишити налаштування програми?"
@@ -34,5 +28,3 @@
 #define protected Msg_SetupModePortable                 "&Портативно"
 
 #include "../Messages.iss"
-
-<NETFW_CustomMessages(ActiveLanguage)>

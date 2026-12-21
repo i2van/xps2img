@@ -14,16 +14,9 @@
 <LocalizedCustomMessage(ActiveLanguage, "Menu_WebSite",       Menu_WebSite)>
 
 <LocalizedCustomMessage(ActiveLanguage, "Task_RegisterFileAssociations",      Task_RegisterFileAssociations)>
-<LocalizedCustomMessage(ActiveLanguage, "Task_AddWindowsFirewallException",   Task_AddWindowsFirewallException)>
 <LocalizedCustomMessage(ActiveLanguage, "Task_SystemIntegrationTitle",        Task_SystemIntegrationTitle)>
 
 <LocalizedCustomMessage(ActiveLanguage, "Msg_InstallToCurrentDirectory",      Msg_InstallToCurrentDirectory)>
-
-; .NET check.
-<LocalizedCustomMessage(ActiveLanguage, "Msg_DotNetTitle",       Msg_DotNetTitle)>
-<LocalizedCustomMessage(ActiveLanguage, "Msg_DotNetInstruction", Msg_DotNetInstruction)>
-<LocalizedCustomMessage(ActiveLanguage, "Msg_DotNetYes",         Msg_DotNetYes)>
-<LocalizedCustomMessage(ActiveLanguage, "Msg_DotNetNo",          Msg_DotNetNo)>
 
 <LocalizedCustomMessage(ActiveLanguage, "Msg_KeepSettingsTitle",        Msg_KeepSettingsTitle)>
 <LocalizedCustomMessage(ActiveLanguage, "Msg_KeepSettingsInstruction",  Msg_KeepSettingsInstruction)>

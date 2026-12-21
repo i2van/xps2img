@@ -6,7 +6,7 @@
 #define ISM_CleanTranslationOnly
 
 #ifndef BinariesPath
-    #define BinariesPath        "..\_bin\Release\"
+    #define BinariesPath        "..\_bin\Release\publish\"
 #endif
 
 #if !Pos("release\", LowerCase(BinariesPath))
@@ -20,7 +20,7 @@
 #include "Include/Values.isi"
 #include "Include/WinVer.isi"
 
-#define MinVersion              WindowsVista
+#define MinVersion              Windows10_1607
 
 #define PrivilegesRequired      none
 
@@ -58,7 +58,6 @@
 #define AppReadmeFile           "https://github.com/i2van/xps2img#readme"
 
 #define Task_RegisterExtension  "registerextension"
-#define Task_AddWFRule          "addfwrule"
 
 #define ChangesAssociations     "WizardIsTaskSelected('" + Task_RegisterExtension + "')"
 
@@ -76,16 +75,12 @@
 #define XPSFileExtension        "xps"
 #define X2IFileDescription      AppName + " Settings"
 
-#define FirewallGroup           "i2van"
-
 #include "Include/Defaults.isi"
 
 #include "Include/Extra/Code/SingleSetupInstance.isi"
 #include "Include/Extra/Code/RegisterOpenWith.isi"
-#include "Include/Extra/Code/WindowsFirewall.isi"
 #include "Include/Extra/Code/CmdLine.isi"
 #include "Include/Extra/Code/Convert.isi"
-#include "Include/Extra/Code/NETFW.isi"
 #include "Include/Extra/Code/MSXML.isi"
 
 #include "Code/Params.iss"
@@ -109,24 +104,6 @@
 
 <ApplicationFile("xps2img.exe", true)>
 <ApplicationFile("xps2imgUI.exe", true)>
-<ApplicationFile("xps2imgShared.dll")>
-<ApplicationFile("xps2imgLib.dll")>
-<ApplicationFile("CommandLine.dll")>
-<ApplicationFile("Gnu.Getopt.dll")>
-<ApplicationFile("PerCederberg.Grammatica.dll")>
-<ApplicationFile("PerCederberg.Grammatica.Runtime.dll")>
-<ApplicationFile("Microsoft.WindowsAPICodePack.dll")>
-<ApplicationFile("xps2img.exe.config")>
-<ApplicationFile("xps2imgUI.exe.config")>
-<ApplicationFile("xps2img.chm", true)>
-
-#ifdef DEBUG
-    #define DebugFile(f)        File(BinariesPath + f)
-    #define DebugLangFile(l)    File(BinariesPath + l + "\*", "{app}\" + l)
-
-    <DebugFile("*.pdb")>
-    <DebugLangFile("uk")>
-#endif
 
 #define Active_Check    "IsPortable"
     <ApplicationFile(PortableMarkFile)>
@@ -149,8 +126,6 @@
     <RegisterDocumentExtension(X2IFileExtension, X2IFileDescription)>
     <RegisterApplication()>
 <Reset_ActiveTasks>
-
-<Task(Task_AddWFRule, "{cm:Task_AddWindowsFirewallException}", "{cm:Task_SystemIntegrationTitle}")>
 
 #define AppUrlGeneric(folder) Local[0]=AddBackslash(folder) + Utils_CmFormat("Menu_WebSite", AppName), Url(Local[0], Local[0], AppPublisherURL)
 

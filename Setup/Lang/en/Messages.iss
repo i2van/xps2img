@@ -10,15 +10,9 @@
 #define protected Menu_WebSite                          "%1 Web Site"
 
 #define protected Task_RegisterFileAssociations         "&Register file associations"
-#define protected Task_AddWindowsFirewallException      "Add &Windows Firewall exception"
 #define protected Task_SystemIntegrationTitle           "System integration:"
 
 #define protected Msg_InstallToCurrentDirectory         "Install into the &current folder"
-
-#define protected Msg_DotNetTitle                       "This application requires Microsoft.NET 4.5 which is not installed."
-#define protected Msg_DotNetInstruction                 "Would you like to download it now?%n%nCancel continues installation."
-#define protected Msg_DotNetYes                         "Yes, go to download site"
-#define protected Msg_DotNetNo                          "No, exit setup"
 
 #define protected Msg_KeepSettingsTitle                 "Application settings are about to be deleted."
 #define protected Msg_KeepSettingsInstruction           "Would you like to keep application settings?"

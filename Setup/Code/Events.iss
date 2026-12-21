@@ -1,26 +1,8 @@
 [Code]
 
 function InitializeSetup: Boolean;
-var
-  errorCode: Integer;
-  msgBoxResult: Integer;
 begin
   Result := IsUpdate or SingleSetupInstance_InitializeSetup;
-  if not Result then Exit;
-
-  // .NET 4.5+ framework check.
-  if not NETFW_IsDetectedNoSP(NETFW_Version45) then
-  begin
-    msgBoxResult := SuppressibleTaskDialogMsgBox(CustomMessage('Msg_DotNetTitle'),
-                      CustomMessage('Msg_DotNetInstruction'),
-                      mbConfirmation,
-                      MB_YESNOCANCEL, [CustomMessage('Msg_DotNetYes'), CustomMessage('Msg_DotNetNo')],
-                      0,
-                      idNo);
-    if msgBoxResult = idYes then
-      ShellExec('open', NETFW_Version45Uri, '', '', SW_SHOWNORMAL, ewNoWait, errorCode);
-    Result := msgBoxResult = idCancel;
-  end;
 end;
 
 procedure InitializeWizard;
@@ -87,7 +69,6 @@ begin
       end;
       TasksList.Checked[TaskDesktopIndex]   := TaskDesktopValues[IsInstallableIndex];
       TasksList.Checked[TaskExtensionIndex] := TaskExtensionValues[IsInstallableIndex];
-      TasksList.Checked[TaskFirewallIndex]  := TaskFirewallValues[IsInstallableIndex];
     end;
 
     wpSelectProgramGroup:
@@ -106,15 +87,11 @@ begin
   end;
 end;
 
-#define private FirewallProcessImageFileName  "ExpandConstant('" + AppExe + "')"
-
 procedure CurStepChanged(CurStep: TSetupStep);
 begin
   case CurStep of
     ssPostInstall:
     begin
-      if WizardIsTaskSelected('{#Task_AddWFRule}') then
-        WindowsFirewall_AddException('{#AppName}', {#FirewallProcessImageFileName}, '{#FirewallGroup}');
       if WizardIsTaskSelected('{#Task_RegisterExtension}') then
         MRU_Append('{#XPSFileExtension}', '{#AppExe}');
     end;
@@ -126,7 +103,6 @@ begin
   case CurUninstallStep of
     usPostUninstall:
     begin
-      WindowsFirewall_RemoveException('{#AppName}', {#FirewallProcessImageFileName});
       MRU_Remove('{#XPSFileExtension}', '{#AppExe}');
     end;
 
@@ -146,8 +122,6 @@ begin
     end;
   end;
 end;
-
-#undef FirewallProcessImageFileName
 
 function BackButtonClick(CurPageID: Integer): Boolean;
 begin
