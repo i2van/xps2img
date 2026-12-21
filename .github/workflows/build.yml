@@ -12,6 +12,7 @@ env:
   CONFIG: Release
   COMPRESSION_LEVEL: 9
   RETENTION_DAYS: 30
+  INNO_SETUP_VERSION: 7.1.1
 
 jobs:
   build:
@@ -85,4 +86,29 @@ jobs:
           _bin/${{env.CONFIG}}/publish/${{env.NAME_UI}}.exe
           _bin/${{env.CONFIG}}/publish/${{env.NAME_UI}}.exe.portable
         compression-level: ${{env.COMPRESSION_LEVEL}}
+        retention-days: ${{env.RETENTION_DAYS}}
+
+    # Installer
+
+    # The runner image ships Inno Setup 6 only.
+    - name: Install Inno Setup ${{env.INNO_SETUP_VERSION}}
+      run: |
+        $version = '${{env.INNO_SETUP_VERSION}}'
+        $installer = "$env:RUNNER_TEMP\innosetup-$version-x64.exe"
+        Invoke-WebRequest "https://github.com/jrsoftware/issrc/releases/download/is-$($version.Replace('.', '_'))/innosetup-$version-x64.exe" -OutFile $installer
+        Start-Process $installer -ArgumentList '/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART', '/SP-', '/ALLUSERS' -Wait
+        if (-not (Test-Path "$env:ProgramFiles\Inno Setup 7\ISCC.exe")) { throw 'Inno Setup installation failed.' }
+
+    - name: Install ISM
+      shell: cmd
+      run: setup-ism.bat < NUL
+
+    - name: Build ${{env.NAME}} ${{env.CONFIG}} installer
+      run: '& "$env:ProgramFiles\Inno Setup 7\ISCC.exe" /Q "/DBinariesPath=..\_bin\${{env.CONFIG}}\publish\" Setup\Xps2ImgSetup.iss'
+
+    - name: Upload ${{env.NAME}} ${{env.CONFIG}} installer
+      uses: actions/upload-artifact@v7.0.2
+      with:
+        path: Setup/_Output/*.exe
+        archive: false
         retention-days: ${{env.RETENTION_DAYS}}
