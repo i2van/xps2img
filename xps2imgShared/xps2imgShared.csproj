@@ -9,8 +9,8 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="Grammatica" Version="1.6.0" />
-    <PackageReference Include="System.Management" Version="11.0.1" />
+    <PackageReference Include="Grammatica" />
+    <PackageReference Include="System.Management" />
   </ItemGroup>
 
   <ItemGroup>

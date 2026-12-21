@@ -8,7 +8,7 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="GnuGetOpt" Version="1.1.3" />
+    <PackageReference Include="GnuGetOpt" />
   </ItemGroup>
 
   <ItemGroup>
