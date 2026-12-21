@@ -1,6 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
+    <TargetFramework>net11.0-windows</TargetFramework>
     <OutputType>Exe</OutputType>
     <RootNamespace>Xps2Img</RootNamespace>
     <AssemblyName>xps2img</AssemblyName>
