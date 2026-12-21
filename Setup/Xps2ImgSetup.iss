@@ -43,7 +43,7 @@
 #define ArchitecturesInstallIn64BitMode x64
 
 #define OutputDir               "_Output"
-#define OutputBaseFilename      "Xps2ImgSetup-" + AppVersion
+#define OutputBaseFilename      "Xps2ImgSetup-x64-" + AppVersion
 
 #define Owner                   "Ivan Ivon"
 
