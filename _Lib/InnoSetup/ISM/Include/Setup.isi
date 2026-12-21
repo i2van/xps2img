@@ -666,7 +666,7 @@ DefaultDirName={#DefaultDirName}
 [/Setup]
 
 [Messages]
-AboutSetupNote=Inno Setup Preprocessor home page:%nhttp://ispp.sourceforge.net/%n%nInno Setup Meta (ISM) SVN:%nhttps://sourceforge.net/p/xps2img/code/HEAD/tree/trunk/_Lib/InnoSetup/ISM%nCopyright (C) 2007-{#GetDateTimeString("yyyy", "", "")} Ivan Ivon (ivan.ivon@gmail.com)
+AboutSetupNote=Inno Setup Preprocessor home page:%nhttp://ispp.sourceforge.net/%n%nInno Setup Meta (ISM):%nhttps://github.com/i2van/xps2img/tree/main/_Lib/InnoSetup/ISM%nCopyright (C) 2007-{#GetDateTimeString("yyyy", "", "")} Ivan Ivon (ivan.ivon@gmail.com)
 [/Messages]
 
 #endif

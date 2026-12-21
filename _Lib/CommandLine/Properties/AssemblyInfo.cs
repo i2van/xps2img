@@ -7,7 +7,7 @@ using System.Runtime.InteropServices;
 [assembly: AssemblyTitle("Command line parser")]
 [assembly: AssemblyDescription("Command line parser")]
 [assembly: AssemblyConfiguration("")]
-[assembly: AssemblyCompany("http://xps2img.sf.net")]
+[assembly: AssemblyCompany("https://github.com/i2van/xps2img")]
 [assembly: AssemblyProduct("Command line parser")]
 [assembly: AssemblyCopyright("Copyright © Ivan Ivon, 2010-2012")]
 [assembly: AssemblyTrademark("")]

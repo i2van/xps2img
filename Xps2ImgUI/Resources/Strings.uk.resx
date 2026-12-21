@@ -459,8 +459,8 @@
     <comment>&amp;Yes, Download and Update</comment>
   </data>
   <data name="VisitDownloadPage" xml:space="preserve">
-    <value>&lt;a href="http://sourceforge.net/projects/xps2img/files/"&gt;Відкрити сторінку завантаження&lt;/a&gt;</value>
-    <comment>&lt;a href="http://sourceforge.net/projects/xps2img/files/"&gt;Visit download page&lt;/a&gt;</comment>
+    <value>&lt;a href="https://github.com/i2van/xps2img/releases"&gt;Відкрити сторінку завантаження&lt;/a&gt;</value>
+    <comment>&lt;a href="https://github.com/i2van/xps2img/releases"&gt;Visit download page&lt;/a&gt;</comment>
   </data>
   <data name="WhatsNewFormat" xml:space="preserve">
     <value>

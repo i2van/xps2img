@@ -11,7 +11,7 @@
     <GenerateAssemblyConfigurationAttribute>false</GenerateAssemblyConfigurationAttribute>
     <CurrentYear>$([System.DateTime]::Now.Year)</CurrentYear>
     <Version>6.1.0.0</Version>
-    <Company>http://xps2img.sf.net</Company>
+    <Company>https://github.com/i2van/xps2img</Company>
     <Product>Xps2Img</Product>
     <Copyright>Copyright © 2010-$(CurrentYear), Ivan Ivon</Copyright>
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>

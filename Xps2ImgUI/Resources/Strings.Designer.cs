@@ -1352,7 +1352,7 @@ namespace Xps2ImgUI.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to &lt;a href=&quot;http://sourceforge.net/projects/xps2img/files/&quot;&gt;Visit download page&lt;/a&gt;.
+        ///   Looks up a localized string similar to &lt;a href=&quot;https://github.com/i2van/xps2img/releases&quot;&gt;Visit download page&lt;/a&gt;.
         /// </summary>
         internal static string VisitDownloadPage {
             get {

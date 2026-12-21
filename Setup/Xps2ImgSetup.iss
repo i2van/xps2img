@@ -35,9 +35,9 @@
 
 #define AppVersion              GetFileVersion(BinariesPath + AppExeFileName)
 
-#define AppPublisherURL         "http://xps2img.sf.net"
-#define AppUpdatesURL           "http://sourceforge.net/projects/xps2img/files/Releases/"
-#define AppSupportURL           "http://sourceforge.net/projects/xps2img/support"
+#define AppPublisherURL         "https://github.com/i2van/xps2img"
+#define AppUpdatesURL           "https://github.com/i2van/xps2img/releases"
+#define AppSupportURL           "https://github.com/i2van/xps2img/issues"
 
 #define ArchitecturesAllowed            x86 + x64
 #define ArchitecturesInstallIn64BitMode x64
