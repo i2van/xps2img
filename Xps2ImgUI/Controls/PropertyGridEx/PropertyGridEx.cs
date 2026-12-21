@@ -695,7 +695,7 @@ namespace Xps2ImgUI.Controls.PropertyGridEx
                 (bool)_propertyGridViewSplitterInsideMethodInfo.Invoke(_propertyGridView, new object[] { point.X });
         }
 
-        // Check box rows handle their own clicks: a press over the glyph toggles it, and a double-click on the label toggles it.
+        // Check box rows handle their own clicks: a press over the glyph toggles it, and a double-click on the label or elsewhere in the value cell toggles it.
         private bool HandleCheckBoxClick(Point point, bool doubleClick)
         {
             if ((bool)_propertyGridViewSplitterInsideMethodInfo.Invoke(_propertyGridView, new object[] { point.X }))
@@ -739,7 +739,10 @@ namespace Xps2ImgUI.Controls.PropertyGridEx
             var cell = (Rectangle)_propertyGridViewGetRectangleMethodInfo.Invoke(_propertyGridView, new object[] { position.Y, ValueColumn });
             var glyphWidth = (int)_propertyGridViewValuePaintIndentPropertyInfo.GetValue(_propertyGridView);
 
-            if (!doubleClick && point.X >= cell.X && point.X < cell.X + glyphWidth)
+            var insideGlyph = point.X >= cell.X && point.X < cell.X + glyphWidth;
+
+            // The glyph toggles on press; the rest of the value cell toggles on double-click.
+            if (doubleClick != insideGlyph)
             {
                 ToggleCheckBox(gridItem);
             }
