@@ -23,35 +23,30 @@ namespace Xps2Img.Shared.TypeEditors
 
         protected override object Value
         {
-            set => _items = ParseValue((IntPtr?)value);
+            set => _items = ParseValue((int[])value);
             get => _typeConverter.ConvertFromInvariantString(
-                        ListItems.All(x => x.Checked)
+                        ListItems.All(static x => x.Checked)
                             ? (string)DefaultValue
-                            : ListItems.All(x => !x.Checked)
+                            : ListItems.All(static x => !x.Checked)
                                 ? NewItems().ElementAt(0).ToString()
-                                : ListItems.Aggregate(string.Empty, (s, x) => x.Checked ? s + (string.IsNullOrEmpty(s) ? string.Empty : ",") + x.Item : s));
+                                : ListItems.Aggregate(string.Empty, static (s, x) => x.Checked ? s + (string.IsNullOrEmpty(s) ? string.Empty : ",") + x.Item : s));
         }
 
-        private static IEnumerable<ListItem> ParseValue(IntPtr? value)
+        private static IEnumerable<ListItem> ParseValue(int[] value)
         {
-            if (!value.HasValue || value.Value == IntPtr.Zero)
+            if (value is not { Length: > 0 })
             {
                 return NewItems();
             }
 
-            var listItems = NewItems(false).ToList();
+            List<ListItem> listItems = [.. NewItems(false)];
 
-            CpuAffinityTypeConverter.ForEachBit(value.Value, SetBit);
+            foreach (var position in value.Where(p => p < listItems.Count))
+            {
+                listItems[position].Checked = true;
+            }
 
             return listItems;
-
-            void SetBit(int position)
-            {
-                if (position < listItems.Count)
-                {
-                    listItems[position].Checked = true;
-                }
-            }
         }
 
         private IEnumerable<ListItem> _items;

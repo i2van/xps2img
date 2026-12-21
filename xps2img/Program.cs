@@ -87,9 +87,9 @@ namespace Xps2Img
                     Process.GetCurrentProcess().PriorityClass = options.ProcessPriority;
                 }
 
-                if (options.CpuAffinity.HasValue && options.CpuAffinity != IntPtr.Zero)
+                if (options.CpuAffinity is { Length: > 0 })
                 {
-                    Process.GetCurrentProcess().ProcessorAffinity = options.CpuAffinity.Value;
+                    ProcessorAffinity.Set(options.CpuAffinity);
                 }
 
                 _launchedAsInteractive = !(_launchedAsInternal = options.HasInternal);

@@ -236,7 +236,7 @@ namespace Xps2Img.Shared.CommandLine
         [DefaultValue(null)]
         [Editor(typeof(CpuAffinityEditor), typeof(UITypeEditor))]
         [TypeConverter(typeof(CpuAffinityTypeConverter))]
-        public IntPtr? CpuAffinity { get; set; }
+        public int[] CpuAffinity { get; set; }
 
         [Category(Categories.Options)]
         [Option(ShortOptions.IgnoreExisting, ArgumentExpectancy.No, DescriptionKey = Properties.IgnoreExisting + DescriptionKeyPostfix)]

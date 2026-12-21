@@ -21,24 +21,17 @@ namespace Xps2Img.Shared.TypeConverters
 
         public override object ConvertTo(ITypeDescriptorContext context, CultureInfo culture, object value, Type destinationType)
         {
-            if (!(value is IntPtr intPtrValue) || intPtrValue == IntPtr.Zero)
+            if (value is not int[] { Length: > 0 } processors)
             {
                 return Resources.Strings.Auto;
             }
 
-            var intervalString = string.Empty;
+            return AdjustWithProcessors(Parse(string.Join(",", processors.Select(static p => p.ToString(CultureInfo.InvariantCulture)))).ToString(FirstProcessorIndex));
 
-            ForEachBit(intPtrValue, ConvertToString);
+            static string AdjustWithProcessors(string intervals) =>
+                $"{Invariant(intervals.StartsWith('-'), FirstProcessorIndex)}{intervals}{Invariant(intervals.EndsWith('-'), LastProcessorIndex)}";
 
-            return AdjustWithProcessors(Parse(intervalString).ToString(FirstProcessorIndex));
-
-            void ConvertToString(int position) =>
-                intervalString += (string.IsNullOrEmpty(intervalString) ? string.Empty : ",") + position;
-
-            string AdjustWithProcessors(string intervals) =>
-                $"{Invariant(intervals.StartsWith("-"), FirstProcessorIndex)}{intervals}{Invariant(intervals.EndsWith("-"), LastProcessorIndex)}";
-
-            string Invariant(bool format, int number) =>
+            static string Invariant(bool format, int number) =>
                 format ? number.ToString(CultureInfo.InvariantCulture) : string.Empty;
         }
 
@@ -59,40 +52,17 @@ namespace Xps2Img.Shared.TypeConverters
 
             ValidateProperty(_ => bitArray.Length <= Environment.ProcessorCount);
 
-            var bitIndex = 0;
-            var affinityMask = bitArray.Cast<bool>().TakeWhile(_ => bitIndex < 64).Aggregate(0L, (_, bit) => _ | ((bit ? 1L : 0L) << bitIndex++));
+            int[] processors = [.. Enumerable.Range(FirstProcessorIndex, bitArray.Length).Where(i => bitArray[i])];
 
-            var resultMask = affinityMask & CpuMask;
-
-            return resultMask == 0 || resultMask == CpuMask ? (IntPtr?)null : new IntPtr(resultMask);
+            return processors.Length == 0 || processors.Length == Environment.ProcessorCount ? null : processors;
 
             void ValidateProperty(Func<string, bool> predicate) =>
                 Validation.ValidateProperty(strValue, typeof(CpuAffinityValidator), predicate);
 
             void AdjustZeroBit() =>
                 bitArray.Set(FirstProcessorIndex,
-                    intervals.WhereParity().Any(i => i.Begin % 2 == 0) ||
-                    intervals.WhereNonParity().Any(i => i.Begin == 0));
-        }
-
-        private static long CpuMask =>
-            (1 << Environment.ProcessorCount) - 1;
-
-        public static void ForEachBit(IntPtr intPtrValue, Action<int> hasBitInPosition)
-        {
-            var bits = (ulong)intPtrValue.ToInt64();
-
-            var index = 0;
-
-            do
-            {
-                if ((bits & 1L) != 0)
-                {
-                    hasBitInPosition(index);
-                }
-
-                index++;
-            } while ((bits >>= 1) != 0);
+                    intervals.WhereParity().Any(static i => i.Begin % 2 == 0) ||
+                    intervals.WhereNonParity().Any(static i => i.Begin == 0));
         }
 
         private static List<Interval> Parse(string value)
