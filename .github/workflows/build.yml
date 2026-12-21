@@ -76,10 +76,10 @@ jobs:
         archive: false
         retention-days: ${{env.RETENTION_DAYS}}
 
-    - name: Upload ${{env.NAME_UI}} ${{env.CONFIG}} Portable
+    - name: Upload ${{env.NAME}} ${{env.CONFIG}} Portable
       uses: actions/upload-artifact@v7.0.2
       with:
-        name: ${{env.NAME_UI}}Portable
+        name: ${{env.NAME}}
         path: |
           _bin/${{env.CONFIG}}/publish/${{env.NAME_UI}}.exe
           _bin/${{env.CONFIG}}/publish/${{env.NAME_UI}}.exe.portable
