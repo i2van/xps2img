@@ -1,14 +1,18 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.ComponentModel;
 using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Net;
+using System.Net.Http;
+using System.Net.Http.Headers;
+using System.Runtime.InteropServices;
 using System.Security.AccessControl;
-using System.Text;
+using System.Text.Json;
 using System.Text.RegularExpressions;
 using System.Threading;
-using System.Web;
+using System.Threading.Tasks;
 
 using Xps2Img.Shared.Localization;
 using Xps2Img.Shared.Utils.System;
@@ -21,25 +25,27 @@ namespace Xps2ImgUI.Utils
 {
     public partial class UpdateManager : IUpdateManager
     {
-        public const string ManualCheckUrl      = DownloadRootUrl;
-        public const string ManualDownloadUrl   = DownloadRootUrl;
+        public const string ManualCheckUrl      = ReleasesUrl;
+        public const string ManualDownloadUrl   = ReleasesUrl;
 
-        private const string RootUrl            = "https://sourceforge.net/projects/xps2img/";
-        private const string FilesUrl           = RootUrl  + "files/";
-        private const string DownloadRootUrl    = FilesUrl;
-        private const string DownloadPostfix    = "/download";
+        private const string ReleasesUrl        = "https://github.com/i2van/xps2img/releases";
+        private const string ReleasesApiUrl     = "https://api.github.com/repos/i2van/xps2img/releases?per_page=100";
 
-        internal const string SetupDownload     = "Xps2ImgSetup-{0}.exe";
+        internal const string SetupDownload     = "Xps2ImgSetup-{0}-{1}.exe";
+
+        internal static readonly string Architecture = RuntimeInformation.ProcessArchitecture.ToString().ToLowerInvariant();
 
         private static readonly string DownloadFolder =
-            $"xps2img-update-{Guid.NewGuid().ToString().Split("-".ToCharArray()).First()}";
+            $"xps2img-update-{Guid.NewGuid().ToString().Split('-')[0]}";
 
         // ReSharper disable once StringLiteralTypo
         private static readonly string SetupCommandLineArguments =
             $@"/dir=""{AssemblyInfo.ApplicationFolder}"" /update /silent /nocancel {GetPortableArguments("/portable", "/tasks=\"\"")} /lang={{0}}";
 
         private static string GetPortableArguments(params string[] arguments) =>
-            string.Join(" ", arguments.Select(s => SettingsManager.IsPortable ? s : string.Empty).ToArray()).Trim();
+            string.Join(" ", arguments.Select(static s => SettingsManager.IsPortable ? s : string.Empty)).Trim();
+
+        private readonly record struct Release(Version Version, DateTime Published, string Notes, string DownloadUrl, string FileName);
 
         public bool HasUpdate => _hasUpdate;
 
@@ -72,35 +78,39 @@ namespace Xps2ImgUI.Utils
             #endif
         }
 
-        private UpdateManager() =>
-            ServicePointManager.SecurityProtocol |= SecurityProtocolType.Tls12 | SecurityProtocolType.Tls13;
+        private UpdateManager()
+        {
+        }
 
         public void CheckAsync(string version, bool silent = false)
         {
             Silent = silent;
-            ThreadPool.QueueUserWorkItem(_ => Check(version));
+            Task.Run(() => CheckAsyncInternal(version));
         }
 
         public void DownloadAsync() =>
-            ThreadPool.QueueUserWorkItem(_ => DownloadAsyncInternal());
+            Task.Run(DownloadAsyncInternal);
 
-        public void CancelDownload() =>
+        public void CancelDownload()
+        {
             IsDownloadCancelled = true;
+            _downloadCancellation?.Cancel();
+        }
 
         public void InstallAsync() =>
-            ThreadPool.QueueUserWorkItem(_ => Install());
+            Task.Run(Install);
 
-        private void Check(string version)
+        private async Task CheckAsyncInternal(string version)
         {
             _useProxy = true;
-            CheckInternal(version);
+            await CheckInternalAsync(version);
 
             if (Failed)
             {
-                Thread.Sleep(1000);
+                await Task.Delay(1000);
 
                 _useProxy = false;
-                CheckInternal(version);
+                await CheckInternalAsync(version);
             }
 
             if (Failed)
@@ -111,7 +121,7 @@ namespace Xps2ImgUI.Utils
             CheckCompleted?.Invoke(this, EventArgs.Empty);
         }
 
-        private void CheckInternal(string version)
+        private async Task CheckInternalAsync(string version)
         {
             _hasUpdate = false;
             _downloadUrl = null;
@@ -120,155 +130,176 @@ namespace Xps2ImgUI.Utils
 
             try
             {
-                using (var webClient = CreateWebClient())
+                using var httpClient = CreateHttpClient();
+                using var releasesJson = JsonDocument.Parse(await httpClient.GetStringAsync(ReleasesApiUrl));
+
+                var currentVersion = Version.Parse(version);
+
+                Release[] newReleases = [.. GetReleases(releasesJson.RootElement)
+                                            .Where(r => r.Version > currentVersion)
+                                            .OrderByDescending(static r => r.Version)];
+
+                if (newReleases.Length == 0)
                 {
-                    var page = Encoding.UTF8.GetString(webClient.DownloadData(FilesUrl + GetNoCacheQueryString()));
-
-                    var versionMatch = VersionRegex().Match(page);
-                    if (!versionMatch.Success)
-                    {
-                        throw new InvalidDataException();
-                    }
-
-                    var newVersion = versionMatch.Groups["version"].Value;
-                    if (CompareVersions(version, newVersion) < 0)
-                    {
-                        _hasUpdate = true;
-                        _downloadedFile = string.Format(SetupDownload, newVersion);
-                        _downloadUrl = DownloadRootUrl + _downloadedFile + DownloadPostfix + GetNoCacheQueryString();
-
-                        _whatsNew = GetWhatsNew(page, version);
-                    }
+                    return;
                 }
+
+                var latestRelease = newReleases[0];
+
+                _downloadedFile = latestRelease.FileName;
+                _downloadUrl = latestRelease.DownloadUrl;
+                _whatsNew = GetWhatsNew(newReleases);
+                _hasUpdate = true;
             }
             catch (Exception ex)
             {
                 _exception = ex;
             }
-
-            string GetNoCacheQueryString() => "?nocache=" + Environment.TickCount;
         }
 
-        [GeneratedRegex(@"xps2img(?:|setup)-(?<version>(?:\d+\.){3}\d+)", RegexOptions.IgnoreCase)]
-        private static partial Regex VersionRegex();
+        private static IEnumerable<Release> GetReleases(JsonElement releases)
+        {
+            foreach (var release in releases.EnumerateArray())
+            {
+                if (release.GetProperty("draft").GetBoolean() || release.GetProperty("prerelease").GetBoolean())
+                {
+                    continue;
+                }
 
-        [GeneratedRegex(@"(\S+)\s+(\d{4}/\d{2}/\d{2})")]
-        private static partial Regex WhatsNewDateRegex();
+                foreach (var asset in release.GetProperty("assets").EnumerateArray())
+                {
+                    var fileName = asset.GetProperty("name").GetString() ?? string.Empty;
 
-        [GeneratedRegex(@"\[.\]\s*")]
+                    var setupMatch = SetupRegex().Match(fileName);
+                    if (!setupMatch.Success || !string.Equals(setupMatch.Groups["architecture"].Value, Architecture, StringComparison.OrdinalIgnoreCase))
+                    {
+                        continue;
+                    }
+
+                    yield return new Release(
+                        Version.Parse(setupMatch.Groups["version"].Value),
+                        release.TryGetProperty("published_at", out var published) && published.ValueKind == JsonValueKind.String ? published.GetDateTime() : default,
+                        release.TryGetProperty("body", out var body) && body.ValueKind == JsonValueKind.String ? body.GetString() : string.Empty,
+                        asset.GetProperty("browser_download_url").GetString(),
+                        fileName);
+
+                    break;
+                }
+            }
+        }
+
+        [GeneratedRegex(@"^xps2imgsetup-(?<architecture>[a-z0-9]+)-(?<version>(?:\d+\.){3}\d+)\.exe$", RegexOptions.IgnoreCase)]
+        private static partial Regex SetupRegex();
+
+        [GeneratedRegex(@"^\s*[-*+]\s+", RegexOptions.Multiline)]
         private static partial Regex WhatsNewBulletRegex();
 
-        private static string GetWhatsNew(string page, string version)
+        private static string GetWhatsNew(IEnumerable<Release> releases) =>
+            string.Join(Environment.NewLine + Environment.NewLine, releases.Select(static release =>
+                string.Format(CultureInfo.InvariantCulture, Resources.Strings.WhatsNewDateFormat, release.Version, release.Published) +
+                Environment.NewLine +
+                WhatsNewBulletRegex().Replace(release.Notes.ReplaceLineEndings().Trim(), Resources.Strings.WhatsNewBullet)));
+
+        private HttpClient CreateHttpClient()
         {
+            var httpClient = new HttpClient(new HttpClientHandler
+            {
+                AutomaticDecompression = DecompressionMethods.All,
+                UseProxy = _useProxy,
+                DefaultProxyCredentials = CredentialCache.DefaultCredentials
+            });
+
+            httpClient.DefaultRequestHeaders.UserAgent.Add(new ProductInfoHeaderValue(Program.ProductName, AssemblyInfo.FileVersion));
+            httpClient.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/vnd.github+json"));
+
+            return httpClient;
+        }
+
+        private async Task DownloadAsyncInternal()
+        {
+            Exception error = null;
+            var cancelled = false;
+
             try
             {
-                var match = new Regex(@"(?:\d+\.){3}\d+\s+(?:\d{4}/\d{2}/\d{2})[\s\S]+?(?=(?:%VERSION%)|\<)".Replace("%VERSION%", Regex.Escape(version))).Match(page);
-
-                if (!match.Success)
+                if (!HasUpdate || string.IsNullOrEmpty(_downloadUrl))
                 {
-                    return string.Empty;
+                    throw new InvalidOperationException("DownloadUrl is not set.");
                 }
 
-                return WhatsNewDateRegex().Replace(WhatsNewBulletRegex().Replace(HttpUtility.HtmlDecode(match.Value), Resources.Strings.WhatsNewBullet),
-                                    m => string.Format(CultureInfo.InvariantCulture, Resources.Strings.WhatsNewDateFormat, m.Groups[1].Value, DateTime.ParseExact(m.Groups[2].Value, "yyyy'/'MM'/'dd", null))
-                );
+                var downloadFolder = Path.Combine(Path.GetTempPath(), DownloadFolder);
+                Directory.CreateDirectory(downloadFolder);
+
+                _downloadedFile = Path.Combine(downloadFolder, Path.GetFileName(_downloadedFile));
+
+                IsDownloadCancelled = false;
+                _downloadCancellation = new CancellationTokenSource();
+
+                await DownloadFileAsync(_downloadUrl, _downloadedFile, _downloadCancellation.Token);
             }
-            catch
+            catch (OperationCanceledException) when (IsDownloadCancelled)
             {
-                return string.Empty;
+                cancelled = true;
             }
-        }
-
-        private class UpdateWebClient : WebClient
-        {
-            protected override WebRequest GetWebRequest(Uri address)
+            catch (Exception ex)
             {
-                if (!(base.GetWebRequest(address) is HttpWebRequest httpWebRequest))
-                {
-                    return null;
-                }
-
-                httpWebRequest.AllowAutoRedirect = true;
-                httpWebRequest.AutomaticDecompression = DecompressionMethods.Deflate | DecompressionMethods.GZip;
-
-                httpWebRequest.Headers.Add(HttpRequestHeader.AcceptEncoding, "gzip,deflate");
-
-                return httpWebRequest;
+                error = ex;
             }
-        }
 
-        private WebClient CreateWebClient() =>
-            new UpdateWebClient { Proxy = GetProxy() };
-
-        private void DownloadAsyncInternal()
-        {
-            using (var webClient = CreateWebClient())
+            if (error != null || cancelled)
             {
-                webClient.DownloadFileCompleted += WebClientDownloadFileCompleted;
-                webClient.DownloadProgressChanged += WebClientDownloadProgressChanged;
-
                 try
                 {
-                    if (!HasUpdate || string.IsNullOrEmpty(_downloadUrl))
-                    {
-                        throw new InvalidOperationException("DownloadUrl is not set.");
-                    }
-
-                    webClient.Proxy = GetProxy();
-
-                    var downloadFolder = Path.Combine(Path.GetTempPath(), DownloadFolder);
-                    Directory.CreateDirectory(downloadFolder);
-
-                    // ReSharper disable AssignNullToNotNullAttribute
-                    _downloadedFile = Path.Combine(downloadFolder, _downloadedFile);
-                    // ReSharper restore AssignNullToNotNullAttribute
-
-                    IsDownloadCancelled = false;
-
-                    // ReSharper disable once AssignNullToNotNullAttribute
-                    webClient.DownloadFileAsync(new Uri(_downloadUrl), _downloadedFile);
+                    File.Delete(_downloadedFile);
                 }
-                catch (Exception ex)
+                catch
                 {
-                    webClient.DownloadFileCompleted -= WebClientDownloadFileCompleted;
-                    webClient.DownloadProgressChanged -= WebClientDownloadProgressChanged;
-
-                    try
-                    {
-                        File.Delete(_downloadedFile);
-                    }
-                    catch
-                    {
-                        // Ignored.
-                    }
-                    _exception = ex;
+                    // Ignored.
                 }
             }
-        }
-        
-        private void WebClientDownloadFileCompleted(object sender, AsyncCompletedEventArgs args)
-        {
-            var webClient = (WebClient) sender;
 
-            webClient.DownloadFileCompleted -= WebClientDownloadFileCompleted;
-            webClient.DownloadProgressChanged -= WebClientDownloadProgressChanged;
+            _exception = error;
 
-            webClient.Dispose();
-
-            _exception = args.Error;
-
-            DownloadFileCompleted?.Invoke(this, args);
+            DownloadFileCompleted?.Invoke(this, new AsyncCompletedEventArgs(error, cancelled, null));
         }
 
-        private void WebClientDownloadProgressChanged(object sender, DownloadProgressChangedEventArgs args)
+        private async Task DownloadFileAsync(string url, string fileName, CancellationToken cancellationToken)
         {
-            if (IsDownloadCancelled)
+            using var httpClient = CreateHttpClient();
+            using var response = await httpClient.GetAsync(url, HttpCompletionOption.ResponseHeadersRead, cancellationToken);
+
+            response.EnsureSuccessStatusCode();
+
+            var totalBytes = response.Content.Headers.ContentLength ?? 0;
+
+            await using var source = await response.Content.ReadAsStreamAsync(cancellationToken);
+            await using var target = File.Create(fileName);
+
+            var buffer = new byte[81920];
+            var receivedBytes = 0L;
+            var lastProgressPercentage = -1;
+
+            int bytesRead;
+            while ((bytesRead = await source.ReadAsync(buffer, cancellationToken)) > 0)
             {
-                ((WebClient)sender).CancelAsync();
-                return;
-            }
+                await target.WriteAsync(buffer.AsMemory(0, bytesRead), cancellationToken);
 
-            DownloadProgressChanged?.Invoke(this, args);
+                receivedBytes += bytesRead;
+
+                if (totalBytes <= 0)
+                {
+                    continue;
+                }
+
+                var progressPercentage = (int)(receivedBytes * 100 / totalBytes);
+                if (progressPercentage == lastProgressPercentage)
+                {
+                    continue;
+                }
+
+                lastProgressPercentage = progressPercentage;
+                DownloadProgressChanged?.Invoke(this, new ProgressChangedEventArgs(progressPercentage, null));
+            }
         }
 
         private void Install()
@@ -297,21 +328,6 @@ namespace Xps2ImgUI.Utils
             Explorer.ShellExecute(setup, requireAdmin, string.Format(SetupCommandLineArguments, LocalizationManager.CurrentUICulture.Name), requireAdmin ? "runas" : null);
         }
 
-        private static readonly char[] VersionSeparator = { '.' };
-
-        private static int CompareVersions(string version, string newVersion)
-        {
-            var v1 = version.Split(VersionSeparator);
-            var v2 = newVersion.Split(VersionSeparator);
-
-            if (v1.Length != v2.Length)
-            {
-                throw new InvalidOperationException("Version formats differ.");
-            }
-
-            return v1.Select((t, i) => Convert.ToInt32(t) - Convert.ToInt32(v2[i])).FirstOrDefault(diff => diff != 0);
-        }
-
         private static bool IsDirectoryWritableForCurrentUser(string path)
         {
             try
@@ -321,7 +337,7 @@ namespace Xps2ImgUI.Utils
 
                 var accessRules = new DirectoryInfo(path).GetAccessControl().GetAccessRules(true, true, typeof(System.Security.Principal.NTAccount));
 
-                foreach (var rule in accessRules.Cast<FileSystemAccessRule>().Where(rule => (FileSystemRights.Write & rule.FileSystemRights) == FileSystemRights.Write))
+                foreach (var rule in accessRules.Cast<FileSystemAccessRule>().Where(static rule => (FileSystemRights.Write & rule.FileSystemRights) == FileSystemRights.Write))
                 {
                     switch (rule.AccessControlType)
                     {
@@ -342,18 +358,6 @@ namespace Xps2ImgUI.Utils
             }
         }
 
-        private IWebProxy GetProxy()
-        {
-            if (!_useProxy)
-            {
-                return null;
-            }
-
-            var proxy = WebRequest.GetSystemWebProxy();
-            proxy.Credentials = CredentialCache.DefaultCredentials;
-            return proxy;
-        }
-
         private volatile bool _useProxy;
         private volatile bool _hasUpdate;
         private volatile bool _isDownloadCancelled;
@@ -364,5 +368,7 @@ namespace Xps2ImgUI.Utils
         private volatile string _downloadedFile;
 
         private volatile string _whatsNew;
+
+        private volatile CancellationTokenSource _downloadCancellation;
     }
 }

@@ -45,7 +45,7 @@ namespace Xps2ImgUI.Utils.Stubs
 
         public void InstallAsync()
         {
-            Utils.UpdateManager.CheckAccessAndInstall(Path.Combine(AssemblyInfo.ApplicationFolder, string.Format(Utils.UpdateManager.SetupDownload, AssemblyInfo.FileVersion)));
+            Utils.UpdateManager.CheckAccessAndInstall(Path.Combine(AssemblyInfo.ApplicationFolder, string.Format(Utils.UpdateManager.SetupDownload, Utils.UpdateManager.Architecture, AssemblyInfo.FileVersion)));
             InstallationLaunched?.Invoke(this, EventArgs.Empty);
         }
     }
