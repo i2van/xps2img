@@ -129,13 +129,13 @@ namespace Xps2ImgUI
 
             // Show Command Line.
             _showCommandLineToolStripButton = settingsPropertyGrid.AddToolStripSplitButton(Resources.Images.CommandLine, GetShowCommandLineToolTipText, ShowCommandLineToolStripButtonClick,
-                CommandLineMenuItems
+                GetCommandLineMenuItems()
                     .TakeWhile(mid => !mid.Checkable)
                     .Select(mid => mid.IsSeparator ? new ToolStripButtonItem() : new ToolStripButtonItem(mid.Title, mid.Command))
                     .ToArray()
             );
 
-            var useFullExePathMenuItemDescriptor = CommandLineMenuItems.Last();
+            var useFullExePathMenuItemDescriptor = GetCommandLineMenuItems().Last();
             Debug.Assert(useFullExePathMenuItemDescriptor != null && useFullExePathMenuItemDescriptor.Checkable);
             var useFullExePathToolStripMenuItem  = new ToolStripMenuItemEx(useFullExePathMenuItemDescriptor.Title);
 
@@ -165,7 +165,7 @@ namespace Xps2ImgUI
         {
             var contextMenuStrip = new ContextMenuStrip();
 
-            foreach (var menuItemDescriptor in CommandLineTextBoxMenuItems.Concat(CommandLineMenuItems))
+            foreach (var menuItemDescriptor in GetCommandLineTextBoxMenuItems().Concat(GetCommandLineMenuItems()))
             {
                 var mid = menuItemDescriptor;
                 var toolStripItem = contextMenuStrip.Items.Add(mid.IsSeparator ? "-" : menuItemDescriptor.Title(), null, mid.Command);
@@ -176,32 +176,26 @@ namespace Xps2ImgUI
             return contextMenuStrip;
         }
 
-        private IEnumerable<MenuItemDescriptor> CommandLineTextBoxMenuItems
+        private IEnumerable<MenuItemDescriptor> GetCommandLineTextBoxMenuItems()
         {
-            get
-            {
-                yield return new MenuItemDescriptor(() => Resources.Strings.ClipboardCopy, commandLineTextBox.SelectionLength > 0 ? () => ClipboardUtils.CopyToClipboard(commandLineTextBox.SelectedText) : (Action)null);
-                yield return new MenuItemDescriptor();
-                yield return new MenuItemDescriptor(() => Resources.Strings.ClipboardSelectAll, commandLineTextBox.SelectionLength != commandLineTextBox.TextLength ? () => commandLineTextBox.SelectAll() : (Action)null);
-                yield return new MenuItemDescriptor();
-            }
+            yield return new MenuItemDescriptor(() => Resources.Strings.ClipboardCopy, commandLineTextBox.SelectionLength > 0 ? () => ClipboardUtils.CopyToClipboard(commandLineTextBox.SelectedText) : (Action)null);
+            yield return new MenuItemDescriptor();
+            yield return new MenuItemDescriptor(() => Resources.Strings.ClipboardSelectAll, commandLineTextBox.SelectionLength != commandLineTextBox.TextLength ? () => commandLineTextBox.SelectAll() : (Action)null);
+            yield return new MenuItemDescriptor();
         }
 
-        private IEnumerable<MenuItemDescriptor> CommandLineMenuItems
+        private IEnumerable<MenuItemDescriptor> GetCommandLineMenuItems()
         {
-            get
-            {
-                yield return new MenuItemDescriptor(() => Resources.Strings.CopyCommandLineToClipboard, () => ClipboardUtils.CopyToClipboard(commandLineTextBox.Text));
-                yield return new MenuItemDescriptor(() => Resources.Strings.CopyUICommandLineToClipboard, () => ClipboardUtils.CopyToClipboard(_uiCommandLine));
-                yield return new MenuItemDescriptor();
-                yield return new MenuItemDescriptor(() => Resources.Strings.CopyUIBatchCommandLineToClipboard, () => ClipboardUtils.CopyToClipboard(() => GetCopyBatchText(true)));
-                yield return new MenuItemDescriptor(() => Resources.Strings.CopyUIBatchCommandLineWithoutErrorHandlingToClipboard, () => ClipboardUtils.CopyToClipboard(() => GetCopyBatchText(false)));
-                yield return new MenuItemDescriptor();
-                yield return new MenuItemDescriptor(() => Resources.Strings.CopyCommandUseFullExePathName, null, () => _preferences.UseFullExePath, isChecked => { _preferences.UseFullExePath = isChecked; UpdateCommandLine(true); });
+            yield return new MenuItemDescriptor(() => Resources.Strings.CopyCommandLineToClipboard, () => ClipboardUtils.CopyToClipboard(commandLineTextBox.Text));
+            yield return new MenuItemDescriptor(() => Resources.Strings.CopyUICommandLineToClipboard, () => ClipboardUtils.CopyToClipboard(_uiCommandLine));
+            yield return new MenuItemDescriptor();
+            yield return new MenuItemDescriptor(() => Resources.Strings.CopyUIBatchCommandLineToClipboard, () => ClipboardUtils.CopyToClipboard(() => GetCopyBatchText(true)));
+            yield return new MenuItemDescriptor(() => Resources.Strings.CopyUIBatchCommandLineWithoutErrorHandlingToClipboard, () => ClipboardUtils.CopyToClipboard(() => GetCopyBatchText(false)));
+            yield return new MenuItemDescriptor();
+            yield return new MenuItemDescriptor(() => Resources.Strings.CopyCommandUseFullExePathName, null, () => _preferences.UseFullExePath, isChecked => { _preferences.UseFullExePath = isChecked; UpdateCommandLine(true); });
 
-                string GetCopyBatchText(bool eh) =>
-                    string.Format(Resources.Strings.UIBatchCommandLineFormat + (eh ? Resources.Strings.UIBatchCommandLineErrorHandling : string.Empty), _uiCommandLine);
-            }
+            string GetCopyBatchText(bool eh) =>
+                string.Format(Resources.Strings.UIBatchCommandLineFormat + (eh ? Resources.Strings.UIBatchCommandLineErrorHandling : string.Empty), _uiCommandLine);
         }
 
         private ToolStripSplitButton _resetToolStripButton;

@@ -53,6 +53,8 @@ namespace Xps2ImgUI
 
         private static void MainExec(string[] args)
         {
+            Application.SetHighDpiMode(HighDpiMode.PerMonitorV2);
+
             DebugValidation();
 
             SetupGuard.Enter();
