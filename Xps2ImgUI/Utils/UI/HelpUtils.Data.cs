@@ -8,11 +8,11 @@ namespace Xps2ImgUI.Utils.UI
     public static partial class HelpUtils
     {
         private const string HelpUrl = "https://github.com/i2van/xps2img#";
+        private const string ReleasesUrl = "https://github.com/i2van/xps2img/releases";
 
         private const string HelpTopicContents      = "readme";
 
         public const string HelpTopicPreferences    = "preferences";
-        public const string HelpTopicHistory        = "revision-history";
         public const string HelpTopicOptions        = "command-line-options";
 
         private const string HelpTopicXpsFile       = "xps-document";

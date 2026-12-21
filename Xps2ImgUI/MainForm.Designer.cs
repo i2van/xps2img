@@ -93,9 +93,10 @@
             // progressBar
             // 
             this.progressBar.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.progressBar.Location = new System.Drawing.Point(3, 3);
+            this.progressBar.Location = new System.Drawing.Point(0, 3);
+            this.progressBar.Margin = new System.Windows.Forms.Padding(0, 3, 4, 3);
             this.progressBar.Name = "progressBar";
-            this.progressBar.Size = new System.Drawing.Size(627, 23);
+            this.progressBar.Size = new System.Drawing.Size(625, 23);
             this.progressBar.TabIndex = 1;
             // 
             // convertContextMenuStrip
@@ -141,11 +142,11 @@
             this.progressTableLayoutPanel.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle());
             this.progressTableLayoutPanel.Controls.Add(this.convertButton, 1, 0);
             this.progressTableLayoutPanel.Controls.Add(this.progressBar, 0, 0);
-            this.progressTableLayoutPanel.Location = new System.Drawing.Point(5, 572);
+            this.progressTableLayoutPanel.Location = new System.Drawing.Point(8, 572);
             this.progressTableLayoutPanel.Name = "progressTableLayoutPanel";
             this.progressTableLayoutPanel.RowCount = 1;
             this.progressTableLayoutPanel.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
-            this.progressTableLayoutPanel.Size = new System.Drawing.Size(708, 29);
+            this.progressTableLayoutPanel.Size = new System.Drawing.Size(705, 29);
             this.progressTableLayoutPanel.TabIndex = 0;
             // 
             // settingsPropertyGrid
@@ -167,7 +168,7 @@
             // 
             this.convertButton.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
             this.convertButton.AutoSize = true;
-            this.convertButton.Location = new System.Drawing.Point(633, 3);
+            this.convertButton.Location = new System.Drawing.Point(630, 3);
             this.convertButton.Margin = new System.Windows.Forms.Padding(0, 0, 0, 3);
             this.convertButton.MinimumSize = new System.Drawing.Size(75, 23);
             this.convertButton.Name = "convertButton";

@@ -11,6 +11,9 @@ namespace Xps2ImgUI.Utils.UI
         public static void ShowHelpTopic(string topic) =>
             Explorer.ShellExecute(HelpUrl + topic);
 
+        public static void ShowReleases() =>
+            Explorer.ShellExecute(ReleasesUrl);
+
         private static bool ShowPropertyHelp(string text, string fallbackTopicId = null)
         {
             if (string.IsNullOrEmpty(text))

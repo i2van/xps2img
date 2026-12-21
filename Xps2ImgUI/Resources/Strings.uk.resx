@@ -540,8 +540,8 @@
     <comment>Check for Updates</comment>
   </data>
   <data name="HelpAbout_HistoryLinkLabel" xml:space="preserve">
-    <value>Історія оновлень (Англійською)</value>
-    <comment>View Revision History</comment>
+    <value>Переглянути випуски (Англійською)</value>
+    <comment>View Releases</comment>
   </data>
   <data name="HelpAbout_SiteLinkLabel" xml:space="preserve">
     <value>Переглянути Веб-сторінку програми (Англійською)</value>

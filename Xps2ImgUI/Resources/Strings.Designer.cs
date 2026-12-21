@@ -466,7 +466,7 @@ namespace Xps2ImgUI.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to View Revision History.
+        ///   Looks up a localized string similar to View Releases.
         /// </summary>
         internal static string HelpAbout_HistoryLinkLabel {
             get {

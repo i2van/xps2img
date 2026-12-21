@@ -541,8 +541,8 @@ What's new:
     <comment>Check for Updates</comment>
   </data>
   <data name="HelpAbout_HistoryLinkLabel" xml:space="preserve">
-    <value>View Revision History</value>
-    <comment>View Revision History</comment>
+    <value>View Releases</value>
+    <comment>View Releases</comment>
   </data>
   <data name="HelpAbout_SiteLinkLabel" xml:space="preserve">
     <value>Visit Web Site</value>

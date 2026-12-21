@@ -30,7 +30,6 @@
 
 #define AppNamePart             "{app}\xps2img"
 #define AppExe                  AppNamePart + "UI.exe"
-#define AppChm                  AppNamePart + ".chm"
 #define AppExeFileName          ExtractFileName(AppExe)
 #define AppSettingsFile         "{code:AppSettingsFilePath}\" + ChangeFileExt(AppExeFileName, "settings")
 
@@ -56,7 +55,7 @@
 #define AppComments             "XPS (XML Paper Specification) document to set of images conversion utility."
 #define AppContact              VersionInfoCompany
 #define AppPublisher            Owner + " (" + VersionInfoCompany + ")"
-#define AppReadmeFile           "{app}\xps2img.chm"
+#define AppReadmeFile           "https://github.com/i2van/xps2img#readme"
 
 #define Task_RegisterExtension  "registerextension"
 #define Task_AddWFRule          "addfwrule"
@@ -168,10 +167,10 @@
 <Icon("{group}\{cm:License}", "{app}\license.rtf")>
 
 <IconRun(AddBackslash("{group}") + AppName, AppExe)>
-<IconRun("{group}\{cm:Help}", AppReadmeFile)>
+<Url("{group}\{cm:Help}", "{group}\{cm:Help}", AppReadmeFile)>
 
 <Run(filename=AppExe, flags=Utils_RemoveFlag(RunFlag_SkipIfSilent, Common_RunFlags), description=Utils_CmFormat("LaunchProgram", AppName))>
-<Run(filename=AppChm, flags=Common_RunFlags + RunFlag_ShellExec + RunFlag_Unchecked, description=Utils_CmFormat("ViewHelp", AppName))>
+<Run(filename=AppReadmeFile, flags=Common_RunFlags + RunFlag_ShellExec + RunFlag_Unchecked, description=Utils_CmFormat("ViewHelp", AppName))>
 
 <InstallDelete("{app}\*.url")>
 <InstallDelete("{group}", DeleteFlag_FilesAndOrDirs)>

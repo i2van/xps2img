@@ -43,7 +43,7 @@
             // 
             this.cancelButton.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
             this.cancelButton.DialogResult = System.Windows.Forms.DialogResult.Cancel;
-            this.cancelButton.Location = new System.Drawing.Point(444, 64);
+            this.cancelButton.Location = new System.Drawing.Point(444, 65);
             this.cancelButton.Name = "cancelButton";
             this.cancelButton.Size = new System.Drawing.Size(75, 23);
             this.cancelButton.TabIndex = 1;
@@ -55,7 +55,7 @@
             this.okButton.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
             this.okButton.AutoSize = true;
             this.okButton.DialogResult = System.Windows.Forms.DialogResult.OK;
-            this.okButton.Location = new System.Drawing.Point(367, 64);
+            this.okButton.Location = new System.Drawing.Point(367, 65);
             this.okButton.Name = "okButton";
             this.okButton.Size = new System.Drawing.Size(75, 23);
             this.okButton.TabIndex = 0;
@@ -97,7 +97,7 @@
             // 
             this.confirmCheckBox.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
             this.confirmCheckBox.AutoSize = true;
-            this.confirmCheckBox.Location = new System.Drawing.Point(8, 92);
+            this.confirmCheckBox.Location = new System.Drawing.Point(8, 93);
             this.confirmCheckBox.Name = "confirmCheckBox";
             this.confirmCheckBox.Size = new System.Drawing.Size(15, 14);
             this.confirmCheckBox.TabIndex = 2;
@@ -109,7 +109,7 @@
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.CancelButton = this.cancelButton;
-            this.ClientSize = new System.Drawing.Size(527, 115);
+            this.ClientSize = new System.Drawing.Size(527, 116);
             this.Controls.Add(this.confirmCheckBox);
             this.Controls.Add(this.countdownProgressBar);
             this.Controls.Add(this.iconPictureBox);

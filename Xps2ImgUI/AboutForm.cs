@@ -67,7 +67,7 @@ namespace Xps2ImgUI
             HelpUtils.ShowHelpTableOfContents();
 
         private void HistoryLinkLabelLinkClicked(object sender, LinkLabelLinkClickedEventArgs e) =>
-            HelpUtils.ShowHelpTopic(HelpUtils.HelpTopicHistory);
+            HelpUtils.ShowReleases();
 
         private void CheckForUpdatesLinkLabelLinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
         {
