@@ -191,6 +191,8 @@ namespace Xps2ImgUI
             }
 
             _resetToolStripButton.Enabled = ResetCategories.Any(category => settingsPropertyGrid.IsResetByCategoryEnabled(category.Category));
+
+            settingsPropertyGrid.UpdateResetToolStripSplitButton(_resetToolStripButton);
         }
         
         private void SettingsPropertyGridPropertyValueChanged(object sender, PropertyValueChangedEventArgs e)

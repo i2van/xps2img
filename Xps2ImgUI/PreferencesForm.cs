@@ -108,12 +108,12 @@ namespace Xps2ImgUI
             preferencesPropertyGrid.ModernLook = !Preferences.ClassicLook;
             preferencesPropertyGrid.RemoveLastToolStripItem();
 
-            // Reset: the default click clears all preferences, the drop-down clears a single section.
+            // Reset: the default click clears all preferences, the drop-down mirrors the grid context menu.
             _resetToolStripButton = preferencesPropertyGrid.AddToolStripSplitButton(
                 Resources.Images.Eraser,
                 () => Resources.Strings.ResetToDefaults,
                 delegate { preferencesPropertyGrid.ResetAllAction(); },
-                ResetCategoryItems());
+                preferencesPropertyGrid.CreateResetToolStripButtonItems(ResetCategoryItems()));
             _resetToolStripButton.DropDownOpening += delegate { UpdateResetCategoryItems(); };
 
             // Languages.
@@ -210,6 +210,8 @@ namespace Xps2ImgUI
             {
                 _resetToolStripButton.DropDownItems[i].Enabled = preferencesPropertyGrid.IsResetByCategoryEnabled(ResetCategories[i].Category);
             }
+
+            preferencesPropertyGrid.UpdateResetToolStripSplitButton(_resetToolStripButton);
         }
 
         private bool PropertyGridResetGroupCallback(string label, bool check)

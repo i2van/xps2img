@@ -64,7 +64,9 @@ namespace Xps2Img.Shared.Localization
             _propertyDescriptor.SetValue(component, value);
 
         public override bool ShouldSerializeValue(object component) =>
-            _propertyDescriptor.ShouldSerializeValue(component);
+            _hasTypedDefaultValue
+                ? !Equals(GetValue(component), _typedDefaultValue)
+                : _propertyDescriptor.ShouldSerializeValue(component);
 
         public override Type ComponentType =>
             _propertyDescriptor.ComponentType;
