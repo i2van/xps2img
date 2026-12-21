@@ -12,8 +12,11 @@ namespace Xps2ImgUI.Model
 {
     public partial class Xps2ImgModel
     {
-        private static readonly Regex OutputRegex = new Regex(@"^\[\s*(?<percent>\d+)%\].+?\s*[^\d]+(?<page>\d+)\s+\(\s*(?<pages>\d+/\d+)\).+?'(?<file>.+)'");
-        private static readonly Regex ErrorMessageRegex = new Regex(@"^(?<page>[^:]+):\s+(?<message>[\s\S]+)$");
+        [GeneratedRegex(@"^\[\s*(?<percent>\d+)%\].+?\s*[^\d]+(?<page>\d+)\s+\(\s*(?<pages>\d+/\d+)\).+?'(?<file>.+)'")]
+        private static partial Regex OutputRegex();
+
+        [GeneratedRegex(@"^(?<page>[^:]+):\s+(?<message>[\s\S]+)$")]
+        private static partial Regex ErrorMessageRegex();
 
         private void OutputDataReceivedHandler(object sender, DataReceivedEventArgs e)
         {
@@ -53,7 +56,7 @@ namespace Xps2ImgUI.Model
 
         private ConversionProgressEventArgs GetConversionProgressEventArgs(string data)
         {
-            var match = OutputRegex.Match(data);
+            var match = OutputRegex().Match(data);
             if (!match.Success)
             {
                 return null;
@@ -114,7 +117,7 @@ namespace Xps2ImgUI.Model
 
         private static ConversionErrorEventArgs GetConversionErrorEventArgs(string errorMessage)
         {
-            var match = ErrorMessageRegex.Match(errorMessage);
+            var match = ErrorMessageRegex().Match(errorMessage);
             return new ConversionErrorEventArgs(GetMatchedValue(match, "message", errorMessage), GetMatchedValue(match, "page"));
         }
 

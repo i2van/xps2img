@@ -12,7 +12,7 @@ namespace CommandLine
 {
     public static partial class Parser
     {
-        public static readonly string EntryAssemblyLocation = (Assembly.GetEntryAssembly() ?? Assembly.GetExecutingAssembly()).Location is { Length: > 0 } location ? location : Environment.ProcessPath;
+        public static readonly string EntryAssemblyLocation = Environment.ProcessPath ?? (Assembly.GetEntryAssembly() ?? Assembly.GetExecutingAssembly()).Location;
         public static readonly string ApplicationName = Path.GetFileNameWithoutExtension(EntryAssemblyLocation);
 
         public static string ToCommandLine(object optionsObject)

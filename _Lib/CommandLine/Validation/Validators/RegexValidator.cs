@@ -5,9 +5,10 @@ using CommandLine.Interfaces;
 
 namespace CommandLine.Validation.Validators
 {
-    public class RegexValidator : ValidatorBase
+    public partial class RegexValidator : ValidatorBase
     {
-        private static readonly Regex Filter = new Regex(@"^/(?<regex>[\s\S]+?)/(?<options>[ims]*)$");
+        [GeneratedRegex(@"^/(?<regex>[\s\S]+?)/(?<options>[ims]*)$")]
+        private static partial Regex Filter();
 
         private readonly Regex _validator;
 
@@ -30,7 +31,7 @@ namespace CommandLine.Validation.Validators
                 throw new ArgumentNullException(nameof(validation));
             }
 
-            var match = Filter.Match(validation);
+            var match = Filter().Match(validation);
             if (!match.Success)
             {
                 throw new ArgumentException("Invalid validation string");

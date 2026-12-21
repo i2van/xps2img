@@ -63,10 +63,10 @@ namespace CommandLine
             return args.ToArray();
         }
 
-        [DllImport("shell32.dll")]
-        private static extern IntPtr CommandLineToArgvW([MarshalAs(UnmanagedType.LPWStr)] string lpCmdLine, out int pNumArgs);
+        [LibraryImport("shell32.dll", StringMarshalling = StringMarshalling.Utf16)]
+        private static partial IntPtr CommandLineToArgvW(string lpCmdLine, out int pNumArgs);
 
-        [DllImport("kernel32.dll")]
-        private static extern IntPtr LocalFree(IntPtr hMem);
+        [LibraryImport("kernel32.dll")]
+        private static partial IntPtr LocalFree(IntPtr hMem);
     }
 }

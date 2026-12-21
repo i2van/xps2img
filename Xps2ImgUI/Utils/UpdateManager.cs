@@ -19,7 +19,7 @@ using Xps2ImgUI.Utils.UI;
 
 namespace Xps2ImgUI.Utils
 {
-    public class UpdateManager : IUpdateManager
+    public partial class UpdateManager : IUpdateManager
     {
         public const string ManualCheckUrl      = DownloadRootUrl;
         public const string ManualDownloadUrl   = DownloadRootUrl;
@@ -124,7 +124,7 @@ namespace Xps2ImgUI.Utils
                 {
                     var page = Encoding.UTF8.GetString(webClient.DownloadData(FilesUrl + GetNoCacheQueryString()));
 
-                    var versionMatch = new Regex(@"xps2img(?:|setup)-(?<version>(?:\d+\.){3}\d+)", RegexOptions.IgnoreCase).Match(page);
+                    var versionMatch = VersionRegex().Match(page);
                     if (!versionMatch.Success)
                     {
                         throw new InvalidDataException();
@@ -149,6 +149,15 @@ namespace Xps2ImgUI.Utils
             string GetNoCacheQueryString() => "?nocache=" + Environment.TickCount;
         }
 
+        [GeneratedRegex(@"xps2img(?:|setup)-(?<version>(?:\d+\.){3}\d+)", RegexOptions.IgnoreCase)]
+        private static partial Regex VersionRegex();
+
+        [GeneratedRegex(@"(\S+)\s+(\d{4}/\d{2}/\d{2})")]
+        private static partial Regex WhatsNewDateRegex();
+
+        [GeneratedRegex(@"\[.\]\s*")]
+        private static partial Regex WhatsNewBulletRegex();
+
         private static string GetWhatsNew(string page, string version)
         {
             try
@@ -160,8 +169,7 @@ namespace Xps2ImgUI.Utils
                     return string.Empty;
                 }
 
-                return new Regex(@"(\S+)\s+(\d{4}/\d{2}/\d{2})")
-                           .Replace(new Regex(@"\[.\]\s*").Replace(HttpUtility.HtmlDecode(match.Value), Resources.Strings.WhatsNewBullet),
+                return WhatsNewDateRegex().Replace(WhatsNewBulletRegex().Replace(HttpUtility.HtmlDecode(match.Value), Resources.Strings.WhatsNewBullet),
                                     m => string.Format(CultureInfo.InvariantCulture, Resources.Strings.WhatsNewDateFormat, m.Groups[1].Value, DateTime.ParseExact(m.Groups[2].Value, "yyyy'/'MM'/'dd", null))
                 );
             }

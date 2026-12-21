@@ -7,7 +7,7 @@ using Xps2Img.Shared.Utils;
 
 namespace Xps2ImgUI.Utils.UI
 {
-    public static class Explorer
+    public static partial class Explorer
     {
         public static void Browse(string pathOrFile)
         {
@@ -30,8 +30,8 @@ namespace Xps2ImgUI.Utils.UI
         [DllImport("shell32.dll")]
         private static extern int SHOpenFolderAndSelectItems(IntPtr pidlFolder, uint cidl, [MarshalAs(UnmanagedType.LPArray)] IntPtr[] apidl, uint dwFlags);
 
-        [DllImport("shell32.dll")]
-        private static extern void SHParseDisplayName([MarshalAs(UnmanagedType.LPWStr)] string name, IntPtr bindingContext, out IntPtr pidl, uint sfgaoIn, out uint psfgaoOut);
+        [LibraryImport("shell32.dll", StringMarshalling = StringMarshalling.Utf16)]
+        private static partial void SHParseDisplayName(string name, IntPtr bindingContext, out IntPtr pidl, uint sfgaoIn, out uint psfgaoOut);
         // ReSharper restore IdentifierTypo
 
         private static void SelectInOpened(string filePath)

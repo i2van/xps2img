@@ -6,9 +6,10 @@ using CommandLine.Interfaces;
 
 namespace CommandLine.Validation.Validators
 {
-    public class IntValidator : ValidatorBase
+    public partial class IntValidator : ValidatorBase
     {
-        private static readonly Regex Filter = new Regex(@"^\s*(?<lowerBound>0*[1-9]\d{1,7})\s*-\s*(?<upperBound>0*[1-9]\d{1,7})\s*$");
+        [GeneratedRegex(@"^\s*(?<lowerBound>0*[1-9]\d{1,7})\s*-\s*(?<upperBound>0*[1-9]\d{1,7})\s*$")]
+        private static partial Regex Filter();
         private static readonly CultureInfo CultureInfo = CultureInfo.InvariantCulture;
 
         public static IValidator Create(object validation)
@@ -18,7 +19,7 @@ namespace CommandLine.Validation.Validators
                 return null;
             }
 
-            var match = Filter.Match(val);
+            var match = Filter().Match(val);
             return match.Success ?
                      new IntValidator(match.Groups["lowerBound"].Value, match.Groups["upperBound"].Value) :
                      null;
