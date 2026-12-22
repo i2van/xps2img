@@ -24,7 +24,7 @@ public abstract class CheckedListBoxEditor<T> : UITypeEditor
     public override object EditValue(ITypeDescriptorContext context, IServiceProvider provider, object value)
     {
         var windowsFormsEditorService = provider.GetWindowsFormsEditorService();
-        if (windowsFormsEditorService == null)
+        if (windowsFormsEditorService is null)
         {
             return DefaultValue;
         }

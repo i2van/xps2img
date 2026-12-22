@@ -17,7 +17,7 @@ public static partial class Parser
 
     public static string ToCommandLine(object optionsObject)
     {
-        if(optionsObject == null)
+        if(optionsObject is null)
         {
             throw new ArgumentNullException(nameof(optionsObject));
         }
@@ -92,7 +92,7 @@ public static partial class Parser
 
             optStringBuilder.AppendFormat("{1}{0}", description, ColumnFormatter.Separator);
 
-            if (longOpt.HasDefaultValue && !longOpt.IsNoDefaultValueDescription)
+            if (longOpt is { HasDefaultValue: true, IsNoDefaultValueDescription: false })
             {
                 optStringBuilder.AppendFormat(Resources.Strings.Format_DefaultValue, longOpt.DefaultValue);
             }
@@ -104,7 +104,7 @@ public static partial class Parser
                     Resources.Strings.Format_Alternatives,
                     string.Join(Resources.Strings.Format_AlternativesSeparator,
                                 Array.ConvertAll(
-                                    typeConverter == null
+                                    typeConverter is null
                                         ? Enum.GetNames(longOpt.GetPropertyValue().GetType())
                                         : (typeConverter.GetStandardValues() ?? new object[0])
                                             .Cast<object>()

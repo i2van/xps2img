@@ -32,16 +32,16 @@ internal static class OptionsFormatter
         }
 
         var typeConverterAttribute = (TypeConverterAttribute)Attribute.GetCustomAttribute(propertyInfo, typeof(TypeConverterAttribute));
-        if (typeConverterAttribute != null)
+        if (typeConverterAttribute is not null)
         {
             var converterType = Type.GetType(typeConverterAttribute.ConverterTypeName);
-            if (converterType != null)
+            if (converterType is not null)
             {
                 typeConverter = (TypeConverter)Activator.CreateInstance(converterType);
             }
         }
 
-        if (typeConverter == null)
+        if (typeConverter is null)
         {
             typeConverter = TypeDescriptor.GetConverter(propertyInfo.GetType());
         }
@@ -53,7 +53,7 @@ internal static class OptionsFormatter
         }
 
         var defaultAttribute = propertyInfo.GetCustomAttributes(true).OfType<DefaultValueAttribute>().FirstOrDefault();
-        if (defaultAttribute != null && Equals(defaultAttribute.Value is string stringAttributeValue && !(value is string) ? typeConverter.ConvertFromInvariantString(stringAttributeValue) : defaultAttribute.Value, value))
+        if (defaultAttribute is not null && Equals(defaultAttribute.Value is string stringAttributeValue && !(value is string) ? typeConverter.ConvertFromInvariantString(stringAttributeValue) : defaultAttribute.Value, value))
         {
             return null;
         }
@@ -101,7 +101,7 @@ internal static class OptionsFormatter
     {
         var strValue = GetOptionValue(exceptionIfNoRequired, includeFiltered, optionAttribute, boundObject);
 
-        if (strValue == null)
+        if (strValue is null)
         {
             return string.Empty;
         }

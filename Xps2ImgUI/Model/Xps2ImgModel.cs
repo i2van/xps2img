@@ -37,7 +37,7 @@ internal sealed partial class Xps2ImgModel : IDisposable
 
         InitOptionsHolder();
 
-        Debug.Assert(_optionsHolder != null);
+        Debug.Assert(_optionsHolder is not null);
 
         _optionsHolder.OptionsObject = initOptions;
     }
@@ -185,7 +185,7 @@ internal sealed partial class Xps2ImgModel : IDisposable
 
     public bool CanResume
     {
-        get => _processLastConvertedPage != null && _processedIntervals != null;
+        get => _processLastConvertedPage is not null && _processedIntervals is not null;
         set
         {
             if (value)
@@ -257,7 +257,7 @@ internal sealed partial class Xps2ImgModel : IDisposable
 
     private void InitOptionsHolder()
     {
-        if (_optionsHolder != null)
+        if (_optionsHolder is not null)
         {
             _optionsHolder.OptionsObjectChanged -= OptionsHolderOptionsObjectChanged;
         }

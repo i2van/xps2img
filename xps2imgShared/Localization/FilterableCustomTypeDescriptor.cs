@@ -30,7 +30,7 @@ public sealed class FilterableCustomTypeDescriptor: LocalizableTypeDescriptor
 
                 var propertyDescriptor = objectPropertyDescriptorCollection[dynamicPropertyFilterAttribute.PropertyName];
 
-                include = propertyDescriptor != null && Equals(dynamicPropertyFilterAttribute.ShowOn, propertyDescriptor.GetValue(_object));
+                include = propertyDescriptor is not null && Equals(dynamicPropertyFilterAttribute.ShowOn, propertyDescriptor.GetValue(_object));
 
                 if(include)
                 {

@@ -62,7 +62,7 @@ internal sealed partial class UpdateDownloadForm : Form, IFormLocalization
             SetTitle(downloadProgressBar.Maximum);
             this.EnableSysClose(false);
             cancelButton.Enabled = false;
-            DialogResult = e.Error != null || e.Cancelled ? DialogResult.Cancel : DialogResult.OK;
+            DialogResult = e is { Error: null, Cancelled: false } ? DialogResult.OK : DialogResult.Cancel;
         }
     }
 

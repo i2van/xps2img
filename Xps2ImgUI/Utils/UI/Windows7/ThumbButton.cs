@@ -95,10 +95,10 @@ internal sealed class ThumbButton
                                            dwMask = THBMASK.THB_FLAGS
                                        };
 
-            if (Tooltip != null)
+            if (Tooltip is not null)
                 win32ThumbButton.dwMask |= THBMASK.THB_TOOLTIP;
 
-            if (Icon != null)
+            if (Icon is not null)
                 win32ThumbButton.dwMask |= THBMASK.THB_ICON;
 
             return win32ThumbButton;

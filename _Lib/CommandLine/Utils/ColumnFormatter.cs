@@ -13,7 +13,7 @@ internal static class ColumnFormatter
 
     public static StringBuilder Format(IList<string> lines)
     {
-        if (lines == null || !lines.Any())
+        if (lines is null || !lines.Any())
         {
             return new StringBuilder(string.Empty);
         }

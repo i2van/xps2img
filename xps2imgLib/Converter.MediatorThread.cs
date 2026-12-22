@@ -64,7 +64,7 @@ public partial class Converter
             var ex = _exception;
             _exception = null;
 
-            if (ex == null)
+            if (ex is null)
             {
                 return;
             }
@@ -111,7 +111,7 @@ public partial class Converter
             _currentAction = null;
 
         private bool IsStopRequested =>
-            _currentAction == null;
+            _currentAction is null;
 
         private ProgressEventArgs _progressEventArgs;
         private ErrorEventArgs _errorEventArgs;
@@ -143,7 +143,7 @@ public partial class Converter
 
         private static void FireIfNotNull<T>(T args, Action<T> fireAction) where T : EventArgs
         {
-            if (args != null)
+            if (args is not null)
             {
                 fireAction(args);
             }

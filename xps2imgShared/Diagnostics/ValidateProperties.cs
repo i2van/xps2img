@@ -14,7 +14,7 @@ public static class ValidateProperties
 
         Debug.Assert(propertiesDefinitions.All(p => p.Name == p.Value));
 
-        var typeProperties = typeof(T).GetProperties(BindingFlags.Public | BindingFlags.Instance).Where(p => p.GetSetMethod() != null).ToLookup(p => p.Name);
+        var typeProperties = typeof(T).GetProperties(BindingFlags.Public | BindingFlags.Instance).Where(p => p.GetSetMethod() is not null).ToLookup(p => p.Name);
 
         var missingProperties = propertiesDefinitions.Where(p => !typeProperties.Contains(p.Name)).ToList();
 

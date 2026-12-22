@@ -18,7 +18,7 @@ internal static class ReflectionUtils
             CachedProperties.Add(key, propertyInfo);
         }
 
-        return propertyInfo != null ? (T)propertyInfo.GetValue(obj, null) : default;
+        return propertyInfo is not null ? (T)propertyInfo.GetValue(obj, null) : default;
     }
 
     public static object GetPropertyValue(object obj, string name, bool nonPublic = true) =>

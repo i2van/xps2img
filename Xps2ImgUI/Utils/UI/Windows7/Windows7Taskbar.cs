@@ -22,15 +22,15 @@ internal static partial class Windows7Taskbar
     {
         get
         {
-            if (_taskbarList == null)
+            if (_taskbarList is null)
             {
                 lock (_syncRoot)
                 {
-                    if (_taskbarList == null)
+                    if (_taskbarList is null)
                     {
                         // ReSharper disable once SuspiciousTypeConversion.Global
                         var taskbarList = new TaskbarList() as ITaskbarList3;
-                        var supported = taskbarList != null;
+                        var supported = taskbarList is not null;
 
                         taskbarList = taskbarList ?? new TaskbarListStub();
                         taskbarList.HrInit();

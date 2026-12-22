@@ -22,7 +22,7 @@ public sealed class IntervalTypeConverter : TypeConverter
         sourceType == typeof(string);
 
     public override object ConvertFrom(ITypeDescriptorContext context, CultureInfo culture, object value) =>
-        value != null && CanConvertFrom(value.GetType())
+        value is not null && CanConvertFrom(value.GetType())
             ? IntervalParser.Parse((string)value)
             : null;
 }

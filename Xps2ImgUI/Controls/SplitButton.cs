@@ -53,14 +53,14 @@ internal sealed class SplitButton : Button
         set
         {
             //remove the event handlers for the old SplitMenuStrip
-            if (field != null)
+            if (field is not null)
             {
                 field.Closing -= SplitMenuStrip_Closing;
                 field.Opening -= SplitMenuStrip_Opening;
             }
 
             //add the event handlers for the new SplitMenuStrip
-            if (value != null)
+            if (value is not null)
             {
                 ShowSplit = true;
                 value.Closing += SplitMenuStrip_Closing;
@@ -135,7 +135,7 @@ internal sealed class SplitButton : Button
                 ShowContextMenuStrip();
             }
 
-            else if (e.KeyCode.Equals(Keys.Space) && e.Modifiers == Keys.None)
+            else if (e is { KeyCode: Keys.Space, Modifiers: Keys.None })
             {
                 State = PushButtonState.Pressed;
             }
@@ -245,7 +245,7 @@ internal sealed class SplitButton : Button
         {
             ShowContextMenuStrip();
         }
-        else if (SplitMenuStrip == null || !_isSplitMenuVisible)
+        else if (SplitMenuStrip is null || !_isSplitMenuVisible)
         {
             SetButtonDrawState();
 
@@ -336,7 +336,7 @@ internal sealed class SplitButton : Button
         CalculateButtonTextAndImageLayout(ref bounds, out var textRectangle, out var imageRectangle);
 
         //draw the image
-        if (Image != null)
+        if (Image is not null)
         {
             if (Enabled)
                 g.DrawImage(Image, imageRectangle.X, imageRectangle.Y, Image.Width, Image.Height);
@@ -466,7 +466,7 @@ internal sealed class SplitButton : Button
                     textRectangle.Offset(1, 1);
 
                 // Image is dependent on ImageAlign
-                if (Image != null)
+                if (Image is not null)
                     imageRectangle = OverlayObjectRect(ref contentRect, ref imageSize, ImageAlign);
 
                 break;
@@ -671,7 +671,7 @@ internal sealed class SplitButton : Button
 
         State = PushButtonState.Pressed;
 
-        if (SplitMenuStrip == null)
+        if (SplitMenuStrip is null)
         {
             return;
         }

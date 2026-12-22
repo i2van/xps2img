@@ -34,13 +34,13 @@ internal sealed partial class PropertyGridEx : PropertyGrid, IMessageFilter
         var controls = Controls.OfType<Control>().ToArray();
 
         _toolStrip = (ToolStrip)controls.FirstOrDefault(c => c is ToolStrip);
-        Debug.Assert(_toolStrip != null);
+        Debug.Assert(_toolStrip is not null);
 
         _updateToolTipMethodInfo = typeof(ToolStrip).GetMethod("UpdateToolTip", InstanceNonPublic);
-        Debug.Assert(_updateToolTipMethodInfo != null);
+        Debug.Assert(_updateToolTipMethodInfo is not null);
 
         _docComment = controls.FirstOrDefault(c => c.GetType().Name == "HelpPane");
-        Debug.Assert(_docComment != null);
+        Debug.Assert(_docComment is not null);
 
         // WinForms re-initializes the description pane when it is shown, which resets its line count.
         _docComment.HandleCreated += delegate { ScheduleDocLines(); };
@@ -54,16 +54,16 @@ internal sealed partial class PropertyGridEx : PropertyGrid, IMessageFilter
 
         // Without UserSized the grid layout resets the description pane to its optimal height.
         _docUserSizedPropertyInfo = docCommentType.GetProperty("UserSized", InstanceNonPublic);
-        Debug.Assert(_docUserSizedPropertyInfo != null);
+        Debug.Assert(_docUserSizedPropertyInfo is not null);
 
         _propertyGridView = controls.FirstOrDefault(c => c.GetType().Name == "PropertyGridView");
-        Debug.Assert(_propertyGridView != null);
+        Debug.Assert(_propertyGridView is not null);
 
         // ReSharper disable once PossibleNullReferenceException
         var propertyGridViewType = _propertyGridView.GetType();
 
         Editor = (TextBox)propertyGridViewType.GetProperty("EditTextBox", InstanceNonPublic)?.GetValue(_propertyGridView, null);
-        Debug.Assert(Editor != null);
+        Debug.Assert(Editor is not null);
 
         // Check box rows show only the check box: the in-place text editor is kept hidden for them.
         Editor.VisibleChanged += delegate
@@ -75,22 +75,22 @@ internal sealed partial class PropertyGridEx : PropertyGrid, IMessageFilter
         };
 
         _propertyGridViewGetRectangleMethodInfo = propertyGridViewType.GetMethod("GetRectangle", BindingFlags.Instance | BindingFlags.Public, null, new[] { typeof(int), typeof(int) }, null);
-        Debug.Assert(_propertyGridViewGetRectangleMethodInfo != null);
+        Debug.Assert(_propertyGridViewGetRectangleMethodInfo is not null);
 
         _propertyGridViewValuePaintIndentPropertyInfo = propertyGridViewType.GetProperty("ValuePaintIndent", BindingFlags.Instance | BindingFlags.Public);
-        Debug.Assert(_propertyGridViewValuePaintIndentPropertyInfo != null);
+        Debug.Assert(_propertyGridViewValuePaintIndentPropertyInfo is not null);
 
         _propertyGridViewEnsurePendingChangesCommittedMethodInfo = propertyGridViewType.GetMethod("EnsurePendingChangesCommitted", InstanceNonPublic | BindingFlags.Public);
-        Debug.Assert(_propertyGridViewEnsurePendingChangesCommittedMethodInfo != null);
+        Debug.Assert(_propertyGridViewEnsurePendingChangesCommittedMethodInfo is not null);
 
         _propertyGridViewFindPositionMethodInfo = propertyGridViewType.GetMethod("FindPosition", InstanceNonPublic);
-        Debug.Assert(_propertyGridViewFindPositionMethodInfo != null);
+        Debug.Assert(_propertyGridViewFindPositionMethodInfo is not null);
 
         _propertyGridViewGetGridEntryFromRowMethodInfo = propertyGridViewType.GetMethod("GetGridEntryFromRow", InstanceNonPublic);
-        Debug.Assert(_propertyGridViewGetGridEntryFromRowMethodInfo != null);
+        Debug.Assert(_propertyGridViewGetGridEntryFromRowMethodInfo is not null);
 
         _propertyGridViewSplitterInsideMethodInfo = propertyGridViewType.GetMethod("SplitterInside", InstanceNonPublic);
-        Debug.Assert(_propertyGridViewSplitterInsideMethodInfo != null);
+        Debug.Assert(_propertyGridViewSplitterInsideMethodInfo is not null);
 
         // Add a custom service provider to give us control over the property value error dialog shown to the user.
         propertyGridViewType.GetProperty("ServiceProvider", InstanceNonPublic | BindingFlags.Public)?.SetValue(_propertyGridView, new PropertyGridExServiceProvider(this));
@@ -188,7 +188,7 @@ internal sealed partial class PropertyGridEx : PropertyGrid, IMessageFilter
         Editor.AutoCompleteMode   = AutoCompleteMode.None;
         Editor.AutoCompleteSource = AutoCompleteSource.None;
 
-        if (!AllowAutoComplete || AutoCompleteSettings == null)
+        if (!AllowAutoComplete || AutoCompleteSettings is null)
         {
             return;
         }
@@ -197,7 +197,7 @@ internal sealed partial class PropertyGridEx : PropertyGrid, IMessageFilter
         var selectedPropName = SelectedGridItem.HasPropertyDescriptor() ? SelectedGridItem.PropertyDescriptor.Name : string.Empty;
 
         var autoCompleteSettings = AutoCompleteSettings.FirstOrDefault(editAutoComplete => selectedPropName == editAutoComplete.PropName);
-        if (autoCompleteSettings == null)
+        if (autoCompleteSettings is null)
         {
             return;
         }
@@ -480,7 +480,7 @@ internal sealed partial class PropertyGridEx : PropertyGrid, IMessageFilter
         {
             var categoryAttribute = propertyInfo.FirstOrDefaultAttribute<CategoryAttribute>();
 
-            if (categoryAttribute == null || useCategory && category != categoryAttribute.Category || ResetByCategoryFilter != null && !ResetByCategoryFilter(propertyInfo))
+            if (categoryAttribute is null || useCategory && category != categoryAttribute.Category || ResetByCategoryFilter is not null && !ResetByCategoryFilter(propertyInfo))
             {
                 return true;
             }
@@ -488,7 +488,7 @@ internal sealed partial class PropertyGridEx : PropertyGrid, IMessageFilter
             var defaultValue = propertyInfo.FirstOrNewAttribute(() => new DefaultValueAttribute(null)).Value;
             var propertyValue = propertyInfo.GetValue(SelectedObject, null);
 
-            if (defaultValue != null && propertyValue != null && defaultValue.GetType() != propertyValue.GetType())
+            if (defaultValue is not null && propertyValue is not null && defaultValue.GetType() != propertyValue.GetType())
             {
                 var typeConverter = ReflectionUtils.GetTypeConverter(propertyInfo);
                 defaultValue = typeConverter.ConvertFrom(defaultValue);
@@ -500,7 +500,7 @@ internal sealed partial class PropertyGridEx : PropertyGrid, IMessageFilter
 
     private void ResetAll()
     {
-        if (ResetAllAction != null)
+        if (ResetAllAction is not null)
         {
             ResetAllAction();
             return;
@@ -518,7 +518,7 @@ internal sealed partial class PropertyGridEx : PropertyGrid, IMessageFilter
         if (useCategory && isLabel)
         {
             var gridItem = this.FindGridItem(g => g.Label == category && g.IsCategory());
-            if (gridItem == null)
+            if (gridItem is null)
             {
                 return;
             }
@@ -532,7 +532,7 @@ internal sealed partial class PropertyGridEx : PropertyGrid, IMessageFilter
 
         bool ShouldResetProperty(PropertyInfo propertyInfo) =>
             (!useCategory || categoryName == propertyInfo.FirstOrNewAttribute<CategoryAttribute>().Category) &&
-            (ResetByCategoryFilter == null || ResetByCategoryFilter(propertyInfo));
+            (ResetByCategoryFilter is null || ResetByCategoryFilter(propertyInfo));
     }
 
     private void UpdateToolTip(object obj) =>
@@ -553,7 +553,7 @@ internal sealed partial class PropertyGridEx : PropertyGrid, IMessageFilter
 
     [Browsable(false)]
     [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
-    public bool HasSelectedObject => SelectedObject != null;
+    public bool HasSelectedObject => SelectedObject is not null;
 
     [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
     public new object SelectedObject
@@ -614,7 +614,7 @@ internal sealed partial class PropertyGridEx : PropertyGrid, IMessageFilter
         get => _useF4OnDoubleClickForProperties;
         set
         {
-            if (_useF4OnDoubleClickForProperties == null)
+            if (_useF4OnDoubleClickForProperties is null)
             {
                 _useF4OnDoubleClickForProperties = new HashSet<string>();
             }
@@ -676,7 +676,7 @@ internal sealed partial class PropertyGridEx : PropertyGrid, IMessageFilter
         if (m.Msg == Win32Utils.Messages.WM_LBUTTONDBLCLK && IsSelectedGridItemUnderCursor(m.LParam.GetPoint()))
         {
             var propertyDescriptor = SelectedGridItem.PropertyDescriptor;
-            if (propertyDescriptor != null && _useF4OnDoubleClickForProperties?.Contains(propertyDescriptor.Name) == true)
+            if (propertyDescriptor is not null && _useF4OnDoubleClickForProperties?.Contains(propertyDescriptor.Name) == true)
             {
                 SendKeys.Send("{F4}");
                 return true;
@@ -757,7 +757,7 @@ internal sealed partial class PropertyGridEx : PropertyGrid, IMessageFilter
     {
         var propertyDescriptor = gridItem?.PropertyDescriptor;
 
-        return propertyDescriptor != null &&
+        return propertyDescriptor is not null &&
                propertyDescriptor.PropertyType == typeof(bool) &&
                propertyDescriptor.GetEditor(typeof(UITypeEditor)) is CheckBoxGlyphEditor;
     }

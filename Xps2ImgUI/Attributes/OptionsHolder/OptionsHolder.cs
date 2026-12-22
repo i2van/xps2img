@@ -30,7 +30,7 @@ internal sealed class OptionsHolder<T> where T: class
             void AddToOptionAttributes(PropertyInfo propertyInfo)
             {
                 var optionAttribute = propertyInfo.FirstOrDefaultAttribute<BaseOptionAttribute>();
-                if (optionAttribute != null)
+                if (optionAttribute is not null)
                 {
                     optionAttribute.PropertyInfo = propertyInfo;
                     optionAttributes.Add(optionAttribute);
@@ -47,7 +47,7 @@ internal sealed class OptionsHolder<T> where T: class
         get
         {
             var requiredAttribute = _optionAttributes.FirstOrDefault(a => a.IsRequired);
-            return requiredAttribute != null && string.IsNullOrEmpty(OptionsFormatter.GetOptionValue(false, false, requiredAttribute, OptionsObject)) ? requiredAttribute.Name : string.Empty;
+            return requiredAttribute is not null && string.IsNullOrEmpty(OptionsFormatter.GetOptionValue(false, false, requiredAttribute, OptionsObject)) ? requiredAttribute.Name : string.Empty;
         }
     }
 

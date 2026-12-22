@@ -31,6 +31,6 @@ public sealed class CheckBoxGlyphEditor : UITypeEditor
             : value ? CheckBoxState.CheckedNormal : CheckBoxState.UncheckedNormal;
 
     private static bool IsReadOnly(ITypeDescriptorContext context) =>
-        context?.PropertyDescriptor?.IsReadOnly == true ||
-        context?.Instance != null && TypeDescriptor.GetAttributes(context.Instance)[typeof(ReadOnlyAttribute)] is ReadOnlyAttribute { IsReadOnly: true };
+        context is { PropertyDescriptor.IsReadOnly: true } ||
+        context is { Instance: { } instance } && TypeDescriptor.GetAttributes(instance)[typeof(ReadOnlyAttribute)] is ReadOnlyAttribute { IsReadOnly: true };
 }

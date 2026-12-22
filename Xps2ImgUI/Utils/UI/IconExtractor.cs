@@ -101,7 +101,7 @@ internal sealed partial class IconExtractor : IDisposable
 
         public IntPtr GetValue()
         {
-            if (Name == null)
+            if (Name is null)
             {
                 return Id;
             }
@@ -147,7 +147,7 @@ internal sealed partial class IconExtractor : IDisposable
     /// <param name="filename">The name of a file from which icons will be extracted.</param>
     public IconExtractor(string filename)
     {
-        if (filename == null)
+        if (filename is null)
         {
             throw new ArgumentNullException(nameof(filename));
         }
@@ -201,7 +201,7 @@ internal sealed partial class IconExtractor : IDisposable
             _hModule = IntPtr.Zero;
         }
 
-        if (_iconCache != null)
+        if (_iconCache is not null)
         {
             foreach (var i in _iconCache)
             {
@@ -237,7 +237,7 @@ internal sealed partial class IconExtractor : IDisposable
                 "iconIndex is out of range. It should be between 0 and " + (IconCount - 1).ToString(CultureInfo.InvariantCulture) + ".");
         }
 
-        if (_iconCache[ iconIndex ] == null)
+        if (_iconCache[ iconIndex ] is null)
         {
             _iconCache[ iconIndex ] = CreateIcon(iconIndex);
         }
@@ -252,7 +252,7 @@ internal sealed partial class IconExtractor : IDisposable
     /// <returns>An array of System.Drawing.Icon each consist of single icons.</returns>
     public static Icon[] SplitIcon(Icon icon)
     {
-        if (icon == null)
+        if (icon is null)
         {
             throw new ArgumentNullException(nameof(icon));
         }

@@ -29,7 +29,7 @@ public class LocalizableEnumConverter : EnumConverter
         Thread.CurrentThread.CurrentUICulture;
 
     private static bool IsInvariant(CultureInfo culture) =>
-        culture == null || string.IsNullOrEmpty(culture.Name);
+        culture is null or { Name: null or "" };
 
     private void InitCultureEnumValues()
     {
@@ -61,7 +61,7 @@ public class LocalizableEnumConverter : EnumConverter
         var str = (string)value;
         return IsInvariant(culture)
                    ? ParseEnum(str.RemoveSpaces())
-                   : str == null
+                   : str is null
                        ? "<UNKNOWN ENUM VALUE>"
                        : _cultureInfoToEnumValue[CurrentUICulture][str];
     }

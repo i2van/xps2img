@@ -48,7 +48,7 @@ internal sealed class LongOptEx : LongOpt
     {
         try
         {
-            if (value != null)
+            if (value is not null)
             {
                 Validator?.Validate(value);
             }
@@ -130,7 +130,7 @@ internal sealed class LongOptEx : LongOpt
             return Convert.ToBoolean(propertyValue) ? optionName : string.Empty;
         }
 
-        if ((IsRequired || IsOptional) && propertyValue == null)
+        if ((IsRequired || IsOptional) && propertyValue is null)
         {
             return string.Empty;
         }
@@ -138,7 +138,7 @@ internal sealed class LongOptEx : LongOpt
         return $"{optionName}{(HasShortOption ? IsOptional ? "" : " " : "=")}{propertyValueFormatted}";
 
         string FormatParam(object x) =>
-            x == null
+            x is null
                 ? string.Empty
                 : $"\"{TypeConverter.ConvertToInvariantString(x)}\"";
     }

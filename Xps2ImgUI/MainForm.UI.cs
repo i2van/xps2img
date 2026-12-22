@@ -18,7 +18,7 @@ public partial class MainForm
 {
     private void UpdateProgress(bool fromTimer = false)
     {
-        if (_conversionProgressEventArgs == null)
+        if (_conversionProgressEventArgs is null)
         {
             return;
         }
@@ -54,18 +54,18 @@ public partial class MainForm
 
     private void UpdateThumbButtons(bool isRunning)
     {
-        if (_thumbButtonManager == null)
+        if (_thumbButtonManager is null)
         {
             return;
         }
 
-        if (_thumbButton != null)
+        if (_thumbButton is not null)
         {
             _thumbButton.Tooltip = ConvertButtonCleanText;
             _thumbButton.Icon = isRunning ? Resources.Icons.Stop : Resources.Icons.Play;
         }
 
-        if (_thumbButtonBrowse != null)
+        if (_thumbButtonBrowse is not null)
         {
             _thumbButtonBrowse.Tooltip = BrowseImagesButtonText;
         }
@@ -191,7 +191,7 @@ public partial class MainForm
         var enabled = (controlState & ControlState.Enabled) != 0;
         var focused = (controlState & ControlState.Focused) != 0;
 
-        if (_thumbButton != null)
+        if (_thumbButton is not null)
         {
             _thumbButton.Enabled = enabled;
         }

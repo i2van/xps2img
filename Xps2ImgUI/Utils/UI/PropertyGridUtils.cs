@@ -18,7 +18,7 @@ internal static class PropertyGridUtils
         private GridItem GetParentGridItem()
         {
             var gridItem = propertyGrid.SelectedGridItem;
-            while (gridItem.Parent != null)
+            while (gridItem.Parent is not null)
             {
                 gridItem = gridItem.Parent;
             }
@@ -51,19 +51,19 @@ internal static class PropertyGridUtils
 
             propertyGrid.FocusSelectedGridItem(focus, focusEdit);
 
-            bool IsEmpty() => gridItem == null || gridItem.GridItems.Count == 0;
+            bool IsEmpty() => gridItem is null or { GridItems.Count: 0 };
         }
 
         public void SelectGridItem(string labelOrPropertyName, bool searchByPropertyName = false, Func<GridItem, bool> searchFunc = null, bool focus = false, bool focusEdit = true)
         {
             var gridItem = FindGridItem(propertyGrid, searchFunc ?? FindByLabelOrPropertyName);
 
-            if (gridItem == null)
+            if (gridItem is null)
             {
                 return;
             }
 
-            if (gridItem.Parent != null)
+            if (gridItem.Parent is not null)
             {
                 gridItem.Parent.Expanded = true;
             }
@@ -104,7 +104,7 @@ internal static class PropertyGridUtils
             GetGridItem(propertyGrid, gridItem).GridItemType == gridItemType;
 
         private bool HasPropertyDescriptor(GridItem gridItem = null) =>
-            GetGridItem(propertyGrid, gridItem).PropertyDescriptor != null;
+            GetGridItem(propertyGrid, gridItem).PropertyDescriptor is not null;
 
         public string GetCategoryName(GridItem categoryGridItem = null)
         {

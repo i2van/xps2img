@@ -26,7 +26,7 @@ public sealed partial class RegexValidator : ValidatorBase
 
     public RegexValidator(string validation)
     {
-        if (validation == null)
+        if (validation is null)
         {
             throw new ArgumentNullException(nameof(validation));
         }

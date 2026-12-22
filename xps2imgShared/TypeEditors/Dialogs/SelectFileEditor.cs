@@ -41,7 +41,7 @@ public class SelectFileEditor : SelectFileFolderEditorBase
         {
             using (var dialog = new OpenFileDialog { Filter = Filter(), InitialDirectory = InitialDirectory, FileName = Path.GetFileName(fileName) })
             {
-                if (Title != null)
+                if (Title is not null)
                 {
                     dialog.Title = Title();
                 }

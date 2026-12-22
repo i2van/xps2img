@@ -23,12 +23,12 @@ internal static class IntegrityCheck
             var longOptEx = longOpts[i];
             var isUnnamed = longOptEx.IsUnnamed;
 
-            if (longOptEx.TypeConverter == null)
+            if (longOptEx.TypeConverter is null)
             {
                 errors.Add($"'TypeConverter' should not be 'null' for option {FormatLongOptEx(longOptEx)}");
             }
 
-            if (longOptEx.BoundObject == null)
+            if (longOptEx.BoundObject is null)
             {
                 errors.Add($"'BoundObject' should not be 'null' for option {FormatLongOptEx(longOptEx)}");
             }
@@ -44,7 +44,7 @@ internal static class IntegrityCheck
                 // Unnamed required order.
                 if (longOptEx.IsRequired)
                 {
-                    if (unnamedOptionalOption != null)
+                    if (unnamedOptionalOption is not null)
                     {
                         errors.Add($"Unnamed required option {FormatLongOptEx(longOptEx)} should be specified before unnamed optional option {FormatLongOptEx(unnamedOptionalOption)}");
                     }
@@ -75,15 +75,15 @@ internal static class IntegrityCheck
                 // Property access.
                 var propertyInfo = optionsObjectType.GetProperty(longOptEx.BoundPropertyName, BindingFlags.Instance | BindingFlags.Public);
 
-                if (propertyInfo == null)
+                if (propertyInfo is null)
                 {
                     errors.Add($"Property '{longOptEx.BoundPropertyName}' either does not exist in class '{optionsObjectType.Name}' or non-public or static. Valid property declaration is: public PropName {{ get; set; }}");
                 }
                 else
                 {
-                    if (propertyInfo.GetGetMethod() == null || propertyInfo.GetSetMethod() == null)
+                    if (propertyInfo.GetGetMethod() is null || propertyInfo.GetSetMethod() is null)
                     {
-                        errors.Add($"Public {(propertyInfo.GetSetMethod() == null ? "setter" : "getter")} should be specified for property '{optionsObjectType.Name}.{propertyInfo.Name}'");
+                        errors.Add($"Public {(propertyInfo.GetSetMethod() is null ? "setter" : "getter")} should be specified for property '{optionsObjectType.Name}.{propertyInfo.Name}'");
                     }
                 }
             }

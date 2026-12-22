@@ -16,8 +16,8 @@ public abstract class IntEditor : FormEditorBase<IntForm, int?>
         form.MinValue = MinValue;
         form.MaxValue = MaxValue;
 
-        form.Title = context?.PropertyDescriptor != null
-                        ? context.PropertyDescriptor.DisplayName ?? string.Empty
+        form.Title = context is { PropertyDescriptor.DisplayName: { } displayName }
+                        ? displayName
                         : string.Empty;
 
         form.TrackBarTickFrequency = TrackBarTickFrequency;

@@ -59,7 +59,7 @@ internal static class CommandLine
 
         var conversionException = ex as ConversionFailedException;
 
-        var page = launchedAsInternal && conversionException?.InnerException is XamlParseException
+        var page = launchedAsInternal && conversionException is { InnerException: XamlParseException }
                     ? conversionException.Page
                     : -1;
 
@@ -83,7 +83,7 @@ internal static class CommandLine
 
         Console.Error.WriteLine(ProcessOutput.Encode(message, launchedAsInternal));
 
-        return !launchedAsInternal || conversionException == null
+        return !launchedAsInternal || conversionException is null
                 ? ReturnCode.Failed
                 : page != -1
                     ? page

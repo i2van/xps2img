@@ -69,11 +69,11 @@ public class OptionAttribute : Attribute
 
         _longOptEx.DescriptionKey = DescriptionKey;
         _longOptEx.BoundPropertyName = name;
-        _longOptEx.TypeConverter = (TypeConverter)(ConverterType == null ? TypeDescriptor.GetConverter(propertyInfo.PropertyType) : Activator.CreateInstance(ConverterType));
+        _longOptEx.TypeConverter = (TypeConverter)(ConverterType is null ? TypeDescriptor.GetConverter(propertyInfo.PropertyType) : Activator.CreateInstance(ConverterType));
         _longOptEx.BoundObject = optionsObject;
         _longOptEx.DefaultValue = DefaultValue;
 
-        if (!ignoreDefault && DefaultValue != null && _longOptEx?.TypeConverter.GetType() != typeof(NullableConverter))
+        if (!ignoreDefault && DefaultValue is not null && _longOptEx?.TypeConverter.GetType() != typeof(NullableConverter))
         {
             _longOptEx.SetPropertyValue(DefaultValue);
         }
@@ -88,13 +88,13 @@ public class OptionAttribute : Attribute
 
     private IValidator CreateValidator(Type propertyType)
     {
-        if (IsNoValidation || ValidationExpression == null)
+        if (IsNoValidation || ValidationExpression is null)
         {
             return null;
         }
 
         var validationType = ValidationExpression as Type;
-        if (validationType != null)
+        if (validationType is not null)
         {
             return (IValidator)Activator.CreateInstance(validationType);
         }

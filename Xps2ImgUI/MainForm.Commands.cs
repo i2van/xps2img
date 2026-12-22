@@ -50,7 +50,7 @@ public partial class MainForm
 
         var conversionType = execute ? ConversionType.Convert : ConversionType.Resume;
 
-        if (execute && canResume && _preferences.SuggestResume && !_preferences.AlwaysResume && !Model.IsRunning)
+        if (execute && canResume && _preferences is { SuggestResume: true, AlwaysResume: false } && !Model.IsRunning)
         {
             if ((executeFlags & ExecuteFlags.ActivateWindow) != 0)
             {

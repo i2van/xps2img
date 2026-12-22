@@ -13,7 +13,7 @@ public sealed class TiffCompressOptionEnumConverter : FilterableEnumConverter<Ti
     public override object ConvertFrom(ITypeDescriptorContext context, CultureInfo culture, object value)
     {
         var converted = base.ConvertFrom(context, culture, value);
-        return converted == null || !IsValueVisible((TiffCompressOption) converted)
+        return converted is null || !IsValueVisible((TiffCompressOption) converted)
                  ? TiffCompressOption.Zip
                  : converted;
     }

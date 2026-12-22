@@ -63,7 +63,7 @@ internal sealed class PageRenderer : IPageRenderer
 
         var dpi = renderDefault ? dpiConst : parameters.Dpi;
 
-        var size = actualSize ?? (!renderDefault && parameters.RequiredSize.HasValue ? parameters.RequiredSize.Value : new Size());
+        var size = actualSize ?? (!renderDefault && parameters is { RequiredSize: { } parametersSize } ? parametersSize : new Size());
 
         try
         {

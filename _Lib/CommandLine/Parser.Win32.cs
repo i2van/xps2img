@@ -39,7 +39,7 @@ public static partial class Parser
             for (var i = 0; i < argc; i++)
             {
                 var arg = Marshal.PtrToStringUni(argPtr);
-                if (arg == null)
+                if (arg is null)
                 {
                     continue;
                 }

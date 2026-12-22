@@ -46,7 +46,7 @@ public static class PathUtils
             return currentDirectory;
         }
 
-        basePath = basePath == null ? currentDirectory : GetAbsolutePath(null, basePath);
+        basePath = basePath is null ? currentDirectory : GetAbsolutePath(null, basePath);
 
         var root = Path.GetPathRoot(path);
 

@@ -42,7 +42,7 @@ internal static partial class SystemManagement
             {
                 using (var subKey = Registry.CurrentUser.OpenSubKey(@"Software\Microsoft\Windows\CurrentVersion\Policies\Explorer"))
                 {
-                    var value = subKey != null
+                    var value = subKey is not null
                         ? subKey.GetValue("NoLogOff") ?? 0
                         : 0;
 

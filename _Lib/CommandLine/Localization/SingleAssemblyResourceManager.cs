@@ -29,7 +29,7 @@ public sealed class SingleAssemblyResourceManager : ResourceManager
             var manifestResourceStream = MainAssembly.GetManifestResourceStream(_type, resourceFileName) ??
                                          MainAssembly.GetManifestResourceStream(resourceFileName);
 
-            resourceSet = manifestResourceStream != null
+            resourceSet = manifestResourceStream is not null
                             ? new ResourceSet(manifestResourceStream)
                             : base.InternalGetResourceSet(culture, createIfNotExists, tryParents);
 

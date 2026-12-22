@@ -16,7 +16,7 @@ public static class ReflectionUtils
 
         void SetFilteredDefaultValue(PropertyInfo propertyInfo)
         {
-            if (propertyFilter == null || propertyFilter(propertyInfo))
+            if (propertyFilter is null || propertyFilter(propertyInfo))
             {
                 SetDefaultValue(obj, propertyInfo);
             }
@@ -28,10 +28,10 @@ public static class ReflectionUtils
         TypeConverter typeConverter = null;
 
         var typeConverterAttribute = (TypeConverterAttribute)Attribute.GetCustomAttribute(propertyInfo, typeof(TypeConverterAttribute));
-        if (typeConverterAttribute != null)
+        if (typeConverterAttribute is not null)
         {
             var converterType = Type.GetType(typeConverterAttribute.ConverterTypeName);
-            if (converterType != null)
+            if (converterType is not null)
             {
                 typeConverter = (TypeConverter)Activator.CreateInstance(converterType);
             }
@@ -43,7 +43,7 @@ public static class ReflectionUtils
     public static void SetDefaultValue(object obj, PropertyInfo propertyInfo)
     {
         var defaultValueAttribute = propertyInfo.FirstOrDefaultAttribute<DefaultValueAttribute>();
-        if (defaultValueAttribute != null)
+        if (defaultValueAttribute is not null)
         {
             propertyInfo.SetValue(obj, GetDefaultValue(propertyInfo), null);
         }
@@ -52,7 +52,7 @@ public static class ReflectionUtils
     private static object GetDefaultValue(PropertyInfo propertyInfo)
     {
         var defaultValueAttribute = propertyInfo.FirstOrDefaultAttribute<DefaultValueAttribute>();
-        if (defaultValueAttribute != null)
+        if (defaultValueAttribute is not null)
         {
             return defaultValueAttribute.Value is string str
                      ? GetTypeConverter(propertyInfo).ConvertFromInvariantString(str)
@@ -80,7 +80,7 @@ public static class ReflectionUtils
         // ReSharper disable UnusedMember.Global
 
         public bool HasAttribute<T>() where T : Attribute =>
-            FirstOrDefaultAttribute<T>(memberInfo) != null;
+            FirstOrDefaultAttribute<T>(memberInfo) is not null;
 
         public T FirstOrNewAttribute<T>() where T : Attribute, new () =>
             FirstOrDefaultAttribute<T>(memberInfo) ?? new T();
@@ -105,7 +105,7 @@ public static class ReflectionUtils
 
     private static object DeepCloneObject(object obj, IDictionary<object, object> clones)
     {
-        if (obj == null || obj is string || obj.GetType().IsValueType)
+        if (obj is null || obj is string || obj.GetType().IsValueType)
         {
             return obj;
         }
@@ -139,7 +139,7 @@ public static class ReflectionUtils
         var clone = MemberwiseCloneMethod.Invoke(obj, null);
         clones[obj] = clone;
 
-        for (var type = obj.GetType(); type != null && type != typeof(object); type = type.BaseType)
+        for (var type = obj.GetType(); type is not null && type != typeof(object); type = type.BaseType)
         {
             foreach (var field in type.GetFields(BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.DeclaredOnly))
             {

@@ -94,7 +94,7 @@ public partial class MainForm
                                 taskInstruction,
                                 taskText,
                                 taskDialogStandardIcon,
-                                noConfirmation == null ? null : Resources.Strings.AlwaysConfirmAndDoNotAskAgain,
+                                noConfirmation is null ? null : Resources.Strings.AlwaysConfirmAndDoNotAskAgain,
                                 out footerCheckBoxChecked,
                                 InitializeTaskDialog,
                                 new TaskDialogCommandInfo(DialogResult.OK,          okCommand),

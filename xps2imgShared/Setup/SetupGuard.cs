@@ -8,7 +8,7 @@ public static class SetupGuard
 
     public static void Enter()
     {
-        if (_mutex == null)
+        if (_mutex is null)
         {
             _mutex = new Mutex(true, "Xps2ImgInnoSetupGuard");
         }
@@ -17,7 +17,7 @@ public static class SetupGuard
     // ReSharper disable once UnusedMember.Global
     public static void Leave()
     {
-        if (_mutex == null)
+        if (_mutex is null)
         {
             return;
         }

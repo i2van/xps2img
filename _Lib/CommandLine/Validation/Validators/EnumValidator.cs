@@ -9,9 +9,8 @@ public sealed class EnumValidator : ValidatorBase
 {
     public static IValidator Create(object validation)
     {
-        var type = validation as Type;
-        return type?.BaseType != null && type.BaseType.Name == "Enum"
-                   ? new EnumValidator(((Type)validation).UnderlyingSystemType)
+        return validation is Type { BaseType.Name: "Enum" } type
+                   ? new EnumValidator(type.UnderlyingSystemType)
                    : null;
     }
 

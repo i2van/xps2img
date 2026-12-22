@@ -25,7 +25,7 @@ internal static partial class HelpUtils
         {
             topicId = CategoryToTopicMap.FirstOrDefault(kvp => kvp.Key == text).Value ?? fallbackTopicId;
 
-            if (topicId == null)
+            if (topicId is null)
             {
                 return false;
             }
@@ -45,7 +45,7 @@ internal static partial class HelpUtils
 
         var gridItem = propertyGrid.SelectedGridItem;
 
-        return gridItem != null && ShowPropertyHelp(gridItem.IsCategory()
+        return gridItem is not null && ShowPropertyHelp(gridItem.IsCategory()
                    ? propertyGrid.GetCategoryName(gridItem)
                    : gridItem.PropertyDescriptor?.Name, fallbackTopicId);
     }

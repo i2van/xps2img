@@ -15,7 +15,7 @@ internal sealed class LocalizableToolStripItem : ILocalizableToolStripItem
 
     public LocalizableToolStripItem(ToolStripItem toolStripItem, Func<string> updateText = null, Func<string> updateToolTipText = null, Func<Image> updateImage = null)
     {
-        Debug.Assert(toolStripItem != null);
+        Debug.Assert(toolStripItem is not null);
         
         _toolStripItem = toolStripItem;
         _updateText = updateText;
@@ -27,17 +27,17 @@ internal sealed class LocalizableToolStripItem : ILocalizableToolStripItem
 
     public void RefreshLocalization()
     {
-        if (_updateImage != null)
+        if (_updateImage is not null)
         {
             _toolStripItem.Image = _updateImage();
         }
 
-        if (_updateText != null)
+        if (_updateText is not null)
         {
             _toolStripItem.Text = _updateText();
         }
 
-        if (_updateToolTipText != null)
+        if (_updateToolTipText is not null)
         {
             _toolStripItem.ToolTipText = _updateToolTipText();
         }

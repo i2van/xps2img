@@ -18,7 +18,7 @@ public static class Parser
     public static IValidator Parse(object validationExpression)
     {
         var validatorType = validationExpression as Type;
-        if (validatorType != null)
+        if (validatorType is not null)
         {
             return (IValidator)Activator.CreateInstance(validatorType);
         }
@@ -29,9 +29,9 @@ public static class Parser
             return null;
         }
 
-        var result = Validators.Select(creator => creator(validationExpression)).FirstOrDefault(validator => validator != null);
+        var result = Validators.Select(creator => creator(validationExpression)).FirstOrDefault(validator => validator is not null);
 
-        if (result == null)
+        if (result is null)
         {
             throw new ArgumentException(Resources.Strings.Validation_NoValidator, nameof(validationExpression));
         }

@@ -75,7 +75,7 @@ internal static class Program
 
             options = CommandLine.CommandLine.Parse(args);
 
-            if (options == null)
+            if (options is null)
             {
                 return ReturnCode.InvalidArg;
             }
@@ -137,7 +137,7 @@ internal static class Program
 
                 WriteProgressLine(options.Clean
                                   ? Resources.Strings.Template_Cleared
-                                  : _progressEventArgs != null
+                                  : _progressEventArgs is not null
                                       ? _estimated.FormatRatio(totalPages, false, Resources.Strings.Template_Done)
                                       : string.Empty,
                                   totalPages, _estimated.Elapsed);
@@ -249,7 +249,7 @@ internal static class Program
             ImagePixelFormat = options.ImagePixelFormat,
             BaseImageName = !string.IsNullOrEmpty(options.ImageName) ?
                                 options.ImageName :
-                                options.ImageName == null ? string.Empty : null,
+                                options.ImageName is null ? string.Empty : null,
             FirstPageIndex = options.FirstPageIndex.Value,
             PrelimsPrefix = options.PrelimsPrefix,
             IgnoreExisting = options.IgnoreExisting,
@@ -267,7 +267,7 @@ internal static class Program
 
     private static void InitProgressFormatString(Converter.ProgressEventArgs args, Converter converter)
     {
-        if (_progressFormatString != null)
+        if (_progressFormatString is not null)
         {
             return;
         }
@@ -318,7 +318,7 @@ internal static class Program
     {
         var args = _progressEventArgs;
 
-        if (args == null)
+        if (args is null)
         {
             return;
         }

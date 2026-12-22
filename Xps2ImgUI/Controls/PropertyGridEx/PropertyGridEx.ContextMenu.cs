@@ -37,7 +37,7 @@ internal partial class PropertyGridEx
 
     private static string GetLocalizedString(string key, string defaultValue)
     {
-        if(ResourceManager == null)
+        if(ResourceManager is null)
         {
             return defaultValue;
         }
@@ -51,7 +51,7 @@ internal partial class PropertyGridEx
     {
         var contextMenuStrip = base.ContextMenuStrip;
 
-        if (contextMenuStrip == null)
+        if (contextMenuStrip is null)
         {
             return;
         }
@@ -63,7 +63,7 @@ internal partial class PropertyGridEx
     {
         var menuItem = new ToolStripMenuItem(name) { Name = name };
 
-        if (eventHandler != null)
+        if (eventHandler is not null)
         {
             menuItem.Click += eventHandler;
         }
@@ -73,7 +73,7 @@ internal partial class PropertyGridEx
 
     private IEnumerable<GridItem> GetContextMenuGridItems(bool isContextMenuKeyboardOpened)
     {
-        if (SelectedGridItem != null && (isContextMenuKeyboardOpened || IsSelectedGridItemUnderCursor()))
+        if (SelectedGridItem is not null && (isContextMenuKeyboardOpened || IsSelectedGridItemUnderCursor()))
         {
             yield return SelectedGridItem;
             yield break;
@@ -135,7 +135,7 @@ internal partial class PropertyGridEx
 
     private void SetupResetMenuItem(GridItem gridItem, ToolStripItem resetMenuItem)
     {
-        if (gridItem == null)
+        if (gridItem is null)
         {
             resetMenuItem.Text = GetResetAllText();
             return;
@@ -145,9 +145,9 @@ internal partial class PropertyGridEx
         var text = label;
 
         var propertyDescriptor = gridItem.PropertyDescriptor;
-        var hasPropertyDescriptor = propertyDescriptor != null;
+        var hasPropertyDescriptor = propertyDescriptor is not null;
 
-        if (gridItem.IsCategory() && ResetGroupCallback != null)
+        if (gridItem.IsCategory() && ResetGroupCallback is not null)
         {
             label = this.GetCategoryName(gridItem) ?? label;
         }
@@ -230,7 +230,7 @@ internal partial class PropertyGridEx
 
         var propertyDescriptor = gridItem.PropertyDescriptor;
 
-        if (propertyDescriptor == null)
+        if (propertyDescriptor is null)
         {
             return;
         }

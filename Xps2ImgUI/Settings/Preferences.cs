@@ -133,7 +133,7 @@ public sealed partial class Preferences
     }
 
     public bool Equals(Preferences preferences, bool mask) =>
-        preferences != null &&
+        preferences is not null &&
         ((GetHashCode() ^ preferences.GetHashCode()) & (mask ? FieldsMask : -1)) == 0;
 
     private const int FieldsMask = ~(-1 << 15);

@@ -22,18 +22,18 @@ internal sealed class RichTextBoxEx : RichTextBox
 
     private void ApplyContextMenu()
     {
-        if (ContextMenuStrip == null)
+        if (ContextMenuStrip is null)
         {
             ContextMenuStrip = new ContextMenuStrip();
         }
 
-        if (ContextMenuStripGetter != null)
+        if (ContextMenuStripGetter is not null)
         {
             ContextMenuStrip.Items.Clear();
             ContextMenuStrip.Items.AddRange(ContextMenuStripGetter().Items.Cast<ToolStripItem>().ToArray());
         }
 
-        if (ToolStripRendererGetter != null)
+        if (ToolStripRendererGetter is not null)
         {
             ContextMenuStrip.Renderer = ToolStripRendererGetter();
         }

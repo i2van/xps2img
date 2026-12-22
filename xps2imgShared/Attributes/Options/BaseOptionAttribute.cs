@@ -36,14 +36,14 @@ public class BaseOptionAttribute : Attribute
             Name = field.Name;
 
             var displayNameAttribute = field.FirstOrDefaultAttribute<DisplayNameAttribute>();
-            if (displayNameAttribute != null)
+            if (displayNameAttribute is not null)
             {
                 Name = displayNameAttribute.DisplayName.TrimEnd(ObligatoryMark);
                 return;
             }
 
             var descriptionAttribute = field.FirstOrDefaultAttribute<DescriptionAttribute>();
-            if (descriptionAttribute != null)
+            if (descriptionAttribute is not null)
             {
                 Name = descriptionAttribute.Description;
             }

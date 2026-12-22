@@ -23,7 +23,7 @@ public sealed class ProcessPriorityClassTypeConverter : OptionsEnumConverter<Pro
         new StandardValuesCollection(_allowedValues);
 
     public override object ConvertTo(ITypeDescriptorContext context, CultureInfo culture, object value, Type destinationType) =>
-        value != null && (ProcessPriorityClass)value == Auto
+        value is not null && (ProcessPriorityClass)value == Auto
             ? Resources.Strings.Auto
             : base.ConvertTo(context, culture, value, destinationType);
 

@@ -10,7 +10,7 @@ public static class LocalizableTypeDescriptionProviderInstaller
     public static LocalizableTypeDescriptionProvider AddProvider(object obj, Type stringsSourceType, ILocalizablePropertyDescriptorStrategy localizablePropertyDescriptorStrategy = null)
     {
         var type = obj as Type;
-        var isType = type != null;
+        var isType = type is not null;
 
         var parentProvider = isType ? TypeDescriptor.GetProvider(type) : TypeDescriptor.GetProvider(obj);
         var localizableTypeDescriptor = new LocalizableTypeDescriptor(isType ? parentProvider.GetTypeDescriptor(type) : parentProvider.GetTypeDescriptor(obj), stringsSourceType, localizablePropertyDescriptorStrategy ?? DefaultLocalizablePropertyDescriptorStrategy.Instance);

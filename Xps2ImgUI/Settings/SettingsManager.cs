@@ -67,7 +67,7 @@ internal static class SettingsManager
         yield return srcFile;
         yield return ConvertToStringWith<OptionsEnumConverter<Profile>>(optionsObject.Profile);
         yield return ConvertToStringWith<OptionsEnumConverter<Xps2ImgLib.ImageType>>(optionsObject.FileType);
-        yield return optionsObject.Pages == null ? Resources.Strings.SettingsManager_NamePartAllPages : Resources.Strings.SettingsManager_NamePartSomePages;
+        yield return optionsObject.Pages is null ? Resources.Strings.SettingsManager_NamePartAllPages : Resources.Strings.SettingsManager_NamePartSomePages;
         yield return ConvertToStringWith<CheckedDpiTypeConverter>(dpi, Resources.Strings.SettingsManager_NamePartDpi, dpi.HasValue && !requiredSize.HasValue && dpi != Options.Defaults.DpiValue);
         yield return ConvertToStringWith<RequiredSizeTypeConverter>(requiredSize, Resources.Strings.SettingsManager_NamePartSize, requiredSize.HasValue);
         yield return DateTime.Now.ToString(Resources.Strings.SettingsManager_NamePartTimestamp);
@@ -75,7 +75,7 @@ internal static class SettingsManager
 
     private static string GetSettingsFileName(Xps2ImgModel xps2ImgModel)
     {
-        var parts = GetSettingsFileNameParts(xps2ImgModel).Where(p => p != null).ToArray();
+        var parts = GetSettingsFileNameParts(xps2ImgModel).Where(p => p is not null).ToArray();
         return parts.Any() ? string.Join(Resources.Strings.SettingsManager_NamePartSeparator, parts) : null;
     }
 
@@ -175,7 +175,7 @@ internal static class SettingsManager
                             ? Path.GetDirectoryName(Application.ExecutablePath)
                             : Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData);
 
-        Debug.Assert(rootFolder != null);
+        Debug.Assert(rootFolder is not null);
 
         DataFolder = IsPortable
                         ? rootFolder

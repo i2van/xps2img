@@ -31,7 +31,7 @@ public static partial class Parser
         {
             var optionAttribute = (OptionAttribute)propertyInfo.GetCustomAttributes(typeof(OptionAttribute), true).FirstOrDefault();
 
-            if (optionAttribute != null && (optionAttribute.Flags & OptionFlags.Ignore) == 0)
+            if (optionAttribute is not null && (optionAttribute.Flags & OptionFlags.Ignore) == 0)
             {
                 result.Add(optionAttribute.Create(optionsObject, propertyInfo, ignoreDefault));
             }

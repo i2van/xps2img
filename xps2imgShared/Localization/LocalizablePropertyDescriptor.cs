@@ -28,7 +28,7 @@ public class LocalizablePropertyDescriptor : PropertyDescriptor
 
         var converter = propertyDescriptor.Converter;
         var defaultValueAttribute = propertyDescriptor.Attributes[typeof(DefaultValueAttribute)] as DefaultValueAttribute;
-        if (converter != null && defaultValueAttribute?.Value is string defaultValueAsString && PropertyType != typeof(string))
+        if (converter is not null && defaultValueAttribute?.Value is string defaultValueAsString && PropertyType != typeof(string))
         {
             _typedDefaultValue = converter.ConvertFromInvariantString(defaultValueAsString);
             _hasTypedDefaultValue = true;

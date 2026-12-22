@@ -56,7 +56,7 @@ internal sealed partial class IntControl : UserControl
         get;
         set
         {
-            if (value == null || !value.Any())
+            if (value is null || !value.Any())
             {
                 return;
             }
@@ -101,7 +101,7 @@ internal sealed partial class IntControl : UserControl
         }
     }
 
-    private bool HasObjects => Objects != null;
+    private bool HasObjects => Objects is not null;
 
     public IntControl() => InitializeComponent();
 
@@ -127,7 +127,7 @@ internal sealed partial class IntControl : UserControl
 
         headerLabel.Text = Title;
 
-        if (AlignTitleWidthWith != null)
+        if (AlignTitleWidthWith is not null)
         {
             AlignTitleWidthWith.headerLabel.Resize += AlignTitleWidthWithHeaderLabelResize;
         }

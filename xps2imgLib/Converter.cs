@@ -89,7 +89,7 @@ public sealed partial class Converter : IDisposable
     {
         try
         {
-            if (_xpsDocument != null)
+            if (_xpsDocument is not null)
             {
                 FixDocumentMemoryLeak();
                 _xpsDocument.Close();
@@ -164,12 +164,12 @@ public sealed partial class Converter : IDisposable
 
             CheckIfCancelled();
 
-            if (parameters.BaseImageName == null)
+            if (parameters.BaseImageName is null)
             {
                 parameters.BaseImageName = Path.GetFileNameWithoutExtension(XpsFileName) + '-';
             }
 
-            var outputDir = parameters.OutputDir = GetOutputDirFor(XpsFileName, parameters.OutputDir, !parameters.Test && !parameters.Clean);
+            var outputDir = parameters.OutputDir = GetOutputDirFor(XpsFileName, parameters.OutputDir, parameters is { Test: false, Clean: false });
 
             if (!ConverterState.HasPageCount)
             {
@@ -273,7 +273,7 @@ public sealed partial class Converter : IDisposable
     {
         var xpsRenderOptions = ConverterParameters.XpsRenderOptions;
 
-        if (xpsRenderOptions == null)
+        if (xpsRenderOptions is null)
         {
             return;
         }

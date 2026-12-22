@@ -23,7 +23,7 @@ internal static class PresentationCoreUtils
 
     private static void LoadAssembly()
     {
-        if(_presentationCoreAssembly == null)
+        if(_presentationCoreAssembly is null)
         { 
             #pragma warning disable 618
             _presentationCoreAssembly = Assembly.LoadWithPartialName("PresentationCore");
@@ -40,7 +40,7 @@ internal static class PresentationCoreUtils
                 return;
             }
 
-            if (_checkMethodInfo == null)
+            if (_checkMethodInfo is null)
             {
                 LoadAssembly();
 
@@ -62,7 +62,7 @@ internal static class PresentationCoreUtils
         {
             LoadAssembly();
             
-            if (_wicSourceHandlePropertyPropertyInfo == null)
+            if (_wicSourceHandlePropertyPropertyInfo is null)
             {
                 _wicSourceHandlePropertyPropertyInfo = bitmapSource.GetType().GetProperty("WicSourceHandle", NonPublicInstanceBindingFlags);
                 _handleFieldInfo = _wicSourceHandlePropertyPropertyInfo.PropertyType.GetField("handle", NonPublicInstanceBindingFlags);
@@ -81,7 +81,7 @@ internal static class PresentationCoreUtils
                 return EmptyDisposable.Default;
             }
 
-            if (_safeHandleConstructorInfo == null)
+            if (_safeHandleConstructorInfo is null)
             {
                 LoadAssembly();
 

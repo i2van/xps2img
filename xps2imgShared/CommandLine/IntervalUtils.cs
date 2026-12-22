@@ -75,7 +75,7 @@ public static class IntervalUtils
             // 0
             if (!bits[number])
             {
-                if (start != null)
+                if (start is not null)
                 {
                     intervals.Add(new Interval(start.Value, number - 1));
                     start = end = null;
@@ -84,7 +84,7 @@ public static class IntervalUtils
             }
 
             // 1
-            if (start == null)
+            if (start is null)
             {
                 start = number;
             }
@@ -94,7 +94,7 @@ public static class IntervalUtils
             count--;
         }
 
-        if (start != null && end != null)
+        if (start is not null && end is not null)
         {
             intervals.Add(new Interval(start.Value, end.Value));
         }

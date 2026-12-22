@@ -52,7 +52,7 @@ internal sealed partial class UpdateManager : IUpdateManager
 
     public string WhatsNew => _whatsNew;
 
-    public bool Failed => _exception != null;
+    public bool Failed => _exception is not null;
 
     public bool Silent { get; private set; }
 
@@ -247,7 +247,7 @@ internal sealed partial class UpdateManager : IUpdateManager
             error = ex;
         }
 
-        if (error != null || cancelled)
+        if (error is not null || cancelled)
         {
             try
             {

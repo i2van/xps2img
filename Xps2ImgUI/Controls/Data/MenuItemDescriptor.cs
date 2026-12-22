@@ -15,22 +15,22 @@ internal readonly record struct MenuItemDescriptor
     public MenuItemDescriptor(Func<string> title = null, Action command = null, Func<bool> checkedGetter = null, Action<bool> checkedSetter = null)
     {
         Title = title;
-        Command = command != null ? new EventHandler(delegate { command(); }) : null;
+        Command = command is not null ? new EventHandler(delegate { command(); }) : null;
         CheckedGetter = checkedGetter;
         CheckedSetter = checkedSetter;
     }
 
     public bool IsSeparator =>
-        Title == null;
+        Title is null;
 
     public bool Checkable =>
-        CheckedGetter != null;
+        CheckedGetter is not null;
 
     private bool HasCommand =>
-        Command != null;
+        Command is not null;
 
     public bool Enabled =>
-        IsSeparator || HasCommand || CheckedSetter != null;
+        IsSeparator || HasCommand || CheckedSetter is not null;
 
     public void SetupChecked(ToolStripItem toolStripItem)
     {
@@ -44,7 +44,7 @@ internal readonly record struct MenuItemDescriptor
         var checkedSetter = CheckedSetter;
 
         var toolStripMenuItem = toolStripItem as ToolStripMenuItem;
-        Debug.Assert(toolStripMenuItem != null, "ToolStripMenuItem type expected");
+        Debug.Assert(toolStripMenuItem is not null, "ToolStripMenuItem type expected");
 
         toolStripMenuItem.CheckOnClick = true;
 

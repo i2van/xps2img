@@ -38,7 +38,7 @@ public partial class MainForm
 
     private void SetFormState(Form form, FormState formState)
     {
-        if (formState == null)
+        if (formState is null)
         {
             return;
         }

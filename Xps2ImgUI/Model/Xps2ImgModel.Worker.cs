@@ -76,7 +76,7 @@ internal partial class Xps2ImgModel
             processLastConvertedPage.Add(new ProcessLastPage(process));
         }
 
-        _processLastConvertedPage = _processedIntervals != null
+        _processLastConvertedPage = _processedIntervals is not null
                                         ? processLastConvertedPage.ToArray()
                                         : null;
     }
@@ -110,7 +110,7 @@ internal partial class Xps2ImgModel
         WaitAllWorkers(false);
 
         var launchFailed = LaunchFailed;
-        if (launchFailed == null)
+        if (launchFailed is null)
         {
             throw ex;
         }
@@ -264,7 +264,7 @@ internal partial class Xps2ImgModel
                     _ => null
                 };
 
-                if (boostedPriorityClass == null)
+                if (boostedPriorityClass is null)
                 {
                     return;
                 }

@@ -141,15 +141,13 @@ public partial class MainForm
 
         UnregisterIdleHandler(CloseFormHandler);
 
-        if (Model.IsBatchMode && Model.ExitCode == ReturnCode.UserCancelled)
+        if (Model is { IsBatchMode: true, ExitCode: ReturnCode.UserCancelled })
         {
             ShowErrorMessageBox(Resources.Strings.ConversionWasAbortedByUser);
         }
 
         if (_preferences.ConfirmOnAfterConversion
-            && Model.ShutdownRequested
-            && Model.ShutdownType != PostAction.Exit
-            && !Model.IsBatchMode
+            && Model is { ShutdownRequested: true, ShutdownType: not PostAction.Exit, IsBatchMode: false }
             && !IsShutdownConfirmed())
         {
             return;
@@ -180,7 +178,7 @@ public partial class MainForm
 
     private void UpdateCategoryReset()
     {
-        if (_resetToolStripButton == null)
+        if (_resetToolStripButton is null)
         {
             return;
         }
@@ -199,7 +197,7 @@ public partial class MainForm
     {
         var propertyDescriptor = e.ChangedItem.PropertyDescriptor;
 
-        var propertyName = propertyDescriptor == null ? string.Empty : propertyDescriptor.Name;
+        var propertyName = propertyDescriptor is null ? string.Empty : propertyDescriptor.Name;
 
         var forceRefresh = false;
         var canResume = HasOneOf(Options.ExcludeOnResumeCheck);

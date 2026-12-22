@@ -27,7 +27,7 @@ internal static class TaskDialogUtils
                 Text = text,
                 Icon = icon,
                 AllowCancel = true,
-                Verification = footerCheckBoxText == null ? null : new TaskDialogVerificationCheckBox(footerCheckBoxText, false)
+                Verification = footerCheckBoxText is null ? null : new TaskDialogVerificationCheckBox(footerCheckBoxText, false)
             };
 
             foreach (var taskDialogCommandInfo in taskDialogCommandInfos)
@@ -77,7 +77,7 @@ internal static class TaskDialogUtils
 
     public static void AddExceptionDetails(TaskDialogPage page, Exception ex, string showLess, string showMore)
     {
-        if (ex == null)
+        if (ex is null)
         {
             return;
         }

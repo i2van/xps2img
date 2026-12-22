@@ -37,7 +37,7 @@ public class SizeTypeConverter : TypeConverter
         }
 
         var nullableSize = value as Size?;
-        if (nullableSize == null)
+        if (nullableSize is null)
         {
             return null;
         }
@@ -73,7 +73,7 @@ public class SizeTypeConverter : TypeConverter
 
     public override object ConvertFrom(ITypeDescriptorContext context, CultureInfo culture, object value)
     {
-        if (value != null && !CanConvertFrom(value.GetType()) || string.IsNullOrEmpty((string)value))
+        if (value is not null && !CanConvertFrom(value.GetType()) || string.IsNullOrEmpty((string)value))
         {
             return null;
         }

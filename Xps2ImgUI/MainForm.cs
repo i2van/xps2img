@@ -191,7 +191,7 @@ public sealed partial class MainForm : Form, IFormLocalization, ISettings
 
     protected override void OnFormClosing(FormClosingEventArgs e)
     {
-        if (Model.IsRunning && !Model.IsStopPending)
+        if (Model is { IsRunning: true, IsStopPending: false })
         {
             Activate();
 
@@ -349,11 +349,11 @@ public sealed partial class MainForm : Form, IFormLocalization, ISettings
             return string.Empty;
         }
 
-        var file = dataObject.GetData(DataFormats.FileDrop) is string[] files && files.Length == 1
+        var file = dataObject.GetData(DataFormats.FileDrop) is string[] { Length: 1 } files
                      ? files[0]
                      : null;
 
-        return file != null && (File.GetAttributes(file) & FileAttributes.Directory) == 0
+        return file is not null && (File.GetAttributes(file) & FileAttributes.Directory) == 0
                  ? file
                  : null;
     }
@@ -389,7 +389,7 @@ public sealed partial class MainForm : Form, IFormLocalization, ISettings
         get => _model;
         set
         {
-            if (value != null && value != _model)
+            if (value is not null && value != _model)
             {
                 SetModel(value);
             }
@@ -398,7 +398,7 @@ public sealed partial class MainForm : Form, IFormLocalization, ISettings
 
     private void SetModel(Xps2ImgModel model)
     {
-        if (_model != null)
+        if (_model is not null)
         {
             _model.OutputDataReceived -= OutputDataReceived;
             _model.ErrorDataReceived -= ErrorDataReceived;

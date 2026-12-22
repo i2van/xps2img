@@ -26,7 +26,7 @@ internal partial class Xps2ImgModel
         }
 
         var args = GetConversionProgressEventArgs(e.Data);
-        if (args == null)
+        if (args is null)
         {
             return;
         }
@@ -102,14 +102,14 @@ internal partial class Xps2ImgModel
 
     private bool FailedPageNumberRegistered(ConversionErrorEventArgs args)
     {
-        if (!IgnoreErrors || !args.Page.HasValue)
+        if (!IgnoreErrors || args is not { Page: { } page })
         {
             return false;
         }
 
         lock (_errorPages.SyncRoot)
         {
-            _errorPages.Set(args.Page.Value, true);
+            _errorPages.Set(page, true);
         }
 
         return true;

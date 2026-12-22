@@ -81,7 +81,7 @@ static partial class Program
 
         SettingsManager.DeserializeSettings(mainForm);
 
-        if (options != null)
+        if (options is not null)
         {
             mainForm.Model = SettingsManager.IsSettingFile(options.SrcFile)
                                 ? SettingsManager.LoadSettings(options.SrcFile)
@@ -123,7 +123,7 @@ static partial class Program
 
     private static void HandleException(Exception ex)
     {
-        var exceptionMessage = ex == null
+        var exceptionMessage = ex is null
                                 ? Resources.Strings.NoExceptionDetailsPresent
                                 : ex
                                 #if USE_SHUTDOWN
@@ -140,7 +140,7 @@ static partial class Program
             try
             {
                 handle = GetActiveWindow();
-                if (form != null)
+                if (form is not null)
                 {
                     handle = form.Handle;
                 }

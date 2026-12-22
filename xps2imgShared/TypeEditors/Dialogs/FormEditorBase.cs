@@ -12,7 +12,7 @@ public abstract class FormEditorBase<T, TV> : UITypeEditor where T: Form, IFormV
     public override object EditValue(ITypeDescriptorContext context, IServiceProvider provider, object value)
     {
         var windowsFormsEditorService = provider.GetWindowsFormsEditorService();
-        if (windowsFormsEditorService == null)
+        if (windowsFormsEditorService is null)
         {
             return value;
         }
