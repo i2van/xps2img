@@ -1,36 +1,47 @@
 ﻿using System;
+using System.Runtime.InteropServices;
+using System.Threading;
 using System.Windows.Forms;
 
 namespace Xps2ImgUI.Utils.UI
 {
     public static class ClipboardUtils
     {
+        private const int RetryTimes = 10;
+        private const int RetryDelayMilliseconds = 100;
+
         public static void CopyToClipboard(Func<string> messageFunc) =>
             CopyToClipboard(messageFunc());
 
-        public static void CopyToClipboard(string str, int tries = 2)
+        public static void CopyToClipboard(string str)
         {
             if (string.IsNullOrEmpty(str))
             {
                 return;
             }
 
-            if(tries < 1)
+            if (Thread.CurrentThread.GetApartmentState() == ApartmentState.STA)
             {
-                tries = 2;
+                SetClipboardText(str);
+                return;
             }
 
-            while (tries-- != 0)
+            // Clipboard requires STA; unhandled exceptions might be reported from worker threads.
+            var thread = new Thread(() => SetClipboardText(str));
+            thread.SetApartmentState(ApartmentState.STA);
+            thread.Start();
+            thread.Join();
+        }
+
+        private static void SetClipboardText(string str)
+        {
+            try
             {
-                try
-                {
-                    Clipboard.SetDataObject(str, true, 2, 100);
-                    break;
-                }
-                catch (Exception)
-                {
-                    // Ignored.
-                }
+                Clipboard.SetDataObject(str, true, RetryTimes, RetryDelayMilliseconds);
+            }
+            catch (ExternalException)
+            {
+                // Clipboard is still in use by another process.
             }
         }
     }

@@ -531,6 +531,10 @@
     <value>&amp;Так, скопіювати</value>
     <comment>&amp;Yes, Copy to Clipboard</comment>
   </data>
+  <data name="CopyToClipboardAndClose" xml:space="preserve">
+    <value>&amp;Копіювати до буфера обміну та закрити</value>
+    <comment>&amp;Copy to Clipboard and Close</comment>
+  </data>
   <data name="Close" xml:space="preserve">
     <value>Закрити</value>
     <comment>Close</comment>

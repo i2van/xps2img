@@ -286,6 +286,15 @@ namespace Xps2ImgUI.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to &amp;Copy to Clipboard and Close.
+        /// </summary>
+        internal static string CopyToClipboardAndClose {
+            get {
+                return ResourceManager.GetString("CopyToClipboardAndClose", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Copy UI &amp;Batch Command Line to Clipboard.
         /// </summary>
         internal static string CopyUIBatchCommandLineToClipboard {

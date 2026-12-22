@@ -22,6 +22,7 @@ using Xps2Img.Shared.Utils.UI;
 using Xps2ImgUI.Controls.PropertyGridEx;
 using Xps2ImgUI.Model;
 using Xps2ImgUI.Settings;
+using Xps2ImgUI.Utils.UI;
 
 using ReturnCode = Xps2Img.Shared.CommandLine.CommandLine.ReturnCode;
 
@@ -167,7 +168,13 @@ namespace Xps2ImgUI
                     void BeforeShow(TaskDialogPage taskDialog)
                     {
                         MainForm.AddExceptionDetails(taskDialog, ex);
+
+                        var copyAndCloseButton = new TaskDialogButton(Resources.Strings.CopyToClipboardAndClose);
+                        copyAndCloseButton.Click += delegate { ClipboardUtils.CopyToClipboard((ex?.ToString() ?? exceptionMessage).HideUserName()); };
+
+                        taskDialog.Buttons.Add(copyAndCloseButton);
                         taskDialog.Buttons.Add(TaskDialogButton.Close);
+                        taskDialog.DefaultButton = TaskDialogButton.Close;
                     }
                 }
                 catch
