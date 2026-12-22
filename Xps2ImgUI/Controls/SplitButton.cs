@@ -14,15 +14,11 @@ public class SplitButton : Button
     private static readonly int BorderSize = SystemInformation.Border3DSize.Width*2;
     private static readonly int SplitSectionWidth = BorderSize*3 + 2 | 1;
 
-    private PushButtonState _state;
-
     private bool _skipNextOpen;
     private Rectangle _dropDownRectangle;
     private bool _showSplit;
 
     private bool _isSplitMenuVisible;
-
-    private ContextMenuStrip _splitMenuStrip;
 
     private TextFormatFlags _textFormatFlags = TextFormatFlags.Default;
 
@@ -47,14 +43,14 @@ public class SplitButton : Button
     [DefaultValue(null)]
     public ContextMenuStrip SplitMenuStrip
     {
-        get => _splitMenuStrip;
+        get;
         set
         {
             //remove the event handlers for the old SplitMenuStrip
-            if (_splitMenuStrip != null)
+            if (field != null)
             {
-                _splitMenuStrip.Closing -= SplitMenuStrip_Closing;
-                _splitMenuStrip.Opening -= SplitMenuStrip_Opening;
+                field.Closing -= SplitMenuStrip_Closing;
+                field.Opening -= SplitMenuStrip_Opening;
             }
 
             //add the event handlers for the new SplitMenuStrip
@@ -68,7 +64,7 @@ public class SplitButton : Button
                 ShowSplit = false;
 
 
-            _splitMenuStrip = value;
+            field = value;
         }
     }
 
@@ -89,12 +85,12 @@ public class SplitButton : Button
 
     private PushButtonState State
     {
-        get => _state;
+        get;
         set
         {
-            if (!_state.Equals(value))
+            if (!field.Equals(value))
             {
-                _state = value;
+                field = value;
                 Invalidate();
             }
         }
@@ -243,7 +239,7 @@ public class SplitButton : Button
         {
             ShowContextMenuStrip();
         }
-        else if (_splitMenuStrip == null || !_isSplitMenuVisible)
+        else if (SplitMenuStrip == null || !_isSplitMenuVisible)
         {
             SetButtonDrawState();
 
@@ -392,7 +388,6 @@ public class SplitButton : Button
 
     private Size CalculateButtonAutoSize()
     {
-        var retSize = Size.Empty;
         var textSize = TextRenderer.MeasureText(Text, Font);
         var imageSize = Image?.Size ?? Size.Empty;
 
@@ -403,23 +398,19 @@ public class SplitButton : Button
             textSize.Width += 4;
         }
 
-        switch (TextImageRelation)
+        var retSize = TextImageRelation switch
         {
-            case TextImageRelation.Overlay:
-                retSize.Height = Math.Max(Text.Length == 0 ? 0 : textSize.Height, imageSize.Height);
-                retSize.Width = Math.Max(textSize.Width, imageSize.Width);
-                break;
-            case TextImageRelation.ImageAboveText:
-            case TextImageRelation.TextAboveImage:
-                retSize.Height = textSize.Height + imageSize.Height;
-                retSize.Width = Math.Max(textSize.Width, imageSize.Width);
-                break;
-            case TextImageRelation.ImageBeforeText:
-            case TextImageRelation.TextBeforeImage:
-                retSize.Height = Math.Max(textSize.Height, imageSize.Height);
-                retSize.Width = textSize.Width + imageSize.Width;
-                break;
-        }
+            TextImageRelation.Overlay => new Size(
+                Math.Max(textSize.Width, imageSize.Width),
+                Math.Max(Text.Length == 0 ? 0 : textSize.Height, imageSize.Height)),
+            TextImageRelation.ImageAboveText or TextImageRelation.TextAboveImage => new Size(
+                Math.Max(textSize.Width, imageSize.Width),
+                textSize.Height + imageSize.Height),
+            TextImageRelation.ImageBeforeText or TextImageRelation.TextBeforeImage => new Size(
+                textSize.Width + imageSize.Width,
+                Math.Max(textSize.Height, imageSize.Height)),
+            _ => Size.Empty
+        };
 
         // Pad the result
         retSize.Height += Padding.Vertical + 6;
@@ -465,7 +456,7 @@ public class SplitButton : Button
                 textRectangle = OverlayObjectRect(ref contentRect, ref textSize, TextAlign); // Rectangle.Inflate(content_rect, -4, -4);
 
                 //Offset on Windows 98 style when button is pressed
-                if (_state == PushButtonState.Pressed && !Application.RenderWithVisualStyles)
+                if (State == PushButtonState.Pressed && !Application.RenderWithVisualStyles)
                     textRectangle.Offset(1, 1);
 
                 // Image is dependent on ImageAlign
@@ -494,51 +485,20 @@ public class SplitButton : Button
 
     private static Rectangle OverlayObjectRect(ref Rectangle container, ref Size sizeOfObject, System.Drawing.ContentAlignment alignment)
     {
-        int x, y;
-
-        switch (alignment)
+        var x = alignment switch
         {
-            case System.Drawing.ContentAlignment.TopLeft:
-                x = 4;
-                y = 4;
-                break;
-            case System.Drawing.ContentAlignment.TopCenter:
-                x = (container.Width - sizeOfObject.Width) / 2;
-                y = 4;
-                break;
-            case System.Drawing.ContentAlignment.TopRight:
-                x = container.Width - sizeOfObject.Width - 4;
-                y = 4;
-                break;
-            case System.Drawing.ContentAlignment.MiddleLeft:
-                x = 4;
-                y = (container.Height - sizeOfObject.Height) / 2;
-                break;
-            case System.Drawing.ContentAlignment.MiddleCenter:
-                x = (container.Width - sizeOfObject.Width) / 2 + BorderSize;
-                y = (container.Height - sizeOfObject.Height) / 2;
-                break;
-            case System.Drawing.ContentAlignment.MiddleRight:
-                x = container.Width - sizeOfObject.Width - 4;
-                y = (container.Height - sizeOfObject.Height) / 2;
-                break;
-            case System.Drawing.ContentAlignment.BottomLeft:
-                x = 4;
-                y = container.Height - sizeOfObject.Height - 4;
-                break;
-            case System.Drawing.ContentAlignment.BottomCenter:
-                x = (container.Width - sizeOfObject.Width) / 2;
-                y = container.Height - sizeOfObject.Height - 4;
-                break;
-            case System.Drawing.ContentAlignment.BottomRight:
-                x = container.Width - sizeOfObject.Width - 4;
-                y = container.Height - sizeOfObject.Height - 4;
-                break;
-            default:
-                x = 4;
-                y = 4;
-                break;
-        }
+            System.Drawing.ContentAlignment.TopCenter or System.Drawing.ContentAlignment.BottomCenter => (container.Width - sizeOfObject.Width) / 2,
+            System.Drawing.ContentAlignment.MiddleCenter => (container.Width - sizeOfObject.Width) / 2 + BorderSize,
+            System.Drawing.ContentAlignment.TopRight or System.Drawing.ContentAlignment.MiddleRight or System.Drawing.ContentAlignment.BottomRight => container.Width - sizeOfObject.Width - 4,
+            _ => 4
+        };
+
+        var y = alignment switch
+        {
+            System.Drawing.ContentAlignment.MiddleLeft or System.Drawing.ContentAlignment.MiddleCenter or System.Drawing.ContentAlignment.MiddleRight => (container.Height - sizeOfObject.Height) / 2,
+            System.Drawing.ContentAlignment.BottomLeft or System.Drawing.ContentAlignment.BottomCenter or System.Drawing.ContentAlignment.BottomRight => container.Height - sizeOfObject.Height - 4,
+            _ => 4
+        };
 
         return new Rectangle(x, y, sizeOfObject.Width, sizeOfObject.Height);
     }
@@ -645,47 +605,29 @@ public class SplitButton : Button
         imageRect = finalImageRect;
     }
 
-    private static HorizontalAlignment GetHorizontalAlignment(System.Drawing.ContentAlignment align)
-    {
-        switch (align)
+    private static HorizontalAlignment GetHorizontalAlignment(System.Drawing.ContentAlignment align) =>
+        align switch
         {
-            case System.Drawing.ContentAlignment.BottomLeft:
-            case System.Drawing.ContentAlignment.MiddleLeft:
-            case System.Drawing.ContentAlignment.TopLeft:
-                return HorizontalAlignment.Left;
-            case System.Drawing.ContentAlignment.BottomCenter:
-            case System.Drawing.ContentAlignment.MiddleCenter:
-            case System.Drawing.ContentAlignment.TopCenter:
-                return HorizontalAlignment.Center;
-            case System.Drawing.ContentAlignment.BottomRight:
-            case System.Drawing.ContentAlignment.MiddleRight:
-            case System.Drawing.ContentAlignment.TopRight:
-                return HorizontalAlignment.Right;
-        }
+            System.Drawing.ContentAlignment.TopCenter or
+            System.Drawing.ContentAlignment.MiddleCenter or
+            System.Drawing.ContentAlignment.BottomCenter => HorizontalAlignment.Center,
+            System.Drawing.ContentAlignment.TopRight or
+            System.Drawing.ContentAlignment.MiddleRight or
+            System.Drawing.ContentAlignment.BottomRight => HorizontalAlignment.Right,
+            _ => HorizontalAlignment.Left
+        };
 
-        return HorizontalAlignment.Left;
-    }
-
-    private static VerticalAlignment GetVerticalAlignment(System.Drawing.ContentAlignment align)
-    {
-        switch (align)
+    private static VerticalAlignment GetVerticalAlignment(System.Drawing.ContentAlignment align) =>
+        align switch
         {
-            case System.Drawing.ContentAlignment.TopLeft:
-            case System.Drawing.ContentAlignment.TopCenter:
-            case System.Drawing.ContentAlignment.TopRight:
-                return VerticalAlignment.Top;
-            case System.Drawing.ContentAlignment.MiddleLeft:
-            case System.Drawing.ContentAlignment.MiddleCenter:
-            case System.Drawing.ContentAlignment.MiddleRight:
-                return VerticalAlignment.Center;
-            case System.Drawing.ContentAlignment.BottomLeft:
-            case System.Drawing.ContentAlignment.BottomCenter:
-            case System.Drawing.ContentAlignment.BottomRight:
-                return VerticalAlignment.Bottom;
-        }
-
-        return VerticalAlignment.Top;
-    }
+            System.Drawing.ContentAlignment.MiddleLeft or
+            System.Drawing.ContentAlignment.MiddleCenter or
+            System.Drawing.ContentAlignment.MiddleRight => VerticalAlignment.Center,
+            System.Drawing.ContentAlignment.BottomLeft or
+            System.Drawing.ContentAlignment.BottomCenter or
+            System.Drawing.ContentAlignment.BottomRight => VerticalAlignment.Bottom,
+            _ => VerticalAlignment.Top
+        };
 
     private static Rectangle AlignInRectangle(Rectangle outer, Size inner, System.Drawing.ContentAlignment align)
     {
@@ -723,7 +665,7 @@ public class SplitButton : Button
 
         State = PushButtonState.Pressed;
 
-        _splitMenuStrip?.Show(this, new Point(0, Height), ToolStripDropDownDirection.BelowRight);
+        SplitMenuStrip?.Show(this, new Point(0, Height), ToolStripDropDownDirection.BelowRight);
     }
 
     private void SplitMenuStrip_Opening(object sender, CancelEventArgs e) =>

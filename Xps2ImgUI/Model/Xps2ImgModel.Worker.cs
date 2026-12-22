@@ -257,18 +257,19 @@ public partial class Xps2ImgModel
             {
                 _originalProcessPriorityClass = process.PriorityClass;
 
-                // ReSharper disable once SwitchStatementMissingSomeCases
-                switch (ProcessPriority)
+                ProcessPriorityClass? boostedPriorityClass = ProcessPriority switch
                 {
-                    case ProcessPriorityClass.Normal:
-                        processPriorityClass = ProcessPriorityClass.AboveNormal;
-                        break;
-                    case ProcessPriorityClass.AboveNormal:
-                        processPriorityClass = ProcessPriorityClass.High;
-                        break;
-                    default:
-                        return;
+                    ProcessPriorityClass.Normal      => ProcessPriorityClass.AboveNormal,
+                    ProcessPriorityClass.AboveNormal => ProcessPriorityClass.High,
+                    _ => null
+                };
+
+                if (boostedPriorityClass == null)
+                {
+                    return;
                 }
+
+                processPriorityClass = boostedPriorityClass.Value;
             }
 
             process.PriorityClass = processPriorityClass;

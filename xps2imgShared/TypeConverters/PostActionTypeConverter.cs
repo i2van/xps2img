@@ -10,17 +10,13 @@ public class PostActionTypeConverter : FilterableEnumConverter<PostAction>
             ? currentAction
             : userAction;
 
-    protected override bool IsValueVisible(PostAction value)
-    {
-        // ReSharper disable once SwitchStatementMissingSomeCases
-        switch (value)
+    protected override bool IsValueVisible(PostAction value) =>
+        value switch
         {
-            case PostAction.Shutdown:  return SystemManagement.CanShutdown;
-            case PostAction.Sleep:     return SystemManagement.CanSleep;
-            case PostAction.Hibernate: return SystemManagement.CanHibernate;
-            case PostAction.LogOff:    return SystemManagement.CanLogOff;
-        }
-
-        return true;
-    }
+            PostAction.Shutdown  => SystemManagement.CanShutdown,
+            PostAction.Sleep     => SystemManagement.CanSleep,
+            PostAction.Hibernate => SystemManagement.CanHibernate,
+            PostAction.LogOff    => SystemManagement.CanLogOff,
+            _ => true
+        };
 }

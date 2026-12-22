@@ -206,8 +206,6 @@ public partial class Options
     [DefaultValue(ProcessPriorityClassTypeConverter.Auto)]
     public ProcessPriorityClass ProcessPriority { get; set; }
 
-    private bool _batch;
-
     // ReSharper disable UnusedMember.Global
 
     [Browsable(false)]
@@ -216,12 +214,12 @@ public partial class Options
     [DefaultValue(false)]
     public bool Batch
     {
-        get => _batch;
+        get;
 
         set
         {
-            _batch = value;
-            if (_batch)
+            field = value;
+            if (field)
             {
                 PostAction = PostActionTypeConverter.ChooseAction(PostAction, PostAction.Exit);
             }

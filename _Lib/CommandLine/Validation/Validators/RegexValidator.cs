@@ -48,13 +48,13 @@ public partial class RegexValidator : ValidatorBase
         var regexOptions = RegexOptions.None;
         foreach (var option in (options ?? string.Empty).ToCharArray())
         {
-            // ReSharper disable once SwitchStatementMissingSomeCases
-            switch (option)
+            regexOptions |= option switch
             {
-                case 'i': regexOptions |= RegexOptions.IgnoreCase; break;
-                case 'm': regexOptions |= RegexOptions.Multiline;  break;
-                case 's': regexOptions |= RegexOptions.Singleline; break;
-            }
+                'i' => RegexOptions.IgnoreCase,
+                'm' => RegexOptions.Multiline,
+                's' => RegexOptions.Singleline,
+                _ => RegexOptions.None
+            };
         }
 
         return new Regex(regexp, regexOptions);

@@ -13,21 +13,15 @@ public static class ImageWriter
     {
         imageOptions = imageOptions ?? ImageOptions.Default;
 
-        switch (imageType)
+        return imageType switch
         {
-            case ImageType.Png:
-                return new PngBitmapEncoder();
-            case ImageType.Jpeg:
-                return new JpegBitmapEncoder { QualityLevel = imageOptions.JpegQualityLevel };
-            case ImageType.Tiff:
-                return new TiffBitmapEncoder { Compression = (System.Windows.Media.Imaging.TiffCompressOption) imageOptions.TiffCompression };
-            case ImageType.Bmp:
-                return new BmpBitmapEncoder();
-            case ImageType.Gif:
-                return new GifBitmapEncoder();
-            default:
-                throw new InvalidOperationException($"Unknown image type '{imageType}'");
-        }
+            ImageType.Png  => new PngBitmapEncoder(),
+            ImageType.Jpeg => new JpegBitmapEncoder { QualityLevel = imageOptions.JpegQualityLevel },
+            ImageType.Tiff => new TiffBitmapEncoder { Compression = (System.Windows.Media.Imaging.TiffCompressOption) imageOptions.TiffCompression },
+            ImageType.Bmp  => new BmpBitmapEncoder(),
+            ImageType.Gif  => new GifBitmapEncoder(),
+            _ => throw new InvalidOperationException($"Unknown image type '{imageType}'")
+        };
     }
 
     private static readonly Dictionary<ImageType, string> ImageTypeExtensions = new Dictionary<ImageType, string>();

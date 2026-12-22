@@ -13,32 +13,28 @@ public class OptionsHolder<T> where T: class
 {
     private List<BaseOptionAttribute> _optionAttributes;
 
-    private T _optionsObject;
-
     public T OptionsObject
     {
-        get => _optionsObject;
-        set => SetOptionsObject(value);
-    }
-
-    private void SetOptionsObject(T optionsObject)
-    {
-        var optionAttributes = new List<BaseOptionAttribute>();
-
-        ReflectionUtils.ForEachPropertyInfo(optionsObject, AddToOptionAttributes);
-
-        _optionAttributes = optionAttributes;
-        _optionsObject = optionsObject;
-
-        OptionsObjectChanged?.Invoke(this, EventArgs.Empty);
-
-        void AddToOptionAttributes(PropertyInfo propertyInfo)
+        get;
+        set
         {
-            var optionAttribute = propertyInfo.FirstOrDefaultAttribute<BaseOptionAttribute>();
-            if (optionAttribute != null)
+            var optionAttributes = new List<BaseOptionAttribute>();
+
+            ReflectionUtils.ForEachPropertyInfo(value, AddToOptionAttributes);
+
+            _optionAttributes = optionAttributes;
+            field = value;
+
+            OptionsObjectChanged?.Invoke(this, EventArgs.Empty);
+
+            void AddToOptionAttributes(PropertyInfo propertyInfo)
             {
-                optionAttribute.PropertyInfo = propertyInfo;
-                optionAttributes.Add(optionAttribute);
+                var optionAttribute = propertyInfo.FirstOrDefaultAttribute<BaseOptionAttribute>();
+                if (optionAttribute != null)
+                {
+                    optionAttribute.PropertyInfo = propertyInfo;
+                    optionAttributes.Add(optionAttribute);
+                }
             }
         }
     }

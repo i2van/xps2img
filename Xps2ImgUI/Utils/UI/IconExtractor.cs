@@ -158,17 +158,12 @@ public partial class IconExtractor : IDisposable
         if (_hModule == IntPtr.Zero)
         {
             lastError = Marshal.GetLastWin32Error();
-            switch (lastError)
+            throw lastError switch
             {
-                case ERROR_FILE_NOT_FOUND:
-                    throw new FileNotFoundException($"Specified file '{filename}' is not found.");
-
-                case ERROR_BAD_EXE_FORMAT:
-                    throw new ArgumentException($"Specified file '{filename}' is not an executable file or DLL.");
-
-                default:
-                    throw new Win32Exception(lastError);
-            }
+                ERROR_FILE_NOT_FOUND => new FileNotFoundException($"Specified file '{filename}' is not found."),
+                ERROR_BAD_EXE_FORMAT => new ArgumentException($"Specified file '{filename}' is not an executable file or DLL."),
+                _ => (Exception)new Win32Exception(lastError)
+            };
         }
 
         lastError = Marshal.GetLastWin32Error();

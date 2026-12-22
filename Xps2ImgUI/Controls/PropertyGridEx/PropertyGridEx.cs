@@ -396,16 +396,14 @@ public partial class PropertyGridEx : PropertyGrid, IMessageFilter
         set => _docFontPropertyInfo.SetValue(_docComment, value, null);
     }
 
-    private bool _readOnly;
-    
     [Category(ExtendedCategory)]
     [DefaultValue(false)]
     public bool ReadOnly
     {
-        get => _readOnly;
+        get;
         set
         {
-            _readOnly = value;
+            field = value;
             SetSelectedObjectReadOnly();
         }
     }
@@ -438,7 +436,7 @@ public partial class PropertyGridEx : PropertyGrid, IMessageFilter
             return;
         }
 
-        TypeDescriptor.AddAttributes(SelectedObject, new ReadOnlyAttribute(_readOnly));
+        TypeDescriptor.AddAttributes(SelectedObject, new ReadOnlyAttribute(ReadOnly));
 
         Refresh();
     }
@@ -584,30 +582,26 @@ public partial class PropertyGridEx : PropertyGrid, IMessageFilter
     [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
     public bool HasErrors { get; internal set; }
 
-    private bool _allowAutoComplete;
-
     [Browsable(false)]
     [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
     public bool AllowAutoComplete
     {
-        get => _allowAutoComplete;
+        get;
         set
         {
-            _allowAutoComplete = value;
+            field = value;
             UpdateAutoComplete();
         }
     }
-
-    private IEnumerable<EditAutoComplete> _autoCompleteSettings;
 
     [Browsable(false)]
     [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
     public IEnumerable<EditAutoComplete> AutoCompleteSettings
     {
-        get => _autoCompleteSettings;
+        get;
         set
         {
-            _autoCompleteSettings = value;
+            field = value;
             UpdateAutoComplete();
         }
     }
@@ -646,7 +640,7 @@ public partial class PropertyGridEx : PropertyGrid, IMessageFilter
 
     bool IMessageFilter.PreFilterMessage(ref Message m)
     {
-        if (_readOnly && m.Msg == Win32Utils.Messages.WM_KEYDOWN && m.WParam.ToInt32() == Win32Utils.Keys.VK_DELETE && Focused)
+        if (ReadOnly && m.Msg == Win32Utils.Messages.WM_KEYDOWN && m.WParam.ToInt32() == Win32Utils.Keys.VK_DELETE && Focused)
         {
             return true;
         }

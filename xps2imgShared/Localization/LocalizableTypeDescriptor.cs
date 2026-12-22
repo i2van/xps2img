@@ -9,7 +9,6 @@ namespace Xps2Img.Shared.Localization;
 
 public class LocalizableTypeDescriptor : CustomTypeDescriptor
 {
-    private readonly List<LocalizablePropertyDescriptor> _customPropertyDescriptors = new List<LocalizablePropertyDescriptor>();
     private readonly ILocalizablePropertyDescriptorStrategy _localizablePropertyDescriptorStrategy;
     private readonly StringsSource _stringsSource;
 
@@ -24,7 +23,7 @@ public class LocalizableTypeDescriptor : CustomTypeDescriptor
     {
         get
         {
-            if (!_customPropertyDescriptors.Any())
+            if (!field.Any())
             {
                 // ReSharper disable once ForeachCanBePartlyConvertedToQueryUsingAnotherGetEnumerator
                 foreach (PropertyDescriptor propertyDescriptor in base.GetProperties())
@@ -35,12 +34,12 @@ public class LocalizableTypeDescriptor : CustomTypeDescriptor
                     }
 
                     var customPropertyDescriptor = new LocalizablePropertyDescriptor(_stringsSource.Type, propertyDescriptor, _localizablePropertyDescriptorStrategy);
-                    _customPropertyDescriptors.Add(customPropertyDescriptor);
+                    field.Add(customPropertyDescriptor);
                 }
             }
-            return _customPropertyDescriptors;
+            return field;
         }
-    }
+    } = [];
 
     public override PropertyDescriptorCollection GetProperties() =>
         new PropertyDescriptorCollection(CustomPropertyDescriptors.Cast<PropertyDescriptor>().ToArray());

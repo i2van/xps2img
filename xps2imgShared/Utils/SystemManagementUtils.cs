@@ -7,19 +7,17 @@ namespace Xps2Img.Shared.Utils;
 
 public static class SystemManagementUtils
 {
-    private static ShutdownType PostActionToShutdownType(PostAction shutdownType)
-    {
-        switch (shutdownType)
+    private static ShutdownType PostActionToShutdownType(PostAction shutdownType) =>
+        shutdownType switch
         {
-            case PostAction.Exit:      return ShutdownType.Exit;
-            case PostAction.Hibernate: return ShutdownType.ForcedHibernate;
-            case PostAction.LogOff:    return ShutdownType.ForcedLogOff;
-            case PostAction.Reboot:    return ShutdownType.ForcedReboot;
-            case PostAction.Shutdown:  return ShutdownType.ForcedShutdown;
-            case PostAction.Sleep:     return ShutdownType.ForcedSleep;
-        }
-        throw new InvalidOperationException();
-    }
+            PostAction.Exit      => ShutdownType.Exit,
+            PostAction.Hibernate => ShutdownType.ForcedHibernate,
+            PostAction.LogOff    => ShutdownType.ForcedLogOff,
+            PostAction.Reboot    => ShutdownType.ForcedReboot,
+            PostAction.Shutdown  => ShutdownType.ForcedShutdown,
+            PostAction.Sleep     => ShutdownType.ForcedSleep,
+            _ => throw new InvalidOperationException()
+        };
 
     public static void Shutdown(PostAction shutdownType)
     {

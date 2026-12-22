@@ -209,15 +209,13 @@ public partial class Xps2ImgModel : IDisposable
     public int PagesProcessedTotal =>
         _pagesProcessedDelta + _pagesProcessed;
 
-    private int _pagesTotal;
-
     public int PagesTotal
     {
-        get => _pagesTotal;
+        get;
         private set
         {
-            _pagesTotal = value > 0 ? value : 1;
-            _errorPages = new BitArray(_pagesTotal + 1);
+            field = value > 0 ? value : 1;
+            _errorPages = new BitArray(field + 1);
         }
     }
 

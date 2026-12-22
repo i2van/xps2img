@@ -50,13 +50,11 @@ public static partial class Parser
     public static void RegisterStringsSource<TStringsSource>() =>
         _stringsSource = new StringsSource(typeof(TStringsSource));
 
-    private static IStringsSourceKeyProvider _stringsSourceKeyProvider = DefaultStringsSourceKeyProvider.Instance;
-
     public static IStringsSourceKeyProvider StringsSourceKeyProvider
     {
-        get => _stringsSourceKeyProvider;
-        set => _stringsSourceKeyProvider = value ?? DefaultStringsSourceKeyProvider.Instance;
-    }
+        get;
+        set => field = value ?? DefaultStringsSourceKeyProvider.Instance;
+    } = DefaultStringsSourceKeyProvider.Instance;
 
     private static string GetDescription<T>(string id)
     {

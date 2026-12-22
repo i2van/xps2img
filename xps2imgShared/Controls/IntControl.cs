@@ -49,13 +49,11 @@ public partial class IntControl : UserControl
     [DefaultValue(null)]
     public int[] Values { get; set; }
 
-    private object[] _objects;
-
     [Browsable(false)]
     [DefaultValue(null)]
     public object[] Objects
     {
-        get => _objects;
+        get;
         set
         {
             if (value == null || !value.Any())
@@ -68,9 +66,9 @@ public partial class IntControl : UserControl
             valueComboBox.DropDownStyle = HideTrackBar ? ComboBoxStyle.DropDownList : ComboBoxStyle.DropDown;
 
             valueComboBox.Items.Clear();
-            valueComboBox.Items.AddRange(_objects = value);
+            valueComboBox.Items.AddRange(field = value);
 
-            Values = Enumerable.Range(0, _objects.Length).ToArray();
+            Values = Enumerable.Range(0, field.Length).ToArray();
 
             MinValue = Values.First();
             MaxValue = Values.Last();
@@ -87,21 +85,19 @@ public partial class IntControl : UserControl
         set => valueTrackBar.Value = value;
     }
 
-    private IntControl _alignTitleWidthWith;
-
     [Category(TrackingCategory)]
     [Description("Control title widths will be aligned to.")]
     [DefaultValue(null)]
     public IntControl AlignTitleWidthWith
     {
-        get => _alignTitleWidthWith;
+        get;
         set
         {
             if(value == this)
             {
                 throw new InvalidOperationException("Could not use self as assignment source. Choose another IntControl.");
             }
-            _alignTitleWidthWith = value;
+            field = value;
         }
     }
 

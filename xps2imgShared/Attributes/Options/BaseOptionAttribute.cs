@@ -18,33 +18,31 @@ public class BaseOptionAttribute : Attribute
     public bool IsUnnamed { get; }
     public bool IsLongName { get; }
 
-    private PropertyInfo _propertyInfo;
-
     private static readonly char[] ObligatoryMark = { '*' };
 
     // ReSharper disable once UnusedMember.Global
     public PropertyInfo PropertyInfo
     {
-        get => _propertyInfo;
+        get;
 
         set
         {
-            _propertyInfo = value;
+            field = value;
             if (!string.IsNullOrEmpty(Name))
             {
                 return;
             }
 
-            Name = _propertyInfo.Name;
+            Name = field.Name;
 
-            var displayNameAttribute = _propertyInfo.FirstOrDefaultAttribute<DisplayNameAttribute>();
+            var displayNameAttribute = field.FirstOrDefaultAttribute<DisplayNameAttribute>();
             if (displayNameAttribute != null)
             {
                 Name = displayNameAttribute.DisplayName.TrimEnd(ObligatoryMark);
                 return;
             }
 
-            var descriptionAttribute = _propertyInfo.FirstOrDefaultAttribute<DescriptionAttribute>();
+            var descriptionAttribute = field.FirstOrDefaultAttribute<DescriptionAttribute>();
             if (descriptionAttribute != null)
             {
                 Name = descriptionAttribute.Description;

@@ -16,14 +16,11 @@ public class CpuAffinityEditor : CheckedListBoxEditor<string>
             .Range(CpuAffinityTypeConverter.FirstProcessorIndex, Environment.ProcessorCount)
             .Select(x => new ListItem { Item = x.ToString(CultureInfo.InvariantCulture), Checked = check });
 
-    public CpuAffinityEditor() =>
-        _items = NewItems();
-
     protected override object DefaultValue => null;
 
     protected override object Value
     {
-        set => _items = ParseValue((int[])value);
+        set => ListItems = ParseValue((int[])value);
         get => _typeConverter.ConvertFromInvariantString(
                     ListItems.All(static x => x.Checked)
                         ? (string)DefaultValue
@@ -49,11 +46,5 @@ public class CpuAffinityEditor : CheckedListBoxEditor<string>
         return listItems;
     }
 
-    private IEnumerable<ListItem> _items;
-
-    protected override IEnumerable<ListItem> ListItems
-    {
-        set => _items = value;
-        get => _items;
-    }
+    protected override IEnumerable<ListItem> ListItems { get; set; } = NewItems();
 }
