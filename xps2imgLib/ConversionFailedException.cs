@@ -16,12 +16,12 @@ public sealed class ConversionFailedException : ConversionException
     {
     }
 
-    public ConversionFailedException(string message, Exception innerException) :
+    public ConversionFailedException(string message, Exception? innerException) :
         base(message, innerException)
     {
     }
 
-    public ConversionFailedException(string message, int page, Exception innerException = null) :
+    public ConversionFailedException(string message, int page, Exception? innerException = null) :
         base(message, innerException) =>
         Page = page;
 }

@@ -50,7 +50,7 @@ public partial class MainForm
         settingsPropertyGrid.ResetAllAction = () => Model.Reset();
 
         // Reset: the default click resets all options, the drop-down mirrors the grid context menu.
-        _resetToolStripButton = settingsPropertyGrid.AddToolStripSplitButton(Resources.Images.Eraser, () => Resources.Strings.Reset, delegate { settingsPropertyGrid.ResetAllAction(); }, settingsPropertyGrid.CreateResetToolStripButtonItems(ResetCategoryItems()));
+        _resetToolStripButton = settingsPropertyGrid.AddToolStripSplitButton(Resources.Images.Eraser, () => Resources.Strings.Reset, delegate { settingsPropertyGrid.ResetAllAction!(); }, settingsPropertyGrid.CreateResetToolStripButtonItems(ResetCategoryItems()));
         _resetToolStripButton.DropDownOpening += delegate { UpdateCategoryReset(); };
 
         // Load/Save Settings.
@@ -65,11 +65,11 @@ public partial class MainForm
         ToolStripButtonItem xpsCopyButton, xpsBrowseButton;
         settingsPropertyGrid.AddToolStripSplitButton(Resources.Images.BrowseImages, () => BrowseImagesButtonText, BrowseConvertedImagesToolStripButtonClick,
             new ToolStripButtonItem(() => Resources.Strings.BrowseImagesFolder, delegate { BrowseConvertedImages(); }),
-            xpsBrowseButton = new ToolStripButtonItem(() => Resources.Strings.BrowseXPSFile, delegate { Explorer.Browse(Model.SrcFile); }),
+            xpsBrowseButton = new ToolStripButtonItem(() => Resources.Strings.BrowseXPSFile, delegate { Explorer.Browse(Model.SrcFile!); }),
             new ToolStripButtonItem(),
             new ToolStripButtonItem(() => Resources.Strings.CopyImagesFolderPathToClipboard, delegate { ClipboardUtils.CopyToClipboard(ConvertedImagesFolder); }),
-            xpsCopyButton = new ToolStripButtonItem(() => Resources.Strings.CopyXPSFilePathToClipboard, delegate { ClipboardUtils.CopyToClipboard(Model.SrcFile); })
-        ).DropDownOpening += (s, a) => xpsCopyButton.ToolStripItem.Enabled = xpsBrowseButton.ToolStripItem.Enabled = !string.IsNullOrEmpty(Model.SrcFile);
+            xpsCopyButton = new ToolStripButtonItem(() => Resources.Strings.CopyXPSFilePathToClipboard, delegate { ClipboardUtils.CopyToClipboard(Model.SrcFile!); })
+        ).DropDownOpening += (s, a) => xpsCopyButton.ToolStripItem!.Enabled = xpsBrowseButton.ToolStripItem!.Enabled = !string.IsNullOrEmpty(Model.SrcFile);
 
         // Help.
         _updatesToolStripButtonItem = new ToolStripButtonItem(() => Resources.Strings.CheckForUpdates, delegate { CheckForUpdates(); });
@@ -168,7 +168,7 @@ public partial class MainForm
         foreach (var menuItemDescriptor in GetCommandLineTextBoxMenuItems().Concat(GetCommandLineMenuItems()))
         {
             var mid = menuItemDescriptor;
-            var toolStripItem = contextMenuStrip.Items.Add(mid.IsSeparator ? "-" : menuItemDescriptor.Title(), null, mid.Command);
+            var toolStripItem = contextMenuStrip.Items.Add(mid.IsSeparator ? "-" : mid.Title(), null, mid.Command);
             toolStripItem.Enabled = mid.Enabled;
             mid.SetupChecked(toolStripItem);
         }
@@ -178,9 +178,9 @@ public partial class MainForm
 
     private IEnumerable<MenuItemDescriptor> GetCommandLineTextBoxMenuItems()
     {
-        yield return new MenuItemDescriptor(() => Resources.Strings.ClipboardCopy, commandLineTextBox.SelectionLength > 0 ? () => ClipboardUtils.CopyToClipboard(commandLineTextBox.SelectedText) : (Action)null);
+        yield return new MenuItemDescriptor(() => Resources.Strings.ClipboardCopy, commandLineTextBox.SelectionLength > 0 ? () => ClipboardUtils.CopyToClipboard(commandLineTextBox.SelectedText) : (Action?)null);
         yield return new MenuItemDescriptor();
-        yield return new MenuItemDescriptor(() => Resources.Strings.ClipboardSelectAll, commandLineTextBox.SelectionLength != commandLineTextBox.TextLength ? () => commandLineTextBox.SelectAll() : (Action)null);
+        yield return new MenuItemDescriptor(() => Resources.Strings.ClipboardSelectAll, commandLineTextBox.SelectionLength != commandLineTextBox.TextLength ? () => commandLineTextBox.SelectAll() : (Action?)null);
         yield return new MenuItemDescriptor();
     }
 
@@ -198,11 +198,11 @@ public partial class MainForm
             string.Format(Resources.Strings.UIBatchCommandLineFormat + (eh ? Resources.Strings.UIBatchCommandLineErrorHandling : string.Empty), _uiCommandLine);
     }
 
-    private ToolStripSplitButton _resetToolStripButton;
-    private ToolStripButtonItem _updatesToolStripButtonItem;
-    private ToolStripSplitButton _loadToolStripButton;
-    private ToolStripSplitButton _showCommandLineToolStripButton;
-    private ToolStripMenuItem _shortenExtensionToolStripMenuItem;
+    private ToolStripSplitButton? _resetToolStripButton;
+    private ToolStripButtonItem _updatesToolStripButtonItem = null!;
+    private ToolStripSplitButton _loadToolStripButton = null!;
+    private ToolStripSplitButton _showCommandLineToolStripButton = null!;
+    private ToolStripMenuItem _shortenExtensionToolStripMenuItem = null!;
 
     private static readonly ResetCategory[] ResetCategories =
     [
@@ -217,8 +217,8 @@ public partial class MainForm
                 delegate { PropertyGridResetGroupCallback(category.Label(), false); }))
             .ToArray();
 
-    private ThumbButtonManager _thumbButtonManager;
+    private ThumbButtonManager? _thumbButtonManager;
 
-    private ThumbButton _thumbButton;
-    private ThumbButton _thumbButtonBrowse;
+    private ThumbButton? _thumbButton;
+    private ThumbButton? _thumbButtonBrowse;
 }

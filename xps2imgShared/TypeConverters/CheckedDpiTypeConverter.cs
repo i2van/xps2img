@@ -7,7 +7,7 @@ namespace Xps2Img.Shared.TypeConverters;
 
 public sealed class CheckedDpiTypeConverter : DpiTypeConverter
 {
-    public override object ConvertFrom(ITypeDescriptorContext context, CultureInfo culture, object value)
+    public override object? ConvertFrom(ITypeDescriptorContext? context, CultureInfo? culture, object value)
     {
         Validation.ValidateProperty(value, Options.ValidationExpressions.Dpi);
         return base.ConvertFrom(context, culture, value);

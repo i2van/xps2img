@@ -11,14 +11,14 @@ namespace Xps2Img.Shared.TypeEditors.Dialogs;
 
 public class SelectFolderEditor : SelectFileFolderEditorBase
 {
-    public string Description { get; set; }
+    public string? Description { get; set; }
 
-    public override UITypeEditorEditStyle GetEditStyle(ITypeDescriptorContext context) =>
+    public override UITypeEditorEditStyle GetEditStyle(ITypeDescriptorContext? context) =>
         UITypeEditorEditStyle.Modal;
 
-    public override object EditValue(ITypeDescriptorContext context, IServiceProvider provider, object value)
+    public override object? EditValue(ITypeDescriptorContext? context, IServiceProvider provider, object? value)
     {
-        var path = (string) value;
+        var path = (string?) value;
 
         if (string.IsNullOrEmpty(path))
         {

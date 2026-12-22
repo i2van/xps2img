@@ -40,7 +40,7 @@ public partial class Options
     [Editor(typeof(SelectXpsFileEditor), typeof(UITypeEditor))]
     [DefaultValue(null)]
     [TypeConverter(typeof(FilePathTypeConverter))]
-    public string SrcFile { get; set; }
+    public string? SrcFile { get; set; }
 
     [Category(Categories.Parameters)]
     [UnnamedOption(false, ConverterType = typeof(FolderPathTypeConverter), ValidationExpression = typeof(FolderPathValidator), DescriptionKey = Properties.OutDir + DescriptionKeyPostfix)]
@@ -48,7 +48,7 @@ public partial class Options
     [Editor(typeof(SelectXpsFolderEditor), typeof(UITypeEditor))]
     [DefaultValue(null)]
     [TypeConverter(typeof(FolderPathTypeConverter))]
-    public string OutDir { get; set; }
+    public string? OutDir { get; set; }
 
     [Category(Categories.Parameters)]
     [Option(ShortOptions.Profile, DefaultValue = Defaults.Profile, DescriptionKey = Properties.Profile + DescriptionKeyPostfix)]
@@ -69,7 +69,7 @@ public partial class Options
     [DefaultValue(null)]
     [Editor(typeof(OrdinalEditor), typeof(UITypeEditor))]
     [TypeConverter(typeof(PagesTypeConverter))]
-    public List<Interval> Pages { get; set; }
+    public List<Interval>? Pages { get; set; }
 
     [Category(Categories.Options)]
     [Option(ShortOptions.FileType, DefaultValue = Defaults.FileType, DescriptionKey = Properties.FileType + DescriptionKeyPostfix)]
@@ -170,7 +170,7 @@ public partial class Options
     [DefaultValue(Defaults.ImageName)]
     [DynamicPropertyFilter(Properties.UseFileNameAsImageName, false)]
     [TypeConverter(typeof(CheckedImageNameTypeConverter))]
-    public string ImageName { get; set; }
+    public string? ImageName { get; set; }
 
     [Category(Categories.Options)]
     [Option(ShortOptions.FirstPageIndex, DefaultValue = Defaults.FirstPageIndex, ValidationExpression = ValidationExpressions.FirstPageIndex, Flags = OptionFlags.NoDefaultValueDescription, DescriptionKey = Properties.FirstPageIndex + DescriptionKeyPostfix)]
@@ -184,7 +184,7 @@ public partial class Options
     [UIOption(ShortOptions.PrelimsPrefix)]
     [DefaultValue(Defaults.PrelimsPrefix)]
     [TypeConverter(typeof(CheckedPrelimsPrefixTypeConverter))]
-    public string PrelimsPrefix { get; set; }
+    public string? PrelimsPrefix { get; set; }
 
     [Option(ShortOptions.ShortenExtension, ArgumentExpectancy.No)]
     [Browsable(false)]
@@ -234,7 +234,7 @@ public partial class Options
     [DefaultValue(null)]
     [Editor(typeof(CpuAffinityEditor), typeof(UITypeEditor))]
     [TypeConverter(typeof(CpuAffinityTypeConverter))]
-    public int[] CpuAffinity { get; set; }
+    public int[]? CpuAffinity { get; set; }
 
     [Category(Categories.Options)]
     [Option(ShortOptions.IgnoreExisting, ArgumentExpectancy.No, DescriptionKey = Properties.IgnoreExisting + DescriptionKeyPostfix)]

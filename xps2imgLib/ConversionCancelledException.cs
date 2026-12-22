@@ -14,7 +14,7 @@ public sealed class ConversionCancelledException : ConversionException
     {
     }
 
-    public ConversionCancelledException(string message, Exception innerException)
+    public ConversionCancelledException(string message, Exception? innerException)
         : base(message, innerException)
     {
     }

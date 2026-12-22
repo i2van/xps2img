@@ -14,7 +14,7 @@ internal static partial class HelpUtils
     public static void ShowReleases() =>
         Explorer.ShellExecute(ReleasesUrl);
 
-    private static bool ShowPropertyHelp(string text, string fallbackTopicId = null)
+    private static bool ShowPropertyHelp(string? text, string? fallbackTopicId = null)
     {
         if (string.IsNullOrEmpty(text))
         {
@@ -36,7 +36,7 @@ internal static partial class HelpUtils
         return true;
     }
 
-    public static bool ShowPropertyHelp(PropertyGrid propertyGrid, string fallbackTopicId = null)
+    public static bool ShowPropertyHelp(PropertyGrid propertyGrid, string? fallbackTopicId = null)
     {
         if (!propertyGrid.Focused)
         {

@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Diagnostics;
+using System.Diagnostics.CodeAnalysis;
 using System.IO;
 using System.Linq;
 using System.Windows.Forms;
@@ -28,7 +29,7 @@ internal static class SettingsManager
 
     private static readonly string DataFolder;
 
-    public static Xps2ImgModel LoadSettings()
+    public static Xps2ImgModel? LoadSettings()
     {
         using (new ModalGuard())
         {
@@ -49,10 +50,10 @@ internal static class SettingsManager
         return new Xps2ImgModel(Parser.Parse<UIOptions>(commandLine, true));
     }
 
-    private static string ConvertToStringWith<T>(object value, string prefix = null, bool convert = true) where T : TypeConverter, new() =>
+    private static string? ConvertToStringWith<T>(object? value, string? prefix = null, bool convert = true) where T : TypeConverter, new() =>
         convert ? prefix + new T().ConvertToString(value) : null;
 
-    private static IEnumerable<string> GetSettingsFileNameParts(Xps2ImgModel xps2ImgModel)
+    private static IEnumerable<string?> GetSettingsFileNameParts(Xps2ImgModel xps2ImgModel)
     {
         var srcFile = Path.GetFileNameWithoutExtension((xps2ImgModel.SrcFile ?? string.Empty).Trim());
         if (string.IsNullOrEmpty(srcFile))
@@ -73,7 +74,7 @@ internal static class SettingsManager
         yield return DateTime.Now.ToString(Resources.Strings.SettingsManager_NamePartTimestamp);
     }
 
-    private static string GetSettingsFileName(Xps2ImgModel xps2ImgModel)
+    private static string? GetSettingsFileName(Xps2ImgModel xps2ImgModel)
     {
         var parts = GetSettingsFileNameParts(xps2ImgModel).Where(p => p is not null).ToArray();
         return parts.Any() ? string.Join(Resources.Strings.SettingsManager_NamePartSeparator, parts) : null;
@@ -97,7 +98,7 @@ internal static class SettingsManager
         }
     }
 
-    public static bool IsSettingFile(string file) =>
+    public static bool IsSettingFile([NotNullWhen(true)] string? file) =>
         (Path.GetExtension(file) ?? string.Empty).ToLowerInvariant() == Resources.Strings.XPS2ImgFileExtension;
 
     public static void SerializeSettings(ISettings settings)

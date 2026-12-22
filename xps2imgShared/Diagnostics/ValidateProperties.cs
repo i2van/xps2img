@@ -10,7 +10,7 @@ public static class ValidateProperties
     [Conditional("DEBUG")]
     public static void For<T>(Type propertiesClassType) where T : class
     {
-        var propertiesDefinitions = propertiesClassType.GetFields(BindingFlags.Public | BindingFlags.Static).Select(p => new { p.Name, Value = (string)p.GetValue(null) }).ToArray();
+        var propertiesDefinitions = propertiesClassType.GetFields(BindingFlags.Public | BindingFlags.Static).Select(p => new { p.Name, Value = (string?)p.GetValue(null) }).ToArray();
 
         Debug.Assert(propertiesDefinitions.All(p => p.Name == p.Value));
 

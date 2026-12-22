@@ -28,7 +28,7 @@ public class LocalizableEnumConverter : EnumConverter
     private static CultureInfo CurrentUICulture =>
         Thread.CurrentThread.CurrentUICulture;
 
-    private static bool IsInvariant(CultureInfo culture) =>
+    private static bool IsInvariant(CultureInfo? culture) =>
         culture is null or { Name: null or "" };
 
     private void InitCultureEnumValues()
@@ -42,19 +42,19 @@ public class LocalizableEnumConverter : EnumConverter
     }
 
     private string GetLocalizedString(object value) =>
-        _stringsSource.GetString(_localizablePropertyDescriptorStrategy.GetEnumValueId(EnumType, value)) ?? value.ToString();
+        _stringsSource.GetString(_localizablePropertyDescriptorStrategy.GetEnumValueId(EnumType, value)) ?? value.ToString()!;
 
     private object ParseEnum(string value) =>
         Enum.Parse(EnumType, value, true);
 
-    public override object ConvertTo(ITypeDescriptorContext context, CultureInfo culture, object value, Type destinationType)
+    public override object? ConvertTo(ITypeDescriptorContext? context, CultureInfo? culture, object? value, Type destinationType)
     {
         InitCultureEnumValues();
 
-        return IsInvariant(culture) ? value?.ToString() : GetLocalizedString(value);
+        return IsInvariant(culture) ? value?.ToString() : GetLocalizedString(value!);
     }
 
-    public override object ConvertFrom(ITypeDescriptorContext context, CultureInfo culture, object value)
+    public override object? ConvertFrom(ITypeDescriptorContext? context, CultureInfo? culture, object value)
     {
         InitCultureEnumValues();
 

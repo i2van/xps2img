@@ -8,7 +8,7 @@ internal sealed class ToolStripMenuItemEx : ToolStripMenuItem, ILocalizableToolS
 {
     private readonly LocalizableToolStripItem _localizableToolStripItem;
 
-    public ToolStripMenuItemEx(Func<string> updateText, Func<string> updateToolTipText = null, Func<Image> updateImage = null) =>
+    public ToolStripMenuItemEx(Func<string>? updateText, Func<string>? updateToolTipText = null, Func<Image>? updateImage = null) =>
         _localizableToolStripItem = new LocalizableToolStripItem(this, updateText, updateToolTipText, updateImage);
 
     public void RefreshLocalization() =>

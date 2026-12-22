@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.ComponentModel;
+using System.Diagnostics.CodeAnalysis;
 using System.Drawing;
 using System.Globalization;
 using System.Linq;
@@ -43,15 +44,15 @@ internal sealed partial class IntControl : UserControl
 
     [Browsable(false)]
     [DefaultValue(null)]
-    public string Title { get; set; }
+    public string? Title { get; set; }
 
     [Browsable(false)]
     [DefaultValue(null)]
-    public int[] Values { get; set; }
+    public int[] Values { get; set; } = null!;
 
     [Browsable(false)]
     [DefaultValue(null)]
-    public object[] Objects
+    public object[]? Objects
     {
         get;
         set
@@ -88,7 +89,7 @@ internal sealed partial class IntControl : UserControl
     [Category(TrackingCategory)]
     [Description("Control title widths will be aligned to.")]
     [DefaultValue(null)]
-    public IntControl AlignTitleWidthWith
+    public IntControl? AlignTitleWidthWith
     {
         get;
         set
@@ -101,6 +102,7 @@ internal sealed partial class IntControl : UserControl
         }
     }
 
+    [MemberNotNullWhen(true, nameof(Objects))]
     private bool HasObjects => Objects is not null;
 
     public IntControl() => InitializeComponent();
@@ -155,9 +157,9 @@ internal sealed partial class IntControl : UserControl
         }
     }
 
-    private void AlignTitleWidthWithHeaderLabelResize(object sender, EventArgs eventArgs)
+    private void AlignTitleWidthWithHeaderLabelResize(object? sender, EventArgs eventArgs)
     {
-        var alignTitleWidthWithHeaderLabel = (Label)sender;
+        var alignTitleWidthWithHeaderLabel = (Label)sender!;
 
         alignTitleWidthWithHeaderLabel.Resize -= AlignTitleWidthWithHeaderLabelResize;
 
@@ -177,10 +179,10 @@ internal sealed partial class IntControl : UserControl
         }
     }
 
-    private void ValueTrackBarEnter(object sender, EventArgs e) =>
+    private void ValueTrackBarEnter(object? sender, EventArgs e) =>
         SetSelectedValueFromTrackBar();
 
-    private void ValueTrackBarValueChanged(object sender, EventArgs e) =>
+    private void ValueTrackBarValueChanged(object? sender, EventArgs e) =>
         SetSelectedValueFromTrackBar();
 
     private bool IsValueInRange(int intValue) =>
@@ -234,10 +236,10 @@ internal sealed partial class IntControl : UserControl
         _fromComboBox = false;
     }
 
-    private void ValueComboBoxSelectedValueChanged(object sender, EventArgs e) =>
+    private void ValueComboBoxSelectedValueChanged(object? sender, EventArgs e) =>
         SetSelectedValueFromComboBox();
 
-    private void ValueComboBoxTextUpdate(object sender, EventArgs e) =>
+    private void ValueComboBoxTextUpdate(object? sender, EventArgs e) =>
         SetSelectedValueFromComboBox();
 
     private IEnumerable<object> GetValueComboBoxItems(int insertIndex, int value)
@@ -252,7 +254,7 @@ internal sealed partial class IntControl : UserControl
         }
     }
 
-    private void ValueComboBoxDropDown(object sender, EventArgs e)
+    private void ValueComboBoxDropDown(object? sender, EventArgs e)
     {
         var selectedValue = SelectedValue;
         var index = IsValueInRange(selectedValue) ? Array.BinarySearch(Values, selectedValue) : 0;

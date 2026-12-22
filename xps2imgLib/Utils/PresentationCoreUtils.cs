@@ -12,21 +12,22 @@ internal static class PresentationCoreUtils
 {
     private const BindingFlags NonPublicInstanceBindingFlags = BindingFlags.Instance | BindingFlags.NonPublic;
 
-    private static Assembly _presentationCoreAssembly;
+    private static Assembly? _presentationCoreAssembly;
 
-    private static PropertyInfo _wicSourceHandlePropertyPropertyInfo;
-    private static FieldInfo _handleFieldInfo;
+    private static PropertyInfo? _wicSourceHandlePropertyPropertyInfo;
+    private static FieldInfo? _handleFieldInfo;
 
-    private static ConstructorInfo _safeHandleConstructorInfo;
+    private static ConstructorInfo? _safeHandleConstructorInfo;
 
-    private static MethodInfo _checkMethodInfo;
+    private static MethodInfo? _checkMethodInfo;
 
+    [MemberNotNull(nameof(_presentationCoreAssembly))]
     private static void LoadAssembly()
     {
         if(_presentationCoreAssembly is null)
         { 
             #pragma warning disable 618
-            _presentationCoreAssembly = Assembly.LoadWithPartialName("PresentationCore");
+            _presentationCoreAssembly = Assembly.LoadWithPartialName("PresentationCore")!;
             #pragma warning restore 618
         }
     }
@@ -64,11 +65,11 @@ internal static class PresentationCoreUtils
             
             if (_wicSourceHandlePropertyPropertyInfo is null)
             {
-                _wicSourceHandlePropertyPropertyInfo = bitmapSource.GetType().GetProperty("WicSourceHandle", NonPublicInstanceBindingFlags);
+                _wicSourceHandlePropertyPropertyInfo = bitmapSource.GetType().GetProperty("WicSourceHandle", NonPublicInstanceBindingFlags)!;
                 _handleFieldInfo = _wicSourceHandlePropertyPropertyInfo.PropertyType.GetField("handle", NonPublicInstanceBindingFlags);
             }
 
-            return (IntPtr)_handleFieldInfo.GetValue(_wicSourceHandlePropertyPropertyInfo.GetValue(bitmapSource, null));
+            return (IntPtr)_handleFieldInfo!.GetValue(_wicSourceHandlePropertyPropertyInfo.GetValue(bitmapSource, null))!;
         }
     }
 
@@ -85,10 +86,10 @@ internal static class PresentationCoreUtils
             {
                 LoadAssembly();
 
-                _safeHandleConstructorInfo = _presentationCoreAssembly.GetType("System.Windows.Media.SafeMILHandle").GetConstructor(NonPublicInstanceBindingFlags, null, new[] { typeof(IntPtr) }, null);
+                _safeHandleConstructorInfo = _presentationCoreAssembly.GetType("System.Windows.Media.SafeMILHandle")!.GetConstructor(NonPublicInstanceBindingFlags, null, new[] { typeof(IntPtr) }, null);
             }
 
-            return (IDisposable)_safeHandleConstructorInfo?.Invoke(new object[] { handle }) ?? EmptyDisposable.Default;
+            return (IDisposable?)_safeHandleConstructorInfo?.Invoke(new object[] { handle }) ?? EmptyDisposable.Default;
         }
     }
 }

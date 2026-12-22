@@ -16,8 +16,8 @@ public partial class MainForm
 {
     private bool CheckForUpdatesEnabled
     {
-        get => _updatesToolStripButtonItem.ToolStripItem.Enabled;
-        set => _updatesToolStripButtonItem.ToolStripItem.Enabled = value;
+        get => _updatesToolStripButtonItem.ToolStripItem!.Enabled;
+        set => _updatesToolStripButtonItem.ToolStripItem!.Enabled = value;
     }
 
     private void CheckForUpdates(bool periodicUpdatesCheck = false)
@@ -30,10 +30,10 @@ public partial class MainForm
         CheckForUpdatesEnabled = false;
 
         _preferences.LastCheckedForUpdates = DateTime.UtcNow;
-        _updateManager.CheckAsync(AssemblyInfo.FileVersion, periodicUpdatesCheck);
+        _updateManager.CheckAsync(AssemblyInfo.FileVersion!, periodicUpdatesCheck);
     }
 
-    private void UpdateCheckCompleted(object sender, EventArgs e)
+    private void UpdateCheckCompleted(object? sender, EventArgs e)
     {
         if (WaitIdle(UpdateCheckCompleted))
         {
@@ -98,7 +98,7 @@ public partial class MainForm
         return false;
     }
 
-    private void UpdateInstallationLaunched(object sender, EventArgs eventArgs)
+    private void UpdateInstallationLaunched(object? sender, EventArgs eventArgs)
     {
         if (WaitIdle(UpdateInstallationLaunched))
         {
@@ -113,7 +113,7 @@ public partial class MainForm
         Application.Exit();
     }
 
-    private bool OpenSiteOnError(string message, Action beforeAction = null)
+    private bool OpenSiteOnError(string message, Action? beforeAction = null)
     {
         if (!_updateManager.Failed)
         {

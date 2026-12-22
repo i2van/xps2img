@@ -16,10 +16,10 @@ public sealed class CpuAffinityTypeConverter: TypeConverter
     private static int LastProcessorIndex =>
         Environment.ProcessorCount-1;
 
-    public override bool CanConvertFrom(ITypeDescriptorContext context, Type sourceType) =>
+    public override bool CanConvertFrom(ITypeDescriptorContext? context, Type sourceType) =>
         sourceType == typeof(string);
 
-    public override object ConvertTo(ITypeDescriptorContext context, CultureInfo culture, object value, Type destinationType)
+    public override object? ConvertTo(ITypeDescriptorContext? context, CultureInfo? culture, object? value, Type destinationType)
     {
         if (value is not int[] { Length: > 0 } processors)
         {
@@ -35,7 +35,7 @@ public sealed class CpuAffinityTypeConverter: TypeConverter
             format ? number.ToString(CultureInfo.InvariantCulture) : string.Empty;
     }
 
-    public override object ConvertFrom(ITypeDescriptorContext context, CultureInfo culture, object value)
+    public override object? ConvertFrom(ITypeDescriptorContext? context, CultureInfo? culture, object value)
     {
         var strValue = value as string;
 
@@ -56,7 +56,7 @@ public sealed class CpuAffinityTypeConverter: TypeConverter
 
         return processors.Length == 0 || processors.Length == Environment.ProcessorCount ? null : processors;
 
-        void ValidateProperty(Func<string, bool> predicate) =>
+        void ValidateProperty(Func<string, bool>? predicate) =>
             Validation.ValidateProperty(strValue, typeof(CpuAffinityValidator), predicate);
 
         void AdjustZeroBit() =>

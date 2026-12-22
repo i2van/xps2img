@@ -12,7 +12,7 @@ public sealed partial class IntValidator : ValidatorBase
     private static partial Regex Filter();
     private static readonly CultureInfo CultureInfo = CultureInfo.InvariantCulture;
 
-    public static IValidator Create(object validation)
+    public static IValidator? Create(object validation)
     {
         if (!(validation is string val))
         {

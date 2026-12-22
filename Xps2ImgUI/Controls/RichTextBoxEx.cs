@@ -41,9 +41,9 @@ internal sealed class RichTextBoxEx : RichTextBox
 
     [Browsable(false)]
     [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
-    public Func<ToolStripRenderer> ToolStripRendererGetter { get; set; }
+    public Func<ToolStripRenderer?>? ToolStripRendererGetter { get; set; }
 
     [Browsable(false)]
     [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
-    public Func<ContextMenuStrip> ContextMenuStripGetter { get; set; }
+    public Func<ContextMenuStrip>? ContextMenuStripGetter { get; set; }
 }

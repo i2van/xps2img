@@ -6,7 +6,7 @@ namespace Xps2Img.Shared.TypeEditors.Dialogs;
 
 public abstract class IntEditor : FormEditorBase<IntForm, int?>
 {
-    protected override void InitForm(IntForm form, ITypeDescriptorContext context, int? value)
+    protected override void InitForm(IntForm form, ITypeDescriptorContext? context, int? value)
     {
         form.DefaultValue = DefaultValue;
         form.Value = value;
@@ -30,7 +30,7 @@ public abstract class IntEditor : FormEditorBase<IntForm, int?>
 
     protected abstract int[] Values { get; }
 
-    protected virtual object[] Objects => null;
+    protected virtual object[]? Objects => null;
 
     protected virtual int TrackBarLargeChange => 1;
     protected virtual int TrackBarTickFrequency => 1;

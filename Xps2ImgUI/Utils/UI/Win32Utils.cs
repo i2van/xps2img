@@ -286,7 +286,7 @@ internal static partial class Win32Utils
         public T GetPostMessageData<T>()
         {
             var gcHandle = GCHandle.FromIntPtr(msg.LParam);
-            var data = (T)gcHandle.Target;
+            var data = (T)gcHandle.Target!;
             gcHandle.Free();
             return data;
         }

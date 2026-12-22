@@ -7,7 +7,7 @@ namespace Xps2Img.Shared.CommandLine;
 
 public static class IntervalUtils
 {
-    extension(IEnumerable<Interval> intervals)
+    extension(IEnumerable<Interval>? intervals)
     {
         public string ToString(int minValue = Interval.MinValue)
         {
@@ -25,7 +25,10 @@ public static class IntervalUtils
             var result = sb.ToString();
             return result == minValue + "-" ? string.Empty : result;
         }
+    }
 
+    extension(IEnumerable<Interval> intervals)
+    {
         public int GetTotalLength() =>
             intervals.ToList().ToBitArray().GetCardinality();
 

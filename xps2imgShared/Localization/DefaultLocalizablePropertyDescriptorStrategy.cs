@@ -19,7 +19,7 @@ public sealed class DefaultLocalizablePropertyDescriptorStrategy  : ILocalizable
         FormatId(type, propertyName, "Description");
 
     public string GetEnumValueId(Type type, object value) =>
-        FormatId(type, value.ToString(), "Value");
+        FormatId(type, value.ToString()!, "Value");
 
     public static readonly ILocalizablePropertyDescriptorStrategy Instance = new DefaultLocalizablePropertyDescriptorStrategy();
 }

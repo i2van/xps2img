@@ -8,7 +8,7 @@ public abstract class ValidatorBase: IValidator
 {
     public virtual void Validate(string value) => Validate(value, null);
 
-    public virtual void Validate(string value, Func<string, bool> validationPredicate)
+    public virtual void Validate(string value, Func<string, bool>? validationPredicate)
     {
         if (!IsValid(value) || validationPredicate?.Invoke(value) == false)
         {

@@ -90,10 +90,10 @@ public sealed class Interval : IEquatable<Interval>
         ActualMaxValue = endValue;
     }
 
-    public bool Equals(Interval other) =>
+    public bool Equals(Interval? other) =>
         other?.Begin == Begin && other.End == End;
 
-    public override bool Equals(object obj) =>
+    public override bool Equals(object? obj) =>
         obj == this || obj is Interval interval && Equals(interval);
 
     public override int GetHashCode() =>

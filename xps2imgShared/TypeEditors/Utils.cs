@@ -5,9 +5,9 @@ namespace Xps2Img.Shared.TypeEditors;
 
 internal static class Utils
 {
-    extension(IServiceProvider provider)
+    extension(IServiceProvider? provider)
     {
-        public IWindowsFormsEditorService GetWindowsFormsEditorService() =>
-            (IWindowsFormsEditorService) provider?.GetService(typeof (IWindowsFormsEditorService));
+        public IWindowsFormsEditorService? GetWindowsFormsEditorService() =>
+            (IWindowsFormsEditorService?) provider?.GetService(typeof (IWindowsFormsEditorService));
     }
 }

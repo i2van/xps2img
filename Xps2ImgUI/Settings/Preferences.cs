@@ -125,14 +125,14 @@ public sealed partial class Preferences
     public Preferences() =>
         Reset();
 
-    public void Reset(Func<PropertyInfo, bool> propertyFilter = null)
+    public void Reset(Func<PropertyInfo, bool>? propertyFilter = null)
     {
         var lastCheckedForUpdates = LastCheckedForUpdates;
         ReflectionUtils.SetDefaultValues(this, propertyFilter);
         LastCheckedForUpdates = lastCheckedForUpdates;
     }
 
-    public bool Equals(Preferences preferences, bool mask) =>
+    public bool Equals(Preferences? preferences, bool mask) =>
         preferences is not null &&
         ((GetHashCode() ^ preferences.GetHashCode()) & (mask ? FieldsMask : -1)) == 0;
 

@@ -11,9 +11,9 @@ public sealed class JpegNullableIntTypeConverter : CheckedNullableIntTypeConvert
     {
     }
 
-    public override bool GetStandardValuesSupported(ITypeDescriptorContext context) =>
+    public override bool GetStandardValuesSupported(ITypeDescriptorContext? context) =>
         true;
 
-    public override StandardValuesCollection GetStandardValues(ITypeDescriptorContext context) =>
+    public override StandardValuesCollection GetStandardValues(ITypeDescriptorContext? context) =>
         new StandardValuesCollection(Options.Defaults.JpegQualityValues);
 }

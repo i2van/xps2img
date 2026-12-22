@@ -15,19 +15,19 @@ internal static class PathTypeConverterStatic
 
 public class PathTypeConverter<T> : TypeConverter where T : ValidatorBase
 {
-    public override bool CanConvertFrom(ITypeDescriptorContext context, Type sourceType) =>
+    public override bool CanConvertFrom(ITypeDescriptorContext? context, Type sourceType) =>
         sourceType == typeof(string);
 
-    public override object ConvertFrom(ITypeDescriptorContext context, CultureInfo culture, object value)
+    public override object? ConvertFrom(ITypeDescriptorContext? context, CultureInfo? culture, object value)
     {
         var path = TrimFileName(value as string);
         Validation.ValidateProperty(path, typeof(T));
         return path;
     }
 
-    public override object ConvertTo(ITypeDescriptorContext context, CultureInfo culture, object value, Type destinationType) =>
+    public override object? ConvertTo(ITypeDescriptorContext? context, CultureInfo? culture, object? value, Type destinationType) =>
         TrimFileName(value as string);
 
-    private static string TrimFileName(string val) =>
+    private static string? TrimFileName(string? val) =>
         val?.Trim(PathTypeConverterStatic.FileNameTrimCharacters);
 }

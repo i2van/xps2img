@@ -76,7 +76,7 @@ internal static partial class Windows7Taskbar
     private static readonly object _syncRoot = new object();
     private static volatile uint _uTBBCMsg;
 
-    private static volatile ITaskbarList3 _taskbarList;
+    private static volatile ITaskbarList3? _taskbarList;
 
     #endregion
 

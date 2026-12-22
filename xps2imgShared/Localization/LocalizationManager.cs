@@ -5,7 +5,7 @@ namespace Xps2Img.Shared.Localization;
 
 public static class LocalizationManager
 {
-    internal static event EventHandler UICultureChanged;
+    internal static event EventHandler? UICultureChanged;
 
     // ReSharper disable UnusedMember.Global
 
@@ -15,7 +15,7 @@ public static class LocalizationManager
     public static CultureInfo SetUICulture(int lcid) =>
         SetUICulture(CultureInfo.GetCultureInfo(lcid));
 
-    public static CultureInfo SetUICulture(string name) =>
+    public static CultureInfo SetUICulture(string? name) =>
         SetUICulture(string.IsNullOrEmpty(name) ? CultureInfo.InvariantCulture : CultureInfo.GetCultureInfo(name));
 
     public static CultureInfo SetUICulture(CultureInfo cultureInfo)

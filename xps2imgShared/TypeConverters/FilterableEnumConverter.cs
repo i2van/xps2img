@@ -14,6 +14,6 @@ public class FilterableEnumConverter<T> : OptionsEnumConverter<T> where T : Enum
     protected virtual bool IsValueVisible(T value) =>
         true;
 
-    public override StandardValuesCollection GetStandardValues(ITypeDescriptorContext context) =>
+    public override StandardValuesCollection GetStandardValues(ITypeDescriptorContext? context) =>
         new StandardValuesCollection(_names.Where(IsValueVisible).ToArray());
 }

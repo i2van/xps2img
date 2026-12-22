@@ -11,7 +11,7 @@ namespace Xps2ImgUI.Attributes.OptionsHolder;
 
 internal sealed class OptionsHolder<T> where T: class
 {
-    private List<BaseOptionAttribute> _optionAttributes;
+    private List<BaseOptionAttribute> _optionAttributes = null!;
 
     public T OptionsObject
     {
@@ -37,9 +37,9 @@ internal sealed class OptionsHolder<T> where T: class
                 }
             }
         }
-    }
+    } = null!;
 
-    public string FormatCommandLine(bool exceptionIfNoRequired, bool includeFiltered, string[] optionsToExclude) =>
+    public string FormatCommandLine(bool exceptionIfNoRequired, bool includeFiltered, string[]? optionsToExclude) =>
         OptionsFormatter.FormatCommandLine(exceptionIfNoRequired, includeFiltered, OptionsObject, _optionAttributes, optionsToExclude);
 
     public string FirstRequiredPropertyName
@@ -51,5 +51,5 @@ internal sealed class OptionsHolder<T> where T: class
         }
     }
 
-    public event EventHandler OptionsObjectChanged;
+    public event EventHandler? OptionsObjectChanged;
 }

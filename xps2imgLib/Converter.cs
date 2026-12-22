@@ -17,14 +17,16 @@ namespace Xps2ImgLib;
 
 public sealed partial class Converter : IDisposable
 {
-    private readonly Func<bool> _cancelConversionFunc;
+    private readonly Func<bool>? _cancelConversionFunc;
     private readonly IMediator _mediator;
 
     // ReSharper disable once MemberCanBePrivate.Global
     public string XpsFileName { get; }
 
     public State ConverterState { get; }
-    public Parameters ConverterParameters { get; private set; }
+
+    // Set by Convert.
+    public Parameters ConverterParameters { get; private set; } = null!;
 
     private void CheckIfCancelled()
     {
@@ -34,7 +36,7 @@ public sealed partial class Converter : IDisposable
         }
     }
 
-    private Converter(string xpsFileName, Func<bool> cancelConversionFunc, bool useWorkerThread)
+    private Converter(string xpsFileName, Func<bool>? cancelConversionFunc, bool useWorkerThread)
     {
         if (string.IsNullOrEmpty(xpsFileName))
         {
@@ -61,11 +63,13 @@ public sealed partial class Converter : IDisposable
 
     public int PageCount { get; private set; }
 
-    private XpsDocument _xpsDocument;
-    // ReSharper disable once IdentifierTypo
-    private DocumentPaginator _documentPaginator;
+    private XpsDocument? _xpsDocument;
 
-    public static Converter Create(string xpsFileName, Func<bool> cancelConversionFunc = null, bool useWorkerThread = true) =>
+    // Set by OpenDocument, which constructor runs via mediator.
+    // ReSharper disable once IdentifierTypo
+    private DocumentPaginator _documentPaginator = null!;
+
+    public static Converter Create(string xpsFileName, Func<bool>? cancelConversionFunc = null, bool useWorkerThread = true) =>
         new Converter(xpsFileName, cancelConversionFunc, useWorkerThread);
 
     private void OpenDocument()
@@ -80,7 +84,7 @@ public sealed partial class Converter : IDisposable
     {
         const BindingFlags invokeBindingFlags = BindingFlags.InvokeMethod | BindingFlags.NonPublic;
 
-        var contextLayoutManagerType = Assembly.GetAssembly(typeof(UIElement)).GetType("System.Windows.ContextLayoutManager");
+        var contextLayoutManagerType = Assembly.GetAssembly(typeof(UIElement))!.GetType("System.Windows.ContextLayoutManager")!;
         var contextLayoutManager = contextLayoutManagerType.InvokeMember("From", invokeBindingFlags | BindingFlags.Static, null, null, new object[] { Dispatcher.CurrentDispatcher });
         contextLayoutManagerType.InvokeMember("UpdateLayout", invokeBindingFlags | BindingFlags.Instance, null, contextLayoutManager, null);
     }
@@ -102,8 +106,8 @@ public sealed partial class Converter : IDisposable
     }
 
     // ReSharper disable EventNeverSubscribedTo.Global
-    public event EventHandler<ProgressEventArgs> OnProgress;
-    public event EventHandler<ErrorEventArgs> OnError;
+    public event EventHandler<ProgressEventArgs>? OnProgress;
+    public event EventHandler<ErrorEventArgs>? OnError;
     // ReSharper restore EventNeverSubscribedTo.Global
 
     private void FireOnProgress(string fileName)
@@ -128,19 +132,16 @@ public sealed partial class Converter : IDisposable
     }
 
     // ReSharper disable once MemberCanBePrivate.Global
-    public static string GetOutputDirFor(string xpsFileName, string outputDir, bool create = false)
+    public static string GetOutputDirFor(string? xpsFileName, string? outputDir, bool create = false)
     {
-        var isOutputDirEmpty = string.IsNullOrEmpty(outputDir);
-
-        if (isOutputDirEmpty && string.IsNullOrEmpty(xpsFileName))
+        if (string.IsNullOrEmpty(outputDir))
         {
-            return Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments);
-        }
+            if (string.IsNullOrEmpty(xpsFileName))
+            {
+                return Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments);
+            }
 
-        if (isOutputDirEmpty)
-        {
-            // ReSharper disable once AssignNullToNotNullAttribute
-            outputDir = Path.Combine(Path.GetDirectoryName(xpsFileName), Path.GetFileNameWithoutExtension(xpsFileName));
+            outputDir = Path.Combine(Path.GetDirectoryName(xpsFileName)!, Path.GetFileNameWithoutExtension(xpsFileName));
         }
 
         outputDir = outputDir
@@ -239,7 +240,7 @@ public sealed partial class Converter : IDisposable
         }
     }
 
-    private static void DeleteImage(Parameters parameters, string fileName, Action<string> progressCallback = null)
+    private static void DeleteImage(Parameters parameters, string fileName, Action<string>? progressCallback = null)
     {
         var fullFileName = fileName + ImageWriter.GetImageExtension(parameters.ImageType, parameters.ShortenExtension);
 

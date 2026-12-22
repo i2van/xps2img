@@ -37,7 +37,7 @@ public static class PathUtils
     private static string GetAbsolutePath(string path) =>
         GetAbsolutePath(null, path);
 
-    private static string GetAbsolutePath(string basePath, string path)
+    private static string GetAbsolutePath(string? basePath, string path)
     {
         var currentDirectory = Path.GetFullPath(".");
 
@@ -53,12 +53,11 @@ public static class PathUtils
         var directorySeparatorChar = Path.DirectorySeparatorChar.ToString();
         var altDirectorySeparatorChar = Path.AltDirectorySeparatorChar.ToString();
 
-        // ReSharper disable once AssignNullToNotNullAttribute
         var finalPath =
             !Path.IsPathRooted(path) || string.Equals(directorySeparatorChar, root, StringComparison.Ordinal) ||
             string.Equals(altDirectorySeparatorChar, root, StringComparison.Ordinal)
                 ? path.StartsWith(directorySeparatorChar) || path.StartsWith(altDirectorySeparatorChar)
-                    ? Path.Combine(Path.GetPathRoot(basePath),
+                    ? Path.Combine(Path.GetPathRoot(basePath)!,
                         path.TrimStart(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar))
                     : Path.Combine(basePath, path)
                 : path;

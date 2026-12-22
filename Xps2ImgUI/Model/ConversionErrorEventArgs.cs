@@ -8,7 +8,7 @@ internal sealed class ConversionErrorEventArgs: EventArgs
     public string Message { get; }
     public int? Page { get; }
 
-    public ConversionErrorEventArgs(string message, string pageText = null)
+    public ConversionErrorEventArgs(string message, string? pageText = null)
     {
         Message = message;
 

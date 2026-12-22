@@ -4,7 +4,7 @@ namespace Xps2Img.Shared.Localization.Forms;
 
 public interface IFormLocalization
 {
-    event EventHandler Closed;
+    event EventHandler? Closed;
 
     void UICultureChanged();
 }

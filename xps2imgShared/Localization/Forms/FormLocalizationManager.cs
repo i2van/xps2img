@@ -25,16 +25,16 @@ public static class FormLocalizationManager
         }
     }
 
-    private static void OnClosed(object sender, EventArgs e)
+    private static void OnClosed(object? sender, EventArgs e)
     {
-        var formLocalization = (IFormLocalization)sender;
+        var formLocalization = (IFormLocalization)sender!;
 
         FormLocalizations.Remove(formLocalization);
 
         formLocalization.Closed -= OnClosed;
     }
 
-    private static void OnUICultureChanged(object sender, EventArgs eventArgs)
+    private static void OnUICultureChanged(object? sender, EventArgs eventArgs)
     {
         foreach (var formLocalization in FormLocalizations)
         {

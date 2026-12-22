@@ -48,9 +48,9 @@ public class BaseOptionAttribute : Attribute
                 Name = descriptionAttribute.Description;
             }
         }
-    }
+    } = null!;
 
-    public BaseOptionAttribute(bool isRequired, string name, bool isArgRequired = true)
+    public BaseOptionAttribute(bool isRequired, string? name, bool isArgRequired = true)
     {
         Name = name ?? string.Empty;
         IsRequired = isRequired;

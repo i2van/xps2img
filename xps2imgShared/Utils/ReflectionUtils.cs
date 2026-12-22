@@ -5,9 +5,9 @@ namespace Xps2Img.Shared.Utils;
 
 internal static class ReflectionUtils
 {
-    private static readonly Dictionary<string, PropertyInfo> CachedProperties = new Dictionary<string, PropertyInfo>();
+    private static readonly Dictionary<string, PropertyInfo?> CachedProperties = new Dictionary<string, PropertyInfo?>();
 
-    public static T GetPropertyValue<T>(object obj, string name, bool nonPublic = true)
+    public static T? GetPropertyValue<T>(object obj, string name, bool nonPublic = true)
     {
         var type = obj.GetType();
         var key = type + "+" + name;
@@ -18,9 +18,9 @@ internal static class ReflectionUtils
             CachedProperties.Add(key, propertyInfo);
         }
 
-        return propertyInfo is not null ? (T)propertyInfo.GetValue(obj, null) : default;
+        return propertyInfo is not null ? (T?)propertyInfo.GetValue(obj, null) : default;
     }
 
-    public static object GetPropertyValue(object obj, string name, bool nonPublic = true) =>
+    public static object? GetPropertyValue(object obj, string name, bool nonPublic = true) =>
         GetPropertyValue<object>(obj, name, nonPublic);
 }

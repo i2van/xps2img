@@ -11,7 +11,7 @@ namespace Xps2Img.Shared.Utils.System;
 
 public static class AssemblyInfo
 {
-    public static readonly string ApplicationFolder = Path.GetDirectoryName(EntryAssemblyLocation);
+    public static readonly string ApplicationFolder = Path.GetDirectoryName(EntryAssemblyLocation)!;
 
     public static string Title =>
         GetCustomAttribute<AssemblyTitleAttribute>().Title;
@@ -35,20 +35,20 @@ public static class AssemblyInfo
         GetCustomAttribute<GuidAttribute>().Value;
 
     public static string AssemblyVersion =>
-        GetEntryAssembly().GetName().Version.ToString();
+        GetEntryAssembly().GetName().Version!.ToString();
 
-    public static string FileVersion =>
+    public static string? FileVersion =>
         FileVersionInfo.GetVersionInfo(EntryAssemblyLocation).FileVersion;
 
-    public static string OriginalFilename =>
+    public static string? OriginalFilename =>
         VersionInfo.OriginalFilename;
 
     public static string FileName =>
         VersionInfo.FileName;
 
     private static T GetCustomAttribute<T>() where T : Attribute =>
-        (T)GetEntryAssembly().GetCustomAttributes(typeof(T), false).FirstOrDefault() ??
-        (T)Activator.CreateInstance(typeof(T), string.Empty);
+        (T?)GetEntryAssembly().GetCustomAttributes(typeof(T), false).FirstOrDefault() ??
+        (T)Activator.CreateInstance(typeof(T), string.Empty)!;
 
     private static FileVersionInfo VersionInfo =>
         FileVersionInfo.GetVersionInfo(EntryAssemblyLocation);
@@ -58,5 +58,5 @@ public static class AssemblyInfo
         Environment.ProcessPath ?? GetEntryAssembly().Location;
 
     private static Assembly GetEntryAssembly() =>
-        Assembly.GetEntryAssembly();
+        Assembly.GetEntryAssembly()!;
 }

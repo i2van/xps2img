@@ -2,6 +2,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using System.Diagnostics;
+using System.Diagnostics.CodeAnalysis;
 using System.Threading;
 
 using Xps2Img.Shared.CommandLine;
@@ -19,7 +20,7 @@ internal sealed partial class Xps2ImgModel : IDisposable
     {
     }
 
-    public Xps2ImgModel(UIOptions options)
+    public Xps2ImgModel(UIOptions? options)
     {
         InitOptionsHolder();
 
@@ -97,13 +98,13 @@ internal sealed partial class Xps2ImgModel : IDisposable
     public bool IsUserMode =>
         !IsBatchMode;
 
-    public string SrcFile
+    public string? SrcFile
     {
         get => OptionsObject.SrcFile;
         set => OptionsObject.SrcFile = value;
     }
 
-    public string OutDir =>
+    public string? OutDir =>
         OptionsObject.OutDir;
 
     public bool ShortenExtension
@@ -130,7 +131,7 @@ internal sealed partial class Xps2ImgModel : IDisposable
     private ProcessPriorityClass ProcessPriority =>
         OptionsObject.ProcessPriority;
 
-    private string ImageName
+    private string? ImageName
     {
         get => OptionsObject.ImageName;
         set => OptionsObject.ImageName = value;
@@ -183,6 +184,7 @@ internal sealed partial class Xps2ImgModel : IDisposable
     public bool IsDeleteMode =>
         _conversionType == ConversionType.Delete;
 
+    [MemberNotNullWhen(true, nameof(_processLastConvertedPage), nameof(_processedIntervals))]
     public bool CanResume
     {
         get => _processLastConvertedPage is not null && _processedIntervals is not null;
@@ -219,7 +221,7 @@ internal sealed partial class Xps2ImgModel : IDisposable
         }
     }
 
-    private BitArray _errorPages;
+    private BitArray _errorPages = null!;
 
     public List<Interval> ErrorPages =>
         _errorPages.FromBitArray();
@@ -232,15 +234,15 @@ internal sealed partial class Xps2ImgModel : IDisposable
         set => Interlocked.CompareExchange(ref _processExitCode, value, ExitOK);
     }
 
-    public event EventHandler OptionsObjectChanged;
+    public event EventHandler? OptionsObjectChanged;
 
 #pragma warning disable 67
-    public event EventHandler<ConversionProgressEventArgs> OutputDataReceived;
-    public event EventHandler<ConversionErrorEventArgs> ErrorDataReceived;
-    public event EventHandler Completed;
+    public event EventHandler<ConversionProgressEventArgs>? OutputDataReceived;
+    public event EventHandler<ConversionErrorEventArgs>? ErrorDataReceived;
+    public event EventHandler? Completed;
 
-    public event ThreadExceptionEventHandler LaunchFailed;
-    public event EventHandler LaunchSucceeded;
+    public event ThreadExceptionEventHandler? LaunchFailed;
+    public event EventHandler? LaunchSucceeded;
 #pragma warning restore 67
 
     private EventWaitHandle CancelEvent =>
@@ -255,6 +257,7 @@ internal sealed partial class Xps2ImgModel : IDisposable
     private bool IsResumeMode =>
         _conversionType == ConversionType.Resume;
 
+    [MemberNotNull(nameof(_optionsHolder))]
     private void InitOptionsHolder()
     {
         if (_optionsHolder is not null)
@@ -266,7 +269,7 @@ internal sealed partial class Xps2ImgModel : IDisposable
         _optionsHolder.OptionsObjectChanged += OptionsHolderOptionsObjectChanged;
     }
 
-    private void OptionsHolderOptionsObjectChanged(object sender, EventArgs e) =>
+    private void OptionsHolderOptionsObjectChanged(object? sender, EventArgs e) =>
         FireOptionsObjectChanged();
 
     private OptionsHolder<UIOptions> _optionsHolder;

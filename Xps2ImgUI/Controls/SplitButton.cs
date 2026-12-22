@@ -26,7 +26,7 @@ internal sealed class SplitButton : Button
     /// Raised before the menu is measured and positioned. Change menu items here rather than in
     /// <see cref="ToolStripDropDown.Opening"/>, which is raised after the menu position is calculated.
     /// </summary>
-    public event EventHandler SplitMenuShowing;
+    public event EventHandler? SplitMenuShowing;
 
     public SplitButton() =>
         AutoSize = true;
@@ -40,14 +40,14 @@ internal sealed class SplitButton : Button
     #region Properties
 
     [Browsable(false)]
-    public override ContextMenuStrip ContextMenuStrip
+    public override ContextMenuStrip? ContextMenuStrip
     {
         get => SplitMenuStrip;
         set => SplitMenuStrip = value;
     }
 
     [DefaultValue(null)]
-    public ContextMenuStrip SplitMenuStrip
+    public ContextMenuStrip? SplitMenuStrip
     {
         get;
         set
@@ -691,10 +691,10 @@ internal sealed class SplitButton : Button
         }
     }
 
-    private void SplitMenuStrip_Opening(object sender, CancelEventArgs e) =>
+    private void SplitMenuStrip_Opening(object? sender, CancelEventArgs e) =>
         _isSplitMenuVisible = true;
 
-    private void SplitMenuStrip_Closing(object sender, ToolStripDropDownClosingEventArgs e)
+    private void SplitMenuStrip_Closing(object? sender, ToolStripDropDownClosingEventArgs e)
     {
         _isSplitMenuVisible = false;
 
@@ -708,7 +708,7 @@ internal sealed class SplitButton : Button
 
     private void SetButtonDrawState()
     {
-        if (Bounds.Contains(Parent.PointToClient(Cursor.Position)))
+        if (Bounds.Contains(Parent!.PointToClient(Cursor.Position)))
         {
             State = PushButtonState.Hot;
         }

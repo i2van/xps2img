@@ -121,7 +121,7 @@ static partial class Program
     [LibraryImport("user32.dll")]
     private static partial IntPtr GetActiveWindow();
 
-    private static void HandleException(Exception ex)
+    private static void HandleException(Exception? ex)
     {
         var exceptionMessage = ex is null
                                 ? Resources.Strings.NoExceptionDetailsPresent

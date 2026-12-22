@@ -37,7 +37,7 @@ public static partial class StringUtils
         }
     }
 
-    extension(string message)
+    extension(string? message)
     {
         public string AppendDot()
         {

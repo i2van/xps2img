@@ -10,5 +10,5 @@ public sealed class StringsSource
     public StringsSource(Type type) => Type = type;
 
     public string GetString(string key) =>
-        (string)Type.GetProperty(key, BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Static)?.GetGetMethod(true).Invoke(null, null) ?? key;
+        (string?)Type.GetProperty(key, BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Static)?.GetGetMethod(true)!.Invoke(null, null) ?? key;
 }

@@ -1,18 +1,19 @@
 using System;
 using System.Diagnostics;
+using System.Diagnostics.CodeAnalysis;
 using System.Windows.Forms;
 
 namespace Xps2ImgUI.Controls.Data;
 
 internal readonly record struct MenuItemDescriptor
 {
-    public Func<string> Title { get; }
-    public EventHandler Command { get; }
+    public Func<string>? Title { get; }
+    public EventHandler? Command { get; }
 
-    private Func<bool> CheckedGetter { get; }
-    private Action<bool> CheckedSetter { get; }
+    private Func<bool>? CheckedGetter { get; }
+    private Action<bool>? CheckedSetter { get; }
 
-    public MenuItemDescriptor(Func<string> title = null, Action command = null, Func<bool> checkedGetter = null, Action<bool> checkedSetter = null)
+    public MenuItemDescriptor(Func<string>? title = null, Action? command = null, Func<bool>? checkedGetter = null, Action<bool>? checkedSetter = null)
     {
         Title = title;
         Command = command is not null ? new EventHandler(delegate { command(); }) : null;
@@ -20,9 +21,11 @@ internal readonly record struct MenuItemDescriptor
         CheckedSetter = checkedSetter;
     }
 
+    [MemberNotNullWhen(false, nameof(Title))]
     public bool IsSeparator =>
         Title is null;
 
+    [MemberNotNullWhen(true, nameof(CheckedGetter))]
     public bool Checkable =>
         CheckedGetter is not null;
 
@@ -64,7 +67,7 @@ internal readonly record struct MenuItemDescriptor
             }
         }
 
-        toolStripMenuItem.CheckedChanged += delegate { checkedSetter(toolStripMenuItem.Checked); };
+        toolStripMenuItem.CheckedChanged += delegate { checkedSetter!(toolStripMenuItem.Checked); };
     }
 
 }

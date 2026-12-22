@@ -16,7 +16,7 @@ internal static class IntegrityCheck
     {
         var errors = new List<string>();
 
-        LongOptEx unnamedOptionalOption = null;
+        LongOptEx? unnamedOptionalOption = null;
 
         for (var i = 0; i < longOpts.Count; i++)
         {

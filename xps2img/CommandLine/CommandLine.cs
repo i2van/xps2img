@@ -19,7 +19,7 @@ internal static class CommandLine
 {
     #region Methods.
 
-    public static Options Parse(string[] args) =>
+    public static Options? Parse(string[] args) =>
         Parser.Parse<Options>(args);
 
     public static bool IsUsageDisplayed<T>(string[] args)
@@ -39,7 +39,7 @@ internal static class CommandLine
         return true;
     }
 
-    private static string GetExceptionHint<T>(Exception ex, string message) where T: Exception =>
+    private static string? GetExceptionHint<T>(Exception ex, string message) where T: Exception =>
         ex is T || ex.InnerException is T ? message : null;
 
     private static string GetExceptionHint(Exception ex) =>

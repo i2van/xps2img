@@ -16,20 +16,20 @@ public sealed class CpuAffinityEditor : CheckedListBoxEditor<string>
             .Range(CpuAffinityTypeConverter.FirstProcessorIndex, Environment.ProcessorCount)
             .Select(x => new ListItem { Item = x.ToString(CultureInfo.InvariantCulture), Checked = check });
 
-    protected override object DefaultValue => null;
+    protected override object? DefaultValue => null;
 
-    protected override object Value
+    protected override object? Value
     {
-        set => ListItems = ParseValue((int[])value);
+        set => ListItems = ParseValue((int[]?)value);
         get => _typeConverter.ConvertFromInvariantString(
                     ListItems.All(static x => x.Checked)
-                        ? (string)DefaultValue
+                        ? (string)DefaultValue!
                         : ListItems.All(static x => !x.Checked)
                             ? NewItems().ElementAt(0).ToString()
                             : ListItems.Aggregate(string.Empty, static (s, x) => x.Checked ? s + (string.IsNullOrEmpty(s) ? string.Empty : ",") + x.Item : s));
     }
 
-    private static IEnumerable<ListItem> ParseValue(int[] value)
+    private static IEnumerable<ListItem> ParseValue(int[]? value)
     {
         if (value is not { Length: > 0 })
         {

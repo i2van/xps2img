@@ -11,20 +11,20 @@ internal sealed class UpdateManager : IUpdateManager
 {
     public bool HasUpdate => true;
 
-    public string WhatsNew => "New update is here!";
+    public string? WhatsNew => "New update is here!";
 
     public bool Failed => false;
 
     public bool Silent => false;
 
-    public Exception Exception => null;
+    public Exception? Exception => null;
 
     public bool IsDownloadCancelled => false;
 
-    public event EventHandler CheckCompleted;
-    public event EventHandler InstallationLaunched;
-    public event AsyncCompletedEventHandler DownloadFileCompleted;
-    public event ProgressChangedEventHandler DownloadProgressChanged;
+    public event EventHandler? CheckCompleted;
+    public event EventHandler? InstallationLaunched;
+    public event AsyncCompletedEventHandler? DownloadFileCompleted;
+    public event ProgressChangedEventHandler? DownloadProgressChanged;
 
     internal UpdateManager()
     {

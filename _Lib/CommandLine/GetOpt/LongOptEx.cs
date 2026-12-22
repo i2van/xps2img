@@ -21,30 +21,30 @@ internal sealed class LongOptEx : LongOpt
         return attrName;
     }
 
-    public LongOptEx(string description, bool isRequired) :
+    public LongOptEx(string? description, bool isRequired) :
         this(description, Unnamed, ShortOptionType.Auto, isRequired ? ArgumentExpectancy.Required : ArgumentExpectancy.Optional)
     {
     }
 
     // ReSharper disable once UnusedMember.Global
-    public LongOptEx(string description, ArgumentExpectancy hasArg) :
+    public LongOptEx(string? description, ArgumentExpectancy hasArg) :
         this(description, string.Empty, hasArg)
     {
     }
 
-    public LongOptEx(string description, string name, ArgumentExpectancy hasArg = ArgumentExpectancy.Required) :
+    public LongOptEx(string? description, string name, ArgumentExpectancy hasArg = ArgumentExpectancy.Required) :
         this(description, name, ShortOptionType.Auto, hasArg)
     {
     }
 
-    public LongOptEx(string description, string name, char shortOption, ArgumentExpectancy hasArg = ArgumentExpectancy.Required) :
-        base(name, (Argument)hasArg, null,
+    public LongOptEx(string? description, string name, char shortOption, ArgumentExpectancy hasArg = ArgumentExpectancy.Required) :
+        base(name, (Argument)hasArg, null!,
             name == Unnamed ? ShortOptionType.Auto :
               shortOption != ShortOptionType.Auto ? shortOption :
                 string.IsNullOrEmpty(name) ? ShortOptionType.Auto : char.ToLower(name[0])) =>
         Description = description;
 
-    public void SetPropertyValue(string value, Action<LongOptEx, string> validationErrorAction = null)
+    public void SetPropertyValue(string? value, Action<LongOptEx, string>? validationErrorAction = null)
     {
         try
         {
@@ -53,10 +53,10 @@ internal sealed class LongOptEx : LongOpt
                 Validator?.Validate(value);
             }
 
-            var propertyInfo = BoundObject.GetType().GetProperty(BoundPropertyName);
+            var propertyInfo = BoundObject.GetType().GetProperty(BoundPropertyName)!;
             var typeConverter = ReflectionUtils.GetTypeConverter(propertyInfo);
 
-            propertyInfo?.SetValue(BoundObject, typeConverter.ConvertFromInvariantString(IsFlag ? "true" : value ?? DefaultValue), null);
+            propertyInfo.SetValue(BoundObject, typeConverter.ConvertFromInvariantString(IsFlag ? "true" : (value ?? DefaultValue)!), null);
         }
         catch (Exception ex)
         {
@@ -64,32 +64,33 @@ internal sealed class LongOptEx : LongOpt
         }
     }
 
-    public object GetPropertyValue()
+    public object? GetPropertyValue()
     {
         var propertyInfo = BoundObject.GetType().GetProperty(BoundPropertyName);
         var propertyValue = propertyInfo?.GetValue(BoundObject, null);
         return propertyValue;
     }
 
-    public string Description { get; }
-    public string DescriptionKey { get; set; }
+    public string? Description { get; }
+    public string? DescriptionKey { get; set; }
 
     public bool HasDescription => !string.IsNullOrEmpty(Description);
     public bool HasDescriptionKey => !string.IsNullOrEmpty(DescriptionKey);
 
-    public string BoundPropertyName { get; set; }
+    // BoundPropertyName, BoundObject and TypeConverter are set by OptionAttribute.Create.
+    public string BoundPropertyName { get; set; } = null!;
 
     public string DisplayName => IsUnnamed && !string.IsNullOrEmpty(BoundPropertyName) ? GetLongName(BoundPropertyName) : Name;
     public string DisplayArgName => Name.Split('-').Last();
 
-    public object BoundObject { get; set; }
+    public object BoundObject { get; set; } = null!;
 
-    internal IValidator Validator { get; set; }
+    internal IValidator? Validator { get; set; }
 
-    public string DefaultValue { get; set; }
+    public string? DefaultValue { get; set; }
     public bool HasDefaultValue => !string.IsNullOrEmpty(DefaultValue);
 
-    public TypeConverter TypeConverter { get; set; }
+    public TypeConverter TypeConverter { get; set; } = null!;
     public bool IsEnum => TypeConverter is EnumConverter;
 
     public bool IsShortOptionAuto => Val == ShortOptionType.Auto;
@@ -137,7 +138,7 @@ internal sealed class LongOptEx : LongOpt
 
         return $"{optionName}{(HasShortOption ? IsOptional ? "" : " " : "=")}{propertyValueFormatted}";
 
-        string FormatParam(object x) =>
+        string FormatParam(object? x) =>
             x is null
                 ? string.Empty
                 : $"\"{TypeConverter.ConvertToInvariantString(x)}\"";

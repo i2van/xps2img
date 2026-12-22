@@ -17,10 +17,10 @@ public sealed class ProcessorsNumberTypeConverter : TypeConverter
     private static bool IsProcessorsCountValid(int processorsNumber) =>
         processorsNumber > 0 && processorsNumber <= Environment.ProcessorCount;
 
-    public override bool CanConvertFrom(ITypeDescriptorContext context, Type sourceType) =>
+    public override bool CanConvertFrom(ITypeDescriptorContext? context, Type sourceType) =>
         sourceType == typeof(string);
 
-    public override object ConvertFrom(ITypeDescriptorContext context, CultureInfo culture, object value)
+    public override object? ConvertFrom(ITypeDescriptorContext? context, CultureInfo? culture, object value)
     {
         var strValue = value as string;
 
@@ -31,26 +31,26 @@ public sealed class ProcessorsNumberTypeConverter : TypeConverter
                     : AutoValue;
     }
 
-    public override object ConvertTo(ITypeDescriptorContext context, CultureInfo culture, object value, Type destinationType)
+    public override object? ConvertTo(ITypeDescriptorContext? context, CultureInfo? culture, object? value, Type destinationType)
     {
         if (value is string)
         {
             return value.ToString();
         }
 
-        var processorsNumber = (int)value;
+        var processorsNumber = (int)value!;
 
         return IsProcessorsCountValid(processorsNumber)
                 ? value.ToString()
                 : Resources.Strings.Auto;
     }
 
-    public override bool GetStandardValuesSupported(ITypeDescriptorContext context) =>
+    public override bool GetStandardValuesSupported(ITypeDescriptorContext? context) =>
         true;
 
-    public override bool GetStandardValuesExclusive(ITypeDescriptorContext context) =>
+    public override bool GetStandardValuesExclusive(ITypeDescriptorContext? context) =>
         true;
 
-    public override StandardValuesCollection GetStandardValues(ITypeDescriptorContext context) =>
+    public override StandardValuesCollection GetStandardValues(ITypeDescriptorContext? context) =>
         new StandardValuesCollection(Processors);
 }

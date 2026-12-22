@@ -7,13 +7,13 @@ namespace Xps2Img.Shared.TypeConverters;
 public sealed class YesNoConverter : BooleanConverter
 {
     // No standard values (no drop-down) yet not exclusive, so the grid treats the value as editable and keeps the label enabled.
-    public override bool GetStandardValuesSupported(ITypeDescriptorContext context) =>
+    public override bool GetStandardValuesSupported(ITypeDescriptorContext? context) =>
         false;
 
-    public override bool GetStandardValuesExclusive(ITypeDescriptorContext context) =>
+    public override bool GetStandardValuesExclusive(ITypeDescriptorContext? context) =>
         false;
 
-    public override object ConvertTo(ITypeDescriptorContext context, CultureInfo culture, object value, Type destinationType)
+    public override object? ConvertTo(ITypeDescriptorContext? context, CultureInfo? culture, object? value, Type destinationType)
     {
         if (value is bool b && destinationType == typeof(string))
         {
@@ -22,7 +22,7 @@ public sealed class YesNoConverter : BooleanConverter
         return base.ConvertTo(context, culture, value, destinationType);
     }
 
-    public override object ConvertFrom(ITypeDescriptorContext context, CultureInfo culture, object value)
+    public override object? ConvertFrom(ITypeDescriptorContext? context, CultureInfo? culture, object value)
     {
         var str = value as string;
         if (string.Equals(Values[0](), str, StringComparison.OrdinalIgnoreCase)) return false;

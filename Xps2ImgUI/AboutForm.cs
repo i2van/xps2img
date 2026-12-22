@@ -54,10 +54,10 @@ internal sealed partial class AboutForm : Form, IFormLocalization
         ShowHelp();
     }
 
-    private void SiteLinkLabelLinkClicked(object sender, LinkLabelLinkClickedEventArgs e) =>
+    private void SiteLinkLabelLinkClicked(object? sender, LinkLabelLinkClickedEventArgs e) =>
         Explorer.ShellExecute(AssemblyInfo.Company);
 
-    private void AboutFormHelpButtonClicked(object sender, CancelEventArgs e)
+    private void AboutFormHelpButtonClicked(object? sender, CancelEventArgs e)
     {
         e.Cancel = true;
         ShowHelp();
@@ -66,10 +66,10 @@ internal sealed partial class AboutForm : Form, IFormLocalization
     private static void ShowHelp() =>
         HelpUtils.ShowHelpTableOfContents();
 
-    private void HistoryLinkLabelLinkClicked(object sender, LinkLabelLinkClickedEventArgs e) =>
+    private void HistoryLinkLabelLinkClicked(object? sender, LinkLabelLinkClickedEventArgs e) =>
         HelpUtils.ShowReleases();
 
-    private void CheckForUpdatesLinkLabelLinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
+    private void CheckForUpdatesLinkLabelLinkClicked(object? sender, LinkLabelLinkClickedEventArgs e)
     {
         CheckForUpdates = true;
         Close();

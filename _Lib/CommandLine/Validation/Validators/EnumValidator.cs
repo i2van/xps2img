@@ -7,7 +7,7 @@ namespace CommandLine.Validation.Validators;
 
 public sealed class EnumValidator : ValidatorBase
 {
-    public static IValidator Create(object validation)
+    public static IValidator? Create(object validation)
     {
         return validation is Type { BaseType.Name: "Enum" } type
                    ? new EnumValidator(type.UnderlyingSystemType)

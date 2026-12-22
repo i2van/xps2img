@@ -46,17 +46,17 @@ internal sealed partial class UpdateManager : IUpdateManager
     private static string GetPortableArguments(params string[] arguments) =>
         string.Join(" ", arguments.Select(static s => SettingsManager.IsPortable ? s : string.Empty)).Trim();
 
-    private readonly record struct Release(Version Version, DateTime Published, string Notes, string DownloadUrl, string FileName);
+    private readonly record struct Release(Version Version, DateTime Published, string Notes, string? DownloadUrl, string FileName);
 
     public bool HasUpdate => _hasUpdate;
 
-    public string WhatsNew => _whatsNew;
+    public string? WhatsNew => _whatsNew;
 
     public bool Failed => _exception is not null;
 
     public bool Silent { get; private set; }
 
-    public Exception Exception => _exception;
+    public Exception? Exception => _exception;
 
     public bool IsDownloadCancelled
     {
@@ -64,10 +64,10 @@ internal sealed partial class UpdateManager : IUpdateManager
         private set => _isDownloadCancelled = value;
     }
 
-    public event EventHandler CheckCompleted;
-    public event EventHandler InstallationLaunched;
-    public event AsyncCompletedEventHandler DownloadFileCompleted;
-    public event ProgressChangedEventHandler DownloadProgressChanged;
+    public event EventHandler? CheckCompleted;
+    public event EventHandler? InstallationLaunched;
+    public event AsyncCompletedEventHandler? DownloadFileCompleted;
+    public event ProgressChangedEventHandler? DownloadProgressChanged;
 
     public static IUpdateManager Create()
     {
@@ -180,7 +180,7 @@ internal sealed partial class UpdateManager : IUpdateManager
                 yield return new Release(
                     Version.Parse(setupMatch.Groups["version"].Value),
                     release.TryGetProperty("published_at", out var published) && published.ValueKind == JsonValueKind.String ? published.GetDateTime() : default,
-                    release.TryGetProperty("body", out var body) && body.ValueKind == JsonValueKind.String ? body.GetString() : string.Empty,
+                    release.TryGetProperty("body", out var body) && body.ValueKind == JsonValueKind.String ? body.GetString()! : string.Empty,
                     asset.GetProperty("browser_download_url").GetString(),
                     fileName);
 
@@ -218,7 +218,7 @@ internal sealed partial class UpdateManager : IUpdateManager
 
     private async Task DownloadAsyncInternal()
     {
-        Exception error = null;
+        Exception? error = null;
         var cancelled = false;
 
         try
@@ -231,7 +231,7 @@ internal sealed partial class UpdateManager : IUpdateManager
             var downloadFolder = Path.Combine(Path.GetTempPath(), DownloadFolder);
             Directory.CreateDirectory(downloadFolder);
 
-            _downloadedFile = Path.Combine(downloadFolder, Path.GetFileName(_downloadedFile));
+            _downloadedFile = Path.Combine(downloadFolder, Path.GetFileName(_downloadedFile)!);
 
             IsDownloadCancelled = false;
             _downloadCancellation = new CancellationTokenSource();
@@ -251,7 +251,7 @@ internal sealed partial class UpdateManager : IUpdateManager
         {
             try
             {
-                File.Delete(_downloadedFile);
+                File.Delete(_downloadedFile!);
             }
             catch
             {
@@ -363,12 +363,12 @@ internal sealed partial class UpdateManager : IUpdateManager
     private volatile bool _hasUpdate;
     private volatile bool _isDownloadCancelled;
 
-    private volatile Exception _exception;
+    private volatile Exception? _exception;
 
-    private volatile string _downloadUrl;
-    private volatile string _downloadedFile;
+    private volatile string? _downloadUrl;
+    private volatile string? _downloadedFile;
 
-    private volatile string _whatsNew;
+    private volatile string? _whatsNew;
 
-    private volatile CancellationTokenSource _downloadCancellation;
+    private volatile CancellationTokenSource? _downloadCancellation;
 }

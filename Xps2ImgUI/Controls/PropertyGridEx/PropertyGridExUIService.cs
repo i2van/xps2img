@@ -24,10 +24,10 @@ internal sealed class PropertyGridExUIService : IUIService
     {
         using (new ModalGuard())
         {
-            var propertyDescriptor = _propertyGrid.SelectedGridItem.PropertyDescriptor;
+            var propertyDescriptor = _propertyGrid.SelectedGridItem!.PropertyDescriptor;
 
             // Extract the error details from the GridErrorDialog instance.
-            var detailsTextBox = (TextBox)form.GetType().GetField("_detailsTextBox", BindingFlags.NonPublic | BindingFlags.Instance)?.GetValue(form);
+            var detailsTextBox = (TextBox?)form.GetType().GetField("_detailsTextBox", BindingFlags.NonPublic | BindingFlags.Instance)?.GetValue(form);
             var displayName = propertyDescriptor?.DisplayName;
 
             var title = string.Format(Resources.Strings.ValidationErrorFormat, displayName);

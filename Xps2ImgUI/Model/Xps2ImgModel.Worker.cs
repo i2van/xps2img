@@ -186,7 +186,7 @@ internal partial class Xps2ImgModel
 
     private int GetDocumentPageCount()
     {
-        using (var converter = Converter.Create(SrcFile))
+        using (var converter = Converter.Create(SrcFile!))
         {
             return converter.PageCount;
         }
@@ -322,8 +322,8 @@ internal partial class Xps2ImgModel
     private bool IsSingleProcessor =>
         _threadsCount == 1;
 
-    private ProcessLastPage[] _processLastConvertedPage;
-    private BitArray _processedIntervals;
+    private ProcessLastPage[]? _processLastConvertedPage;
+    private BitArray? _processedIntervals;
 
     private int _pagesProcessed;
     private int _pagesProcessedDelta;
@@ -351,8 +351,8 @@ internal partial class Xps2ImgModel
         set => InterlockedUtils.Set(ref _isUserCancelled, value);
     }
 
-    private EventWaitHandle _cancelEvent;
-    private Mutex _appMutex;
+    private EventWaitHandle? _cancelEvent;
+    private Mutex? _appMutex;
 
     private ProcessPriorityClass _originalProcessPriorityClass;
 

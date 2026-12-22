@@ -21,7 +21,7 @@ public sealed class LocalizablePropertyDescriptorTests
     }
 
     private static LocalizablePropertyDescriptor CreateModeDescriptor() =>
-        new LocalizablePropertyDescriptor(typeof(Strings), TypeDescriptor.GetProperties(typeof(Settings))["Mode"], DefaultLocalizablePropertyDescriptorStrategy.Instance);
+        new LocalizablePropertyDescriptor(typeof(Strings), TypeDescriptor.GetProperties(typeof(Settings))["Mode"]!, DefaultLocalizablePropertyDescriptorStrategy.Instance);
 
     [Test]
     public async Task ResetValue_RestoresStringDefaultValueConvertedToEnum()

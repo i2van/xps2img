@@ -12,7 +12,7 @@ public class CheckedNullableIntTypeConverter : NullableIntTypeConverter
     protected CheckedNullableIntTypeConverter(string validationExpression) =>
         _validationExpression = validationExpression;
 
-    public override object ConvertFrom(ITypeDescriptorContext context, CultureInfo culture, object value)
+    public override object? ConvertFrom(ITypeDescriptorContext? context, CultureInfo? culture, object value)
     {
         Validate(value);
         return base.ConvertFrom(context, culture, value);

@@ -8,7 +8,7 @@ internal sealed class ToolStripSplitButtonEx : ToolStripSplitButton, ILocalizabl
 {
     private readonly LocalizableToolStripItem _localizableToolStripItem;
 
-    public ToolStripSplitButtonEx(Func<string> updateText = null, Func<string> updateToolTipText = null, Func<Image> updateImage = null) =>
+    public ToolStripSplitButtonEx(Func<string>? updateText = null, Func<string>? updateToolTipText = null, Func<Image>? updateImage = null) =>
         _localizableToolStripItem = new LocalizableToolStripItem(this, updateText, updateToolTipText, updateImage);
 
     public void RefreshLocalization() =>

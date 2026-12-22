@@ -14,30 +14,30 @@ internal static class OptionsFormatter
 {
     private readonly record struct OptionFormatInfo(string Short, string Long);
 
-    public static string GetOptionValue(bool exceptionIfNoRequired, bool includeFiltered, BaseOptionAttribute optionAttribute, object boundObject)
+    public static string? GetOptionValue(bool exceptionIfNoRequired, bool includeFiltered, BaseOptionAttribute optionAttribute, object boundObject)
     {
         var propertyInfo = optionAttribute.PropertyInfo;
 
-        TypeConverter typeConverter = null;
+        TypeConverter? typeConverter = null;
 
         if (!optionAttribute.AlwaysFormat && !includeFiltered)
         {
             var dynamicPropertyFilterAttributes = Attribute.GetCustomAttributes(propertyInfo, typeof(DynamicPropertyFilterAttribute));
 
             // ReSharper disable once PossibleNullReferenceException
-            if (dynamicPropertyFilterAttributes.Any() && !dynamicPropertyFilterAttributes.OfType<DynamicPropertyFilterAttribute>().Any(dynamicPropertyFilterAttribute => boundObject.GetType().GetProperty(dynamicPropertyFilterAttribute.PropertyName).GetValue(boundObject, null).Equals(dynamicPropertyFilterAttribute.ShowOn)))
+            if (dynamicPropertyFilterAttributes.Any() && !dynamicPropertyFilterAttributes.OfType<DynamicPropertyFilterAttribute>().Any(dynamicPropertyFilterAttribute => boundObject.GetType().GetProperty(dynamicPropertyFilterAttribute.PropertyName)!.GetValue(boundObject, null)!.Equals(dynamicPropertyFilterAttribute.ShowOn)))
             {
                 return null;
             }
         }
 
-        var typeConverterAttribute = (TypeConverterAttribute)Attribute.GetCustomAttribute(propertyInfo, typeof(TypeConverterAttribute));
+        var typeConverterAttribute = (TypeConverterAttribute?)Attribute.GetCustomAttribute(propertyInfo, typeof(TypeConverterAttribute));
         if (typeConverterAttribute is not null)
         {
             var converterType = Type.GetType(typeConverterAttribute.ConverterTypeName);
             if (converterType is not null)
             {
-                typeConverter = (TypeConverter)Activator.CreateInstance(converterType);
+                typeConverter = (TypeConverter?)Activator.CreateInstance(converterType);
             }
         }
 
@@ -82,7 +82,7 @@ internal static class OptionsFormatter
     private static readonly char[] TrimSymbols   = { '"', '\\', '/' };
     private static readonly char[] EscapeSymbols = { StringUtils.SpaceChar, '\t', '\'' };
     
-    private static string FormatOptionValue(string optionValue)
+    private static string FormatOptionValue(string? optionValue)
     {
         if(string.IsNullOrEmpty(optionValue))
         {
@@ -115,7 +115,7 @@ internal static class OptionsFormatter
 
     private static readonly OptionFormatInfo CurrentOptionFormatInfo = new OptionFormatInfo("-{0} {1}", "--{0}={1}");
 
-    public static string FormatCommandLine(bool exceptionIfNoRequired, bool includeFiltered, object optionsObject, IEnumerable<BaseOptionAttribute> optionAttributes, string[] optionsToExclude) =>
+    public static string FormatCommandLine(bool exceptionIfNoRequired, bool includeFiltered, object optionsObject, IEnumerable<BaseOptionAttribute> optionAttributes, string[]? optionsToExclude) =>
         string.Join("\x20", 
             optionAttributes
                     .Select(o => optionsToExclude?.Contains(o.Name) == true

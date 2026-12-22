@@ -12,7 +12,7 @@ public class LocalizableTypeDescriptor : CustomTypeDescriptor
     private readonly ILocalizablePropertyDescriptorStrategy _localizablePropertyDescriptorStrategy;
     private readonly StringsSource _stringsSource;
 
-    public LocalizableTypeDescriptor(ICustomTypeDescriptor parentCustomTypeDescriptor, Type stringsSourceType, ILocalizablePropertyDescriptorStrategy localizablePropertyDescriptorStrategy)
+    public LocalizableTypeDescriptor(ICustomTypeDescriptor? parentCustomTypeDescriptor, Type stringsSourceType, ILocalizablePropertyDescriptorStrategy localizablePropertyDescriptorStrategy)
         : base(parentCustomTypeDescriptor)
     {
         _localizablePropertyDescriptorStrategy = localizablePropertyDescriptorStrategy;
@@ -44,6 +44,6 @@ public class LocalizableTypeDescriptor : CustomTypeDescriptor
     public override PropertyDescriptorCollection GetProperties() =>
         new PropertyDescriptorCollection(CustomPropertyDescriptors.Cast<PropertyDescriptor>().ToArray());
 
-    public override PropertyDescriptorCollection GetProperties(Attribute[] attributes) =>
+    public override PropertyDescriptorCollection GetProperties(Attribute[]? attributes) =>
         new PropertyDescriptorCollection(CustomPropertyDescriptors.FindAll(pd => pd.Attributes.Contains(attributes)).Cast<PropertyDescriptor>().ToArray());
 }

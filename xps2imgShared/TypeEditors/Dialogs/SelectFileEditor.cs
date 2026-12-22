@@ -12,25 +12,25 @@ namespace Xps2Img.Shared.TypeEditors.Dialogs;
 public class SelectFileEditor : SelectFileFolderEditorBase
 {
     public Func<string> Filter { get; set; }
-    public string InitialDirectory { get; set; }
+    public string? InitialDirectory { get; set; }
 
     public SelectFileEditor(Func<string> filter)
         : this(filter, null)
     {
     }
 
-    public SelectFileEditor(Func<string> filter, string initialDirectory)
+    public SelectFileEditor(Func<string>? filter, string? initialDirectory)
     {
         Filter = filter ?? (() => Resources.Strings.FilterAllFiles);
         InitialDirectory = !string.IsNullOrEmpty(initialDirectory) && PathUtils.TryGetAbsolutePath(initialDirectory, out initialDirectory) ? initialDirectory : DefaultFolder;
     }
 
-    public override UITypeEditorEditStyle GetEditStyle(ITypeDescriptorContext context) =>
+    public override UITypeEditorEditStyle GetEditStyle(ITypeDescriptorContext? context) =>
         UITypeEditorEditStyle.Modal;
 
-    public override object EditValue(ITypeDescriptorContext context, IServiceProvider provider, object value)
+    public override object? EditValue(ITypeDescriptorContext? context, IServiceProvider provider, object? value)
     {
-        var fileName = (string)value ?? string.Empty;
+        var fileName = (string?)value ?? string.Empty;
 
         if (!string.IsNullOrEmpty(fileName) && PathUtils.TryGetAbsolutePath(fileName, out var path))
         {

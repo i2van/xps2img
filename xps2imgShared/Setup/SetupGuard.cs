@@ -4,7 +4,7 @@ namespace Xps2Img.Shared.Setup;
 
 public static class SetupGuard
 {
-    private static Mutex _mutex;
+    private static Mutex? _mutex;
 
     public static void Enter()
     {

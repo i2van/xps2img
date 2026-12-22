@@ -22,7 +22,7 @@ namespace Xps2ImgUI;
 
 public partial class MainForm
 {
-    private void OptionsObjectChanged(object sender, EventArgs e)
+    private void OptionsObjectChanged(object? sender, EventArgs e)
     {
         settingsPropertyGrid.SelectedObject = Model.OptionsObject;
         Refresh();
@@ -30,7 +30,7 @@ public partial class MainForm
         UpdateCommandLine();
     }
 
-    private void BatchLaunchIdle(object sender, EventArgs eventArgs)
+    private void BatchLaunchIdle(object? sender, EventArgs eventArgs)
     {
         UnregisterIdleHandler(BatchLaunchIdle);
         if (Model.Clean)
@@ -43,14 +43,14 @@ public partial class MainForm
         }
     }
 
-    private void MainFormDragEnter(object sender, DragEventArgs e) =>
-        e.Effect = Model.IsRunning || string.IsNullOrEmpty(GetDragFile(e.Data))
+    private void MainFormDragEnter(object? sender, DragEventArgs e) =>
+        e.Effect = Model.IsRunning || string.IsNullOrEmpty(GetDragFile(e.Data!))
                      ? DragDropEffects.None
                      : DragDropEffects.Copy;
 
-    private void MainFormDragDrop(object sender, DragEventArgs e)
+    private void MainFormDragDrop(object? sender, DragEventArgs e)
     {
-        var file = GetDragFile(e.Data);
+        var file = GetDragFile(e.Data!);
 
         if (!string.IsNullOrEmpty(file))
         {
@@ -60,10 +60,10 @@ public partial class MainForm
         }
     }
 
-    private void OutputDataReceived(object sender, ConversionProgressEventArgs e) =>
+    private void OutputDataReceived(object? sender, ConversionProgressEventArgs e) =>
         _handle.PostMessage(WmProgress, e);
 
-    private void ErrorDataReceived(object sender, ConversionErrorEventArgs e) =>
+    private void ErrorDataReceived(object? sender, ConversionErrorEventArgs e) =>
         this.InvokeIfNeeded(() => UpdateFailedStatus(e.Message, page: e.Page));
 
     private void HandleErrorPages()
@@ -89,7 +89,7 @@ public partial class MainForm
         }
     }
 
-    private void Completed(object sender, EventArgs e)
+    private void Completed(object? sender, EventArgs e)
     {
         if (_conversionFailed)
         {
@@ -106,7 +106,7 @@ public partial class MainForm
         });
     }
 
-    private void LaunchFailed(object sender, ThreadExceptionEventArgs e)
+    private void LaunchFailed(object? sender, ThreadExceptionEventArgs e)
     {
         var message = e.Exception.Message.AppendDot();
 
@@ -122,7 +122,7 @@ public partial class MainForm
         });
     }
 
-    private void LaunchSucceeded(object sender, EventArgs e)
+    private void LaunchSucceeded(object? sender, EventArgs e)
     {
         if (Model.IsDeleteMode)
         {
@@ -132,7 +132,7 @@ public partial class MainForm
         this.InvokeIfNeeded(() => EnableConvertControls());
     }
 
-    private void CloseFormHandler(object sender, EventArgs e)
+    private void CloseFormHandler(object? sender, EventArgs e)
     {
         if (Model.IsRunning)
         {
@@ -158,9 +158,9 @@ public partial class MainForm
         Close();
     }
 
-    private void SettingsPropertyGridPropertySortChanged(object sender, EventArgs e)
+    private void SettingsPropertyGridPropertySortChanged(object? sender, EventArgs e)
     {
-        var propertyGrid = (PropertyGrid) sender;
+        var propertyGrid = (PropertyGrid) sender!;
         if (propertyGrid.PropertySort == PropertySort.CategorizedAlphabetical)
         {
             propertyGrid.PropertySort = PropertySort.Categorized;
@@ -193,9 +193,9 @@ public partial class MainForm
         settingsPropertyGrid.UpdateResetToolStripSplitButton(_resetToolStripButton);
     }
     
-    private void SettingsPropertyGridPropertyValueChanged(object sender, PropertyValueChangedEventArgs e)
+    private void SettingsPropertyGridPropertyValueChanged(object? sender, PropertyValueChangedEventArgs e)
     {
-        var propertyDescriptor = e.ChangedItem.PropertyDescriptor;
+        var propertyDescriptor = e.ChangedItem!.PropertyDescriptor;
 
         var propertyName = propertyDescriptor is null ? string.Empty : propertyDescriptor.Name;
 
@@ -213,7 +213,7 @@ public partial class MainForm
             settingsPropertyGrid.Refresh();
         }
 
-        if (propertyName == Options.Properties.SrcFile && !string.Equals((string)e.OldValue, (string)e.ChangedItem.Value, StringComparison.OrdinalIgnoreCase))
+        if (propertyName == Options.Properties.SrcFile && !string.Equals((string?)e.OldValue, (string?)e.ChangedItem.Value, StringComparison.OrdinalIgnoreCase))
         {
             Model.CanResume = false;
 
@@ -227,7 +227,7 @@ public partial class MainForm
         bool HasOneOf(IEnumerable<string> o) => o.Contains(propertyName);
     }
 
-    private void SettingsPropertyGridSelectedObjectsChanged(object sender, EventArgs e)
+    private void SettingsPropertyGridSelectedObjectsChanged(object? sender, EventArgs e)
     {
         UpdateCommandLine();
         UpdateCategoryReset();
@@ -251,7 +251,7 @@ public partial class MainForm
         UpdateCommandLine(true);
     }
 
-    private void PreferencesToolStripButtonClick(object sender, EventArgs e)
+    private void PreferencesToolStripButtonClick(object? sender, EventArgs e)
     {
         using (new ModalGuard())
         {
@@ -276,7 +276,7 @@ public partial class MainForm
         }
     }
 
-    private void ShowCommandLineToolStripButtonClick(object sender, EventArgs e)
+    private void ShowCommandLineToolStripButtonClick(object? sender, EventArgs e)
     {
         IsCommandLineVisible = !IsCommandLineVisible;
         UpdateShowCommandLineCommand();
@@ -285,13 +285,13 @@ public partial class MainForm
     private void BrowseConvertedImages() =>
         Explorer.Browse(ConvertedImagesFolder);
 
-    private void BrowseConvertedImagesToolStripButtonClick(object sender, EventArgs e) =>
+    private void BrowseConvertedImagesToolStripButtonClick(object? sender, EventArgs e) =>
         BrowseConvertedImages();
 
-    private void DeleteImagesToolStripMenuItemClick(object sender, EventArgs e) =>
+    private void DeleteImagesToolStripMenuItemClick(object? sender, EventArgs e) =>
         ExecuteDeleteImages();
 
-    private void ConvertContextMenuStripOpening(object sender, CancelEventArgs e) =>
+    private void ConvertContextMenuStripOpening(object? sender, CancelEventArgs e) =>
         UpdateConvertContextMenu();
 
     private void UpdateConvertContextMenu()

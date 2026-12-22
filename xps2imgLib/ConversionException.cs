@@ -14,7 +14,7 @@ public class ConversionException : Exception
     {
     }
 
-    public ConversionException(string message, Exception innerException) :
+    public ConversionException(string message, Exception? innerException) :
         base(message, innerException)
     {
     }

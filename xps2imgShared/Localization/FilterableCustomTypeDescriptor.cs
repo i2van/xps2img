@@ -11,10 +11,10 @@ public sealed class FilterableCustomTypeDescriptor: LocalizableTypeDescriptor
     private readonly object _object;
 
     public FilterableCustomTypeDescriptor(object obj)
-        : base(null, null, null) =>
+        : base(null, null!, null!) => // Base strings source and strategy are not used: GetProperties is overridden.
         _object = obj;
 
-    public override PropertyDescriptorCollection GetProperties(Attribute[] attributes)
+    public override PropertyDescriptorCollection GetProperties(Attribute[]? attributes)
     {
         var objectPropertyDescriptorCollection = TypeDescriptor.GetProperties(_object, attributes, true);
         var propertyDescriptorCollection = new PropertyDescriptorCollection(new PropertyDescriptor[0]);
@@ -50,12 +50,12 @@ public sealed class FilterableCustomTypeDescriptor: LocalizableTypeDescriptor
     public override PropertyDescriptorCollection GetProperties() =>
         GetProperties(new Attribute[0]);
 
-    public override object GetPropertyOwner(PropertyDescriptor pd) =>
+    public override object? GetPropertyOwner(PropertyDescriptor? pd) =>
         _object;
 
     public override AttributeCollection GetAttributes() =>
         ObjectTypeDescriptor.GetAttributes();
 
     private ICustomTypeDescriptor ObjectTypeDescriptor =>
-        TypeDescriptor.GetProvider(_object).GetTypeDescriptor(_object);
+        TypeDescriptor.GetProvider(_object).GetTypeDescriptor(_object)!;
 }

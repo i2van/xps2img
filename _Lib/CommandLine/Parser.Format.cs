@@ -52,7 +52,7 @@ public static partial class Parser
 
         stringBuilder.AppendLine();
 
-        var descriptionAttribute = (DescriptionAttribute)optionsObjectType.GetCustomAttributes(typeof(DescriptionAttribute), true).FirstOrDefault();
+        var descriptionAttribute = (DescriptionAttribute?)optionsObjectType.GetCustomAttributes(typeof(DescriptionAttribute), true).FirstOrDefault();
 
         stringBuilder.AppendLine(descriptionAttribute?.Description ?? GetDescription<T>(null));
         stringBuilder.AppendLine();
@@ -105,11 +105,11 @@ public static partial class Parser
                     string.Join(Resources.Strings.Format_AlternativesSeparator,
                                 Array.ConvertAll(
                                     typeConverter is null
-                                        ? Enum.GetNames(longOpt.GetPropertyValue().GetType())
+                                        ? Enum.GetNames(longOpt.GetPropertyValue()!.GetType())
                                         : (typeConverter.GetStandardValues() ?? new object[0])
                                             .Cast<object>()
                                             .Where(o => o is Enum)
-                                            .Select(o => o.ToString())
+                                            .Select(o => o.ToString()!)
                                             .ToArray()
                                     , x => x.ToLowerInvariant())));
             }

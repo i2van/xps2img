@@ -9,19 +9,19 @@ using Xps2Img.Shared.Controls;
 
 namespace Xps2Img.Shared.TypeEditors;
 
-public abstract class CheckedListBoxEditor<T> : UITypeEditor
+public abstract class CheckedListBoxEditor<T> : UITypeEditor where T : notnull
 {
     protected sealed class ListItem
     {
-        public T Item { get; set; }
+        public required T Item { get; set; }
         public bool Checked { get; set; }
         public override string ToString()
         {
-            return Item.ToString();
+            return Item.ToString()!;
         }
     }
 
-    public override object EditValue(ITypeDescriptorContext context, IServiceProvider provider, object value)
+    public override object? EditValue(ITypeDescriptorContext? context, IServiceProvider provider, object? value)
     {
         var windowsFormsEditorService = provider.GetWindowsFormsEditorService();
         if (windowsFormsEditorService is null)
@@ -55,17 +55,17 @@ public abstract class CheckedListBoxEditor<T> : UITypeEditor
         return Value ?? DefaultValue;
     }
 
-    public override UITypeEditorEditStyle GetEditStyle(ITypeDescriptorContext context) =>
+    public override UITypeEditorEditStyle GetEditStyle(ITypeDescriptorContext? context) =>
         UITypeEditorEditStyle.DropDown;
 
     public override bool IsDropDownResizable =>
         true;
 
-    private static void CheckedListBoxOnItemCheck(object sender, ItemCheckEventArgs itemCheckEventArgs) =>
-        ((ListItem)((CheckedListBox)sender).Items[itemCheckEventArgs.Index]).Checked = itemCheckEventArgs.NewValue == CheckState.Checked;
+    private static void CheckedListBoxOnItemCheck(object? sender, ItemCheckEventArgs itemCheckEventArgs) =>
+        ((ListItem)((CheckedListBox)sender!).Items[itemCheckEventArgs.Index]).Checked = itemCheckEventArgs.NewValue == CheckState.Checked;
 
-    protected abstract object DefaultValue { get; }
-    protected abstract object Value { get; set; }
+    protected abstract object? DefaultValue { get; }
+    protected abstract object? Value { get; set; }
 
     protected abstract IEnumerable<ListItem> ListItems { get; set; }
 }

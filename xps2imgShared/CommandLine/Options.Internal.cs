@@ -13,7 +13,7 @@ public partial class Options
 {
     [Option(ShortOptionType.None3, Flags = OptionFlags.Internal)]
     [Browsable(false)]
-    public virtual string Internal { get; set; }
+    public virtual string? Internal { get; set; }
 
     [Browsable(false)]
     public bool HasInternal =>
@@ -36,7 +36,7 @@ public partial class Options
     protected const char InternalParametersSeparator = '-';
 
     private IEnumerable<string> InternalParameters =>
-        Internal.Split(InternalParametersSeparator);
+        Internal!.Split(InternalParametersSeparator);
 
     private string GetInternalParameterAt(int index) =>
         InternalParameters.Skip(index).First();

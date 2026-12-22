@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Diagnostics.CodeAnalysis;
 using System.Threading;
 using System.Windows.Threading;
 
@@ -11,12 +12,12 @@ public partial class Converter
         private readonly AutoResetEvent _mainEvent = new AutoResetEvent(false);
         private readonly AutoResetEvent _workerEvent = new AutoResetEvent(false);
 
-        private Action _actionDispose;
+        // Set by Init.
+        private Action _actionDispose = null!;
+        private Thread _converterThread = null!;
 
-        private Thread _converterThread;
-
-        private Action _currentAction;
-        private Exception _exception;
+        private Action? _currentAction;
+        private Exception? _exception;
 
         public void Init(Action actionCreate, Action actionDispose)
         {
@@ -110,13 +111,14 @@ public partial class Converter
         public void RequestStop() =>
             _currentAction = null;
 
+        [MemberNotNullWhen(false, nameof(_currentAction))]
         private bool IsStopRequested =>
             _currentAction is null;
 
-        private ProgressEventArgs _progressEventArgs;
-        private ErrorEventArgs _errorEventArgs;
+        private ProgressEventArgs? _progressEventArgs;
+        private ErrorEventArgs? _errorEventArgs;
 
-        private void SetEventArgs(ProgressEventArgs progressEventArgs, ErrorEventArgs errorEventArgs)
+        private void SetEventArgs(ProgressEventArgs? progressEventArgs, ErrorEventArgs? errorEventArgs)
         {
             _exception = null;
             _progressEventArgs = progressEventArgs;
@@ -141,7 +143,7 @@ public partial class Converter
             SwitchToMainAndWait();
         }
 
-        private static void FireIfNotNull<T>(T args, Action<T> fireAction) where T : EventArgs
+        private static void FireIfNotNull<T>(T? args, Action<T> fireAction) where T : EventArgs
         {
             if (args is not null)
             {

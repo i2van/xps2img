@@ -17,7 +17,7 @@ public sealed partial class CheckedFirstPageIndexTypeConverter : CheckedNullable
     {
     }
 
-    public override object ConvertFrom(ITypeDescriptorContext context, CultureInfo culture, object value)
+    public override object? ConvertFrom(ITypeDescriptorContext? context, CultureInfo? culture, object value)
     {
         Validate(value);
 

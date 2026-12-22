@@ -123,7 +123,7 @@ internal partial class PropertyGridEx
         }
 
         var i = 0;
-        foreach (var text in new HotKeyAssigner().AssignHotKeysFor(menuItems.Select(m => m.Text), isGridContextMenu ? resetAllMenuItem.Text : string.Empty))
+        foreach (var text in new HotKeyAssigner().AssignHotKeysFor(menuItems.Select(m => m.Text!), isGridContextMenu ? resetAllMenuItem.Text! : string.Empty))
         {
             menuItems[i++].Text = text;
         }
@@ -133,7 +133,7 @@ internal partial class PropertyGridEx
         return contextMenuStrip;
     }
 
-    private void SetupResetMenuItem(GridItem gridItem, ToolStripItem resetMenuItem)
+    private void SetupResetMenuItem(GridItem? gridItem, ToolStripItem resetMenuItem)
     {
         if (gridItem is null)
         {
@@ -145,17 +145,16 @@ internal partial class PropertyGridEx
         var text = label;
 
         var propertyDescriptor = gridItem.PropertyDescriptor;
-        var hasPropertyDescriptor = propertyDescriptor is not null;
 
         if (gridItem.IsCategory() && ResetGroupCallback is not null)
         {
             label = this.GetCategoryName(gridItem) ?? label;
         }
 
-        resetMenuItem.Text = string.Format(ResetItemText, GetResetText(hasPropertyDescriptor ? propertyDescriptor.Name : label + "Category", text));
+        resetMenuItem.Text = string.Format(ResetItemText, GetResetText(propertyDescriptor is not null ? propertyDescriptor.Name : label + "Category", text));
 
         resetMenuItem.Enabled = !ReadOnly && (
-            hasPropertyDescriptor
+            propertyDescriptor is not null
                 ? HasSelectedObject && propertyDescriptor.CanResetValue(SelectedObject)
                 : ResetGroupCallback?.Invoke(label, true) == true);
     }
@@ -194,7 +193,7 @@ internal partial class PropertyGridEx
 
     private string GetResetText(string propertyName, string text)
     {
-        var str = GetLocalizedString(string.Format(ResetTextKeyFormat, SelectedObject.GetType().Name, propertyName), text);
+        var str = GetLocalizedString(string.Format(ResetTextKeyFormat, SelectedObject!.GetType().Name, propertyName), text);
         return str != text ? str : LowerStripMenuText(str);
     }
 
@@ -224,7 +223,7 @@ internal partial class PropertyGridEx
     {
         if (!gridItem.HasPropertyDescriptor())
         {
-            ResetGroupCallback?.Invoke(gridItem.Label, false);
+            ResetGroupCallback?.Invoke(gridItem.Label!, false);
             return;
         }
 
@@ -239,7 +238,7 @@ internal partial class PropertyGridEx
 
         var propertyInfo = propertyDescriptor.ComponentType.GetProperty(propertyDescriptor.Name);
 
-        ReflectionUtils.SetDefaultValue(SelectedObject, propertyInfo);
+        ReflectionUtils.SetDefaultValue(SelectedObject!, propertyInfo!);
 
         Refresh();
 
@@ -250,7 +249,7 @@ internal partial class PropertyGridEx
     {
         var point = screenPoint ?? _propertyGridView.PointToClient(Cursor.Position);
 
-        point = (Point)_propertyGridViewFindPositionMethodInfo.Invoke(_propertyGridView, new object[] { point.X, point.Y });
+        point = (Point)_propertyGridViewFindPositionMethodInfo.Invoke(_propertyGridView, new object[] { point.X, point.Y })!;
         if (point == InvalidPosition)
         {
             return false;

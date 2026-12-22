@@ -63,7 +63,7 @@ public sealed partial class IntForm : BaseForm, IFormValue<int?>
     }
 
     [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
-    public object[] Objects
+    public object[]? Objects
     {
         set => intControl.Objects = value;
     }

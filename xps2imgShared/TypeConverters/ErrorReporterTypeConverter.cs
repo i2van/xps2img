@@ -15,10 +15,10 @@ public class ErrorReporterTypeConverter<T> : TypeConverter
         _typeConverter = TypeDescriptor.GetConverter(typeof (T));
     }
 
-    public override bool CanConvertFrom(ITypeDescriptorContext context, Type sourceType) =>
+    public override bool CanConvertFrom(ITypeDescriptorContext? context, Type sourceType) =>
         _typeConverter.CanConvertFrom(context, sourceType);
 
-    public override object ConvertTo(ITypeDescriptorContext context, CultureInfo culture, object value, Type destinationType)
+    public override object? ConvertTo(ITypeDescriptorContext? context, CultureInfo? culture, object? value, Type destinationType)
     {
         try
         {
@@ -30,7 +30,7 @@ public class ErrorReporterTypeConverter<T> : TypeConverter
         }
     }
 
-    public override object ConvertFrom(ITypeDescriptorContext context, CultureInfo culture, object value)
+    public override object? ConvertFrom(ITypeDescriptorContext? context, CultureInfo? culture, object value)
     {
         try
         {

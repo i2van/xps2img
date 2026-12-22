@@ -7,7 +7,7 @@ namespace Xps2Img.Shared.Localization;
 
 public sealed class LocalizableTypeDescriptionProvider : TypeDescriptionProvider
 {
-    private readonly ICustomTypeDescriptor _customTypeDescriptor;
+    private readonly ICustomTypeDescriptor? _customTypeDescriptor;
 
     public LocalizableTypeDescriptionProvider()
     {
@@ -22,6 +22,6 @@ public sealed class LocalizableTypeDescriptionProvider : TypeDescriptionProvider
         : base(parentTypeDescriptionProvider) =>
         _customTypeDescriptor = customTypeDescriptor;
 
-    public override ICustomTypeDescriptor GetTypeDescriptor(Type objectType, object instance) =>
+    public override ICustomTypeDescriptor? GetTypeDescriptor(Type objectType, object? instance) =>
         _customTypeDescriptor;
 }

@@ -15,7 +15,7 @@ internal static partial class Explorer
         SelectInOpened(pathOrFile);
     }
 
-    public static void ShellExecute(string command, bool useShellExecute = true, string arguments = null, string verb = null)
+    public static void ShellExecute(string command, bool useShellExecute = true, string? arguments = null, string? verb = null)
     {
         Process.Start(new ProcessStartInfo
         {
@@ -31,7 +31,7 @@ internal static partial class Explorer
     private static extern int SHOpenFolderAndSelectItems(IntPtr pidlFolder, uint cidl, [MarshalAs(UnmanagedType.LPArray)] IntPtr[] apidl, uint dwFlags);
 
     [LibraryImport("shell32.dll", StringMarshalling = StringMarshalling.Utf16)]
-    private static partial void SHParseDisplayName(string name, IntPtr bindingContext, out IntPtr pidl, uint sfgaoIn, out uint psfgaoOut);
+    private static partial void SHParseDisplayName(string? name, IntPtr bindingContext, out IntPtr pidl, uint sfgaoIn, out uint psfgaoOut);
     // ReSharper restore IdentifierTypo
 
     private static void SelectInOpened(string filePath)

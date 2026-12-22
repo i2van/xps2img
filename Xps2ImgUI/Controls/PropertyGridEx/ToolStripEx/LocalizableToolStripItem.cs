@@ -9,11 +9,11 @@ internal sealed class LocalizableToolStripItem : ILocalizableToolStripItem
 {
     private readonly ToolStripItem _toolStripItem;
 
-    private readonly Func<string> _updateText;
-    private readonly Func<string> _updateToolTipText;
-    private readonly Func<Image>  _updateImage;
+    private readonly Func<string>? _updateText;
+    private readonly Func<string>? _updateToolTipText;
+    private readonly Func<Image>?  _updateImage;
 
-    public LocalizableToolStripItem(ToolStripItem toolStripItem, Func<string> updateText = null, Func<string> updateToolTipText = null, Func<Image> updateImage = null)
+    public LocalizableToolStripItem(ToolStripItem toolStripItem, Func<string>? updateText = null, Func<string>? updateToolTipText = null, Func<Image>? updateImage = null)
     {
         Debug.Assert(toolStripItem is not null);
         

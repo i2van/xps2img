@@ -6,10 +6,11 @@ public partial class Converter
 {
     private sealed class Mediator : IMediator
     {
-        private Action _actionDispose;
+        // Set by Init.
+        private Action _actionDispose = null!;
 
-        private Action<ProgressEventArgs> _fireProgress;
-        private Action<ErrorEventArgs> _fireError;
+        private Action<ProgressEventArgs>? _fireProgress;
+        private Action<ErrorEventArgs>? _fireError;
 
         public void Init(Action actionCreate, Action actionDispose)
         {

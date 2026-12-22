@@ -47,8 +47,8 @@ public class BaseForm : Form, IFormLocalization
 
         if (!DesignMode)
         {
-            ((Button)AcceptButton).Click += OKButtonClick;
-            ((Button)CancelButton).Click += CancelButtonClick;
+            ((Button)AcceptButton!).Click += OKButtonClick;
+            ((Button)CancelButton!).Click += CancelButtonClick;
 
             UICultureChanged();
         }
@@ -65,18 +65,18 @@ public class BaseForm : Form, IFormLocalization
         }
     }
 
-    private void OKButtonClick(object sender, EventArgs e) =>
+    private void OKButtonClick(object? sender, EventArgs e) =>
         Close(true);
 
-    private void CancelButtonClick(object sender, EventArgs e) =>
+    private void CancelButtonClick(object? sender, EventArgs e) =>
         Close(false);
 
     public virtual void UICultureChanged()
     {
         if (IsHandleCreated)
         {
-            ((Button)AcceptButton).Text = Resources.Strings.Apply;
-            ((Button)CancelButton).Text = Resources.Strings.Close;
+            ((Button)AcceptButton!).Text = Resources.Strings.Apply;
+            ((Button)CancelButton!).Text = Resources.Strings.Close;
         }
     }
 }

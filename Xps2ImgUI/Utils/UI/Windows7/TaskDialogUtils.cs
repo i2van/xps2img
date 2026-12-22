@@ -7,16 +7,16 @@ using Xps2ImgUI.Utils.UI;
 // ReSharper disable CheckNamespace
 namespace Windows7.Dialogs;
 
-internal readonly record struct TaskDialogCommandInfo(DialogResult DialogResult, string Text, string Instruction = null);
+internal readonly record struct TaskDialogCommandInfo(DialogResult DialogResult, string? Text, string? Instruction = null);
 
 internal static class TaskDialogUtils
 {
     public const DialogResult NotSupported = DialogResult.None;
 
-    public static DialogResult Show(IntPtr ownerWindowHandle, string caption, string instructionText, string text, TaskDialogIcon icon, Action<TaskDialogPage> beforeShow, params TaskDialogCommandInfo[] taskDialogCommandInfos) =>
+    public static DialogResult Show(IntPtr ownerWindowHandle, string caption, string? instructionText, string? text, TaskDialogIcon icon, Action<TaskDialogPage>? beforeShow, params TaskDialogCommandInfo[] taskDialogCommandInfos) =>
         Show(ownerWindowHandle, caption, instructionText, text, icon, null, out _, beforeShow, taskDialogCommandInfos);
 
-    public static DialogResult Show(IntPtr ownerWindowHandle, string caption, string instructionText, string text, TaskDialogIcon icon, string footerCheckBoxText, out bool footerCheckBoxChecked, Action<TaskDialogPage> beforeShow, params TaskDialogCommandInfo[] taskDialogCommandInfos)
+    public static DialogResult Show(IntPtr ownerWindowHandle, string caption, string? instructionText, string? text, TaskDialogIcon icon, string? footerCheckBoxText, out bool footerCheckBoxChecked, Action<TaskDialogPage>? beforeShow, params TaskDialogCommandInfo[] taskDialogCommandInfos)
     {
         using (new ModalGuard())
         {
@@ -48,7 +48,7 @@ internal static class TaskDialogUtils
         }
     }
 
-    public static void AddFooterText(TaskDialogPage page, string footerText)
+    public static void AddFooterText(TaskDialogPage page, string? footerText)
     {
         if (string.IsNullOrEmpty(footerText))
         {
@@ -60,7 +60,7 @@ internal static class TaskDialogUtils
         page.LinkClicked += TaskDialogLinkClicked;
     }
 
-    public static void AddDetails(TaskDialogPage page, string message, string showLess, string showMore)
+    public static void AddDetails(TaskDialogPage page, string? message, string showLess, string showMore)
     {
         if (string.IsNullOrEmpty(message))
         {
@@ -75,7 +75,7 @@ internal static class TaskDialogUtils
         };
     }
 
-    public static void AddExceptionDetails(TaskDialogPage page, Exception ex, string showLess, string showMore)
+    public static void AddExceptionDetails(TaskDialogPage page, Exception? ex, string showLess, string showMore)
     {
         if (ex is null)
         {
@@ -85,6 +85,6 @@ internal static class TaskDialogUtils
         AddDetails(page, ex.ToString(), showLess, showMore);
     }
 
-    private static void TaskDialogLinkClicked(object sender, TaskDialogLinkClickedEventArgs args) =>
+    private static void TaskDialogLinkClicked(object? sender, TaskDialogLinkClickedEventArgs args) =>
         Explorer.ShellExecute(args.LinkHref);
 }

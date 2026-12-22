@@ -8,18 +8,18 @@ namespace Xps2ImgUI.Utils.Interfaces;
 internal interface IUpdateManager
 {
     bool HasUpdate { get; }
-    string WhatsNew { get; }
+    string? WhatsNew { get; }
     bool Failed { get; }
     bool Silent { get; }
 
-    Exception Exception { get; }
+    Exception? Exception { get; }
 
     bool IsDownloadCancelled { get; }
 
-    event EventHandler CheckCompleted;
-    event EventHandler InstallationLaunched;
-    event AsyncCompletedEventHandler DownloadFileCompleted;
-    event ProgressChangedEventHandler DownloadProgressChanged;
+    event EventHandler? CheckCompleted;
+    event EventHandler? InstallationLaunched;
+    event AsyncCompletedEventHandler? DownloadFileCompleted;
+    event ProgressChangedEventHandler? DownloadProgressChanged;
 
     void CheckAsync(string version, bool silent = false);
     void DownloadAsync();

@@ -7,16 +7,15 @@ namespace Xps2Img.Shared.Localization;
 
 public static class LocalizableTypeDescriptionProviderInstaller
 {
-    public static LocalizableTypeDescriptionProvider AddProvider(object obj, Type stringsSourceType, ILocalizablePropertyDescriptorStrategy localizablePropertyDescriptorStrategy = null)
+    public static LocalizableTypeDescriptionProvider AddProvider(object obj, Type stringsSourceType, ILocalizablePropertyDescriptorStrategy? localizablePropertyDescriptorStrategy = null)
     {
         var type = obj as Type;
-        var isType = type is not null;
 
-        var parentProvider = isType ? TypeDescriptor.GetProvider(type) : TypeDescriptor.GetProvider(obj);
-        var localizableTypeDescriptor = new LocalizableTypeDescriptor(isType ? parentProvider.GetTypeDescriptor(type) : parentProvider.GetTypeDescriptor(obj), stringsSourceType, localizablePropertyDescriptorStrategy ?? DefaultLocalizablePropertyDescriptorStrategy.Instance);
+        var parentProvider = type is not null ? TypeDescriptor.GetProvider(type) : TypeDescriptor.GetProvider(obj);
+        var localizableTypeDescriptor = new LocalizableTypeDescriptor(type is not null ? parentProvider.GetTypeDescriptor(type) : parentProvider.GetTypeDescriptor(obj), stringsSourceType, localizablePropertyDescriptorStrategy ?? DefaultLocalizablePropertyDescriptorStrategy.Instance);
         var localizableTypeDescriptionProvider = new LocalizableTypeDescriptionProvider(parentProvider, localizableTypeDescriptor);
 
-        if (isType)
+        if (type is not null)
         {
             TypeDescriptor.AddProvider(localizableTypeDescriptionProvider, type);
         }
@@ -28,7 +27,7 @@ public static class LocalizableTypeDescriptionProviderInstaller
         return localizableTypeDescriptionProvider;
     }
 
-    public static LocalizableTypeDescriptionProvider AddProvider<T>(Type stringsSourceType, ILocalizablePropertyDescriptorStrategy localizablePropertyDescriptorStrategy = null) =>
+    public static LocalizableTypeDescriptionProvider AddProvider<T>(Type stringsSourceType, ILocalizablePropertyDescriptorStrategy? localizablePropertyDescriptorStrategy = null) =>
         AddProvider(typeof(T), stringsSourceType, localizablePropertyDescriptorStrategy);
 
     public static void RemoveProvider(object obj, LocalizableTypeDescriptionProvider localizableTypeDescriptionProvider) =>

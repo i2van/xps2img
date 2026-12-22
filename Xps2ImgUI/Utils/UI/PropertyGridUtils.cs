@@ -17,7 +17,7 @@ internal static class PropertyGridUtils
 
         private GridItem GetParentGridItem()
         {
-            var gridItem = propertyGrid.SelectedGridItem;
+            var gridItem = propertyGrid.SelectedGridItem!;
             while (gridItem.Parent is not null)
             {
                 gridItem = gridItem.Parent;
@@ -25,7 +25,7 @@ internal static class PropertyGridUtils
             return gridItem;
         }
 
-        public GridItem FindGridItem(Func<GridItem, bool> findGridItem) =>
+        public GridItem? FindGridItem(Func<GridItem, bool> findGridItem) =>
             FindGridItem(GetParentGridItem(propertyGrid), findGridItem);
 
         public IEnumerable<GridItem> FindGridItems(Func<GridItem, bool> findGridItem) =>
@@ -54,7 +54,7 @@ internal static class PropertyGridUtils
             bool IsEmpty() => gridItem is null or { GridItems.Count: 0 };
         }
 
-        public void SelectGridItem(string labelOrPropertyName, bool searchByPropertyName = false, Func<GridItem, bool> searchFunc = null, bool focus = false, bool focusEdit = true)
+        public void SelectGridItem(string labelOrPropertyName, bool searchByPropertyName = false, Func<GridItem, bool>? searchFunc = null, bool focus = false, bool focusEdit = true)
         {
             var gridItem = FindGridItem(propertyGrid, searchFunc ?? FindByLabelOrPropertyName);
 
@@ -100,23 +100,26 @@ internal static class PropertyGridUtils
             }
         }
 
-        private bool TestItemType(GridItem gridItem, GridItemType gridItemType) =>
-            GetGridItem(propertyGrid, gridItem).GridItemType == gridItemType;
-
-        private bool HasPropertyDescriptor(GridItem gridItem = null) =>
-            GetGridItem(propertyGrid, gridItem).PropertyDescriptor is not null;
-
-        public string GetCategoryName(GridItem categoryGridItem = null)
+        public string? GetCategoryName(GridItem? categoryGridItem = null)
         {
             var gridItem = GetGridItem(propertyGrid, categoryGridItem).FindGridItem(g => !g.IsCategory());
-            var categoryAttribute = gridItem.PropertyDescriptor?.Attributes.OfType<CategoryAttribute>().FirstOrDefault();
+            var categoryAttribute = gridItem!.PropertyDescriptor?.Attributes.OfType<CategoryAttribute>().FirstOrDefault();
             return categoryAttribute?.Category;
         }
     }
 
+    extension(PropertyGrid? propertyGrid)
+    {
+        private bool TestItemType(GridItem? gridItem, GridItemType gridItemType) =>
+            GetGridItem(propertyGrid, gridItem).GridItemType == gridItemType;
+
+        private bool HasPropertyDescriptor(GridItem? gridItem = null) =>
+            GetGridItem(propertyGrid, gridItem).PropertyDescriptor is not null;
+    }
+
     extension(GridItem gridItem)
     {
-        private GridItem FindGridItem(Func<GridItem, bool> findGridItem) =>
+        private GridItem? FindGridItem(Func<GridItem, bool> findGridItem) =>
             FindGridItems(gridItem, findGridItem).FirstOrDefault();
 
         private IEnumerable<GridItem> FindGridItems(Func<GridItem, bool> findGridItem)
@@ -142,8 +145,8 @@ internal static class PropertyGridUtils
             HasPropertyDescriptor(null, gridItem);
     }
 
-    private static GridItem GetGridItem(PropertyGrid propertyGrid, GridItem gridItem) =>
-        gridItem ?? propertyGrid?.SelectedGridItem;
+    private static GridItem GetGridItem(PropertyGrid? propertyGrid, GridItem? gridItem) =>
+        (gridItem ?? propertyGrid?.SelectedGridItem)!;
 
     extension(PropertyGridEx propertyGridEx)
     {
@@ -153,7 +156,7 @@ internal static class PropertyGridUtils
 
             form.Shown += OnShown;
 
-            void OnShown(object sender, EventArgs e)
+            void OnShown(object? sender, EventArgs e)
             {
                 form.Shown -= OnShown;
                 form.Height = form.Height - propertyGridEx.PropertyViewHeight + rows * (form.Font.Height + 3) + 2;

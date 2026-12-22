@@ -25,7 +25,7 @@ public sealed class UIOptions : Options, ICustomTypeDescriptor
     private static readonly string CancelObjectIdsStatic = JoinInternalParameters(GetGuidNamePart(), GetGuidNamePart());
 
     [UIOption(Names.Internal)]
-    public override string Internal
+    public override string? Internal
     {
         get => JoinInternalParameters(CancelObjectIdsStatic, LocalizationManager.CurrentUICulture.LCID.ToString(CultureInfo.InvariantCulture));
         set { }
@@ -48,17 +48,17 @@ public sealed class UIOptions : Options, ICustomTypeDescriptor
     #region ICustomTypeDescriptor
 
     public AttributeCollection GetAttributes() => _facade.GetAttributes();
-    public string GetClassName() => _facade.GetClassName();
-    public string GetComponentName() => _facade.GetComponentName();
-    public TypeConverter GetConverter() => _facade.GetConverter();
-    public EventDescriptor GetDefaultEvent() => _facade.GetDefaultEvent();
-    public PropertyDescriptor GetDefaultProperty() => _facade.GetDefaultProperty();
-    public object GetEditor(Type editorBaseType) => _facade.GetEditor(editorBaseType);
+    public string? GetClassName() => _facade.GetClassName();
+    public string? GetComponentName() => _facade.GetComponentName();
+    public TypeConverter? GetConverter() => _facade.GetConverter();
+    public EventDescriptor? GetDefaultEvent() => _facade.GetDefaultEvent();
+    public PropertyDescriptor? GetDefaultProperty() => _facade.GetDefaultProperty();
+    public object? GetEditor(Type editorBaseType) => _facade.GetEditor(editorBaseType);
     public EventDescriptorCollection GetEvents() => _facade.GetEvents();
-    public EventDescriptorCollection GetEvents(Attribute[] attributes) => _facade.GetEvents(attributes);
+    public EventDescriptorCollection GetEvents(Attribute[]? attributes) => _facade.GetEvents(attributes);
     public PropertyDescriptorCollection GetProperties() => _facade.GetProperties();
-    public PropertyDescriptorCollection GetProperties(Attribute[] attributes) => _facade.GetProperties(attributes);
-    public object GetPropertyOwner(PropertyDescriptor pd) => _facade.GetPropertyOwner(pd);
+    public PropertyDescriptorCollection GetProperties(Attribute[]? attributes) => _facade.GetProperties(attributes);
+    public object? GetPropertyOwner(PropertyDescriptor? pd) => _facade.GetPropertyOwner(pd);
 
 #endregion
 }

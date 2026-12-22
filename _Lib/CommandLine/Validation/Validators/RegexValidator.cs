@@ -12,7 +12,7 @@ public sealed partial class RegexValidator : ValidatorBase
 
     private readonly Regex _validator;
 
-    public static IValidator Create(object validation)
+    public static IValidator? Create(object validation)
     {
         try
         {
@@ -24,7 +24,7 @@ public sealed partial class RegexValidator : ValidatorBase
         }
     }
 
-    public RegexValidator(string validation)
+    public RegexValidator(string? validation)
     {
         if (validation is null)
         {
@@ -40,10 +40,10 @@ public sealed partial class RegexValidator : ValidatorBase
         _validator = CreateRegexp(match.Groups["regex"].Value, match.Groups["options"].Value);
     }
 
-    public RegexValidator(string regexp, string options = null) =>
+    public RegexValidator(string regexp, string? options = null) =>
         _validator = CreateRegexp(regexp, options);
 
-    private static Regex CreateRegexp(string regexp, string options)
+    private static Regex CreateRegexp(string regexp, string? options)
     {
         var regexOptions = RegexOptions.None;
         foreach (var option in (options ?? string.Empty).ToCharArray())

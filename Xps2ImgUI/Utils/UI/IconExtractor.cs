@@ -81,7 +81,7 @@ internal sealed partial class IconExtractor : IDisposable
     private sealed class ResourceName
     {
         private IntPtr Id { get; }
-        private string Name { get; }
+        private string? Name { get; }
 
         private IntPtr _bufPtr = IntPtr.Zero;
 
@@ -126,7 +126,7 @@ internal sealed partial class IconExtractor : IDisposable
     private IntPtr _hModule;
     private readonly IconResInfo _resInfo;
 
-    private Icon[] _iconCache;
+    private Icon?[]? _iconCache;
 
     #endregion
 
@@ -237,12 +237,12 @@ internal sealed partial class IconExtractor : IDisposable
                 "iconIndex is out of range. It should be between 0 and " + (IconCount - 1).ToString(CultureInfo.InvariantCulture) + ".");
         }
 
-        if (_iconCache[ iconIndex ] is null)
+        if (_iconCache![ iconIndex ] is null)
         {
             _iconCache[ iconIndex ] = CreateIcon(iconIndex);
         }
 
-        return (Icon)_iconCache[ iconIndex ].Clone();
+        return (Icon)_iconCache[ iconIndex ]!.Clone();
     }
 
     /// <summary>

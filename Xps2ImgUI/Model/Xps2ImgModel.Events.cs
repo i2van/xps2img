@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Diagnostics;
+using System.Diagnostics.CodeAnalysis;
 using System.Globalization;
 using System.Linq;
 using System.Text.RegularExpressions;
@@ -18,7 +19,7 @@ internal partial class Xps2ImgModel
     [GeneratedRegex(@"^(?<page>[^:]+):\s+(?<message>[\s\S]+)$")]
     private static partial Regex ErrorMessageRegex();
 
-    private void OutputDataReceivedHandler(object sender, DataReceivedEventArgs e)
+    private void OutputDataReceivedHandler(object? sender, DataReceivedEventArgs e)
     {
         if (string.IsNullOrEmpty(e.Data))
         {
@@ -38,7 +39,7 @@ internal partial class Xps2ImgModel
         OutputDataReceived?.Invoke(this, args);
     }
 
-    private void RegisterLastProcessedPage(object sender, int page)
+    private void RegisterLastProcessedPage(object? sender, int page)
     {
         if (!CanResume)
         {
@@ -54,7 +55,7 @@ internal partial class Xps2ImgModel
         lastConvertedPage.Page = page;
     }
 
-    private ConversionProgressEventArgs GetConversionProgressEventArgs(string data)
+    private ConversionProgressEventArgs? GetConversionProgressEventArgs(string data)
     {
         var match = OutputRegex().Match(data);
         if (!match.Success)
@@ -71,7 +72,7 @@ internal partial class Xps2ImgModel
         return new ConversionProgressEventArgs(percent, page, pages, file);
     }
 
-    private void ErrorDataReceivedHandler(object sender, DataReceivedEventArgs e)
+    private void ErrorDataReceivedHandler(object? sender, DataReceivedEventArgs e)
     {
         if (string.IsNullOrEmpty(e.Data))
         {
@@ -121,12 +122,13 @@ internal partial class Xps2ImgModel
         return new ConversionErrorEventArgs(GetMatchedValue(match, "message", errorMessage), GetMatchedValue(match, "page"));
     }
 
-    private static string GetMatchedValue(Match match, string groupName, string defaultValue = null) =>
+    [return: NotNullIfNotNull(nameof(defaultValue))]
+    private static string? GetMatchedValue(Match match, string groupName, string? defaultValue = null) =>
         match.Success ? match.Groups[groupName].Value : defaultValue;
 
-    private void ExitedHandler(object sender, EventArgs e)
+    private void ExitedHandler(object? sender, EventArgs e)
     {
-        var process = (Process) sender;
+        var process = (Process) sender!;
 
         process.Exited -= ExitedHandler;
 

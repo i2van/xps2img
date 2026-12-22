@@ -33,7 +33,7 @@ public partial class Converter
 
         public ImageType ImageType { get; set; }
         public bool ShortenExtension { get; set; }
-        public ImageOptions ImageOptions { get; set; }
+        public ImageOptions? ImageOptions { get; set; }
 
         public Size? RequiredSize { get; set; }
         public int Dpi { get; set; }
@@ -44,15 +44,15 @@ public partial class Converter
 
         public ImagePixelFormat ImagePixelFormat { get; set; }
 
-        public string OutputDir { get; set; }
-        public string BaseImageName { get; set; }
+        public string? OutputDir { get; set; }
+        public string? BaseImageName { get; set; }
 
         public int FirstPageIndex { get; set; } = 1;
-        public string PrelimsPrefix { get; set; } = "$";
+        public string? PrelimsPrefix { get; set; } = "$";
 
         public bool Clean { get; set; }
 
-        public RenderOptions XpsRenderOptions { get; set; } = new RenderOptions();
+        public RenderOptions? XpsRenderOptions { get; set; } = new RenderOptions();
 
         public OutOfMemoryStrategy? ConverterOutOfMemoryStrategy { get; set; } = OutOfMemoryStrategy.Default;
     }

@@ -35,8 +35,8 @@ internal sealed partial class PreferencesForm : Form, IFormLocalization
 
     private readonly Xps2ImgModel _model;
 
-    private ToolStripSplitButton _resetToolStripButton;
-    private ToolStripSplitButton _languageToolStripSplitButton;
+    private ToolStripSplitButton _resetToolStripButton = null!;
+    private ToolStripSplitButton _languageToolStripSplitButton = null!;
 
     private static readonly ResetCategory[] ResetCategories =
     [
@@ -83,7 +83,7 @@ internal sealed partial class PreferencesForm : Form, IFormLocalization
         _model.LaunchSucceeded -= ModelEvent;
     }
 
-    private void ModelEvent(object sender, EventArgs eventArgs)
+    private void ModelEvent(object? sender, EventArgs eventArgs)
     {
         SetReadOnly();
         EnableButtons();
@@ -113,7 +113,7 @@ internal sealed partial class PreferencesForm : Form, IFormLocalization
         _resetToolStripButton = preferencesPropertyGrid.AddToolStripSplitButton(
             Resources.Images.Eraser,
             () => Resources.Strings.ResetToDefaults,
-            delegate { preferencesPropertyGrid.ResetAllAction(); },
+            delegate { preferencesPropertyGrid.ResetAllAction!(); },
             preferencesPropertyGrid.CreateResetToolStripButtonItems(ResetCategoryItems()));
         _resetToolStripButton.DropDownOpening += delegate { UpdateResetCategoryItems(); };
 
@@ -145,19 +145,19 @@ internal sealed partial class PreferencesForm : Form, IFormLocalization
             propertyInfo.Name != Preferences.Properties.ApplicationLanguage &&
             (!IsRunning || propertyInfo.Name != Preferences.Properties.ShortenExtension);
 
-        void LanguageToolStripSplitButtonClick(object sender, EventArgs _)
+        void LanguageToolStripSplitButtonClick(object? sender, EventArgs _)
         {
-            var toolStripSplitButton = (ToolStripSplitButton)sender;
+            var toolStripSplitButton = (ToolStripSplitButton)sender!;
             UpdateLanguagesList(toolStripSplitButton);
             toolStripSplitButton.DropDown.Show();
         }
     }
 
     private static string GetLanguageName(LanguagesSupported languageSupported) =>
-        Xps2Img.Shared.Resources.Strings.ResourceManager.GetString($"LanguagesSupported_{languageSupported}Value");
+        Xps2Img.Shared.Resources.Strings.ResourceManager.GetString($"LanguagesSupported_{languageSupported}Value")!;
 
     private static Image GetLanguageImage(LanguagesSupported languageSupported) =>
-        (Image)Resources.Images.ResourceManager.GetObject(languageSupported.ToString());
+        (Image)Resources.Images.ResourceManager.GetObject(languageSupported.ToString())!;
 
     private void UpdateLanguagesList(ToolStripDropDownItem toolStripSplitButton)
     {
@@ -175,7 +175,7 @@ internal sealed partial class PreferencesForm : Form, IFormLocalization
 
             toolStripSplitButton.DropDown.Items.Add(toolStripMenuItemEx);
 
-            void OnToolStripMenuItemExOnClick(object sender, EventArgs e)
+            void OnToolStripMenuItemExOnClick(object? sender, EventArgs e)
             {
                 Preferences.ApplicationLanguage = languageSupportedLocal;
                 ChangeCulture();
@@ -273,10 +273,9 @@ internal sealed partial class PreferencesForm : Form, IFormLocalization
         EnableOK();
     }
 
-    private void PreferencesPropertyGridPropertyValueChanged(object s, PropertyValueChangedEventArgs e)
+    private void PreferencesPropertyGridPropertyValueChanged(object? s, PropertyValueChangedEventArgs e)
     {
-        // ReSharper disable once PossibleNullReferenceException
-        var name = e.ChangedItem.PropertyDescriptor.Name;
+        var name = e.ChangedItem!.PropertyDescriptor!.Name;
 
         if (name == Preferences.Properties.ClassicLook)
         {
@@ -311,7 +310,7 @@ internal sealed partial class PreferencesForm : Form, IFormLocalization
     private void ChangeCulture() =>
         LocalizationManager.SetUICulture((int)Preferences.ApplicationLanguage);
 
-    private void PreferencesFormHelpButtonClicked(object sender, CancelEventArgs e)
+    private void PreferencesFormHelpButtonClicked(object? sender, CancelEventArgs e)
     {
         e.Cancel = true;
 
@@ -320,7 +319,7 @@ internal sealed partial class PreferencesForm : Form, IFormLocalization
 
     public Preferences Preferences
     {
-        get => (Preferences)preferencesPropertyGrid.SelectedObject;
+        get => (Preferences)preferencesPropertyGrid.SelectedObject!;
         private set => preferencesPropertyGrid.SelectedObject = value.DeepClone();
     }
 

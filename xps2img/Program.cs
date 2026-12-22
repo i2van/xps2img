@@ -34,22 +34,22 @@ internal static class Program
     private static volatile bool _cancelledByUser;
 
     // ReSharper disable once NotAccessedField.Local
-    private static Timer _cancellationTimer;
+    private static Timer? _cancellationTimer;
 
     private static bool _outToConsole;
     private static bool _isOutputRedirected;
     private static bool _launchedAsInternal;
     private static bool _launchedAsInteractive;
     private static bool _silent;
-    private static string _srcFile;
+    private static string? _srcFile;
 
     private static int _cursorLeft;
     private static int _cursorTop;
 
-    private static volatile Converter.ProgressEventArgs _progressEventArgs;
+    private static volatile Converter.ProgressEventArgs? _progressEventArgs;
 
-    private static Estimated _estimated;
-    private static Timer _estimatedTimer;
+    private static Estimated? _estimated;
+    private static Timer? _estimatedTimer;
 
     private static readonly object ProgressLock = new object();
 
@@ -63,7 +63,7 @@ internal static class Program
 
         var conversionStarted = false;
 
-        Options options = null;
+        Options? options = null;
         int exitCode;
 
         try
@@ -138,9 +138,9 @@ internal static class Program
                 WriteProgressLine(options.Clean
                                   ? Resources.Strings.Template_Cleared
                                   : _progressEventArgs is not null
-                                      ? _estimated.FormatRatio(totalPages, false, Resources.Strings.Template_Done)
+                                      ? _estimated!.FormatRatio(totalPages, false, Resources.Strings.Template_Done)
                                       : string.Empty,
-                                  totalPages, _estimated.Elapsed);
+                                  totalPages, _estimated!.Elapsed);
             }
         }
         catch (Exception ex)
@@ -148,7 +148,7 @@ internal static class Program
             exitCode = DisplayError(ex);
         }
 
-        if (conversionStarted && options.PostAction != PostAction.Exit)
+        if (conversionStarted && options!.PostAction != PostAction.Exit)
         {
             SystemManagementUtils.Shutdown(options.PostAction);
         }
@@ -195,7 +195,7 @@ internal static class Program
     {
         conversionStarted = false;
 
-        using (var xps2Img = Converter.Create(options.SrcFile, cancelConversionFunc))
+        using (var xps2Img = Converter.Create(options.SrcFile!, cancelConversionFunc))
         {
             xps2Img.OnProgress += OnProgress;
             xps2Img.OnError += OnError;
@@ -240,9 +240,9 @@ internal static class Program
             EndPage = interval.End,
             ImageType = options.FileType,
             ShortenExtension = options.ShortenExtension,
-            ImageOptions = new ImageOptions(options.JpegQuality.Value, options.TiffCompression),
+            ImageOptions = new ImageOptions(options.JpegQuality!.Value, options.TiffCompression),
             RequiredSize = options.RequiredSize,
-            Dpi = options.Dpi.Value,
+            Dpi = options.Dpi!.Value,
             PageCrop = options.PageCrop,
             PageCropThreshold = options.PageCropThreshold,
             PageCropMargin = options.PageCropMargin ?? new Size(),
@@ -250,7 +250,7 @@ internal static class Program
             BaseImageName = !string.IsNullOrEmpty(options.ImageName) ?
                                 options.ImageName :
                                 options.ImageName is null ? string.Empty : null,
-            FirstPageIndex = options.FirstPageIndex.Value,
+            FirstPageIndex = options.FirstPageIndex!.Value,
             PrelimsPrefix = options.PrelimsPrefix,
             IgnoreExisting = options.IgnoreExisting,
             IgnoreErrors = options.IgnoreErrors,
@@ -263,7 +263,7 @@ internal static class Program
         // ReSharper restore PossibleInvalidOperationException
     }
 
-    private static string _progressFormatString;
+    private static string? _progressFormatString;
 
     private static void InitProgressFormatString(Converter.ProgressEventArgs args, Converter converter)
     {
@@ -280,18 +280,19 @@ internal static class Program
                                     1.GetNumberFormat(args.ConverterState.TotalPages, false));
     }
 
-    private static void OnProgress(object sender, Converter.ProgressEventArgs args)
+    private static void OnProgress(object? sender, Converter.ProgressEventArgs args)
     {
-        var converter = (Converter) sender;
+        var converter = (Converter) sender!;
 
         if (_silent)
         {
             return;
         }
 
+        // The timer thread uses the format string as soon as it sees _progressEventArgs, so publish the latter last.
+        InitProgressFormatString(args, converter);
         _progressEventArgs = args;
 
-        InitProgressFormatString(args, converter);
         DisplayProgress();
     }
 
@@ -329,7 +330,7 @@ internal static class Program
 
         if (_launchedAsInteractive)
         {
-            _estimated.Calculate(converterState.Percent, fromTimer);
+            _estimated!.Calculate(converterState.Percent, fromTimer);
 
             timeLeft = _estimated.Left;
             timeElapsed = _estimated.Elapsed;
@@ -342,7 +343,7 @@ internal static class Program
 
         var percent = (int)converterState.Percent;
 
-        WriteProgressLine(_progressFormatString,
+        WriteProgressLine(_progressFormatString!,
             converterState.ActivePage,
             converterState.ActivePageIndex,
             converterState.TotalPages,
@@ -364,12 +365,12 @@ internal static class Program
         }
     }
 
-    private static void OnError(object sender, Converter.ErrorEventArgs args) =>
+    private static void OnError(object? sender, Converter.ErrorEventArgs args) =>
         DisplayError(args.Exception);
 
     private static int _lastProgressLineLength;
 
-    private static void WriteProgressLine(string format, params object[] args)
+    private static void WriteProgressLine(string format, params object?[] args)
     {
         if (_silent)
         {

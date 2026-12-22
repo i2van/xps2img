@@ -7,10 +7,10 @@ internal sealed class ToolStripButtonItem
 {
     private const string Separator = "-";
 
-    public readonly Func<string> TextFunc;
-    public readonly EventHandler EventHandler;
+    public readonly Func<string>? TextFunc;
+    public readonly EventHandler? EventHandler;
 
-    public ToolStripItem ToolStripItem { get; set; }
+    public ToolStripItem? ToolStripItem { get; set; }
 
     private string Text =>
         TextFunc?.Invoke() ?? Separator;
@@ -22,7 +22,7 @@ internal sealed class ToolStripButtonItem
     {
     }
 
-    public ToolStripButtonItem(Func<string> textFunc, EventHandler eventHandler)
+    public ToolStripButtonItem(Func<string> textFunc, EventHandler? eventHandler)
     {
         TextFunc = textFunc;
         EventHandler = eventHandler;

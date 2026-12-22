@@ -19,15 +19,15 @@ public sealed class ProcessPriorityClassTypeConverter : OptionsEnumConverter<Pro
         ProcessPriorityClass.High
     };
 
-    public override StandardValuesCollection GetStandardValues(ITypeDescriptorContext context) =>
+    public override StandardValuesCollection GetStandardValues(ITypeDescriptorContext? context) =>
         new StandardValuesCollection(_allowedValues);
 
-    public override object ConvertTo(ITypeDescriptorContext context, CultureInfo culture, object value, Type destinationType) =>
+    public override object? ConvertTo(ITypeDescriptorContext? context, CultureInfo? culture, object? value, Type destinationType) =>
         value is not null && (ProcessPriorityClass)value == Auto
             ? Resources.Strings.Auto
             : base.ConvertTo(context, culture, value, destinationType);
 
-    public override object ConvertFrom(ITypeDescriptorContext context, CultureInfo culture, object value) =>
+    public override object? ConvertFrom(ITypeDescriptorContext? context, CultureInfo? culture, object value) =>
         Resources.Strings.Auto.Equals(value as string, StringComparison.OrdinalIgnoreCase)
             ? Auto
             : base.ConvertFrom(context, culture, value);

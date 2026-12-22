@@ -11,7 +11,7 @@ namespace Xps2ImgUI;
 
 internal sealed partial class UpdateDownloadForm : Form, IFormLocalization
 {
-    private string _textFormat;
+    private string _textFormat = null!;
 
     private readonly ProgressBarStyle _progressBarStyle;
     private readonly IUpdateManager _updateManager;
@@ -40,7 +40,7 @@ internal sealed partial class UpdateDownloadForm : Form, IFormLocalization
         base.OnLoad(e);
     }
 
-    private void DownloadProgressChanged(object sender, ProgressChangedEventArgs e)
+    private void DownloadProgressChanged(object? sender, ProgressChangedEventArgs e)
     {
         this.InvokeIfNeeded(DownloadProgress);
 
@@ -53,7 +53,7 @@ internal sealed partial class UpdateDownloadForm : Form, IFormLocalization
         }
     }
 
-    private void DownloadFileCompleted(object sender, AsyncCompletedEventArgs e)
+    private void DownloadFileCompleted(object? sender, AsyncCompletedEventArgs e)
     {
         this.InvokeIfNeeded(FileIsDownloaded);
 

@@ -6,17 +6,17 @@ namespace Xps2Img.Shared.CommandLine;
 
 internal static class Validation
 {
-    public static void ValidateProperty(object propertyValue, object validatorExpression, Func<string, bool> predicate = null)
+    public static void ValidateProperty(object? propertyValue, object validatorExpression, Func<string, bool>? predicate = null)
     {
-        if (string.IsNullOrEmpty(propertyValue as string))
+        if (propertyValue is not string { Length: > 0 } value)
         {
             return;
         }
 
         try
         {
-            var validator = Parser.Parse(validatorExpression);
-            validator.Validate(propertyValue.ToString(), predicate);
+            var validator = Parser.Parse(validatorExpression)!;
+            validator.Validate(value, predicate);
         }
         catch (ValidationException ex)
         {
@@ -26,6 +26,6 @@ internal static class Validation
         }
     }
 
-    public static bool IsAutoValue(string value) =>
+    public static bool IsAutoValue(string? value) =>
         Resources.Strings.Auto.Equals(value?.Trim(), StringComparison.OrdinalIgnoreCase);
 }

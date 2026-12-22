@@ -32,10 +32,10 @@ public partial class MainForm
         EnabledAndFocused = Enabled | Focused
     }
 
-    private void ConvertButtonClick(object sender, EventArgs e) =>
+    private void ConvertButtonClick(object? sender, EventArgs e) =>
         ExecuteConversion(ExecuteFlags.Convert | (sender is Button ? 0 : ExecuteFlags.NoResume));
 
-    private void ResumeToolStripMenuItemClick(object sender, EventArgs e) =>
+    private void ResumeToolStripMenuItemClick(object? sender, EventArgs e) =>
         ExecuteConversion(ExecuteFlags.Resume);
 
     private void ExecuteConversion(ExecuteFlags executeFlags)

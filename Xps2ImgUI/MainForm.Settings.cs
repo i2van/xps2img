@@ -18,9 +18,9 @@ public partial class MainForm
         public PropertySort PropertySort { get; set; }
         public PropertySort PreferencesPropertySort { get; set; }
         public bool ShowCommandLine { get; set; }
-        public string CommandLine { get; set; }
-        public Preferences Preferences { get; set; }
-        public FormState MainFormState { get; set; }
+        public string? CommandLine { get; set; }
+        public Preferences? Preferences { get; set; }
+        public FormState? MainFormState { get; set; }
     }
 
     private PropertySort _preferencesPropertySort;
@@ -36,7 +36,7 @@ public partial class MainForm
         };
     }
 
-    private void SetFormState(Form form, FormState formState)
+    private void SetFormState(Form form, FormState? formState)
     {
         if (formState is null)
         {
@@ -65,9 +65,9 @@ public partial class MainForm
             MainFormState = GetFormState(this)
         };
 
-    public void SetSettings(object serialized)
+    public void SetSettings(object? serialized)
     {
-        var settings = (Settings)serialized;
+        var settings = (Settings)serialized!;
         settingsPropertyGrid.PropertySort = settings.PropertySort;
         _preferencesPropertySort = settings.PreferencesPropertySort;
         IsCommandLineVisible = settings.ShowCommandLine;

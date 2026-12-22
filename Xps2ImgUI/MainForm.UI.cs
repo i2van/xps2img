@@ -87,7 +87,7 @@ public partial class MainForm
         settingsPropertyGrid.ReadOnly = isRunning;
 
         _shortenExtensionToolStripMenuItem.Enabled =
-            _resetToolStripButton.Enabled =
+            _resetToolStripButton!.Enabled =
                 _loadToolStripButton.Enabled = !isRunning;
         
         progressBar.Value = 0;
@@ -132,7 +132,7 @@ public partial class MainForm
                     Resources.Strings.ElapsedTimeTextTemplateShort);
     }
     
-    private void UpdateFailedStatus(string message, Exception exception = null, int? page = null)
+    private void UpdateFailedStatus(string message, Exception? exception = null, int? page = null)
     {
         _conversionFailed = true;
 
@@ -207,12 +207,12 @@ public partial class MainForm
     private string ConvertedImagesFolder =>
         Xps2ImgLib.Converter.GetOutputDirFor(Model.SrcFile, Model.OutDir, true);
 
-    private volatile ConversionProgressEventArgs _conversionProgressEventArgs;
+    private volatile ConversionProgressEventArgs? _conversionProgressEventArgs;
 
     private volatile bool _conversionFailed;
 
-    private string _srcFileDisplayName;
-    private string _uiCommandLine;
+    private string? _srcFileDisplayName;
+    private string _uiCommandLine = null!;
 
     private readonly Timer _elapsedTimer = new Timer();
 

@@ -9,7 +9,7 @@ namespace Xps2ImgLib;
 
 internal static class ImageWriter
 {
-    private static BitmapEncoder CreateEncoder(ImageType imageType, ImageOptions imageOptions)
+    private static BitmapEncoder CreateEncoder(ImageType imageType, ImageOptions? imageOptions)
     {
         imageOptions = imageOptions ?? ImageOptions.Default;
 

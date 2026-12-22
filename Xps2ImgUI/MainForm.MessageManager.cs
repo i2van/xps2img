@@ -12,7 +12,7 @@ namespace Xps2ImgUI;
 
 public partial class MainForm
 {
-    private void ShowErrorMessageBox(string text, Exception exception = null, bool error = true, string taskInstruction = null, string taskText = null, string closeText = null)
+    private void ShowErrorMessageBox(string text, Exception? exception = null, bool error = true, string? taskInstruction = null, string? taskText = null, string? closeText = null)
     {
         var message = text.AppendDot();
 
@@ -62,7 +62,7 @@ public partial class MainForm
         }
     }
 
-    private bool ShowConfirmationMessageBox(string text, string messageToAppend = null, MessageBoxDefaultButton messageBoxDefaultButton = MessageBoxDefaultButton.Button2, MessageBoxIcon messageBoxIcon = MessageBoxIcon.Exclamation, Exception exception = null)
+    private bool ShowConfirmationMessageBox(string text, string? messageToAppend = null, MessageBoxDefaultButton messageBoxDefaultButton = MessageBoxDefaultButton.Button2, MessageBoxIcon messageBoxIcon = MessageBoxIcon.Exclamation, Exception? exception = null)
     {
         GetTaskDialogMessageParams(
             text,
@@ -128,13 +128,13 @@ public partial class MainForm
 
     private void GetTaskDialogMessageParams(
         string message,
-        out string taskInstruction,
-        out string taskText,
+        out string? taskInstruction,
+        out string? taskText,
         out TaskDialogIcon taskDialogStandardIcon,
         out bool footerCheckBoxChecked,
-        out Action noConfirmation,
-        out string footerText,
-        out string okCommand)
+        out Action? noConfirmation,
+        out string? footerText,
+        out string? okCommand)
     {
         footerText = null;
 
@@ -203,9 +203,9 @@ public partial class MainForm
         }
     }
 
-    private static void AddDetails(TaskDialogPage taskDialog, string message) =>
+    private static void AddDetails(TaskDialogPage taskDialog, string? message) =>
         TaskDialogUtils.AddDetails(taskDialog, message, Resources.Strings.HideDetails, Resources.Strings.ShowDetails);
 
-    internal static void AddExceptionDetails(TaskDialogPage taskDialog, Exception ex) =>
+    internal static void AddExceptionDetails(TaskDialogPage taskDialog, Exception? ex) =>
         TaskDialogUtils.AddExceptionDetails(taskDialog, ex, Resources.Strings.HideDetails, Resources.Strings.ShowDetails);
 }

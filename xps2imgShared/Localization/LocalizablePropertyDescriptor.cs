@@ -15,7 +15,7 @@ public class LocalizablePropertyDescriptor : PropertyDescriptor
     private readonly ILocalizablePropertyDescriptorStrategy _localizablePropertyDescriptorStrategy;
     private readonly StringsSource _stringsSource;
     private readonly bool _hasTypedDefaultValue;
-    private readonly object _typedDefaultValue;
+    private readonly object? _typedDefaultValue;
 
     private readonly Dictionary<Type, LocalizableEnumConverter> _typeToLocalizableEnumConverter = new Dictionary<Type, LocalizableEnumConverter>();
 
@@ -46,7 +46,7 @@ public class LocalizablePropertyDescriptor : PropertyDescriptor
             ? !Equals(GetValue(component), _typedDefaultValue)
             : _propertyDescriptor.CanResetValue(component);
 
-    public override object GetValue(object component) =>
+    public override object? GetValue(object? component) =>
         _propertyDescriptor.GetValue(component);
 
     public override void ResetValue(object component)
@@ -60,7 +60,7 @@ public class LocalizablePropertyDescriptor : PropertyDescriptor
         _propertyDescriptor.ResetValue(component);
     }
 
-    public override void SetValue(object component, object value) =>
+    public override void SetValue(object? component, object? value) =>
         _propertyDescriptor.SetValue(component, value);
 
     public override bool ShouldSerializeValue(object component) =>

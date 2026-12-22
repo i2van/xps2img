@@ -64,7 +64,7 @@ internal sealed partial class CountdownForm : Form, IFormLocalization
 
     protected override void OnFormClosed(FormClosedEventArgs e)
     {
-        iconPictureBox.Image.Dispose();
+        iconPictureBox.Image!.Dispose();
         countdownTimer.Dispose();
 
         ManageEvents(false);
@@ -84,7 +84,7 @@ internal sealed partial class CountdownForm : Form, IFormLocalization
         }
     }
 
-    private void CancelButtonGotFocus(object sender, EventArgs e)
+    private void CancelButtonGotFocus(object? sender, EventArgs e)
     {
         ManageEvents(false);
 
@@ -95,7 +95,7 @@ internal sealed partial class CountdownForm : Form, IFormLocalization
         countdownProgressBar.Visible = false;
     }
 
-    private void CountdownTimerTick(object sender, EventArgs e)
+    private void CountdownTimerTick(object? sender, EventArgs e)
     {
         if (countdownProgressBar.Value == 0)
         {

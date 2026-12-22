@@ -69,11 +69,11 @@ public class OptionAttribute : Attribute
 
         _longOptEx.DescriptionKey = DescriptionKey;
         _longOptEx.BoundPropertyName = name;
-        _longOptEx.TypeConverter = (TypeConverter)(ConverterType is null ? TypeDescriptor.GetConverter(propertyInfo.PropertyType) : Activator.CreateInstance(ConverterType));
+        _longOptEx.TypeConverter = (TypeConverter)(ConverterType is null ? TypeDescriptor.GetConverter(propertyInfo.PropertyType) : Activator.CreateInstance(ConverterType)!);
         _longOptEx.BoundObject = optionsObject;
         _longOptEx.DefaultValue = DefaultValue;
 
-        if (!ignoreDefault && DefaultValue is not null && _longOptEx?.TypeConverter.GetType() != typeof(NullableConverter))
+        if (!ignoreDefault && DefaultValue is not null && _longOptEx.TypeConverter.GetType() != typeof(NullableConverter))
         {
             _longOptEx.SetPropertyValue(DefaultValue);
         }
@@ -86,7 +86,7 @@ public class OptionAttribute : Attribute
         return _longOptEx;
     }
 
-    private IValidator CreateValidator(Type propertyType)
+    private IValidator? CreateValidator(Type propertyType)
     {
         if (IsNoValidation || ValidationExpression is null)
         {
@@ -96,7 +96,7 @@ public class OptionAttribute : Attribute
         var validationType = ValidationExpression as Type;
         if (validationType is not null)
         {
-            return (IValidator)Activator.CreateInstance(validationType);
+            return (IValidator)Activator.CreateInstance(validationType)!;
         }
 
         var validationExpression = ValidationExpression as string;
@@ -108,24 +108,24 @@ public class OptionAttribute : Attribute
         throw new InvalidCastException("Only 'string' or 'Type' types are supported");
     }
 
-    public string DescriptionKey { get; set; }
+    public string? DescriptionKey { get; set; }
 
-    public string DefaultValue { get; set; }
+    public string? DefaultValue { get; set; }
 
     public OptionFlags Flags { get; set; }
 
-    public object ValidationExpression { get; set; }
+    public object? ValidationExpression { get; set; }
 
     public bool IsInternal => (Flags & OptionFlags.Internal) != 0;
     public bool IsNoValidation => (Flags & OptionFlags.NoValidation) != 0;
     public bool IsNoDefaultValueDescription => (Flags & OptionFlags.NoDefaultValueDescription) != 0;
 
-    public Type ConverterType { get; set; }
+    public Type? ConverterType { get; set; }
 
     private LongOptEx _longOptEx;
 
     // Unnamed options only.
-    protected OptionAttribute(string description, bool isRequired) =>
+    protected OptionAttribute(string? description, bool isRequired) =>
         _longOptEx = new LongOptEx(description, isRequired);
 }
 

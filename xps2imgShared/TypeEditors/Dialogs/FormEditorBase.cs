@@ -9,7 +9,7 @@ namespace Xps2Img.Shared.TypeEditors.Dialogs;
 
 public abstract class FormEditorBase<T, TV> : UITypeEditor where T: Form, IFormValue<TV>, new() where TV: new()
 {
-    public override object EditValue(ITypeDescriptorContext context, IServiceProvider provider, object value)
+    public override object? EditValue(ITypeDescriptorContext? context, IServiceProvider provider, object? value)
     {
         var windowsFormsEditorService = provider.GetWindowsFormsEditorService();
         if (windowsFormsEditorService is null)
@@ -19,7 +19,7 @@ public abstract class FormEditorBase<T, TV> : UITypeEditor where T: Form, IFormV
 
         using (var form = new T())
         {
-            InitForm(form, context, (TV)value);
+            InitForm(form, context, (TV)value!);
 
             form.FormClosing += FormClosing;
             windowsFormsEditorService.DropDownControl(form);
@@ -27,14 +27,14 @@ public abstract class FormEditorBase<T, TV> : UITypeEditor where T: Form, IFormV
 
             return form.DialogResult == DialogResult.OK ? form.Value : value;
 
-            void FormClosing(object sender, FormClosingEventArgs e) =>
+            void FormClosing(object? sender, FormClosingEventArgs e) =>
                 windowsFormsEditorService.CloseDropDown();
         }
     }
 
-    protected abstract void InitForm(T form, ITypeDescriptorContext context, TV value);
+    protected abstract void InitForm(T form, ITypeDescriptorContext? context, TV value);
 
-    public override UITypeEditorEditStyle GetEditStyle(ITypeDescriptorContext context) =>
+    public override UITypeEditorEditStyle GetEditStyle(ITypeDescriptorContext? context) =>
         UITypeEditorEditStyle.DropDown;
 
     public override bool IsDropDownResizable =>

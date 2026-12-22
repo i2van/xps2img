@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.ComponentModel;
+using System.Diagnostics.CodeAnalysis;
 using System.Drawing;
 using System.IO;
 using System.Windows.Forms;
@@ -52,7 +53,7 @@ public sealed partial class MainForm : Form, IFormLocalization, ISettings
         settingsPropertyGrid.AdjustHeight(this, 25);
     }
 
-    private void OnSessionSwitch(object sender, SessionSwitchEventArgs e)
+    private void OnSessionSwitch(object? sender, SessionSwitchEventArgs e)
     {
         if (e.Reason != SessionSwitchReason.ConsoleDisconnect &&
             e.Reason != SessionSwitchReason.RemoteDisconnect ||
@@ -280,7 +281,7 @@ public sealed partial class MainForm : Form, IFormLocalization, ISettings
         {
             var action = new PostActionTypeConverter().ConvertToString(Model.ShutdownType);
 
-            using (var confirmForm = new CountdownForm(action, _preferences.WaitForShutdownSeconds)
+            using (var confirmForm = new CountdownForm(action!, _preferences.WaitForShutdownSeconds)
             {
                 OKText = string.Format(Resources.Strings.DoItNowFormat, action),
                 ConfirmChecked = !_preferences.ConfirmOnAfterConversion
@@ -342,7 +343,7 @@ public sealed partial class MainForm : Form, IFormLocalization, ISettings
         return true;
     }
 
-    private static string GetDragFile(IDataObject dataObject)
+    private static string? GetDragFile(IDataObject dataObject)
     {
         if(!dataObject.GetDataPresent(DataFormats.FileDrop))
         {
@@ -381,8 +382,9 @@ public sealed partial class MainForm : Form, IFormLocalization, ISettings
         }
     }
 
-    private Xps2ImgModel _model;
+    private Xps2ImgModel _model = null!;
 
+    [AllowNull]
     [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
     internal Xps2ImgModel Model
     {

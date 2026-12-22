@@ -31,7 +31,7 @@ internal partial class PreferencesForm
             _originalUseFullExePath = Preferences.UseFullExePath;
         }
 
-        public void NotifyIfChanged(Action afterApplicationLanguageAction = null, bool resetAll = false)
+        public void NotifyIfChanged(Action? afterApplicationLanguageAction = null, bool resetAll = false)
         {
             NotifyIfApplicationLanguageChanged(afterApplicationLanguageAction, resetAll);
             NotifyIfClassicLookChanged(resetAll);
@@ -84,7 +84,7 @@ internal partial class PreferencesForm
             _preferencesForm.ChangePropertyUseFullExePath();
         }
 
-        private void NotifyIfApplicationLanguageChanged(Action afterApplicationLanguageAction, bool resetAll)
+        private void NotifyIfApplicationLanguageChanged(Action? afterApplicationLanguageAction, bool resetAll)
         {
             if (Preferences.ApplicationLanguage == _originalApplicationLanguage)
             {

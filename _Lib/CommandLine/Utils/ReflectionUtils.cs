@@ -10,7 +10,7 @@ namespace CommandLine.Utils;
 
 public static class ReflectionUtils
 {
-    public static void SetDefaultValues(object obj, Func<PropertyInfo, bool> propertyFilter = null)
+    public static void SetDefaultValues(object obj, Func<PropertyInfo, bool>? propertyFilter = null)
     {
         ForEachPropertyInfo(obj, SetFilteredDefaultValue);
 
@@ -25,15 +25,15 @@ public static class ReflectionUtils
 
     public static TypeConverter GetTypeConverter(PropertyInfo propertyInfo)
     {
-        TypeConverter typeConverter = null;
+        TypeConverter? typeConverter = null;
 
-        var typeConverterAttribute = (TypeConverterAttribute)Attribute.GetCustomAttribute(propertyInfo, typeof(TypeConverterAttribute));
+        var typeConverterAttribute = (TypeConverterAttribute?)Attribute.GetCustomAttribute(propertyInfo, typeof(TypeConverterAttribute));
         if (typeConverterAttribute is not null)
         {
             var converterType = Type.GetType(typeConverterAttribute.ConverterTypeName);
             if (converterType is not null)
             {
-                typeConverter = (TypeConverter)Activator.CreateInstance(converterType);
+                typeConverter = (TypeConverter?)Activator.CreateInstance(converterType);
             }
         }
 
@@ -49,7 +49,7 @@ public static class ReflectionUtils
         }
     }
 
-    private static object GetDefaultValue(PropertyInfo propertyInfo)
+    private static object? GetDefaultValue(PropertyInfo propertyInfo)
     {
         var defaultValueAttribute = propertyInfo.FirstOrDefaultAttribute<DefaultValueAttribute>();
         if (defaultValueAttribute is not null)
@@ -74,7 +74,7 @@ public static class ReflectionUtils
         private IEnumerable<T> GetCustomAttributes<T>(bool inherit = true) where T : Attribute =>
             memberInfo.GetCustomAttributes(typeof(T), inherit).OfType<T>();
 
-        public T FirstOrDefaultAttribute<T>() where T : Attribute =>
+        public T? FirstOrDefaultAttribute<T>() where T : Attribute =>
             memberInfo.GetCustomAttributes<T>().FirstOrDefault();
 
         // ReSharper disable UnusedMember.Global
@@ -89,7 +89,7 @@ public static class ReflectionUtils
             FirstOrDefaultAttribute<T>(memberInfo) ?? activator();
     }
 
-    public static string GetPropertyName(Expression<Func<object>> propertyExpression) =>
+    public static string GetPropertyName(Expression<Func<object?>> propertyExpression) =>
         (propertyExpression.Body is UnaryExpression unaryExpression
             ? (MemberExpression) unaryExpression.Operand
             : (MemberExpression) propertyExpression.Body
@@ -98,12 +98,12 @@ public static class ReflectionUtils
     extension<T>(T obj)
     {
         public T DeepClone() =>
-            (T)DeepCloneObject(obj, new Dictionary<object, object>(ReferenceEqualityComparer.Instance));
+            (T)DeepCloneObject(obj, new Dictionary<object, object>(ReferenceEqualityComparer.Instance))!;
     }
 
-    private static readonly MethodInfo MemberwiseCloneMethod = typeof(object).GetMethod("MemberwiseClone", BindingFlags.Instance | BindingFlags.NonPublic);
+    private static readonly MethodInfo MemberwiseCloneMethod = typeof(object).GetMethod("MemberwiseClone", BindingFlags.Instance | BindingFlags.NonPublic)!;
 
-    private static object DeepCloneObject(object obj, IDictionary<object, object> clones)
+    private static object? DeepCloneObject(object? obj, IDictionary<object, object> clones)
     {
         if (obj is null || obj is string || obj.GetType().IsValueType)
         {
@@ -118,7 +118,7 @@ public static class ReflectionUtils
         switch (obj)
         {
             case Array array:
-                var clonedArray = Array.CreateInstance(array.GetType().GetElementType(), array.Length);
+                var clonedArray = Array.CreateInstance(array.GetType().GetElementType()!, array.Length);
                 clones[obj] = clonedArray;
                 for (var i = 0; i < array.Length; i++)
                 {
@@ -127,7 +127,7 @@ public static class ReflectionUtils
                 return clonedArray;
 
             case IList list:
-                var clonedList = (IList)Activator.CreateInstance(obj.GetType());
+                var clonedList = (IList)Activator.CreateInstance(obj.GetType())!;
                 clones[obj] = clonedList;
                 foreach (var item in list)
                 {
@@ -136,7 +136,7 @@ public static class ReflectionUtils
                 return clonedList;
         }
 
-        var clone = MemberwiseCloneMethod.Invoke(obj, null);
+        var clone = MemberwiseCloneMethod.Invoke(obj, null)!;
         clones[obj] = clone;
 
         for (var type = obj.GetType(); type is not null && type != typeof(object); type = type.BaseType)
@@ -155,7 +155,7 @@ public static class ReflectionUtils
 
     // ReSharper restore UnusedMember.Global
 
-    private static readonly FieldInfo ReadOnlyBackingField =
+    private static readonly FieldInfo? ReadOnlyBackingField =
         typeof(ReadOnlyAttribute).GetField("isReadOnly", BindingFlags.NonPublic | BindingFlags.Instance) ??
         typeof(ReadOnlyAttribute).GetField("<IsReadOnly>k__BackingField", BindingFlags.NonPublic | BindingFlags.Instance);
 

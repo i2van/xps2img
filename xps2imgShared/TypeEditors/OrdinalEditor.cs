@@ -5,6 +5,6 @@ namespace Xps2Img.Shared.TypeEditors;
 
 public sealed class OrdinalEditor : UITypeEditor
 {
-    public override UITypeEditorEditStyle GetEditStyle(ITypeDescriptorContext context) =>
+    public override UITypeEditorEditStyle GetEditStyle(ITypeDescriptorContext? context) =>
         UITypeEditorEditStyle.None;
 }
