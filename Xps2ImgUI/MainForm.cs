@@ -117,6 +117,7 @@ public partial class MainForm : Form, IFormLocalization, ISettings
         RegisterCultureSpecificConvertButtonSize();
 
         convertButton.ContextMenuStrip = convertContextMenuStrip;
+        convertButton.SplitMenuShowing += delegate { UpdateConvertContextMenu(); };
 
         var isCommandLineVisible = IsCommandLineVisible;
         IsCommandLineVisible = false;

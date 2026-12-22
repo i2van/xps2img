@@ -293,9 +293,12 @@ public partial class MainForm
     private void DeleteImagesToolStripMenuItemClick(object sender, EventArgs e) =>
         ExecuteDeleteImages();
 
-    private void ConvertContextMenuStripOpening(object sender, CancelEventArgs e)
+    private void ConvertContextMenuStripOpening(object sender, CancelEventArgs e) =>
+        UpdateConvertContextMenu();
+
+    private void UpdateConvertContextMenu()
     {
-        var menu = (ContextMenuStrip) sender;
+        var menu = convertContextMenuStrip;
 
         menu.Renderer = settingsPropertyGrid.ToolStripRenderer;
         

@@ -22,6 +22,12 @@ public class SplitButton : Button
 
     private TextFormatFlags _textFormatFlags = TextFormatFlags.Default;
 
+    /// <summary>
+    /// Raised before the menu is measured and positioned. Change menu items here rather than in
+    /// <see cref="ToolStripDropDown.Opening"/>, which is raised after the menu position is calculated.
+    /// </summary>
+    public event EventHandler SplitMenuShowing;
+
     public SplitButton() =>
         AutoSize = true;
 
@@ -665,7 +671,24 @@ public class SplitButton : Button
 
         State = PushButtonState.Pressed;
 
-        SplitMenuStrip?.Show(this, new Point(0, Height), ToolStripDropDownDirection.BelowRight);
+        if (SplitMenuStrip == null)
+        {
+            return;
+        }
+
+        SplitMenuShowing?.Invoke(this, EventArgs.Empty);
+
+        var menuBottom = PointToScreen(new Point(0, Height)).Y + SplitMenuStrip.PreferredSize.Height;
+
+        // The menu is shifted over the button if it does not fit below.
+        if (menuBottom > Screen.FromControl(this).WorkingArea.Bottom)
+        {
+            SplitMenuStrip.Show(this, Point.Empty, ToolStripDropDownDirection.AboveRight);
+        }
+        else
+        {
+            SplitMenuStrip.Show(this, new Point(0, Height), ToolStripDropDownDirection.BelowRight);
+        }
     }
 
     private void SplitMenuStrip_Opening(object sender, CancelEventArgs e) =>
