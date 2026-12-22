@@ -50,7 +50,7 @@ internal static class TaskDialogUtils
 
     public static void AddFooterText(TaskDialogPage page, string? footerText)
     {
-        if (string.IsNullOrEmpty(footerText))
+        if (string.IsNullOrWhiteSpace(footerText))
         {
             return;
         }
@@ -62,7 +62,7 @@ internal static class TaskDialogUtils
 
     public static void AddDetails(TaskDialogPage page, string? message, string showLess, string showMore)
     {
-        if (string.IsNullOrEmpty(message))
+        if (string.IsNullOrWhiteSpace(message))
         {
             return;
         }

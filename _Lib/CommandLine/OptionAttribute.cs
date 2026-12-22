@@ -59,7 +59,7 @@ public class OptionAttribute : Attribute
     {
         var name = propertyInfo.Name;
 
-        if (string.IsNullOrEmpty(_longOptEx.Name))
+        if (string.IsNullOrWhiteSpace(_longOptEx.Name))
         {
             var attrName = LongOptEx.GetLongName(name);
             _longOptEx = _longOptEx.HasShortOption || _longOptEx.IsShortOptionNone ?
@@ -100,7 +100,7 @@ public class OptionAttribute : Attribute
         }
 
         var validationExpression = ValidationExpression as string;
-        if (!string.IsNullOrEmpty(validationExpression))
+        if (!string.IsNullOrWhiteSpace(validationExpression))
         {
             return Validation.Parser.Parse(_longOptEx.IsEnum ? propertyType : ValidationExpression);
         }

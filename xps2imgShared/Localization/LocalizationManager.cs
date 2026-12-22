@@ -16,7 +16,7 @@ public static class LocalizationManager
         SetUICulture(CultureInfo.GetCultureInfo(lcid));
 
     public static CultureInfo SetUICulture(string? name) =>
-        SetUICulture(string.IsNullOrEmpty(name) ? CultureInfo.InvariantCulture : CultureInfo.GetCultureInfo(name));
+        SetUICulture(string.IsNullOrWhiteSpace(name) ? CultureInfo.InvariantCulture : CultureInfo.GetCultureInfo(name));
 
     public static CultureInfo SetUICulture(CultureInfo cultureInfo)
     {

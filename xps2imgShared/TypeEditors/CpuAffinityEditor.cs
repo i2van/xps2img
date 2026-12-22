@@ -26,7 +26,7 @@ public sealed class CpuAffinityEditor : CheckedListBoxEditor<string>
                         ? (string)DefaultValue!
                         : ListItems.All(static x => !x.Checked)
                             ? NewItems().ElementAt(0).ToString()
-                            : ListItems.Aggregate(string.Empty, static (s, x) => x.Checked ? s + (string.IsNullOrEmpty(s) ? string.Empty : ",") + x.Item : s));
+                            : ListItems.Aggregate(string.Empty, static (s, x) => x.Checked ? s + (string.IsNullOrWhiteSpace(s) ? string.Empty : ",") + x.Item : s));
     }
 
     private static IEnumerable<ListItem> ParseValue(int[]? value)

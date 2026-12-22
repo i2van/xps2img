@@ -20,7 +20,7 @@ internal static partial class Explorer
         Process.Start(new ProcessStartInfo
         {
             FileName = command,
-            UseShellExecute = useShellExecute || !string.IsNullOrEmpty(verb),
+            UseShellExecute = useShellExecute || !string.IsNullOrWhiteSpace(verb),
             Verb = verb,
             Arguments = arguments ?? string.Empty
         });

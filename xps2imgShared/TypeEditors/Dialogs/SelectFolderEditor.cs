@@ -33,7 +33,7 @@ public class SelectFolderEditor : SelectFileFolderEditorBase
 
             using (var dialog = new FolderBrowserDialog { SelectedPath = path, ShowNewFolderButton = true })
             {
-                if (!string.IsNullOrEmpty(Description))
+                if (!string.IsNullOrWhiteSpace(Description))
                 {
                     dialog.Description = Description;
                 }

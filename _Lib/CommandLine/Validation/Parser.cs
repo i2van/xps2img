@@ -24,7 +24,7 @@ public static class Parser
         }
 
         var validationExpressionString = validationExpression as string;
-        if (string.IsNullOrEmpty(validationExpressionString))
+        if (string.IsNullOrWhiteSpace(validationExpressionString))
         {
             return null;
         }

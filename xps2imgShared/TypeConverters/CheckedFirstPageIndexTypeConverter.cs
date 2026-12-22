@@ -23,7 +23,7 @@ public sealed partial class CheckedFirstPageIndexTypeConverter : CheckedNullable
 
         var strVal = value as string;
 
-        if (!string.IsNullOrEmpty(strVal))
+        if (!string.IsNullOrWhiteSpace(strVal))
         {
             var match = FirstPageIndexRegex().Match(strVal);
             if (match.Success)

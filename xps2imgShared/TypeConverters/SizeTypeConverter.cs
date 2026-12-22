@@ -73,7 +73,7 @@ public class SizeTypeConverter : TypeConverter
 
     public override object? ConvertFrom(ITypeDescriptorContext? context, CultureInfo? culture, object value)
     {
-        if (value is not null && !CanConvertFrom(value.GetType()) || string.IsNullOrEmpty((string?)value))
+        if (value is not null && !CanConvertFrom(value.GetType()) || string.IsNullOrWhiteSpace((string?)value))
         {
             return null;
         }
@@ -89,7 +89,7 @@ public class SizeTypeConverter : TypeConverter
         int ConvertToInt(string group)
         {
             var strVal = match.Groups[group].Value;
-            return string.IsNullOrEmpty(strVal) ? 0 : int.Parse(strVal, CultureInfo.InvariantCulture);
+            return string.IsNullOrWhiteSpace(strVal) ? 0 : int.Parse(strVal, CultureInfo.InvariantCulture);
         }
     }
 }

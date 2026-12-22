@@ -16,7 +16,7 @@ public static class IntervalParser
 {
     public static List<Interval> Parse(string? intervalString, int minValue = Interval.MinValue, int maxValue = Interval.MaxValue)
     {
-        if (intervalString is null || string.IsNullOrEmpty(intervalString.Trim()))
+        if (string.IsNullOrWhiteSpace(intervalString))
         {
             return new List<Interval> { new Interval(minValue, minValue: minValue) };
         }

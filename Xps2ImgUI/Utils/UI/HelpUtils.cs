@@ -16,7 +16,7 @@ internal static partial class HelpUtils
 
     private static bool ShowPropertyHelp(string? text, string? fallbackTopicId = null)
     {
-        if (string.IsNullOrEmpty(text))
+        if (string.IsNullOrWhiteSpace(text))
         {
             return false;
         }

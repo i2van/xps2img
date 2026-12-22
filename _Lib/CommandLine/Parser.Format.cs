@@ -25,7 +25,7 @@ public static partial class Parser
         var longOpts = GetOptionsList(optionsObject, true);
         var stringBuilder = new StringBuilder(longOpts.Count * 4);
 
-        foreach (var str in longOpts.Select(longOpt => longOpt.ToString()).Where(str => !string.IsNullOrEmpty(str)))
+        foreach (var str in longOpts.Select(longOpt => longOpt.ToString()).Where(str => !string.IsNullOrWhiteSpace(str)))
         {
             stringBuilder.AppendFormat(" {0}", str);
         }

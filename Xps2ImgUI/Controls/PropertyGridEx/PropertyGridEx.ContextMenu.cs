@@ -44,7 +44,7 @@ internal partial class PropertyGridEx
 
         var localizedString = ResourceManager.GetString(key);
 
-        return string.IsNullOrEmpty(localizedString) ? defaultValue : localizedString;
+        return string.IsNullOrWhiteSpace(localizedString) ? defaultValue : localizedString;
     }
 
     private void CleanupContextMenuStrip()
@@ -201,7 +201,7 @@ internal partial class PropertyGridEx
     {
         var englishCultureName = Thread.CurrentThread.CurrentUICulture.EnglishName;
 
-        if (string.IsNullOrEmpty(text) || CulturesToSkipLowerStripMenuText.Any(englishCultureName.StartsWith) || string.IsNullOrEmpty(englishCultureName))
+        if (string.IsNullOrWhiteSpace(text) || CulturesToSkipLowerStripMenuText.Any(englishCultureName.StartsWith) || string.IsNullOrWhiteSpace(englishCultureName))
         {
             return text;
         }

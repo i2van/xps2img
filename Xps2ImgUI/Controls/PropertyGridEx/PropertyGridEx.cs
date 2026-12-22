@@ -473,7 +473,7 @@ internal sealed partial class PropertyGridEx : PropertyGrid, IMessageFilter
 
     public bool IsResetByCategoryEnabled(string? category)
     {
-        var useCategory = !string.IsNullOrEmpty(category);
+        var useCategory = !string.IsNullOrWhiteSpace(category);
 
         return !ReflectionUtils.ForEachPropertyInfo(SelectedObject!, ShouldResetProperty);
 
@@ -514,7 +514,7 @@ internal sealed partial class PropertyGridEx : PropertyGrid, IMessageFilter
     {
         var categoryName = category;
 
-        var useCategory = !string.IsNullOrEmpty(category);
+        var useCategory = !string.IsNullOrWhiteSpace(category);
 
         if (useCategory && isLabel)
         {

@@ -39,7 +39,7 @@ public sealed class CpuAffinityTypeConverter: TypeConverter
     {
         var strValue = value as string;
 
-        if (string.IsNullOrEmpty(strValue) || Validation.IsAutoValue(strValue))
+        if (string.IsNullOrWhiteSpace(strValue) || Validation.IsAutoValue(strValue))
         {
             return null;
         }

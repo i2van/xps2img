@@ -12,7 +12,7 @@ internal sealed class ConversionErrorEventArgs: EventArgs
     {
         Message = message;
 
-        if (!string.IsNullOrEmpty(pageText) && int.TryParse(pageText, NumberStyles.Integer, CultureInfo.InvariantCulture, out var page) && page > 0)
+        if (!string.IsNullOrWhiteSpace(pageText) && int.TryParse(pageText, NumberStyles.Integer, CultureInfo.InvariantCulture, out var page) && page > 0)
         {
             Page = page;
         }

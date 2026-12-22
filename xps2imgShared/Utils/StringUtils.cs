@@ -41,7 +41,7 @@ public static partial class StringUtils
     {
         public string AppendDot()
         {
-            if (string.IsNullOrEmpty(message))
+            if (string.IsNullOrWhiteSpace(message))
             {
                 return string.Empty;
             }
@@ -62,13 +62,13 @@ public static partial class StringUtils
 
         public string HideUserName(string userName)
         {
-            if (string.IsNullOrEmpty(str))
+            if (string.IsNullOrWhiteSpace(str))
             {
                 return str;
             }
 
             // Match path segments only: user name might be a part of type or method name.
-            if (!string.IsNullOrEmpty(userName))
+            if (!string.IsNullOrWhiteSpace(userName))
             {
                 str = Regex.Replace(str, $@"(?<=[\\/]){Regex.Escape(userName)}(?!\w)", UserNamePlaceholder, RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
             }
@@ -79,7 +79,7 @@ public static partial class StringUtils
 
         public string ToUpperFirst()
         {
-            if (string.IsNullOrEmpty(str))
+            if (string.IsNullOrWhiteSpace(str))
             {
                 return str;
             }

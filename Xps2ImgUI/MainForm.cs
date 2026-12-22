@@ -317,7 +317,7 @@ public sealed partial class MainForm : Form, IFormLocalization, ISettings
     {
         var firstRequiredPropertyName = Model.FirstRequiredPropertyName;
 
-        if (string.IsNullOrEmpty(firstRequiredPropertyName))
+        if (string.IsNullOrWhiteSpace(firstRequiredPropertyName))
         {
             return false;
         }

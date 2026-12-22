@@ -17,7 +17,7 @@ internal sealed class LongOptEx : LongOpt
     public static string GetLongName(string name)
     {
         var attrName = string.Empty;
-        Array.ForEach(name.ToCharArray(), c => attrName += char.IsUpper(c) ? (string.IsNullOrEmpty(attrName) ? "" : "-") + char.ToLower(c).ToString(CultureInfo.InvariantCulture) : c.ToString(CultureInfo.InvariantCulture));
+        Array.ForEach(name.ToCharArray(), c => attrName += char.IsUpper(c) ? (string.IsNullOrWhiteSpace(attrName) ? "" : "-") + char.ToLower(c).ToString(CultureInfo.InvariantCulture) : c.ToString(CultureInfo.InvariantCulture));
         return attrName;
     }
 
@@ -41,7 +41,7 @@ internal sealed class LongOptEx : LongOpt
         base(name, (Argument)hasArg, null!,
             name == Unnamed ? ShortOptionType.Auto :
               shortOption != ShortOptionType.Auto ? shortOption :
-                string.IsNullOrEmpty(name) ? ShortOptionType.Auto : char.ToLower(name[0])) =>
+                string.IsNullOrWhiteSpace(name) ? ShortOptionType.Auto : char.ToLower(name[0])) =>
         Description = description;
 
     public void SetPropertyValue(string? value, Action<LongOptEx, string>? validationErrorAction = null)
@@ -74,13 +74,13 @@ internal sealed class LongOptEx : LongOpt
     public string? Description { get; }
     public string? DescriptionKey { get; set; }
 
-    public bool HasDescription => !string.IsNullOrEmpty(Description);
-    public bool HasDescriptionKey => !string.IsNullOrEmpty(DescriptionKey);
+    public bool HasDescription => !string.IsNullOrWhiteSpace(Description);
+    public bool HasDescriptionKey => !string.IsNullOrWhiteSpace(DescriptionKey);
 
     // BoundPropertyName, BoundObject and TypeConverter are set by OptionAttribute.Create.
     public string BoundPropertyName { get; set; } = null!;
 
-    public string DisplayName => IsUnnamed && !string.IsNullOrEmpty(BoundPropertyName) ? GetLongName(BoundPropertyName) : Name;
+    public string DisplayName => IsUnnamed && !string.IsNullOrWhiteSpace(BoundPropertyName) ? GetLongName(BoundPropertyName) : Name;
     public string DisplayArgName => Name.Split('-').Last();
 
     public object BoundObject { get; set; } = null!;
@@ -88,7 +88,7 @@ internal sealed class LongOptEx : LongOpt
     internal IValidator? Validator { get; set; }
 
     public string? DefaultValue { get; set; }
-    public bool HasDefaultValue => !string.IsNullOrEmpty(DefaultValue);
+    public bool HasDefaultValue => !string.IsNullOrWhiteSpace(DefaultValue);
 
     public TypeConverter TypeConverter { get; set; } = null!;
     public bool IsEnum => TypeConverter is EnumConverter;

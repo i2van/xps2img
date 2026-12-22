@@ -70,7 +70,7 @@ internal static class CommandLine
                                 .Message;
                                 #endif
 
-        var hintFormat = string.IsNullOrEmpty(exceptionHint)
+        var hintFormat = string.IsNullOrWhiteSpace(exceptionHint)
                            ? string.Empty
                            : string.Format((launchedAsInternal ? "{0}{0}" : "\x20") + "{{2}}", Environment.NewLine);
 

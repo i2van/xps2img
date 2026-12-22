@@ -22,7 +22,7 @@ public class SelectFileEditor : SelectFileFolderEditorBase
     public SelectFileEditor(Func<string>? filter, string? initialDirectory)
     {
         Filter = filter ?? (() => Resources.Strings.FilterAllFiles);
-        InitialDirectory = !string.IsNullOrEmpty(initialDirectory) && PathUtils.TryGetAbsolutePath(initialDirectory, out initialDirectory) ? initialDirectory : DefaultFolder;
+        InitialDirectory = !string.IsNullOrWhiteSpace(initialDirectory) && PathUtils.TryGetAbsolutePath(initialDirectory, out initialDirectory) ? initialDirectory : DefaultFolder;
     }
 
     public override UITypeEditorEditStyle GetEditStyle(ITypeDescriptorContext? context) =>

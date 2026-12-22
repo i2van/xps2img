@@ -21,7 +21,7 @@ internal partial class Xps2ImgModel
 
     private void OutputDataReceivedHandler(object? sender, DataReceivedEventArgs e)
     {
-        if (string.IsNullOrEmpty(e.Data))
+        if (string.IsNullOrWhiteSpace(e.Data))
         {
             return;
         }
@@ -74,7 +74,7 @@ internal partial class Xps2ImgModel
 
     private void ErrorDataReceivedHandler(object? sender, DataReceivedEventArgs e)
     {
-        if (string.IsNullOrEmpty(e.Data))
+        if (string.IsNullOrWhiteSpace(e.Data))
         {
             return;
         }

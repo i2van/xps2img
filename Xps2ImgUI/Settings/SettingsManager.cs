@@ -56,7 +56,7 @@ internal static class SettingsManager
     private static IEnumerable<string?> GetSettingsFileNameParts(Xps2ImgModel xps2ImgModel)
     {
         var srcFile = Path.GetFileNameWithoutExtension((xps2ImgModel.SrcFile ?? string.Empty).Trim());
-        if (string.IsNullOrEmpty(srcFile))
+        if (string.IsNullOrWhiteSpace(srcFile))
         {
             yield break;
         }

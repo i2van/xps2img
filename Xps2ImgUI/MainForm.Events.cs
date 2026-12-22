@@ -44,7 +44,7 @@ public partial class MainForm
     }
 
     private void MainFormDragEnter(object? sender, DragEventArgs e) =>
-        e.Effect = Model.IsRunning || string.IsNullOrEmpty(GetDragFile(e.Data!))
+        e.Effect = Model.IsRunning || string.IsNullOrWhiteSpace(GetDragFile(e.Data!))
                      ? DragDropEffects.None
                      : DragDropEffects.Copy;
 
@@ -52,7 +52,7 @@ public partial class MainForm
     {
         var file = GetDragFile(e.Data!);
 
-        if (!string.IsNullOrEmpty(file))
+        if (!string.IsNullOrWhiteSpace(file))
         {
             Model.SrcFile = file;
             settingsPropertyGrid.Refresh();

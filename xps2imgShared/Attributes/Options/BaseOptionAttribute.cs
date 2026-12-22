@@ -28,7 +28,7 @@ public class BaseOptionAttribute : Attribute
         set
         {
             field = value;
-            if (!string.IsNullOrEmpty(Name))
+            if (!string.IsNullOrWhiteSpace(Name))
             {
                 return;
             }
@@ -55,7 +55,7 @@ public class BaseOptionAttribute : Attribute
         Name = name ?? string.Empty;
         IsRequired = isRequired;
         IsArgRequired = isArgRequired;
-        IsUnnamed = string.IsNullOrEmpty(Name);
+        IsUnnamed = string.IsNullOrWhiteSpace(Name);
         IsNamed = !IsUnnamed;
         IsLongName = IsNamed && Name.Length > 1;
     }

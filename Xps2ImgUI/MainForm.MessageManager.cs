@@ -74,19 +74,19 @@ public partial class MainForm
             out var footerText,
             out var okCommand);
 
-        if (!string.IsNullOrEmpty(messageToAppend))
+        if (!string.IsNullOrWhiteSpace(messageToAppend))
         {
             text += messageToAppend;
         }
 
         #if DEBUG
-        if (string.IsNullOrEmpty(taskText))
+        if (string.IsNullOrWhiteSpace(taskText))
         {
             throw new InvalidOperationException("Unknown confirmation: " + text);
         }
         #endif
 
-        var dialogResult = string.IsNullOrEmpty(taskText)
+        var dialogResult = string.IsNullOrWhiteSpace(taskText)
                             ? TaskDialogUtils.NotSupported
                             : TaskDialogUtils.Show(
                                 Handle,

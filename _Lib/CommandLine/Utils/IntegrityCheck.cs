@@ -56,7 +56,7 @@ internal static class IntegrityCheck
             }
 
             // Named property.
-            if (string.IsNullOrEmpty(longOptEx.Name))
+            if (string.IsNullOrWhiteSpace(longOptEx.Name))
             {
                 errors.Add($"'Name' is not set for {FormatLongOptEx(longOptEx)}");
             }
@@ -66,7 +66,7 @@ internal static class IntegrityCheck
                 errors.Add($"'Val' is not set for {FormatLongOptEx(longOptEx)}");
             }
 
-            if (string.IsNullOrEmpty(longOptEx.BoundPropertyName))
+            if (string.IsNullOrWhiteSpace(longOptEx.BoundPropertyName))
             {
                 errors.Add($"'BoundPropertyName' is not set for {FormatLongOptEx(longOptEx)}");
             }

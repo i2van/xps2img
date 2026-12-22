@@ -38,7 +38,7 @@ public class LocalizablePropertyDescriptor : PropertyDescriptor
     private string GetLocalizedString(string id)
     {
         var str = _stringsSource.GetString(id);
-        return string.IsNullOrEmpty(str) ? id : str;
+        return string.IsNullOrWhiteSpace(str) ? id : str;
     }
 
     public override bool CanResetValue(object component) =>

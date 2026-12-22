@@ -121,6 +121,6 @@ internal static class OptionsFormatter
                     .Select(o => optionsToExclude?.Contains(o.Name) == true
                                     ? string.Empty
                                     : FormatOption(exceptionIfNoRequired, includeFiltered, optionsObject, o, CurrentOptionFormatInfo))
-                    .Where(f => !string.IsNullOrEmpty(f))
+                    .Where(f => !string.IsNullOrEmpty(f)) // Unicode whitespace is a valid path.
                     .ToList());
 }

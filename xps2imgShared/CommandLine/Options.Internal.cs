@@ -17,7 +17,7 @@ public partial class Options
 
     [Browsable(false)]
     public bool HasInternal =>
-        !string.IsNullOrEmpty(Internal);
+        !string.IsNullOrWhiteSpace(Internal);
 
     [Browsable(false)]
     public string InternalCancelEventName =>

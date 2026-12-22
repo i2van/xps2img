@@ -134,6 +134,7 @@ public sealed partial class Converter : IDisposable
     // ReSharper disable once MemberCanBePrivate.Global
     public static string GetOutputDirFor(string? xpsFileName, string? outputDir, bool create = false)
     {
+        // Unicode whitespace is a valid path: falling back to another folder might delete wrong images on clean.
         if (string.IsNullOrEmpty(outputDir))
         {
             if (string.IsNullOrEmpty(xpsFileName))

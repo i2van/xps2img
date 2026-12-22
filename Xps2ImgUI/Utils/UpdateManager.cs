@@ -223,7 +223,7 @@ internal sealed partial class UpdateManager : IUpdateManager
 
         try
         {
-            if (!HasUpdate || string.IsNullOrEmpty(_downloadUrl))
+            if (!HasUpdate || string.IsNullOrWhiteSpace(_downloadUrl))
             {
                 throw new InvalidOperationException("DownloadUrl is not set.");
             }
@@ -307,7 +307,7 @@ internal sealed partial class UpdateManager : IUpdateManager
     {
         try
         {
-            if (string.IsNullOrEmpty(_downloadedFile))
+            if (string.IsNullOrWhiteSpace(_downloadedFile))
             {
                 throw new InvalidOperationException("Downloaded file is not found.");
             }
