@@ -1,18 +1,17 @@
 ﻿using System;
 
-namespace Xps2ImgLib
+namespace Xps2ImgLib;
+
+public partial class Converter
 {
-    public partial class Converter
+    private interface IMediator : IDisposable
     {
-        private interface IMediator : IDisposable
-        {
-            void Init(Action actionCreate, Action actionDispose);
+        void Init(Action actionCreate, Action actionDispose);
 
-            void Convert(Action convertAction, Action<ProgressEventArgs> fireProgress, Action<ErrorEventArgs> fireError);
-            void RequestStop();
+        void Convert(Action convertAction, Action<ProgressEventArgs> fireProgress, Action<ErrorEventArgs> fireError);
+        void RequestStop();
 
-            void FireOnProgress(ProgressEventArgs args);
-            void FireOnError(ErrorEventArgs args);
-        }
+        void FireOnProgress(ProgressEventArgs args);
+        void FireOnError(ErrorEventArgs args);
     }
 }

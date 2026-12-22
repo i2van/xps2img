@@ -1,10 +1,9 @@
-﻿namespace Xps2Img.Shared.CommandLine.Validators
+﻿namespace Xps2Img.Shared.CommandLine.Validators;
+
+public class CpuAffinityValidator : IntervalValidator
 {
-    public class CpuAffinityValidator : IntervalValidator
+    public CpuAffinityValidator() :
+        base(0)
     {
-        public CpuAffinityValidator() :
-            base(0)
-        {
-        }
     }
 }

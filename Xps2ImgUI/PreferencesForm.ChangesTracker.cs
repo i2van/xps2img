@@ -4,102 +4,101 @@ using Xps2Img.Shared.Enums;
 
 using Xps2ImgUI.Settings;
 
-namespace Xps2ImgUI
+namespace Xps2ImgUI;
+
+public partial class PreferencesForm
 {
-    public partial class PreferencesForm
+    private class ChangesTracker
     {
-        private class ChangesTracker
+        private readonly LanguagesSupported _originalApplicationLanguage;
+
+        private readonly bool _originalClassicLook;
+        private readonly bool _originalAlwaysResume;
+        private readonly bool _originalUseFullExePath;
+
+        private readonly PreferencesForm _preferencesForm;
+
+        private Preferences Preferences =>
+            _preferencesForm.Preferences;
+
+        public ChangesTracker(PreferencesForm preferencesForm)
         {
-            private readonly LanguagesSupported _originalApplicationLanguage;
+            _preferencesForm = preferencesForm;
 
-            private readonly bool _originalClassicLook;
-            private readonly bool _originalAlwaysResume;
-            private readonly bool _originalUseFullExePath;
+            _originalApplicationLanguage = Preferences.ApplicationLanguage;
+            _originalClassicLook = Preferences.ClassicLook;
+            _originalAlwaysResume = Preferences.AlwaysResume;
+            _originalUseFullExePath = Preferences.UseFullExePath;
+        }
 
-            private readonly PreferencesForm _preferencesForm;
+        public void NotifyIfChanged(Action afterApplicationLanguageAction = null, bool resetAll = false)
+        {
+            NotifyIfApplicationLanguageChanged(afterApplicationLanguageAction, resetAll);
+            NotifyIfClassicLookChanged(resetAll);
+            NotifyIfAlwaysResumeChanged(resetAll);
+            NotifyIfUseFullExePathChanged(resetAll);
+        }
 
-            private Preferences Preferences =>
-                _preferencesForm.Preferences;
-
-            public ChangesTracker(PreferencesForm preferencesForm)
+        private void NotifyIfAlwaysResumeChanged(bool resetAll)
+        {
+            if (Preferences.AlwaysResume == _originalAlwaysResume)
             {
-                _preferencesForm = preferencesForm;
-
-                _originalApplicationLanguage = Preferences.ApplicationLanguage;
-                _originalClassicLook = Preferences.ClassicLook;
-                _originalAlwaysResume = Preferences.AlwaysResume;
-                _originalUseFullExePath = Preferences.UseFullExePath;
+                return;
             }
 
-            public void NotifyIfChanged(Action afterApplicationLanguageAction = null, bool resetAll = false)
+            if (resetAll)
             {
-                NotifyIfApplicationLanguageChanged(afterApplicationLanguageAction, resetAll);
-                NotifyIfClassicLookChanged(resetAll);
-                NotifyIfAlwaysResumeChanged(resetAll);
-                NotifyIfUseFullExePathChanged(resetAll);
+                Preferences.AlwaysResume = _originalAlwaysResume;
             }
 
-            private void NotifyIfAlwaysResumeChanged(bool resetAll)
+            _preferencesForm.ChangePropertyAlwaysResume();
+        }
+
+        private void NotifyIfClassicLookChanged(bool resetAll)
+        {
+            if (Preferences.ClassicLook == _originalClassicLook)
             {
-                if (Preferences.AlwaysResume == _originalAlwaysResume)
-                {
-                    return;
-                }
-
-                if (resetAll)
-                {
-                    Preferences.AlwaysResume = _originalAlwaysResume;
-                }
-
-                _preferencesForm.ChangePropertyAlwaysResume();
+                return;
             }
 
-            private void NotifyIfClassicLookChanged(bool resetAll)
+            if (resetAll)
             {
-                if (Preferences.ClassicLook == _originalClassicLook)
-                {
-                    return;
-                }
-
-                if (resetAll)
-                {
-                    Preferences.ClassicLook = _originalClassicLook;
-                }
-
-                _preferencesForm.ChangePropertyGridLook();
+                Preferences.ClassicLook = _originalClassicLook;
             }
 
-            private void NotifyIfUseFullExePathChanged(bool resetAll)
+            _preferencesForm.ChangePropertyGridLook();
+        }
+
+        private void NotifyIfUseFullExePathChanged(bool resetAll)
+        {
+            if (Preferences.UseFullExePath == _originalUseFullExePath)
             {
-                if (Preferences.UseFullExePath == _originalUseFullExePath)
-                {
-                    return;
-                }
-
-                if (resetAll)
-                {
-                    Preferences.UseFullExePath = _originalUseFullExePath;
-                }
-
-                _preferencesForm.ChangePropertyUseFullExePath();
+                return;
             }
 
-            private void NotifyIfApplicationLanguageChanged(Action afterApplicationLanguageAction, bool resetAll)
+            if (resetAll)
             {
-                if (Preferences.ApplicationLanguage == _originalApplicationLanguage)
-                {
-                    return;
-                }
-
-                if (resetAll)
-                {
-                    Preferences.ApplicationLanguage = _originalApplicationLanguage;
-                }
-
-                _preferencesForm.ChangeCulture();
-
-                afterApplicationLanguageAction?.Invoke();
+                Preferences.UseFullExePath = _originalUseFullExePath;
             }
+
+            _preferencesForm.ChangePropertyUseFullExePath();
+        }
+
+        private void NotifyIfApplicationLanguageChanged(Action afterApplicationLanguageAction, bool resetAll)
+        {
+            if (Preferences.ApplicationLanguage == _originalApplicationLanguage)
+            {
+                return;
+            }
+
+            if (resetAll)
+            {
+                Preferences.ApplicationLanguage = _originalApplicationLanguage;
+            }
+
+            _preferencesForm.ChangeCulture();
+
+            afterApplicationLanguageAction?.Invoke();
         }
     }
 }

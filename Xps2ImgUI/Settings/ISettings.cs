@@ -1,11 +1,10 @@
 ﻿using System;
 
-namespace Xps2ImgUI.Settings
+namespace Xps2ImgUI.Settings;
+
+public interface ISettings
 {
-    public interface ISettings
-    {
-        object GetSettings();
-        void SetSettings(object serialized);
-        Type GetSettingsType();
-    }
+    object GetSettings();
+    void SetSettings(object serialized);
+    Type GetSettingsType();
 }

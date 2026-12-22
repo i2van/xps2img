@@ -1,9 +1,8 @@
-﻿namespace Xps2ImgLib
+﻿namespace Xps2ImgLib;
+
+public enum PageCrop
 {
-	public enum PageCrop
-	{
-		None,
-		Crop,
-		Fit
-	};
-}
+	None,
+	Crop,
+	Fit
+};

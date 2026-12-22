@@ -1,11 +1,10 @@
 ﻿using System;
 
-namespace Xps2Img.Shared.Localization.Forms
-{
-    public interface IFormLocalization
-    {
-        event EventHandler Closed;
+namespace Xps2Img.Shared.Localization.Forms;
 
-        void UICultureChanged();
-    }
+public interface IFormLocalization
+{
+    event EventHandler Closed;
+
+    void UICultureChanged();
 }

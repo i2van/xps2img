@@ -1,12 +1,11 @@
-﻿namespace Xps2ImgUI.Settings
+﻿namespace Xps2ImgUI.Settings;
+
+public partial class Preferences
 {
-    public partial class Preferences
+    public enum CheckInterval
     {
-        public enum CheckInterval
-        {
-            Never,
-            Weekly,
-            Monthly
-        }
+        Never,
+        Weekly,
+        Monthly
     }
 }

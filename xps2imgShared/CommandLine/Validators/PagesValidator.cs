@@ -1,10 +1,9 @@
-﻿namespace Xps2Img.Shared.CommandLine.Validators
+﻿namespace Xps2Img.Shared.CommandLine.Validators;
+
+public class PagesValidator : IntervalValidator
 {
-    public class PagesValidator : IntervalValidator
+    public PagesValidator() :
+        base(1)
     {
-        public PagesValidator() :
-            base(1)
-        {
-        }
     }
 }

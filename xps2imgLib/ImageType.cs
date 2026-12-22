@@ -1,11 +1,10 @@
-﻿namespace Xps2ImgLib
+﻿namespace Xps2ImgLib;
+
+public enum ImageType
 {
-    public enum ImageType
-    {
-        Png,
-        Jpeg,
-        Tiff,
-        Bmp,
-        Gif
-    }
+    Png,
+    Jpeg,
+    Tiff,
+    Bmp,
+    Gif
 }

@@ -1,11 +1,10 @@
 ﻿using Gnu.Getopt;
 
-namespace CommandLine
+namespace CommandLine;
+
+public enum ArgumentExpectancy
 {
-    public enum ArgumentExpectancy
-    {
-        No = Argument.No,
-        Optional = Argument.Optional,
-        Required = Argument.Required
-    }
+    No = Argument.No,
+    Optional = Argument.Optional,
+    Required = Argument.Required
 }

@@ -4,80 +4,79 @@ using System.Windows.Forms;
 
 using Xps2Img.Shared.Localization.Forms;
 
-namespace Xps2Img.Shared.Dialogs
+namespace Xps2Img.Shared.Dialogs;
+
+public class BaseForm : Form, IFormLocalization
 {
-    public class BaseForm : Form, IFormLocalization
+    protected BaseForm()
     {
-        protected BaseForm()
-        {
-            TopLevel = false;
+        TopLevel = false;
 
-            if (!DesignMode)
-            {
-                FormBorderStyle = FormBorderStyle.None;
-                this.EnableFormLocalization();
-            }
+        if (!DesignMode)
+        {
+            FormBorderStyle = FormBorderStyle.None;
+            this.EnableFormLocalization();
         }
+    }
 
-        private new bool DesignMode =>
-            base.DesignMode || LicenseManager.UsageMode == LicenseUsageMode.Designtime;
+    private new bool DesignMode =>
+        base.DesignMode || LicenseManager.UsageMode == LicenseUsageMode.Designtime;
 
-        protected override CreateParams CreateParams
+    protected override CreateParams CreateParams
+    {
+        get
         {
-            get
-            {
-                // ReSharper disable IdentifierTypo
-                // ReSharper disable InconsistentNaming
-                const int WS_EX_COMPOSITED = 0x02000000;
-                const int WS_CLIPCHILDREN  = 0x02000000;
-                // ReSharper restore InconsistentNaming
-                // ReSharper restore IdentifierTypo
+            // ReSharper disable IdentifierTypo
+            // ReSharper disable InconsistentNaming
+            const int WS_EX_COMPOSITED = 0x02000000;
+            const int WS_CLIPCHILDREN  = 0x02000000;
+            // ReSharper restore InconsistentNaming
+            // ReSharper restore IdentifierTypo
 
-                var createParams = base.CreateParams;
-                createParams.ExStyle |= WS_EX_COMPOSITED;
-                createParams.Style   &= ~WS_CLIPCHILDREN;
+            var createParams = base.CreateParams;
+            createParams.ExStyle |= WS_EX_COMPOSITED;
+            createParams.Style   &= ~WS_CLIPCHILDREN;
 
-                return createParams;
-            }
+            return createParams;
         }
+    }
 
-        protected override void OnLoad(EventArgs e)
+    protected override void OnLoad(EventArgs e)
+    {
+        base.OnLoad(e);
+
+        if (!DesignMode)
         {
-            base.OnLoad(e);
+            ((Button)AcceptButton).Click += OKButtonClick;
+            ((Button)CancelButton).Click += CancelButtonClick;
 
-            if (!DesignMode)
-            {
-                ((Button)AcceptButton).Click += OKButtonClick;
-                ((Button)CancelButton).Click += CancelButtonClick;
-
-                UICultureChanged();
-            }
+            UICultureChanged();
         }
+    }
 
-        protected virtual bool CanClose() => true;
+    protected virtual bool CanClose() => true;
 
-        private void Close(bool ok)
+    private void Close(bool ok)
+    {
+        DialogResult = ok ? DialogResult.OK : DialogResult.Cancel;
+        if (!ok || CanClose())
         {
-            DialogResult = ok ? DialogResult.OK : DialogResult.Cancel;
-            if (!ok || CanClose())
-            {
-                Close();
-            }
+            Close();
         }
+    }
 
-        private void OKButtonClick(object sender, EventArgs e) =>
-            Close(true);
+    private void OKButtonClick(object sender, EventArgs e) =>
+        Close(true);
 
-        private void CancelButtonClick(object sender, EventArgs e) =>
-            Close(false);
+    private void CancelButtonClick(object sender, EventArgs e) =>
+        Close(false);
 
-        public virtual void UICultureChanged()
+    public virtual void UICultureChanged()
+    {
+        if (IsHandleCreated)
         {
-            if (IsHandleCreated)
-            {
-                ((Button)AcceptButton).Text = Resources.Strings.Apply;
-                ((Button)CancelButton).Text = Resources.Strings.Close;
-            }
+            ((Button)AcceptButton).Text = Resources.Strings.Apply;
+            ((Button)CancelButton).Text = Resources.Strings.Close;
         }
     }
 }

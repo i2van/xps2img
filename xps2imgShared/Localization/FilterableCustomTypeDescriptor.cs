@@ -4,59 +4,58 @@ using System.Linq;
 
 using Xps2Img.Shared.Attributes.UI;
 
-namespace Xps2Img.Shared.Localization
+namespace Xps2Img.Shared.Localization;
+
+public class FilterableCustomTypeDescriptor: LocalizableTypeDescriptor
 {
-    public class FilterableCustomTypeDescriptor: LocalizableTypeDescriptor
+    private readonly object _object;
+
+    public FilterableCustomTypeDescriptor(object obj)
+        : base(null, null, null) =>
+        _object = obj;
+
+    public override PropertyDescriptorCollection GetProperties(Attribute[] attributes)
     {
-        private readonly object _object;
+        var objectPropertyDescriptorCollection = TypeDescriptor.GetProperties(_object, attributes, true);
+        var propertyDescriptorCollection = new PropertyDescriptorCollection(new PropertyDescriptor[0]);
 
-        public FilterableCustomTypeDescriptor(object obj)
-            : base(null, null, null) =>
-            _object = obj;
-
-        public override PropertyDescriptorCollection GetProperties(Attribute[] attributes)
+        foreach (PropertyDescriptor pd in objectPropertyDescriptorCollection)
         {
-            var objectPropertyDescriptorCollection = TypeDescriptor.GetProperties(_object, attributes, true);
-            var propertyDescriptorCollection = new PropertyDescriptorCollection(new PropertyDescriptor[0]);
+            var include = false;
+            var dynamic = false;
 
-            foreach (PropertyDescriptor pd in objectPropertyDescriptorCollection)
+            foreach (var dynamicPropertyFilterAttribute in pd.Attributes.OfType<DynamicPropertyFilterAttribute>())
             {
-                var include = false;
-                var dynamic = false;
+                dynamic = true;
 
-                foreach (var dynamicPropertyFilterAttribute in pd.Attributes.OfType<DynamicPropertyFilterAttribute>())
+                var propertyDescriptor = objectPropertyDescriptorCollection[dynamicPropertyFilterAttribute.PropertyName];
+
+                include = propertyDescriptor != null && Equals(dynamicPropertyFilterAttribute.ShowOn, propertyDescriptor.GetValue(_object));
+
+                if(include)
                 {
-                    dynamic = true;
-
-                    var propertyDescriptor = objectPropertyDescriptorCollection[dynamicPropertyFilterAttribute.PropertyName];
-
-                    include = propertyDescriptor != null && Equals(dynamicPropertyFilterAttribute.ShowOn, propertyDescriptor.GetValue(_object));
-
-                    if(include)
-                    {
-                        break;
-                    }
-                }
-
-                if (!dynamic || include)
-                {
-                    propertyDescriptorCollection.Add(new FilterableLocalizablePropertyDescriptor(pd));
+                    break;
                 }
             }
 
-            return propertyDescriptorCollection;
+            if (!dynamic || include)
+            {
+                propertyDescriptorCollection.Add(new FilterableLocalizablePropertyDescriptor(pd));
+            }
         }
 
-        public override PropertyDescriptorCollection GetProperties() =>
-            GetProperties(new Attribute[0]);
-
-        public override object GetPropertyOwner(PropertyDescriptor pd) =>
-            _object;
-
-        public override AttributeCollection GetAttributes() =>
-            ObjectTypeDescriptor.GetAttributes();
-
-        private ICustomTypeDescriptor ObjectTypeDescriptor =>
-            TypeDescriptor.GetProvider(_object).GetTypeDescriptor(_object);
+        return propertyDescriptorCollection;
     }
+
+    public override PropertyDescriptorCollection GetProperties() =>
+        GetProperties(new Attribute[0]);
+
+    public override object GetPropertyOwner(PropertyDescriptor pd) =>
+        _object;
+
+    public override AttributeCollection GetAttributes() =>
+        ObjectTypeDescriptor.GetAttributes();
+
+    private ICustomTypeDescriptor ObjectTypeDescriptor =>
+        TypeDescriptor.GetProvider(_object).GetTypeDescriptor(_object);
 }

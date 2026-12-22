@@ -1,21 +1,20 @@
 ﻿using System;
 using System.Globalization;
 
-namespace Xps2ImgUI.Model
+namespace Xps2ImgUI.Model;
+
+public class ConversionErrorEventArgs: EventArgs
 {
-    public class ConversionErrorEventArgs: EventArgs
+    public string Message { get; }
+    public int? Page { get; }
+
+    public ConversionErrorEventArgs(string message, string pageText = null)
     {
-        public string Message { get; }
-        public int? Page { get; }
+        Message = message;
 
-        public ConversionErrorEventArgs(string message, string pageText = null)
+        if (!string.IsNullOrEmpty(pageText) && int.TryParse(pageText, NumberStyles.Integer, CultureInfo.InvariantCulture, out var page) && page > 0)
         {
-            Message = message;
-
-            if (!string.IsNullOrEmpty(pageText) && int.TryParse(pageText, NumberStyles.Integer, CultureInfo.InvariantCulture, out var page) && page > 0)
-            {
-                Page = page;
-            }
+            Page = page;
         }
     }
 }

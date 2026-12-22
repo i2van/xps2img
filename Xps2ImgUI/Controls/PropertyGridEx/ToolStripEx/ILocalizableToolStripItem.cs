@@ -1,7 +1,6 @@
-﻿namespace Xps2ImgUI.Controls.PropertyGridEx.ToolStripEx
+﻿namespace Xps2ImgUI.Controls.PropertyGridEx.ToolStripEx;
+
+public interface ILocalizableToolStripItem
 {
-    public interface ILocalizableToolStripItem
-    {
-        void RefreshLocalization();
-    }
+    void RefreshLocalization();
 }

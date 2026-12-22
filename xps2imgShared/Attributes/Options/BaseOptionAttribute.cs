@@ -4,62 +4,61 @@ using System.Reflection;
 
 using CommandLine.Utils;
 
-namespace Xps2Img.Shared.Attributes.Options
+namespace Xps2Img.Shared.Attributes.Options;
+
+[AttributeUsage(AttributeTargets.Property)]
+public class BaseOptionAttribute : Attribute
 {
-    [AttributeUsage(AttributeTargets.Property)]
-    public class BaseOptionAttribute : Attribute
+    public string Name { get; set; }
+    public bool AlwaysFormat { get; set; }
+
+    public bool IsArgRequired { get; }
+    public bool IsRequired { get; }
+    public bool IsNamed { get; }
+    public bool IsUnnamed { get; }
+    public bool IsLongName { get; }
+
+    private PropertyInfo _propertyInfo;
+
+    private static readonly char[] ObligatoryMark = { '*' };
+
+    // ReSharper disable once UnusedMember.Global
+    public PropertyInfo PropertyInfo
     {
-        public string Name { get; set; }
-        public bool AlwaysFormat { get; set; }
+        get => _propertyInfo;
 
-        public bool IsArgRequired { get; }
-        public bool IsRequired { get; }
-        public bool IsNamed { get; }
-        public bool IsUnnamed { get; }
-        public bool IsLongName { get; }
-
-        private PropertyInfo _propertyInfo;
-
-        private static readonly char[] ObligatoryMark = { '*' };
-
-        // ReSharper disable once UnusedMember.Global
-        public PropertyInfo PropertyInfo
+        set
         {
-            get => _propertyInfo;
-
-            set
+            _propertyInfo = value;
+            if (!string.IsNullOrEmpty(Name))
             {
-                _propertyInfo = value;
-                if (!string.IsNullOrEmpty(Name))
-                {
-                    return;
-                }
+                return;
+            }
 
-                Name = _propertyInfo.Name;
+            Name = _propertyInfo.Name;
 
-                var displayNameAttribute = _propertyInfo.FirstOrDefaultAttribute<DisplayNameAttribute>();
-                if (displayNameAttribute != null)
-                {
-                    Name = displayNameAttribute.DisplayName.TrimEnd(ObligatoryMark);
-                    return;
-                }
+            var displayNameAttribute = _propertyInfo.FirstOrDefaultAttribute<DisplayNameAttribute>();
+            if (displayNameAttribute != null)
+            {
+                Name = displayNameAttribute.DisplayName.TrimEnd(ObligatoryMark);
+                return;
+            }
 
-                var descriptionAttribute = _propertyInfo.FirstOrDefaultAttribute<DescriptionAttribute>();
-                if (descriptionAttribute != null)
-                {
-                    Name = descriptionAttribute.Description;
-                }
+            var descriptionAttribute = _propertyInfo.FirstOrDefaultAttribute<DescriptionAttribute>();
+            if (descriptionAttribute != null)
+            {
+                Name = descriptionAttribute.Description;
             }
         }
+    }
 
-        public BaseOptionAttribute(bool isRequired, string name, bool isArgRequired = true)
-        {
-            Name = name ?? string.Empty;
-            IsRequired = isRequired;
-            IsArgRequired = isArgRequired;
-            IsUnnamed = string.IsNullOrEmpty(Name);
-            IsNamed = !IsUnnamed;
-            IsLongName = IsNamed && Name.Length > 1;
-        }
+    public BaseOptionAttribute(bool isRequired, string name, bool isArgRequired = true)
+    {
+        Name = name ?? string.Empty;
+        IsRequired = isRequired;
+        IsArgRequired = isArgRequired;
+        IsUnnamed = string.IsNullOrEmpty(Name);
+        IsNamed = !IsUnnamed;
+        IsLongName = IsNamed && Name.Length > 1;
     }
 }

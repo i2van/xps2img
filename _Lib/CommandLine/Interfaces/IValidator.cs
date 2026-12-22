@@ -1,10 +1,9 @@
 ﻿using System;
 
-namespace CommandLine.Interfaces
+namespace CommandLine.Interfaces;
+
+public interface IValidator
 {
-    public interface IValidator
-    {
-        void Validate(string value);
-        void Validate(string value, Func<string, bool> validationPredicate);
-    }
+    void Validate(string value);
+    void Validate(string value, Func<string, bool> validationPredicate);
 }

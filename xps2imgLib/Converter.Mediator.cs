@@ -1,47 +1,46 @@
 ﻿using System;
 
-namespace Xps2ImgLib
+namespace Xps2ImgLib;
+
+public partial class Converter
 {
-    public partial class Converter
+    private class Mediator : IMediator
     {
-        private class Mediator : IMediator
+        private Action _actionDispose;
+
+        private Action<ProgressEventArgs> _fireProgress;
+        private Action<ErrorEventArgs> _fireError;
+
+        public void Init(Action actionCreate, Action actionDispose)
         {
-            private Action _actionDispose;
+            _actionDispose = actionDispose;
 
-            private Action<ProgressEventArgs> _fireProgress;
-            private Action<ErrorEventArgs> _fireError;
+            actionCreate();
+        }
 
-            public void Init(Action actionCreate, Action actionDispose)
-            {
-                _actionDispose = actionDispose;
+        public void Convert(Action convertAction, Action<ProgressEventArgs> fireProgress, Action<ErrorEventArgs> fireError)
+        {
+            _fireProgress = fireProgress;
+            _fireError = fireError;
 
-                actionCreate();
-            }
+            convertAction();
+        }
 
-            public void Convert(Action convertAction, Action<ProgressEventArgs> fireProgress, Action<ErrorEventArgs> fireError)
-            {
-                _fireProgress = fireProgress;
-                _fireError = fireError;
+        public void RequestStop()
+        {
+        }
 
-                convertAction();
-            }
+        public void FireOnProgress(ProgressEventArgs args) =>
+            _fireProgress?.Invoke(args);
 
-            public void RequestStop()
-            {
-            }
+        public void FireOnError(ErrorEventArgs args) =>
+            _fireError?.Invoke(args);
 
-            public void FireOnProgress(ProgressEventArgs args) =>
-                _fireProgress?.Invoke(args);
+        public void Dispose()
+        {
+            _actionDispose();
 
-            public void FireOnError(ErrorEventArgs args) =>
-                _fireError?.Invoke(args);
-
-            public void Dispose()
-            {
-                _actionDispose();
-
-                GC.SuppressFinalize(this);
-            }
+            GC.SuppressFinalize(this);
         }
     }
 }

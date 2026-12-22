@@ -3,44 +3,43 @@ using System.Diagnostics;
 using System.Drawing;
 using System.Windows.Forms;
 
-namespace Xps2ImgUI.Controls.PropertyGridEx.ToolStripEx
+namespace Xps2ImgUI.Controls.PropertyGridEx.ToolStripEx;
+
+public class LocalizableToolStripItem : ILocalizableToolStripItem
 {
-    public class LocalizableToolStripItem : ILocalizableToolStripItem
+    private readonly ToolStripItem _toolStripItem;
+
+    private readonly Func<string> _updateText;
+    private readonly Func<string> _updateToolTipText;
+    private readonly Func<Image>  _updateImage;
+
+    public LocalizableToolStripItem(ToolStripItem toolStripItem, Func<string> updateText = null, Func<string> updateToolTipText = null, Func<Image> updateImage = null)
     {
-        private readonly ToolStripItem _toolStripItem;
+        Debug.Assert(toolStripItem != null);
+        
+        _toolStripItem = toolStripItem;
+        _updateText = updateText;
+        _updateToolTipText = updateToolTipText;
+        _updateImage = updateImage;
 
-        private readonly Func<string> _updateText;
-        private readonly Func<string> _updateToolTipText;
-        private readonly Func<Image>  _updateImage;
+        RefreshLocalization();
+    }
 
-        public LocalizableToolStripItem(ToolStripItem toolStripItem, Func<string> updateText = null, Func<string> updateToolTipText = null, Func<Image> updateImage = null)
+    public void RefreshLocalization()
+    {
+        if (_updateImage != null)
         {
-            Debug.Assert(toolStripItem != null);
-            
-            _toolStripItem = toolStripItem;
-            _updateText = updateText;
-            _updateToolTipText = updateToolTipText;
-            _updateImage = updateImage;
-
-            RefreshLocalization();
+            _toolStripItem.Image = _updateImage();
         }
 
-        public void RefreshLocalization()
+        if (_updateText != null)
         {
-            if (_updateImage != null)
-            {
-                _toolStripItem.Image = _updateImage();
-            }
+            _toolStripItem.Text = _updateText();
+        }
 
-            if (_updateText != null)
-            {
-                _toolStripItem.Text = _updateText();
-            }
-
-            if (_updateToolTipText != null)
-            {
-                _toolStripItem.ToolTipText = _updateToolTipText();
-            }
+        if (_updateToolTipText != null)
+        {
+            _toolStripItem.ToolTipText = _updateToolTipText();
         }
     }
 }

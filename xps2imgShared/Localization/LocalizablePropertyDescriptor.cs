@@ -7,102 +7,101 @@ using CommandLine.Strings;
 
 using Xps2Img.Shared.Localization.TypeConverters;
 
-namespace Xps2Img.Shared.Localization
+namespace Xps2Img.Shared.Localization;
+
+public class LocalizablePropertyDescriptor : PropertyDescriptor
 {
-    public class LocalizablePropertyDescriptor : PropertyDescriptor
+    private readonly PropertyDescriptor _propertyDescriptor;
+    private readonly ILocalizablePropertyDescriptorStrategy _localizablePropertyDescriptorStrategy;
+    private readonly StringsSource _stringsSource;
+    private readonly bool _hasTypedDefaultValue;
+    private readonly object _typedDefaultValue;
+
+    private readonly Dictionary<Type, LocalizableEnumConverter> _typeToLocalizableEnumConverter = new Dictionary<Type, LocalizableEnumConverter>();
+
+    public LocalizablePropertyDescriptor(Type stringsSourceType, PropertyDescriptor propertyDescriptor, ILocalizablePropertyDescriptorStrategy localizablePropertyDescriptorStrategy)
+        : base(propertyDescriptor)
     {
-        private readonly PropertyDescriptor _propertyDescriptor;
-        private readonly ILocalizablePropertyDescriptorStrategy _localizablePropertyDescriptorStrategy;
-        private readonly StringsSource _stringsSource;
-        private readonly bool _hasTypedDefaultValue;
-        private readonly object _typedDefaultValue;
+        _propertyDescriptor = propertyDescriptor;
+        _localizablePropertyDescriptorStrategy = localizablePropertyDescriptorStrategy;
+        _stringsSource = new StringsSource(stringsSourceType);
 
-        private readonly Dictionary<Type, LocalizableEnumConverter> _typeToLocalizableEnumConverter = new Dictionary<Type, LocalizableEnumConverter>();
-
-        public LocalizablePropertyDescriptor(Type stringsSourceType, PropertyDescriptor propertyDescriptor, ILocalizablePropertyDescriptorStrategy localizablePropertyDescriptorStrategy)
-            : base(propertyDescriptor)
+        var converter = propertyDescriptor.Converter;
+        var defaultValueAttribute = propertyDescriptor.Attributes[typeof(DefaultValueAttribute)] as DefaultValueAttribute;
+        if (converter != null && defaultValueAttribute?.Value is string defaultValueAsString && PropertyType != typeof(string))
         {
-            _propertyDescriptor = propertyDescriptor;
-            _localizablePropertyDescriptorStrategy = localizablePropertyDescriptorStrategy;
-            _stringsSource = new StringsSource(stringsSourceType);
+            _typedDefaultValue = converter.ConvertFromInvariantString(defaultValueAsString);
+            _hasTypedDefaultValue = true;
+        }
+    }
 
-            var converter = propertyDescriptor.Converter;
-            var defaultValueAttribute = propertyDescriptor.Attributes[typeof(DefaultValueAttribute)] as DefaultValueAttribute;
-            if (converter != null && defaultValueAttribute?.Value is string defaultValueAsString && PropertyType != typeof(string))
-            {
-                _typedDefaultValue = converter.ConvertFromInvariantString(defaultValueAsString);
-                _hasTypedDefaultValue = true;
-            }
+    private string GetLocalizedString(string id)
+    {
+        var str = _stringsSource.GetString(id);
+        return string.IsNullOrEmpty(str) ? id : str;
+    }
+
+    public override bool CanResetValue(object component) =>
+        _hasTypedDefaultValue
+            ? !Equals(GetValue(component), _typedDefaultValue)
+            : _propertyDescriptor.CanResetValue(component);
+
+    public override object GetValue(object component) =>
+        _propertyDescriptor.GetValue(component);
+
+    public override void ResetValue(object component)
+    {
+        if (_hasTypedDefaultValue)
+        {
+            SetValue(component, _typedDefaultValue);
+            return;
         }
 
-        private string GetLocalizedString(string id)
+        _propertyDescriptor.ResetValue(component);
+    }
+
+    public override void SetValue(object component, object value) =>
+        _propertyDescriptor.SetValue(component, value);
+
+    public override bool ShouldSerializeValue(object component) =>
+        _hasTypedDefaultValue
+            ? !Equals(GetValue(component), _typedDefaultValue)
+            : _propertyDescriptor.ShouldSerializeValue(component);
+
+    public override Type ComponentType =>
+        _propertyDescriptor.ComponentType;
+
+    public override bool IsReadOnly =>
+        _propertyDescriptor.IsReadOnly;
+
+    public override Type PropertyType =>
+        _propertyDescriptor.PropertyType;
+
+    public override string DisplayName =>
+        GetLocalizedString(_localizablePropertyDescriptorStrategy.GetDisplayNameId(ComponentType, Name));
+
+    public override string Category =>
+        GetLocalizedString(_localizablePropertyDescriptorStrategy.GetCategoryId(ComponentType, base.Category));
+
+    public override string Description =>
+        GetLocalizedString(_localizablePropertyDescriptorStrategy.GetDescriptionId(ComponentType, Name));
+
+    public override TypeConverter Converter
+    {
+        get
         {
-            var str = _stringsSource.GetString(id);
-            return string.IsNullOrEmpty(str) ? id : str;
-        }
-
-        public override bool CanResetValue(object component) =>
-            _hasTypedDefaultValue
-                ? !Equals(GetValue(component), _typedDefaultValue)
-                : _propertyDescriptor.CanResetValue(component);
-
-        public override object GetValue(object component) =>
-            _propertyDescriptor.GetValue(component);
-
-        public override void ResetValue(object component)
-        {
-            if (_hasTypedDefaultValue)
+            if (!PropertyType.IsEnum || Attributes.OfType<TypeConverterAttribute>().Any())
             {
-                SetValue(component, _typedDefaultValue);
-                return;
+                return base.Converter;
             }
 
-            _propertyDescriptor.ResetValue(component);
-        }
-
-        public override void SetValue(object component, object value) =>
-            _propertyDescriptor.SetValue(component, value);
-
-        public override bool ShouldSerializeValue(object component) =>
-            _hasTypedDefaultValue
-                ? !Equals(GetValue(component), _typedDefaultValue)
-                : _propertyDescriptor.ShouldSerializeValue(component);
-
-        public override Type ComponentType =>
-            _propertyDescriptor.ComponentType;
-
-        public override bool IsReadOnly =>
-            _propertyDescriptor.IsReadOnly;
-
-        public override Type PropertyType =>
-            _propertyDescriptor.PropertyType;
-
-        public override string DisplayName =>
-            GetLocalizedString(_localizablePropertyDescriptorStrategy.GetDisplayNameId(ComponentType, Name));
-
-        public override string Category =>
-            GetLocalizedString(_localizablePropertyDescriptorStrategy.GetCategoryId(ComponentType, base.Category));
-
-        public override string Description =>
-            GetLocalizedString(_localizablePropertyDescriptorStrategy.GetDescriptionId(ComponentType, Name));
-
-        public override TypeConverter Converter
-        {
-            get
+            if(!_typeToLocalizableEnumConverter.TryGetValue(PropertyType, out var localizableEnumConverter))
             {
-                if (!PropertyType.IsEnum || Attributes.OfType<TypeConverterAttribute>().Any())
-                {
-                    return base.Converter;
-                }
-
-                if(!_typeToLocalizableEnumConverter.TryGetValue(PropertyType, out var localizableEnumConverter))
-                {
-                    localizableEnumConverter = new LocalizableEnumConverter(PropertyType, _stringsSource.Type, _localizablePropertyDescriptorStrategy);
-                    _typeToLocalizableEnumConverter[PropertyType] = localizableEnumConverter;
-                }
-
-                return localizableEnumConverter;
+                localizableEnumConverter = new LocalizableEnumConverter(PropertyType, _stringsSource.Type, _localizablePropertyDescriptorStrategy);
+                _typeToLocalizableEnumConverter[PropertyType] = localizableEnumConverter;
             }
+
+            return localizableEnumConverter;
         }
     }
 }

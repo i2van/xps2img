@@ -4,23 +4,22 @@ using System.Globalization;
 
 using Xps2Img.Shared.CommandLine;
 
-namespace Xps2Img.Shared.TypeConverters
+namespace Xps2Img.Shared.TypeConverters;
+
+public class CheckedImageNameTypeConverter : TypeConverter
 {
-    public class CheckedImageNameTypeConverter : TypeConverter
+    public override bool CanConvertFrom(ITypeDescriptorContext context, Type sourceType) =>
+        sourceType == typeof(string);
+
+    public override object ConvertFrom(ITypeDescriptorContext context, CultureInfo culture, object value)
     {
-        public override bool CanConvertFrom(ITypeDescriptorContext context, Type sourceType) =>
-            sourceType == typeof(string);
-
-        public override object ConvertFrom(ITypeDescriptorContext context, CultureInfo culture, object value)
-        {
-            Validation.ValidateProperty(value, Options.ValidationExpressions.ImageName);
-            return value as string;
-        }
-
-        public override bool GetStandardValuesSupported(ITypeDescriptorContext context) =>
-            true;
-
-        public override StandardValuesCollection GetStandardValues(ITypeDescriptorContext context) =>
-            new StandardValuesCollection(Options.Defaults.ImageNameValues);
+        Validation.ValidateProperty(value, Options.ValidationExpressions.ImageName);
+        return value as string;
     }
+
+    public override bool GetStandardValuesSupported(ITypeDescriptorContext context) =>
+        true;
+
+    public override StandardValuesCollection GetStandardValues(ITypeDescriptorContext context) =>
+        new StandardValuesCollection(Options.Defaults.ImageNameValues);
 }

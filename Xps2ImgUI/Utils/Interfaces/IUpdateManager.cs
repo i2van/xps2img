@@ -3,27 +3,26 @@ using System.ComponentModel;
 
 // ReSharper disable UnusedMemberInSuper.Global
 
-namespace Xps2ImgUI.Utils.Interfaces
+namespace Xps2ImgUI.Utils.Interfaces;
+
+public interface IUpdateManager
 {
-    public interface IUpdateManager
-    {
-        bool HasUpdate { get; }
-        string WhatsNew { get; }
-        bool Failed { get; }
-        bool Silent { get; }
+    bool HasUpdate { get; }
+    string WhatsNew { get; }
+    bool Failed { get; }
+    bool Silent { get; }
 
-        Exception Exception { get; }
+    Exception Exception { get; }
 
-        bool IsDownloadCancelled { get; }
+    bool IsDownloadCancelled { get; }
 
-        event EventHandler CheckCompleted;
-        event EventHandler InstallationLaunched;
-        event AsyncCompletedEventHandler DownloadFileCompleted;
-        event ProgressChangedEventHandler DownloadProgressChanged;
+    event EventHandler CheckCompleted;
+    event EventHandler InstallationLaunched;
+    event AsyncCompletedEventHandler DownloadFileCompleted;
+    event ProgressChangedEventHandler DownloadProgressChanged;
 
-        void CheckAsync(string version, bool silent = false);
-        void DownloadAsync();
-        void CancelDownload();
-        void InstallAsync();
-    }
+    void CheckAsync(string version, bool silent = false);
+    void DownloadAsync();
+    void CancelDownload();
+    void InstallAsync();
 }

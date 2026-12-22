@@ -1,17 +1,16 @@
 ﻿using System;
 
-namespace Xps2ImgLib.Utils.Disposables
+namespace Xps2ImgLib.Utils.Disposables;
+
+public sealed class EmptyDisposable : IDisposable
 {
-    public sealed class EmptyDisposable : IDisposable
+    private EmptyDisposable()
     {
-        private EmptyDisposable()
-        {
-        }
-
-        void IDisposable.Dispose()
-        {
-        }
-
-        public static readonly EmptyDisposable Default = new EmptyDisposable();
     }
+
+    void IDisposable.Dispose()
+    {
+    }
+
+    public static readonly EmptyDisposable Default = new EmptyDisposable();
 }

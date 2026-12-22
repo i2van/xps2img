@@ -13,83 +13,82 @@ using Xps2ImgLib;
 
 using ReturnCode = Xps2Img.Shared.CommandLine.CommandLine.ReturnCode;
 
-namespace Xps2Img.CommandLine
+namespace Xps2Img.CommandLine;
+
+public static class CommandLine
 {
-    public static class CommandLine
+    #region Methods.
+
+    public static Options Parse(string[] args) =>
+        Parser.Parse<Options>(args);
+
+    public static bool IsUsageDisplayed<T>(string[] args)
     {
-        #region Methods.
-
-        public static Options Parse(string[] args) =>
-            Parser.Parse<Options>(args);
-
-        public static bool IsUsageDisplayed<T>(string[] args)
+        if (!Parser.IsUsageRequested(args))
         {
-            if (!Parser.IsUsageRequested(args))
-            {
-                return false;
-            }
-
-            // ReSharper disable once LocalizableElement
-            Console.WriteLine("{1} {2}{0}{0}{3}",
-                              Environment.NewLine,
-                              AssemblyInfo.Description.TrimEnd('.'),
-                              AssemblyInfo.AssemblyVersion,
-                              Parser.GetUsageString<T>());
-
-            return true;
+            return false;
         }
 
-        private static string GetExceptionHint<T>(Exception ex, string message) where T: Exception =>
-            ex is T || ex.InnerException is T ? message : null;
+        // ReSharper disable once LocalizableElement
+        Console.WriteLine("{1} {2}{0}{0}{3}",
+                          Environment.NewLine,
+                          AssemblyInfo.Description.TrimEnd('.'),
+                          AssemblyInfo.AssemblyVersion,
+                          Parser.GetUsageString<T>());
 
-        private static string GetExceptionHint(Exception ex) =>
-            GetExceptionHint<IOException>(ex, Resources.Strings.Message_DiskStorage) ??
-            GetExceptionHint<UnauthorizedAccessException>(ex, Resources.Strings.Message_FileAccess) ??
-            GetExceptionHint<OutOfMemoryException>(ex, Resources.Strings.Message_Memory) ??
-            string.Empty;
-
-        public static int DisplayError(Exception ex, bool launchedAsInternal)
-        {
-            if (ex is ConversionCancelledException)
-            {
-                return ReturnCode.UserCancelled;
-            }
-
-            var exceptionHint = GetExceptionHint(ex);
-
-            var conversionException = ex as ConversionFailedException;
-
-            var page = launchedAsInternal && conversionException?.InnerException is XamlParseException
-                        ? conversionException.Page
-                        : -1;
-
-            var exceptionMessage = ex
-                                    #if DEBUG
-                                    .ToString();
-                                    #else
-                                    .Message;
-                                    #endif
-
-            var hintFormat = string.IsNullOrEmpty(exceptionHint)
-                               ? string.Empty
-                               : string.Format((launchedAsInternal ? "{0}{0}" : "\x20") + "{{2}}", Environment.NewLine);
-
-            var message = string.Format("{0}: {1}" + hintFormat,
-                                        launchedAsInternal
-                                            ? page.ToString(CultureInfo.InvariantCulture)
-                                            : Resources.Strings.Error_Header,
-                                        exceptionMessage,
-                                        exceptionHint);
-
-            Console.Error.WriteLine(ProcessOutput.Encode(message, launchedAsInternal));
-
-            return !launchedAsInternal || conversionException == null
-                    ? ReturnCode.Failed
-                    : page != -1
-                        ? page
-                        : conversionException.Page;
-        }
-
-        #endregion
+        return true;
     }
+
+    private static string GetExceptionHint<T>(Exception ex, string message) where T: Exception =>
+        ex is T || ex.InnerException is T ? message : null;
+
+    private static string GetExceptionHint(Exception ex) =>
+        GetExceptionHint<IOException>(ex, Resources.Strings.Message_DiskStorage) ??
+        GetExceptionHint<UnauthorizedAccessException>(ex, Resources.Strings.Message_FileAccess) ??
+        GetExceptionHint<OutOfMemoryException>(ex, Resources.Strings.Message_Memory) ??
+        string.Empty;
+
+    public static int DisplayError(Exception ex, bool launchedAsInternal)
+    {
+        if (ex is ConversionCancelledException)
+        {
+            return ReturnCode.UserCancelled;
+        }
+
+        var exceptionHint = GetExceptionHint(ex);
+
+        var conversionException = ex as ConversionFailedException;
+
+        var page = launchedAsInternal && conversionException?.InnerException is XamlParseException
+                    ? conversionException.Page
+                    : -1;
+
+        var exceptionMessage = ex
+                                #if DEBUG
+                                .ToString();
+                                #else
+                                .Message;
+                                #endif
+
+        var hintFormat = string.IsNullOrEmpty(exceptionHint)
+                           ? string.Empty
+                           : string.Format((launchedAsInternal ? "{0}{0}" : "\x20") + "{{2}}", Environment.NewLine);
+
+        var message = string.Format("{0}: {1}" + hintFormat,
+                                    launchedAsInternal
+                                        ? page.ToString(CultureInfo.InvariantCulture)
+                                        : Resources.Strings.Error_Header,
+                                    exceptionMessage,
+                                    exceptionHint);
+
+        Console.Error.WriteLine(ProcessOutput.Encode(message, launchedAsInternal));
+
+        return !launchedAsInternal || conversionException == null
+                ? ReturnCode.Failed
+                : page != -1
+                    ? page
+                    : conversionException.Page;
+    }
+
+    #endregion
 }

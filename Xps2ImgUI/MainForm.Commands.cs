@@ -10,217 +10,216 @@ using Xps2Img.Shared.Utils.UI;
 using Xps2ImgUI.Model;
 using Xps2ImgUI.Utils.UI;
 
-namespace Xps2ImgUI
+namespace Xps2ImgUI;
+
+public partial class MainForm
 {
-    public partial class MainForm
+    [Flags]
+    private enum ExecuteFlags
     {
-        [Flags]
-        private enum ExecuteFlags
+        Resume          = 0b_0001,
+        Convert         = 0b_0010,
+        ActivateWindow  = 0b_0100,
+        NoResume        = 0b_1000
+    }
+
+    [Flags]
+    private enum ControlState
+    {
+        Default = 0,
+        Enabled = 0b_01,
+        Focused = 0b_10,
+        EnabledAndFocused = Enabled | Focused
+    }
+
+    private void ConvertButtonClick(object sender, EventArgs e) =>
+        ExecuteConversion(ExecuteFlags.Convert | (sender is Button ? 0 : ExecuteFlags.NoResume));
+
+    private void ResumeToolStripMenuItemClick(object sender, EventArgs e) =>
+        ExecuteConversion(ExecuteFlags.Resume);
+
+    private void ExecuteConversion(ExecuteFlags executeFlags)
+    {
+        if (!Model.IsRunning && !settingsPropertyGrid.Validate())
         {
-            Resume          = 0b_0001,
-            Convert         = 0b_0010,
-            ActivateWindow  = 0b_0100,
-            NoResume        = 0b_1000
+            return;
         }
 
-        [Flags]
-        private enum ControlState
+        var canResume = (executeFlags & ExecuteFlags.NoResume) == 0 && Model.CanResume;
+        var execute = (executeFlags & ExecuteFlags.Convert) != 0 && !(canResume && _preferences.AlwaysResume);
+
+        var conversionType = execute ? ConversionType.Convert : ConversionType.Resume;
+
+        if (execute && canResume && _preferences.SuggestResume && !_preferences.AlwaysResume && !Model.IsRunning)
         {
-            Default = 0,
-            Enabled = 0b_01,
-            Focused = 0b_10,
-            EnabledAndFocused = Enabled | Focused
-        }
+            if ((executeFlags & ExecuteFlags.ActivateWindow) != 0)
+            {
+                Activate();
+            }
 
-        private void ConvertButtonClick(object sender, EventArgs e) =>
-            ExecuteConversion(ExecuteFlags.Convert | (sender is Button ? 0 : ExecuteFlags.NoResume));
-
-        private void ResumeToolStripMenuItemClick(object sender, EventArgs e) =>
-            ExecuteConversion(ExecuteFlags.Resume);
-
-        private void ExecuteConversion(ExecuteFlags executeFlags)
-        {
-            if (!Model.IsRunning && !settingsPropertyGrid.Validate())
+            if (ModalGuard.IsEntered)
             {
                 return;
             }
 
-            var canResume = (executeFlags & ExecuteFlags.NoResume) == 0 && Model.CanResume;
-            var execute = (executeFlags & ExecuteFlags.Convert) != 0 && !(canResume && _preferences.AlwaysResume);
-
-            var conversionType = execute ? ConversionType.Convert : ConversionType.Resume;
-
-            if (execute && canResume && _preferences.SuggestResume && !_preferences.AlwaysResume && !Model.IsRunning)
+            if (!ConfirmResume(ref conversionType))
             {
-                if ((executeFlags & ExecuteFlags.ActivateWindow) != 0)
-                {
-                    Activate();
-                }
-
-                if (ModalGuard.IsEntered)
-                {
-                    return;
-                }
-
-                if (!ConfirmResume(ref conversionType))
-                {
-                    return;
-                }
+                return;
             }
-
-            ExecuteConversion(conversionType);
         }
 
-        private bool ConfirmResume(ref ConversionType conversionType)
+        ExecuteConversion(conversionType);
+    }
+
+    private bool ConfirmResume(ref ConversionType conversionType)
+    {
+        if (!ShowConfirmResumeDialog(out var footerCheckBoxChecked, out var dialogResult))
         {
-            if (!ShowConfirmResumeDialog(out var footerCheckBoxChecked, out var dialogResult))
-            {
-                return false;
-            }
+            return false;
+        }
 
-            _preferences.SuggestResume = !footerCheckBoxChecked;
+        _preferences.SuggestResume = !footerCheckBoxChecked;
 
-            if (dialogResult != DialogResult.Yes)
-            {
-                return true;
-            }
-
-            conversionType = ConversionType.Resume;
-            _preferences.AlwaysResume = footerCheckBoxChecked;
-
+        if (dialogResult != DialogResult.Yes)
+        {
             return true;
         }
 
-        private bool ShowConfirmResumeDialog(out bool footerCheckBoxChecked, out DialogResult dialogResult)
+        conversionType = ConversionType.Resume;
+        _preferences.AlwaysResume = footerCheckBoxChecked;
+
+        return true;
+    }
+
+    private bool ShowConfirmResumeDialog(out bool footerCheckBoxChecked, out DialogResult dialogResult)
+    {
+        dialogResult = TaskDialogUtils.Show(
+            Handle,
+            Resources.Strings.WindowTitle,
+            Resources.Strings.ResumeConversionConfirmation,
+            Resources.Strings.ResumeLastConversionSuggestion,
+            TaskDialogIcon.Warning,
+            Resources.Strings.RememberChoiceAndDoNotAskAgain,
+            out footerCheckBoxChecked,
+            null,
+            new TaskDialogCommandInfo(DialogResult.Yes, Resources.Strings.YesResumeConversion),
+            new TaskDialogCommandInfo(DialogResult.No, Resources.Strings.NoStartConversionOver),
+            new TaskDialogCommandInfo(DialogResult.Cancel, Resources.Strings.BackToApplication));
+
+        if (dialogResult == TaskDialogUtils.NotSupported)
         {
-            dialogResult = TaskDialogUtils.Show(
-                Handle,
-                Resources.Strings.WindowTitle,
-                Resources.Strings.ResumeConversionConfirmation,
-                Resources.Strings.ResumeLastConversionSuggestion,
-                TaskDialogIcon.Warning,
-                Resources.Strings.RememberChoiceAndDoNotAskAgain,
-                out footerCheckBoxChecked,
-                null,
-                new TaskDialogCommandInfo(DialogResult.Yes, Resources.Strings.YesResumeConversion),
-                new TaskDialogCommandInfo(DialogResult.No, Resources.Strings.NoStartConversionOver),
-                new TaskDialogCommandInfo(DialogResult.Cancel, Resources.Strings.BackToApplication));
-
-            if (dialogResult == TaskDialogUtils.NotSupported)
-            {
-                dialogResult = ShowMessageBox(Resources.Strings.ResumeLastConversionSuggestion, MessageBoxButtons.YesNoCancel, MessageBoxIcon.Question);
-            }
-
-            return dialogResult != DialogResult.Cancel;
+            dialogResult = ShowMessageBox(Resources.Strings.ResumeLastConversionSuggestion, MessageBoxButtons.YesNoCancel, MessageBoxIcon.Question);
         }
 
-        private void StopConversion()
+        return dialogResult != DialogResult.Cancel;
+    }
+
+    private void StopConversion()
+    {
+        if (Model.IsRunning)
         {
-            if (Model.IsRunning)
-            {
-                EnableConvertControls(ControlState.Default);
-                Model.Cancel();
-            }
-        }
-
-        private void ExecuteConversion(ConversionType conversionType)
-        {
-            if (Model.IsRunning)
-            {
-                if (_preferences.ConfirmOnStop && !ShowConfirmationMessageBox(Resources.Strings.ConversionStopConfirmation) || !Model.IsRunning)
-                {
-                    return;
-                }
-
-                StopConversion();
-                return;
-            }
-
             EnableConvertControls(ControlState.Default);
-
-            if (ModalGuard.IsEntered)
-            {
-                Activate();
-                EnableConvertControls();
-
-                return;
-            }
-
-            _conversionFailed = false;
-
-            if (FocusFirstRequiredOption())
-            {
-                EnableConvertControls(ControlState.Enabled);
-                return;
-            }
-
-            Text = string.Format(Resources.Strings.WindowTitleLaunchingFormat, Resources.Strings.WindowTitle);
-
-            this.SetProgressState(Windows7Taskbar.ThumbnailProgressState.Indeterminate);
-
-            if (conversionType != ConversionType.Resume)
-            {
-                _estimated.Reset();
-                _conversionProgressEventArgs = null;
-            }
-
-            _elapsedTimer.Start();
-
-            Model.Launch(conversionType);
-
-            UpdateRunningStatus(true);
+            Model.Cancel();
         }
+    }
 
-        private void ExecuteDeleteImages()
+    private void ExecuteConversion(ConversionType conversionType)
+    {
+        if (Model.IsRunning)
         {
-            if (Model.IsBatchMode || !_preferences.ConfirmOnDelete || ShowConfirmationMessageBox(Resources.Strings.DeleteConvertedImagesConfirmation))
-            {
-                ExecuteConversion(ConversionType.Delete);
-            }
-        }
-
-        private void ShowHelp()
-        {
-            if (ModalGuard.IsEntered)
+            if (_preferences.ConfirmOnStop && !ShowConfirmationMessageBox(Resources.Strings.ConversionStopConfirmation) || !Model.IsRunning)
             {
                 return;
             }
 
-            if (!HelpUtils.ShowPropertyHelp(settingsPropertyGrid, HelpUtils.HelpTopicOptions))
-            {
-                HelpUtils.ShowHelpTableOfContents();
-            }
+            StopConversion();
+            return;
         }
 
-        private void ResetByCategory(string category, bool isLabel = true)
+        EnableConvertControls(ControlState.Default);
+
+        if (ModalGuard.IsEntered)
         {
-            settingsPropertyGrid.ResetByCategory(category, isLabel);
+            Activate();
+            EnableConvertControls();
 
-            Model.FireOptionsObjectChanged();
-
-            UpdateConvertButtons();
-            UpdateCategoryReset();
+            return;
         }
 
-        private void ApplyPreferences(bool byUser = false)
+        _conversionFailed = false;
+
+        if (FocusFirstRequiredOption())
         {
-            settingsPropertyGrid.ModernLook = !_preferences.ClassicLook;
-            settingsPropertyGrid.AllowAutoComplete = _preferences.AutoCompleteFilenames;
-
-            convertContextMenuStrip.RenderMode = settingsPropertyGrid.ContextMenuStripRenderMode;
-
-            var canResume = Model.ShortenExtension == _preferences.ShortenExtension;
-
-            if (Model.IsBatchMode)
-            {
-                _preferences.ShortenExtension = Model.ShortenExtension;
-            }
-            else
-            {
-                Model.ShortenExtension = _preferences.ShortenExtension;
-            }
-
-            UpdateCommandLine(byUser && canResume);
+            EnableConvertControls(ControlState.Enabled);
+            return;
         }
+
+        Text = string.Format(Resources.Strings.WindowTitleLaunchingFormat, Resources.Strings.WindowTitle);
+
+        this.SetProgressState(Windows7Taskbar.ThumbnailProgressState.Indeterminate);
+
+        if (conversionType != ConversionType.Resume)
+        {
+            _estimated.Reset();
+            _conversionProgressEventArgs = null;
+        }
+
+        _elapsedTimer.Start();
+
+        Model.Launch(conversionType);
+
+        UpdateRunningStatus(true);
+    }
+
+    private void ExecuteDeleteImages()
+    {
+        if (Model.IsBatchMode || !_preferences.ConfirmOnDelete || ShowConfirmationMessageBox(Resources.Strings.DeleteConvertedImagesConfirmation))
+        {
+            ExecuteConversion(ConversionType.Delete);
+        }
+    }
+
+    private void ShowHelp()
+    {
+        if (ModalGuard.IsEntered)
+        {
+            return;
+        }
+
+        if (!HelpUtils.ShowPropertyHelp(settingsPropertyGrid, HelpUtils.HelpTopicOptions))
+        {
+            HelpUtils.ShowHelpTableOfContents();
+        }
+    }
+
+    private void ResetByCategory(string category, bool isLabel = true)
+    {
+        settingsPropertyGrid.ResetByCategory(category, isLabel);
+
+        Model.FireOptionsObjectChanged();
+
+        UpdateConvertButtons();
+        UpdateCategoryReset();
+    }
+
+    private void ApplyPreferences(bool byUser = false)
+    {
+        settingsPropertyGrid.ModernLook = !_preferences.ClassicLook;
+        settingsPropertyGrid.AllowAutoComplete = _preferences.AutoCompleteFilenames;
+
+        convertContextMenuStrip.RenderMode = settingsPropertyGrid.ContextMenuStripRenderMode;
+
+        var canResume = Model.ShortenExtension == _preferences.ShortenExtension;
+
+        if (Model.IsBatchMode)
+        {
+            _preferences.ShortenExtension = Model.ShortenExtension;
+        }
+        else
+        {
+            Model.ShortenExtension = _preferences.ShortenExtension;
+        }
+
+        UpdateCommandLine(byUser && canResume);
     }
 }

@@ -1,8 +1,7 @@
-﻿namespace Xps2Img.Shared.Enums
+﻿namespace Xps2Img.Shared.Enums;
+
+public enum Profile
 {
-    public enum Profile
-    {
-        Default,
-        Quality
-    }
+    Default,
+    Quality
 }

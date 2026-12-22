@@ -1,9 +1,8 @@
-﻿namespace Xps2ImgUI.Model
+﻿namespace Xps2ImgUI.Model;
+
+public enum ConversionType
 {
-    public enum ConversionType
-    {
-        Convert,
-        Resume,
-        Delete
-    }
+    Convert,
+    Resume,
+    Delete
 }

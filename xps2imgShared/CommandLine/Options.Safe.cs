@@ -4,17 +4,16 @@ using System.ComponentModel;
 
 // ReSharper disable UnusedMember.Global
 
-namespace Xps2Img.Shared.CommandLine
-{
-    // ReSharper disable once ClassNeverInstantiated.Global
-    public partial class Options
-    {
-        [Browsable(false)]
-        public List<Interval> SafePages =>
-            Pages ?? new List<Interval> { new Interval(begin: 1) };
+namespace Xps2Img.Shared.CommandLine;
 
-        [Browsable(false)]       
-        public int SafeProcessorsNumber =>
-            ProcessorsNumber == Defaults.Processors ? Environment.ProcessorCount : ProcessorsNumber;
-    }
+// ReSharper disable once ClassNeverInstantiated.Global
+public partial class Options
+{
+    [Browsable(false)]
+    public List<Interval> SafePages =>
+        Pages ?? new List<Interval> { new Interval(begin: 1) };
+
+    [Browsable(false)]       
+    public int SafeProcessorsNumber =>
+        ProcessorsNumber == Defaults.Processors ? Environment.ProcessorCount : ProcessorsNumber;
 }

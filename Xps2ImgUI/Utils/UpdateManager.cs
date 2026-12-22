@@ -21,355 +21,354 @@ using Xps2ImgUI.Settings;
 using Xps2ImgUI.Utils.Interfaces;
 using Xps2ImgUI.Utils.UI;
 
-namespace Xps2ImgUI.Utils
+namespace Xps2ImgUI.Utils;
+
+public partial class UpdateManager : IUpdateManager
 {
-    public partial class UpdateManager : IUpdateManager
+    public const string ManualCheckUrl      = ReleasesUrl;
+    public const string ManualDownloadUrl   = ReleasesUrl;
+
+    private const string ReleasesUrl        = "https://github.com/i2van/xps2img/releases";
+    private const string ReleasesApiUrl     = "https://api.github.com/repos/i2van/xps2img/releases?per_page=100";
+
+    internal const string SetupDownload     = "Xps2ImgSetup-{0}-{1}.exe";
+
+    // Setup matching OS, e.g. x64 for x86 application on 64-bit Windows.
+    internal static readonly string Architecture = RuntimeInformation.OSArchitecture.ToString().ToLowerInvariant();
+
+    private static readonly string DownloadFolder =
+        $"xps2img-update-{Guid.NewGuid().ToString().Split('-')[0]}";
+
+    // ReSharper disable once StringLiteralTypo
+    private static readonly string SetupCommandLineArguments =
+        $@"/dir=""{AssemblyInfo.ApplicationFolder}"" /update /silent /nocancel {GetPortableArguments("/portable", "/tasks=\"\"")} /lang={{0}}";
+
+    private static string GetPortableArguments(params string[] arguments) =>
+        string.Join(" ", arguments.Select(static s => SettingsManager.IsPortable ? s : string.Empty)).Trim();
+
+    private readonly record struct Release(Version Version, DateTime Published, string Notes, string DownloadUrl, string FileName);
+
+    public bool HasUpdate => _hasUpdate;
+
+    public string WhatsNew => _whatsNew;
+
+    public bool Failed => _exception != null;
+
+    public bool Silent { get; private set; }
+
+    public Exception Exception => _exception;
+
+    public bool IsDownloadCancelled
     {
-        public const string ManualCheckUrl      = ReleasesUrl;
-        public const string ManualDownloadUrl   = ReleasesUrl;
+        get => _isDownloadCancelled;
+        private set => _isDownloadCancelled = value;
+    }
 
-        private const string ReleasesUrl        = "https://github.com/i2van/xps2img/releases";
-        private const string ReleasesApiUrl     = "https://api.github.com/repos/i2van/xps2img/releases?per_page=100";
+    public event EventHandler CheckCompleted;
+    public event EventHandler InstallationLaunched;
+    public event AsyncCompletedEventHandler DownloadFileCompleted;
+    public event ProgressChangedEventHandler DownloadProgressChanged;
 
-        internal const string SetupDownload     = "Xps2ImgSetup-{0}-{1}.exe";
+    public static IUpdateManager Create()
+    {
+        #if STUB_UPDATEMANAGER
+           #warning *** STUB USED *** Stubs.UpdateManager
+           return new Stubs.UpdateManager();
+        #else
+            return new UpdateManager();
+        #endif
+    }
 
-        // Setup matching OS, e.g. x64 for x86 application on 64-bit Windows.
-        internal static readonly string Architecture = RuntimeInformation.OSArchitecture.ToString().ToLowerInvariant();
+    private UpdateManager()
+    {
+    }
 
-        private static readonly string DownloadFolder =
-            $"xps2img-update-{Guid.NewGuid().ToString().Split('-')[0]}";
+    public void CheckAsync(string version, bool silent = false)
+    {
+        Silent = silent;
+        Task.Run(() => CheckAsyncInternal(version));
+    }
 
-        // ReSharper disable once StringLiteralTypo
-        private static readonly string SetupCommandLineArguments =
-            $@"/dir=""{AssemblyInfo.ApplicationFolder}"" /update /silent /nocancel {GetPortableArguments("/portable", "/tasks=\"\"")} /lang={{0}}";
+    public void DownloadAsync() =>
+        Task.Run(DownloadAsyncInternal);
 
-        private static string GetPortableArguments(params string[] arguments) =>
-            string.Join(" ", arguments.Select(static s => SettingsManager.IsPortable ? s : string.Empty)).Trim();
+    public void CancelDownload()
+    {
+        IsDownloadCancelled = true;
+        _downloadCancellation?.Cancel();
+    }
 
-        private readonly record struct Release(Version Version, DateTime Published, string Notes, string DownloadUrl, string FileName);
+    public void InstallAsync() =>
+        Task.Run(Install);
 
-        public bool HasUpdate => _hasUpdate;
+    private async Task CheckAsyncInternal(string version)
+    {
+        _useProxy = true;
+        await CheckInternalAsync(version);
 
-        public string WhatsNew => _whatsNew;
-
-        public bool Failed => _exception != null;
-
-        public bool Silent { get; private set; }
-
-        public Exception Exception => _exception;
-
-        public bool IsDownloadCancelled
+        if (Failed)
         {
-            get => _isDownloadCancelled;
-            private set => _isDownloadCancelled = value;
-        }
+            await Task.Delay(1000);
 
-        public event EventHandler CheckCompleted;
-        public event EventHandler InstallationLaunched;
-        public event AsyncCompletedEventHandler DownloadFileCompleted;
-        public event ProgressChangedEventHandler DownloadProgressChanged;
-
-        public static IUpdateManager Create()
-        {
-            #if STUB_UPDATEMANAGER
-               #warning *** STUB USED *** Stubs.UpdateManager
-               return new Stubs.UpdateManager();
-            #else
-                return new UpdateManager();
-            #endif
-        }
-
-        private UpdateManager()
-        {
-        }
-
-        public void CheckAsync(string version, bool silent = false)
-        {
-            Silent = silent;
-            Task.Run(() => CheckAsyncInternal(version));
-        }
-
-        public void DownloadAsync() =>
-            Task.Run(DownloadAsyncInternal);
-
-        public void CancelDownload()
-        {
-            IsDownloadCancelled = true;
-            _downloadCancellation?.Cancel();
-        }
-
-        public void InstallAsync() =>
-            Task.Run(Install);
-
-        private async Task CheckAsyncInternal(string version)
-        {
-            _useProxy = true;
+            _useProxy = false;
             await CheckInternalAsync(version);
-
-            if (Failed)
-            {
-                await Task.Delay(1000);
-
-                _useProxy = false;
-                await CheckInternalAsync(version);
-            }
-
-            if (Failed)
-            {
-                _useProxy = false;
-            }
-
-            CheckCompleted?.Invoke(this, EventArgs.Empty);
         }
 
-        private async Task CheckInternalAsync(string version)
+        if (Failed)
         {
-            _hasUpdate = false;
-            _downloadUrl = null;
-            _exception = null;
-            _whatsNew = null;
-
-            try
-            {
-                using var httpClient = CreateHttpClient();
-                using var releasesJson = JsonDocument.Parse(await httpClient.GetStringAsync(ReleasesApiUrl));
-
-                var currentVersion = Version.Parse(version);
-
-                Release[] newReleases = [.. GetReleases(releasesJson.RootElement)
-                                            .Where(r => r.Version > currentVersion)
-                                            .OrderByDescending(static r => r.Version)];
-
-                if (newReleases.Length == 0)
-                {
-                    return;
-                }
-
-                var latestRelease = newReleases[0];
-
-                _downloadedFile = latestRelease.FileName;
-                _downloadUrl = latestRelease.DownloadUrl;
-                _whatsNew = GetWhatsNew(newReleases);
-                _hasUpdate = true;
-            }
-            catch (Exception ex)
-            {
-                _exception = ex;
-            }
+            _useProxy = false;
         }
 
-        private static IEnumerable<Release> GetReleases(JsonElement releases)
-        {
-            foreach (var release in releases.EnumerateArray())
-            {
-                if (release.GetProperty("draft").GetBoolean() || release.GetProperty("prerelease").GetBoolean())
-                {
-                    continue;
-                }
+        CheckCompleted?.Invoke(this, EventArgs.Empty);
+    }
 
-                foreach (var asset in release.GetProperty("assets").EnumerateArray())
-                {
-                    var fileName = asset.GetProperty("name").GetString() ?? string.Empty;
+    private async Task CheckInternalAsync(string version)
+    {
+        _hasUpdate = false;
+        _downloadUrl = null;
+        _exception = null;
+        _whatsNew = null;
 
-                    var setupMatch = SetupRegex().Match(fileName);
-                    if (!setupMatch.Success || !string.Equals(setupMatch.Groups["architecture"].Value, Architecture, StringComparison.OrdinalIgnoreCase))
-                    {
-                        continue;
-                    }
-
-                    yield return new Release(
-                        Version.Parse(setupMatch.Groups["version"].Value),
-                        release.TryGetProperty("published_at", out var published) && published.ValueKind == JsonValueKind.String ? published.GetDateTime() : default,
-                        release.TryGetProperty("body", out var body) && body.ValueKind == JsonValueKind.String ? body.GetString() : string.Empty,
-                        asset.GetProperty("browser_download_url").GetString(),
-                        fileName);
-
-                    break;
-                }
-            }
-        }
-
-        [GeneratedRegex(@"^xps2imgsetup-(?<architecture>[a-z0-9]+)-(?<version>(?:\d+\.){3}\d+)\.exe$", RegexOptions.IgnoreCase)]
-        private static partial Regex SetupRegex();
-
-        [GeneratedRegex(@"^\s*[-*+]\s+", RegexOptions.Multiline)]
-        private static partial Regex WhatsNewBulletRegex();
-
-        private static string GetWhatsNew(IEnumerable<Release> releases) =>
-            string.Join(Environment.NewLine + Environment.NewLine, releases.Select(static release =>
-                string.Format(CultureInfo.InvariantCulture, Resources.Strings.WhatsNewDateFormat, release.Version, release.Published) +
-                Environment.NewLine +
-                WhatsNewBulletRegex().Replace(release.Notes.ReplaceLineEndings().Trim(), Resources.Strings.WhatsNewBullet)));
-
-        private HttpClient CreateHttpClient()
-        {
-            var httpClient = new HttpClient(new HttpClientHandler
-            {
-                AutomaticDecompression = DecompressionMethods.All,
-                UseProxy = _useProxy,
-                DefaultProxyCredentials = CredentialCache.DefaultCredentials
-            });
-
-            httpClient.DefaultRequestHeaders.UserAgent.Add(new ProductInfoHeaderValue(Program.ProductName, AssemblyInfo.FileVersion));
-            httpClient.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/vnd.github+json"));
-
-            return httpClient;
-        }
-
-        private async Task DownloadAsyncInternal()
-        {
-            Exception error = null;
-            var cancelled = false;
-
-            try
-            {
-                if (!HasUpdate || string.IsNullOrEmpty(_downloadUrl))
-                {
-                    throw new InvalidOperationException("DownloadUrl is not set.");
-                }
-
-                var downloadFolder = Path.Combine(Path.GetTempPath(), DownloadFolder);
-                Directory.CreateDirectory(downloadFolder);
-
-                _downloadedFile = Path.Combine(downloadFolder, Path.GetFileName(_downloadedFile));
-
-                IsDownloadCancelled = false;
-                _downloadCancellation = new CancellationTokenSource();
-
-                await DownloadFileAsync(_downloadUrl, _downloadedFile, _downloadCancellation.Token);
-            }
-            catch (OperationCanceledException) when (IsDownloadCancelled)
-            {
-                cancelled = true;
-            }
-            catch (Exception ex)
-            {
-                error = ex;
-            }
-
-            if (error != null || cancelled)
-            {
-                try
-                {
-                    File.Delete(_downloadedFile);
-                }
-                catch
-                {
-                    // Ignored.
-                }
-            }
-
-            _exception = error;
-
-            DownloadFileCompleted?.Invoke(this, new AsyncCompletedEventArgs(error, cancelled, null));
-        }
-
-        private async Task DownloadFileAsync(string url, string fileName, CancellationToken cancellationToken)
+        try
         {
             using var httpClient = CreateHttpClient();
-            using var response = await httpClient.GetAsync(url, HttpCompletionOption.ResponseHeadersRead, cancellationToken);
+            using var releasesJson = JsonDocument.Parse(await httpClient.GetStringAsync(ReleasesApiUrl));
 
-            response.EnsureSuccessStatusCode();
+            var currentVersion = Version.Parse(version);
 
-            var totalBytes = response.Content.Headers.ContentLength ?? 0;
+            Release[] newReleases = [.. GetReleases(releasesJson.RootElement)
+                                        .Where(r => r.Version > currentVersion)
+                                        .OrderByDescending(static r => r.Version)];
 
-            await using var source = await response.Content.ReadAsStreamAsync(cancellationToken);
-            await using var target = File.Create(fileName);
-
-            var buffer = new byte[81920];
-            var receivedBytes = 0L;
-            var lastProgressPercentage = -1;
-
-            int bytesRead;
-            while ((bytesRead = await source.ReadAsync(buffer, cancellationToken)) > 0)
+            if (newReleases.Length == 0)
             {
-                await target.WriteAsync(buffer.AsMemory(0, bytesRead), cancellationToken);
+                return;
+            }
 
-                receivedBytes += bytesRead;
+            var latestRelease = newReleases[0];
 
-                if (totalBytes <= 0)
+            _downloadedFile = latestRelease.FileName;
+            _downloadUrl = latestRelease.DownloadUrl;
+            _whatsNew = GetWhatsNew(newReleases);
+            _hasUpdate = true;
+        }
+        catch (Exception ex)
+        {
+            _exception = ex;
+        }
+    }
+
+    private static IEnumerable<Release> GetReleases(JsonElement releases)
+    {
+        foreach (var release in releases.EnumerateArray())
+        {
+            if (release.GetProperty("draft").GetBoolean() || release.GetProperty("prerelease").GetBoolean())
+            {
+                continue;
+            }
+
+            foreach (var asset in release.GetProperty("assets").EnumerateArray())
+            {
+                var fileName = asset.GetProperty("name").GetString() ?? string.Empty;
+
+                var setupMatch = SetupRegex().Match(fileName);
+                if (!setupMatch.Success || !string.Equals(setupMatch.Groups["architecture"].Value, Architecture, StringComparison.OrdinalIgnoreCase))
                 {
                     continue;
                 }
 
-                var progressPercentage = (int)(receivedBytes * 100 / totalBytes);
-                if (progressPercentage == lastProgressPercentage)
-                {
-                    continue;
-                }
+                yield return new Release(
+                    Version.Parse(setupMatch.Groups["version"].Value),
+                    release.TryGetProperty("published_at", out var published) && published.ValueKind == JsonValueKind.String ? published.GetDateTime() : default,
+                    release.TryGetProperty("body", out var body) && body.ValueKind == JsonValueKind.String ? body.GetString() : string.Empty,
+                    asset.GetProperty("browser_download_url").GetString(),
+                    fileName);
 
-                lastProgressPercentage = progressPercentage;
-                DownloadProgressChanged?.Invoke(this, new ProgressChangedEventArgs(progressPercentage, null));
+                break;
             }
         }
+    }
 
-        private void Install()
+    [GeneratedRegex(@"^xps2imgsetup-(?<architecture>[a-z0-9]+)-(?<version>(?:\d+\.){3}\d+)\.exe$", RegexOptions.IgnoreCase)]
+    private static partial Regex SetupRegex();
+
+    [GeneratedRegex(@"^\s*[-*+]\s+", RegexOptions.Multiline)]
+    private static partial Regex WhatsNewBulletRegex();
+
+    private static string GetWhatsNew(IEnumerable<Release> releases) =>
+        string.Join(Environment.NewLine + Environment.NewLine, releases.Select(static release =>
+            string.Format(CultureInfo.InvariantCulture, Resources.Strings.WhatsNewDateFormat, release.Version, release.Published) +
+            Environment.NewLine +
+            WhatsNewBulletRegex().Replace(release.Notes.ReplaceLineEndings().Trim(), Resources.Strings.WhatsNewBullet)));
+
+    private HttpClient CreateHttpClient()
+    {
+        var httpClient = new HttpClient(new HttpClientHandler
+        {
+            AutomaticDecompression = DecompressionMethods.All,
+            UseProxy = _useProxy,
+            DefaultProxyCredentials = CredentialCache.DefaultCredentials
+        });
+
+        httpClient.DefaultRequestHeaders.UserAgent.Add(new ProductInfoHeaderValue(Program.ProductName, AssemblyInfo.FileVersion));
+        httpClient.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/vnd.github+json"));
+
+        return httpClient;
+    }
+
+    private async Task DownloadAsyncInternal()
+    {
+        Exception error = null;
+        var cancelled = false;
+
+        try
+        {
+            if (!HasUpdate || string.IsNullOrEmpty(_downloadUrl))
+            {
+                throw new InvalidOperationException("DownloadUrl is not set.");
+            }
+
+            var downloadFolder = Path.Combine(Path.GetTempPath(), DownloadFolder);
+            Directory.CreateDirectory(downloadFolder);
+
+            _downloadedFile = Path.Combine(downloadFolder, Path.GetFileName(_downloadedFile));
+
+            IsDownloadCancelled = false;
+            _downloadCancellation = new CancellationTokenSource();
+
+            await DownloadFileAsync(_downloadUrl, _downloadedFile, _downloadCancellation.Token);
+        }
+        catch (OperationCanceledException) when (IsDownloadCancelled)
+        {
+            cancelled = true;
+        }
+        catch (Exception ex)
+        {
+            error = ex;
+        }
+
+        if (error != null || cancelled)
         {
             try
             {
-                if (string.IsNullOrEmpty(_downloadedFile))
-                {
-                    throw new InvalidOperationException("Downloaded file is not found.");
-                }
-
-                CheckAccessAndInstall(_downloadedFile);
-            }
-            catch (Exception ex)
-            {
-                _exception = ex;
-            }
-
-            InstallationLaunched?.Invoke(this, EventArgs.Empty);
-        }
-
-        internal static void CheckAccessAndInstall(string setup)
-        {
-            var requireAdmin = !IsDirectoryWritableForCurrentUser(AssemblyInfo.ApplicationFolder);
-            // ReSharper disable once StringLiteralTypo
-            Explorer.ShellExecute(setup, requireAdmin, string.Format(SetupCommandLineArguments, LocalizationManager.CurrentUICulture.Name), requireAdmin ? "runas" : null);
-        }
-
-        private static bool IsDirectoryWritableForCurrentUser(string path)
-        {
-            try
-            {
-                var writeAllow = false;
-                var writeDeny = false;
-
-                var accessRules = new DirectoryInfo(path).GetAccessControl().GetAccessRules(true, true, typeof(System.Security.Principal.NTAccount));
-
-                foreach (var rule in accessRules.Cast<FileSystemAccessRule>().Where(static rule => (FileSystemRights.Write & rule.FileSystemRights) == FileSystemRights.Write))
-                {
-                    switch (rule.AccessControlType)
-                    {
-                        case AccessControlType.Allow:
-                            writeAllow = true;
-                            break;
-                        case AccessControlType.Deny:
-                            writeDeny = true;
-                            break;
-                    }
-                }
-
-                return writeAllow && !writeDeny;
+                File.Delete(_downloadedFile);
             }
             catch
             {
-                return false;
+                // Ignored.
             }
         }
 
-        private volatile bool _useProxy;
-        private volatile bool _hasUpdate;
-        private volatile bool _isDownloadCancelled;
+        _exception = error;
 
-        private volatile Exception _exception;
-
-        private volatile string _downloadUrl;
-        private volatile string _downloadedFile;
-
-        private volatile string _whatsNew;
-
-        private volatile CancellationTokenSource _downloadCancellation;
+        DownloadFileCompleted?.Invoke(this, new AsyncCompletedEventArgs(error, cancelled, null));
     }
+
+    private async Task DownloadFileAsync(string url, string fileName, CancellationToken cancellationToken)
+    {
+        using var httpClient = CreateHttpClient();
+        using var response = await httpClient.GetAsync(url, HttpCompletionOption.ResponseHeadersRead, cancellationToken);
+
+        response.EnsureSuccessStatusCode();
+
+        var totalBytes = response.Content.Headers.ContentLength ?? 0;
+
+        await using var source = await response.Content.ReadAsStreamAsync(cancellationToken);
+        await using var target = File.Create(fileName);
+
+        var buffer = new byte[81920];
+        var receivedBytes = 0L;
+        var lastProgressPercentage = -1;
+
+        int bytesRead;
+        while ((bytesRead = await source.ReadAsync(buffer, cancellationToken)) > 0)
+        {
+            await target.WriteAsync(buffer.AsMemory(0, bytesRead), cancellationToken);
+
+            receivedBytes += bytesRead;
+
+            if (totalBytes <= 0)
+            {
+                continue;
+            }
+
+            var progressPercentage = (int)(receivedBytes * 100 / totalBytes);
+            if (progressPercentage == lastProgressPercentage)
+            {
+                continue;
+            }
+
+            lastProgressPercentage = progressPercentage;
+            DownloadProgressChanged?.Invoke(this, new ProgressChangedEventArgs(progressPercentage, null));
+        }
+    }
+
+    private void Install()
+    {
+        try
+        {
+            if (string.IsNullOrEmpty(_downloadedFile))
+            {
+                throw new InvalidOperationException("Downloaded file is not found.");
+            }
+
+            CheckAccessAndInstall(_downloadedFile);
+        }
+        catch (Exception ex)
+        {
+            _exception = ex;
+        }
+
+        InstallationLaunched?.Invoke(this, EventArgs.Empty);
+    }
+
+    internal static void CheckAccessAndInstall(string setup)
+    {
+        var requireAdmin = !IsDirectoryWritableForCurrentUser(AssemblyInfo.ApplicationFolder);
+        // ReSharper disable once StringLiteralTypo
+        Explorer.ShellExecute(setup, requireAdmin, string.Format(SetupCommandLineArguments, LocalizationManager.CurrentUICulture.Name), requireAdmin ? "runas" : null);
+    }
+
+    private static bool IsDirectoryWritableForCurrentUser(string path)
+    {
+        try
+        {
+            var writeAllow = false;
+            var writeDeny = false;
+
+            var accessRules = new DirectoryInfo(path).GetAccessControl().GetAccessRules(true, true, typeof(System.Security.Principal.NTAccount));
+
+            foreach (var rule in accessRules.Cast<FileSystemAccessRule>().Where(static rule => (FileSystemRights.Write & rule.FileSystemRights) == FileSystemRights.Write))
+            {
+                switch (rule.AccessControlType)
+                {
+                    case AccessControlType.Allow:
+                        writeAllow = true;
+                        break;
+                    case AccessControlType.Deny:
+                        writeDeny = true;
+                        break;
+                }
+            }
+
+            return writeAllow && !writeDeny;
+        }
+        catch
+        {
+            return false;
+        }
+    }
+
+    private volatile bool _useProxy;
+    private volatile bool _hasUpdate;
+    private volatile bool _isDownloadCancelled;
+
+    private volatile Exception _exception;
+
+    private volatile string _downloadUrl;
+    private volatile string _downloadedFile;
+
+    private volatile string _whatsNew;
+
+    private volatile CancellationTokenSource _downloadCancellation;
 }
