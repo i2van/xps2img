@@ -87,7 +87,8 @@ public static partial class Parser
     public static T? Parse<T>(string[] args, string applicationName) where T : class =>
         Parse<T>(args, applicationName, false);
 
-    public static T? Parse<T>(string[] args, string applicationName, bool ignoreErrors) where T : class
+    // invalidOptionAction accepts property name and error message; it is called even if errors are ignored.
+    public static T? Parse<T>(string[] args, string applicationName, bool ignoreErrors, Action<string, string>? invalidOptionAction = null) where T : class
     {
         var optionsObjectType = typeof(T);
 
@@ -147,6 +148,8 @@ public static partial class Parser
 
         void DisplayError(LongOptEx longOptEx, string message)
         {
+            invalidOptionAction?.Invoke(longOptEx.BoundPropertyName, message);
+
             if (!ignoreErrors)
             {
                 Console.Error.WriteLine("{0}: option '{1}' {2}", ApplicationName, longOptEx.OptionNameToString(), message);

@@ -22,7 +22,7 @@ public class PathTypeConverter<T> : TypeConverter where T : ValidatorBase
     {
         var path = TrimFileName(value as string);
         Validation.ValidateProperty(path, typeof(T));
-        return path;
+        return string.IsNullOrEmpty(path) ? null : path; // Null is the default value.
     }
 
     public override object? ConvertTo(ITypeDescriptorContext? context, CultureInfo? culture, object? value, Type destinationType) =>

@@ -14,6 +14,10 @@
   </ItemGroup>
 
   <ItemGroup>
+    <Compile Include="..\Xps2ImgUI\Attributes\OptionsHolder\*.cs" LinkBase="OptionsHolder" />
+  </ItemGroup>
+
+  <ItemGroup>
     <ProjectReference Include="..\xps2imgShared\xps2imgShared.csproj" />
   </ItemGroup>
 

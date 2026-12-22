@@ -18,14 +18,7 @@ public partial class MainForm
 
         if (Model.IsBatchMode)
         {
-            if (!Win32Utils.AttachConsole())
-            {
-                return;
-            }
-
-            Console.WriteLine(message);
-            Win32Utils.FreeConsole();
-
+            WriteToParentConsole(message);
             return;
         }
 
@@ -47,6 +40,17 @@ public partial class MainForm
         {
             ShowMessageBox(message, MessageBoxButtons.OK, error ? MessageBoxIcon.Error : MessageBoxIcon.Warning);
         }
+    }
+
+    internal static void WriteToParentConsole(string message)
+    {
+        if (!Win32Utils.AttachConsole())
+        {
+            return;
+        }
+
+        Console.WriteLine(message);
+        Win32Utils.FreeConsole();
     }
 
     private DialogResult ShowMessageBox(string text, MessageBoxButtons buttons, MessageBoxIcon icon, MessageBoxDefaultButton messageBoxDefaultButton = MessageBoxDefaultButton.Button1)

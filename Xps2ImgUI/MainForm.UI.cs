@@ -10,6 +10,8 @@ using Xps2Img.Shared.Progress;
 using Timer = System.Windows.Forms.Timer;
 
 using Xps2Img.Shared.Utils;
+
+using Xps2ImgUI.Attributes.OptionsHolder;
 using Xps2ImgUI.Model;
 
 namespace Xps2ImgUI;
@@ -92,14 +94,16 @@ public partial class MainForm
         
         progressBar.Value = 0;
 
-        if (Model.IsRunning && isRunning)
+        // Worker might be not started yet, so do not rely on Model.IsRunning.
+        if (isRunning)
         {
             return;
         }
 
         this.SetProgressState(Windows7Taskbar.ThumbnailProgressState.NoProgress);
 
-        if (Model.ShutdownRequested)
+        // Shutdown is never requested on delete, but batch should exit anyway.
+        if (Model.ShutdownRequested || Model.IsBatchMode)
         {
             RegisterIdleHandler(CloseFormHandler, true);
             if (Model.IsBatchMode)
@@ -183,7 +187,7 @@ public partial class MainForm
             exe = Path.GetFileName(exe) ?? exe;
         }
 
-        return string.Format((exe.Any(char.IsWhiteSpace) ? "\"{0}\"" : "{0}") + "{1}{2}", exe, separator, commandLine);
+        return string.Format((exe.Any(char.IsWhiteSpace) || OptionsFormatter.ShouldQuote(exe) ? "\"{0}\"" : "{0}") + "{1}{2}", exe, separator, commandLine);
     }
 
     private void EnableConvertControls(ControlState controlState = ControlState.EnabledAndFocused)

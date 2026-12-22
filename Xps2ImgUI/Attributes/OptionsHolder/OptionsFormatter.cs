@@ -59,7 +59,13 @@ internal static class OptionsFormatter
         }
 
         var optionValue = typeConverter.ConvertToInvariantString(value);
-        
+
+        // Relative path starting with dash would be parsed as an option.
+        if (optionAttribute.IsUnnamed && optionValue?.StartsWith('-') == true)
+        {
+            optionValue = @".\" + optionValue;
+        }
+
         var formattedValue = FormatOptionValue(optionValue);
 
         if (string.IsNullOrEmpty(formattedValue))
@@ -79,9 +85,12 @@ internal static class OptionsFormatter
         return formattedValue;
     }
 
-    private static readonly char[] TrimSymbols   = { '"', '\\', '/' };
-    private static readonly char[] EscapeSymbols = { StringUtils.SpaceChar, '\t', '\'' };
-    
+    private static readonly char[] PathSeparators = { '\\', '/' };
+    private static readonly char[] EscapeSymbols  = { StringUtils.SpaceChar, '\t', '\'', '&', '^', '(', ')', '|', '<', '>' }; // Including cmd.exe special characters.
+
+    public static bool ShouldQuote(string value) =>
+        value.IndexOfAny(EscapeSymbols) != -1;
+
     private static string FormatOptionValue(string? optionValue)
     {
         if(string.IsNullOrEmpty(optionValue))
@@ -89,10 +98,21 @@ internal static class OptionsFormatter
             return string.Empty;
         }
 
-        var escape = optionValue == Options.Names.Empty;
-        optionValue = optionValue.Trim(TrimSymbols);
+        if (optionValue == Options.Names.Empty)
+        {
+            return optionValue;
+        }
 
-        return escape || optionValue.IndexOfAny(EscapeSymbols) != -1
+        optionValue = optionValue.Trim('"');
+
+        // Leading separators are significant (UNC and rooted paths), trailing backslash would escape closing quote.
+        var trimmedValue = optionValue.TrimEnd(PathSeparators);
+        if (trimmedValue.Length > 0)
+        {
+            optionValue = trimmedValue;
+        }
+
+        return ShouldQuote(optionValue)
                 ? $"\"{optionValue}\""
                 : optionValue;
     }
@@ -106,21 +126,51 @@ internal static class OptionsFormatter
             return string.Empty;
         }
 
-        return optionAttribute.IsUnnamed ?
-                strValue :
-                string.Format(
-                  optionAttribute.IsLongName ? optionFormatInfo.Long : optionFormatInfo.Short,
-                  optionAttribute.Name, strValue).TrimEnd('\x20', '=');
+        if (optionAttribute.IsUnnamed)
+        {
+            return strValue;
+        }
+
+        var option = string.Format(
+                        optionAttribute.IsLongName ? optionFormatInfo.Long : optionFormatInfo.Short,
+                        optionAttribute.Name, strValue);
+
+        // Flags have no value, so remove value separator.
+        return strValue.Length == 0 ? option.TrimEnd('\x20', '=') : option;
     }
 
     private static readonly OptionFormatInfo CurrentOptionFormatInfo = new OptionFormatInfo("-{0} {1}", "--{0}={1}");
 
-    public static string FormatCommandLine(bool exceptionIfNoRequired, bool includeFiltered, object optionsObject, IEnumerable<BaseOptionAttribute> optionAttributes, string[]? optionsToExclude) =>
-        string.Join("\x20", 
-            optionAttributes
-                    .Select(o => optionsToExclude?.Contains(o.Name) == true
-                                    ? string.Empty
-                                    : FormatOption(exceptionIfNoRequired, includeFiltered, optionsObject, o, CurrentOptionFormatInfo))
-                    .Where(f => !string.IsNullOrEmpty(f)) // Unicode whitespace is a valid path.
-                    .ToList());
+    public static string FormatCommandLine(bool exceptionIfNoRequired, bool includeFiltered, object optionsObject, IEnumerable<BaseOptionAttribute> optionAttributes, string[]? optionsToExclude)
+    {
+        BaseOptionAttribute[] attributes = [.. optionAttributes];
+
+        string[] options =
+        [
+            .. attributes.Select(o => optionsToExclude?.Contains(o.Name) == true
+                                        ? string.Empty
+                                        : FormatOption(exceptionIfNoRequired, includeFiltered, optionsObject, o, CurrentOptionFormatInfo))
+        ];
+
+        // Unnamed options are positional: keep place of the missing one if it is followed by another.
+        var hasNextUnnamed = false;
+        for (var i = attributes.Length - 1; i >= 0; i--)
+        {
+            if (!attributes[i].IsUnnamed)
+            {
+                continue;
+            }
+
+            if (options[i].Length > 0)
+            {
+                hasNextUnnamed = true;
+            }
+            else if (hasNextUnnamed)
+            {
+                options[i] = Options.Names.Empty;
+            }
+        }
+
+        return string.Join("\x20", options.Where(static o => !string.IsNullOrEmpty(o))); // Unicode whitespace is a valid path.
+    }
 }

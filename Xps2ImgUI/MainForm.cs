@@ -313,6 +313,9 @@ public sealed partial class MainForm : Form, IFormLocalization, ISettings
         }
     }
 
+    internal static string? GetOptionDisplayName(string propertyName) =>
+        Xps2Img.Shared.Resources.Strings.ResourceManager.GetString(DefaultLocalizablePropertyDescriptorStrategy.Instance.GetDisplayNameId(typeof(Options), propertyName));
+
     private bool FocusFirstRequiredOption(bool showMessage = true)
     {
         var firstRequiredPropertyName = Model.FirstRequiredPropertyName;
@@ -322,7 +325,7 @@ public sealed partial class MainForm : Form, IFormLocalization, ISettings
             return false;
         }
 
-        var firstRequiredPropertyDescription = Xps2Img.Shared.Resources.Strings.ResourceManager.GetString(DefaultLocalizablePropertyDescriptorStrategy.Instance.GetDisplayNameId(typeof(Options), firstRequiredPropertyName));
+        var firstRequiredPropertyDescription = GetOptionDisplayName(firstRequiredPropertyName);
 
         if (showMessage)
         {

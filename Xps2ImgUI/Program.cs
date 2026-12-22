@@ -75,7 +75,9 @@ static partial class Program
 
         Parser.RegisterStringsSource<Xps2Img.Shared.Resources.Strings>();
 
-        var options = Parser.IsUsageRequested(args) ? null : Parser.Parse<UIOptions>(args, true);
+        string? invalidPathMessage = null;
+
+        var options = Parser.IsUsageRequested(args) ? null : Parser.Parse<UIOptions>(args, Parser.ApplicationName, true, InvalidOptionAction);
 
         var mainForm = new MainForm { Icon = Icon.ExtractAssociatedIcon(Application.ExecutablePath) };
 
@@ -88,6 +90,11 @@ static partial class Program
                                 : new Xps2ImgModel(options);
 
             _isBatchMode = options.Batch;
+
+            if (mainForm.Model.IsBatchMode && HasBatchArgumentsError(mainForm.Model, invalidPathMessage))
+            {
+                return;
+            }
 
             if (_isBatchMode)
             {
@@ -116,6 +123,36 @@ static partial class Program
             Debug.WriteLine("NO SHUTDOWN PENDING");
         }
         #endif
+
+        // Ignored output folder would be replaced with the default one: batch might convert to or delete from the wrong folder.
+        void InvalidOptionAction(string propertyName, string message)
+        {
+            if (propertyName is Options.Properties.SrcFile or Options.Properties.OutDir)
+            {
+                invalidPathMessage ??= $"{MainForm.GetOptionDisplayName(propertyName)}: {message}";
+            }
+        }
+    }
+
+    // Nobody can fix arguments in batch mode, so exit instead of waiting for user input.
+    private static bool HasBatchArgumentsError(Xps2ImgModel model, string? invalidPathMessage)
+    {
+        if (invalidPathMessage is not null)
+        {
+            MainForm.WriteToParentConsole(invalidPathMessage.AppendDot());
+            Environment.ExitCode = ReturnCode.InvalidArg;
+            return true;
+        }
+
+        var requiredPropertyName = model.FirstRequiredPropertyName;
+        if (string.IsNullOrEmpty(requiredPropertyName))
+        {
+            return false;
+        }
+
+        MainForm.WriteToParentConsole(string.Format(Resources.Strings.SpecifyValueFormat, MainForm.GetOptionDisplayName(requiredPropertyName)).AppendDot());
+        Environment.ExitCode = ReturnCode.NoArgs;
+        return true;
     }
 
     [LibraryImport("user32.dll")]
