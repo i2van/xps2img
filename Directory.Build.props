@@ -23,7 +23,9 @@
 
   <PropertyGroup>
     <Configuration Condition="'$(Configuration)' == ''">Debug</Configuration>
-    <PublishDir>$(BaseOutputPath)$(Configuration)\publish\</PublishDir>
+    <!-- Publish architecture: x64 (default), x86 or arm64, e.g. dotnet publish -p:PublishArch=arm64 -->
+    <PublishArch Condition="'$(PublishArch)' == ''">x64</PublishArch>
+    <PublishDir>$(BaseOutputPath)$(Configuration)\publish\$(PublishArch)\</PublishDir>
   </PropertyGroup>
 
   <!-- _IsPublishing is set by dotnet publish and flows to referenced projects. -->

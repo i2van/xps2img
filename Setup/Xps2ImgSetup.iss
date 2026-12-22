@@ -5,8 +5,12 @@
 
 #define ISM_CleanTranslationOnly
 
+#ifndef AppArchitecture
+    #define AppArchitecture     "x64"
+#endif
+
 #ifndef BinariesPath
-    #define BinariesPath        "..\_bin\Release\publish\"
+    #define BinariesPath        "..\_bin\Release\publish\" + AppArchitecture + "\"
 #endif
 
 #if !Pos("release\", LowerCase(BinariesPath))
@@ -41,11 +45,20 @@
 #define AppUpdatesURL           "https://github.com/i2van/xps2img/releases"
 #define AppSupportURL           "https://github.com/i2van/xps2img/issues"
 
-#define ArchitecturesAllowed            x86 + x64
-#define ArchitecturesInstallIn64BitMode x64
+#if AppArchitecture == "x86"
+    #define ArchitecturesAllowed            x86compatible
+#elif AppArchitecture == "x64"
+    #define ArchitecturesAllowed            x64compatible
+    #define ArchitecturesInstallIn64BitMode x64compatible
+#elif AppArchitecture == "arm64"
+    #define ArchitecturesAllowed            arm64
+    #define ArchitecturesInstallIn64BitMode arm64
+#else
+    #error Unsupported AppArchitecture: x86, x64 or arm64 expected.
+#endif
 
 #define OutputDir               "_Output"
-#define OutputBaseFilename      "Xps2ImgSetup-x64-" + AppVersion
+#define OutputBaseFilename      "Xps2ImgSetup-" + AppArchitecture + "-" + AppVersion
 
 #define Owner                   "Ivan Ivon"
 

@@ -10,7 +10,7 @@
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <PublishSingleFile>true</PublishSingleFile>
     <PublishSelfContained>true</PublishSelfContained>
-    <PublishRuntimeIdentifier>win-x64</PublishRuntimeIdentifier>
+    <PublishRuntimeIdentifier>win-$(PublishArch)</PublishRuntimeIdentifier>
   </PropertyGroup>
 
   <ItemGroup>

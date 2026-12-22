@@ -41,6 +41,9 @@
 #define arm64       'arm64 '
 #define ia64        'ia64 '
 
+#define x86compatible   'x86compatible '
+#define x64compatible   'x64compatible '
+
 //
 // Compression level
 //

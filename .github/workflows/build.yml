@@ -13,11 +13,18 @@ env:
   COMPRESSION_LEVEL: 9
   RETENTION_DAYS: 30
   INNO_SETUP_VERSION: 7.1.1
-  ARCH: x64
 
 jobs:
   build:
     runs-on: windows-latest
+
+    strategy:
+      fail-fast: false
+      matrix:
+        arch: [x86, x64, arm64]
+
+    env:
+      ARCH: ${{matrix.arch}}
 
     steps:
 
@@ -38,36 +45,38 @@ jobs:
     - name: Restore ${{env.NAME}}.slnx
       run: dotnet restore ${{env.NAME}}.slnx
 
-    # Build
+    # Build and test once: the code is architecture-neutral.
 
     - name: Build ${{env.NAME}} ${{env.CONFIG}}
+      if: ${{matrix.arch == 'x64'}}
       run: dotnet build ${{env.NAME}}.slnx --configuration ${{env.CONFIG}} --no-restore
 
     # Test
 
     - name: Test ${{env.NAME}} ${{env.CONFIG}}
+      if: ${{matrix.arch == 'x64'}}
       run: dotnet test --solution ${{env.NAME}}.slnx --configuration ${{env.CONFIG}} --no-build --report-trx
 
     - name: Create ${{env.NAME}} ${{env.CONFIG}} test report
       uses: dorny/test-reporter@v3.3.1
-      if: ${{success() || failure()}}
+      if: ${{matrix.arch == 'x64' && (success() || failure())}}
       with:
         name: tests
         path: '**/*.trx'
         reporter: dotnet-trx
 
-    # Publish single-file executables to _bin/<Config>/publish
+    # Publish single-file executables to _bin/<Config>/publish/<Arch>
 
     - name: Publish ${{env.NAME}} ${{env.CONFIG}}
-      run: dotnet publish ${{env.NAME}}/${{env.NAME}}.csproj --configuration ${{env.CONFIG}}
+      run: dotnet publish ${{env.NAME}}/${{env.NAME}}.csproj --configuration ${{env.CONFIG}} -p:PublishArch=${{env.ARCH}}
 
     - name: Publish ${{env.NAME_UI}} ${{env.CONFIG}}
-      run: dotnet publish Xps2ImgUI/Xps2ImgUI.csproj --configuration ${{env.CONFIG}}
+      run: dotnet publish Xps2ImgUI/Xps2ImgUI.csproj --configuration ${{env.CONFIG}} -p:PublishArch=${{env.ARCH}}
 
     # Both executables bundle the same runtime, so a solid archive with a dictionary larger than the input (~323 MB) stores it once.
     # LZMA without BCJ/BCJ2 filters compresses best: the bundles are mostly managed code (~49 MB vs ~63 MB for -mx=9).
     - name: Compress ${{env.NAME}} ${{env.CONFIG}}
-      run: 7z a -t7z _bin/${{env.CONFIG}}/${{env.NAME}}-${{env.ARCH}}.7z ./_bin/${{env.CONFIG}}/publish/${{env.NAME}}.exe ./_bin/${{env.CONFIG}}/publish/${{env.NAME_UI}}.exe ./_bin/${{env.CONFIG}}/publish/${{env.NAME_UI}}.exe.portable -mx=9 -m0=LZMA -md=512m -mfb=273 -mmc=1000000 -ms=on -mf=off -bsp0
+      run: 7z a -t7z _bin/${{env.CONFIG}}/${{env.NAME}}-${{env.ARCH}}.7z ./_bin/${{env.CONFIG}}/publish/${{env.ARCH}}/${{env.NAME}}.exe ./_bin/${{env.CONFIG}}/publish/${{env.ARCH}}/${{env.NAME_UI}}.exe ./_bin/${{env.CONFIG}}/publish/${{env.ARCH}}/${{env.NAME_UI}}.exe.portable -mx=9 -m0=LZMA -md=512m -mfb=273 -mmc=1000000 -ms=on -mf=off -bsp0
 
     # Upload artifacts
 
@@ -83,9 +92,9 @@ jobs:
       with:
         name: ${{env.NAME}}-${{env.ARCH}}
         path: |
-          _bin/${{env.CONFIG}}/publish/${{env.NAME}}.exe
-          _bin/${{env.CONFIG}}/publish/${{env.NAME_UI}}.exe
-          _bin/${{env.CONFIG}}/publish/${{env.NAME_UI}}.exe.portable
+          _bin/${{env.CONFIG}}/publish/${{env.ARCH}}/${{env.NAME}}.exe
+          _bin/${{env.CONFIG}}/publish/${{env.ARCH}}/${{env.NAME_UI}}.exe
+          _bin/${{env.CONFIG}}/publish/${{env.ARCH}}/${{env.NAME_UI}}.exe.portable
         compression-level: ${{env.COMPRESSION_LEVEL}}
         retention-days: ${{env.RETENTION_DAYS}}
 
@@ -105,7 +114,7 @@ jobs:
       run: setup-ism.bat < NUL
 
     - name: Build ${{env.NAME}} ${{env.CONFIG}} installer
-      run: '& "$env:ProgramFiles\Inno Setup 7\ISCC.exe" /Q "/DBinariesPath=..\_bin\${{env.CONFIG}}\publish\" Setup\Xps2ImgSetup.iss'
+      run: '& "$env:ProgramFiles\Inno Setup 7\ISCC.exe" /Q "/DAppArchitecture=${{env.ARCH}}" "/DBinariesPath=..\_bin\${{env.CONFIG}}\publish\${{env.ARCH}}\" Setup\Xps2ImgSetup.iss'
 
     - name: Upload ${{env.NAME}} ${{env.CONFIG}} installer
       uses: actions/upload-artifact@v7.0.2
