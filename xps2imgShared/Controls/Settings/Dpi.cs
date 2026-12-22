@@ -2,7 +2,7 @@
 
 namespace Xps2Img.Shared.Controls.Settings;
 
-public static class Dpi
+internal static class Dpi
 {
     public const int DefaultValue = Options.Defaults.DpiValue;
 

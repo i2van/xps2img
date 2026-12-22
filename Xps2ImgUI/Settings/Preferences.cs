@@ -14,7 +14,7 @@ using Xps2Img.Shared.TypeEditors;
 namespace Xps2ImgUI.Settings;
 
 [Serializable]
-public partial class Preferences
+public sealed partial class Preferences
 {
     [DefaultValue(LanguagesSupported.English)]
     [Browsable(false)]

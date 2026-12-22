@@ -2,7 +2,7 @@
 
 namespace Xps2Img.Shared.Progress;
 
-public class Estimated
+public sealed class Estimated
 {
     private const double PercentThreshold   = 0.001;
     private const double EstimatedThreshold = 0.95;

@@ -3,7 +3,7 @@ using Xps2Img.Shared.Utils.System;
 
 namespace Xps2Img.Shared.TypeConverters;
 
-public class PostActionTypeConverter : FilterableEnumConverter<PostAction>
+public sealed class PostActionTypeConverter : FilterableEnumConverter<PostAction>
 {
     public static PostAction ChooseAction(PostAction currentAction, PostAction userAction) =>
         currentAction != PostAction.DoNothing

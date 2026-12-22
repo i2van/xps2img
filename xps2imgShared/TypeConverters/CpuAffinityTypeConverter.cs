@@ -9,7 +9,7 @@ using Xps2Img.Shared.CommandLine.Validators;
 
 namespace Xps2Img.Shared.TypeConverters;
 
-public class CpuAffinityTypeConverter: TypeConverter
+public sealed class CpuAffinityTypeConverter: TypeConverter
 {
     public const int FirstProcessorIndex = 0;
 

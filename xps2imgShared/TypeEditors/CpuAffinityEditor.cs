@@ -7,7 +7,7 @@ using Xps2Img.Shared.TypeConverters;
 
 namespace Xps2Img.Shared.TypeEditors;
 
-public class CpuAffinityEditor : CheckedListBoxEditor<string>
+public sealed class CpuAffinityEditor : CheckedListBoxEditor<string>
 {
     private readonly CpuAffinityTypeConverter _typeConverter = new CpuAffinityTypeConverter();
 

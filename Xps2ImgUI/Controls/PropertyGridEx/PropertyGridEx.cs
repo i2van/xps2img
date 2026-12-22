@@ -19,7 +19,7 @@ using Xps2ImgUI.Utils.UI;
 
 namespace Xps2ImgUI.Controls.PropertyGridEx;
 
-public partial class PropertyGridEx : PropertyGrid, IMessageFilter
+internal sealed partial class PropertyGridEx : PropertyGrid, IMessageFilter
 {
     private const bool         UseAutoToolTip    = false;
     private const string       ExtendedCategory  = "Extended";
@@ -248,7 +248,7 @@ public partial class PropertyGridEx : PropertyGrid, IMessageFilter
     public ToolStripSplitButton AddToolStripSplitButton(Func<string> updateText, Func<string> updateToolTipText, Func<Image> updateImage, EventHandler eventHandler, params ToolStripButtonItem[] items) =>
         AddToolStripSplitButton(updateImage?.Invoke(), updateText, updateToolTipText, updateImage, eventHandler, items);
 
-    public ToolStripSplitButton AddToolStripSplitButton(Image image, Func<string> updateText, Func<string> updateToolTipText, Func<Image> updateImage, EventHandler eventHandler, params ToolStripButtonItem[] items)
+    private ToolStripSplitButton AddToolStripSplitButton(Image image, Func<string> updateText, Func<string> updateToolTipText, Func<Image> updateImage, EventHandler eventHandler, params ToolStripButtonItem[] items)
     {
         var toolStripSplitButton = new ToolStripSplitButtonEx(updateText, updateToolTipText, updateImage)
         {
@@ -266,7 +266,7 @@ public partial class PropertyGridEx : PropertyGrid, IMessageFilter
     public ToolStripSplitButton AddToolStripSplitButton(Func<string> updateToolTipText, Func<Image> updateImage, EventHandler eventHandler, params ToolStripButtonItem[] items) =>
         AddToolStripSplitButton(updateImage(), null, updateToolTipText, updateImage, eventHandler, items);
 
-    public ToolStripSplitButton AddToolStripSplitButton(ToolStripSplitButton toolStripSplitButton, EventHandler eventHandler, params ToolStripButtonItem[] items)
+    private ToolStripSplitButton AddToolStripSplitButton(ToolStripSplitButton toolStripSplitButton, EventHandler eventHandler, params ToolStripButtonItem[] items)
     {
         toolStripSplitButton.DropDownOpening += (sender, eventArgs) => UpdateToolTip(null);
 
@@ -498,7 +498,7 @@ public partial class PropertyGridEx : PropertyGrid, IMessageFilter
         }
     }
 
-    public void ResetAll()
+    private void ResetAll()
     {
         if (ResetAllAction != null)
         {

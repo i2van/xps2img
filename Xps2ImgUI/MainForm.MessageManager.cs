@@ -206,6 +206,6 @@ public partial class MainForm
     private static void AddDetails(TaskDialogPage taskDialog, string message) =>
         TaskDialogUtils.AddDetails(taskDialog, message, Resources.Strings.HideDetails, Resources.Strings.ShowDetails);
 
-    public static void AddExceptionDetails(TaskDialogPage taskDialog, Exception ex) =>
+    internal static void AddExceptionDetails(TaskDialogPage taskDialog, Exception ex) =>
         TaskDialogUtils.AddExceptionDetails(taskDialog, ex, Resources.Strings.HideDetails, Resources.Strings.ShowDetails);
 }

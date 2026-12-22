@@ -6,7 +6,7 @@ namespace Xps2ImgLib;
 
 public partial class Converter
 {
-    private class MediatorThread : IMediator
+    private sealed class MediatorThread : IMediator
     {
         private readonly AutoResetEvent _mainEvent = new AutoResetEvent(false);
         private readonly AutoResetEvent _workerEvent = new AutoResetEvent(false);

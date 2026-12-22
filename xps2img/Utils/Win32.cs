@@ -5,7 +5,7 @@ namespace Xps2Img.Utils;
 
 // ReSharper disable InconsistentNaming
 // ReSharper disable UnusedMember.Local
-public static partial class Win32
+internal static partial class Win32
 {
     // Declare the SetConsoleCtrlHandler function
     // as external and receiving a delegate. 

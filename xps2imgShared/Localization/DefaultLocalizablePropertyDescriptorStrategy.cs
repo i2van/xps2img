@@ -4,7 +4,7 @@ using CommandLine.Strings;
 
 namespace Xps2Img.Shared.Localization;
 
-public class DefaultLocalizablePropertyDescriptorStrategy  : ILocalizablePropertyDescriptorStrategy
+public sealed class DefaultLocalizablePropertyDescriptorStrategy  : ILocalizablePropertyDescriptorStrategy
 {
     private static string FormatId(Type type, string id, string idCategory) =>
         DefaultStringsSourceKeyProvider.Instance.FormatKey(type, id.Trim(), idCategory);

@@ -9,7 +9,7 @@ using System.Windows.Forms.VisualStyles;
 // ReSharper disable CheckNamespace
 namespace wyDay.Controls;
 
-public class SplitButton : Button
+internal sealed class SplitButton : Button
 {
     private static readonly int BorderSize = SystemInformation.Border3DSize.Width*2;
     private static readonly int SplitSectionWidth = BorderSize*3 + 2 | 1;

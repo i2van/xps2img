@@ -13,7 +13,7 @@ using System.Windows.Forms;
 namespace Xps2ImgUI.Utils.UI;
 
 [SuppressUnmanagedCodeSecurity]
-public static partial class Win32Utils
+internal static partial class Win32Utils
 {
     public static class Messages
     {
@@ -36,91 +36,97 @@ public static partial class Win32Utils
         public const int VK_SPACE = 0x20;
     }
 
-    public static Point GetPoint(this IntPtr intPtr) =>
-        new Point(intPtr.GetInt());
-
-    public static int GetInt(this IntPtr intPtr) =>
-        IntPtr.Size == 8 ? unchecked((int)intPtr.ToInt64()) : intPtr.ToInt32();
-
-    public static void Restore(this Form form)
+    extension(IntPtr intPtr)
     {
-        if (!form.IsDisposed)
-        {
-            ShowWindow(form.Handle, SW_RESTORE);
-        }
+        public Point GetPoint() =>
+            new Point(intPtr.GetInt());
+
+        public int GetInt() =>
+            IntPtr.Size == 8 ? unchecked((int)intPtr.ToInt64()) : intPtr.ToInt32();
     }
 
-    public static bool IsForegroundWindow(this Form form)
+    extension(Form form)
     {
-        if (form.IsDisposed)
+        public void Restore()
         {
-            return false;
-        }
-
-        return form.MdiChildren.Select(f => f.Handle)
-                .Union(form.OwnedForms.Select(f => f.Handle)
-                .Union(new[] { form.Handle }))
-                .Contains(GetForegroundWindow());
-    }
-
-    // http://pietschsoft.com/post/2009/01/26/CSharp-Flash-Window-in-Taskbar-via-Win32-FlashWindowEx.aspx
-    public static void Flash(this Form form) =>
-        Flash(form, FLASHW_ALL | FLASHW_TIMERNOFG, uint.MaxValue);
-
-    public static void Flash(this Form form, uint count) =>
-        Flash(form, FLASHW_ALL, count);
-
-    private static void Flash(this Form form, uint flags, uint timeout)
-    {
-        if (form.IsDisposed)
-        {
-            return;
-        }
-
-        var fi = Create_FLASHWINFO(form.Handle, flags, timeout, 0);
-        FlashWindowEx(ref fi);
-    }
-
-    public static void StartFlashing(this Form form) =>
-        Flash(form, uint.MaxValue);
-
-    public static void StopFlashing(this Form form) =>
-        Flash(form, FLASHW_STOP, uint.MaxValue);
-
-    public static void RemoveSystemMenuDisabledItems(this Form form)
-    {
-        if (form.IsDisposed)
-        {
-            return;
-        }
-
-        var hMenu = GetSystemMenu(form.Handle, false);
-        if (hMenu == IntPtr.Zero)
-        {
-            return;
-        }
-
-        var menuItemInfo =  new MENUITEMINFO
-        {
-            cbSize = (uint)Marshal.SizeOf(typeof(MENUITEMINFO)),
-            fMask = MIIM_STATE | MIIM_FTYPE
-        };
-
-        for (var itemPosition = 0; itemPosition < GetMenuItemCount(hMenu);)
-        {
-            if (GetMenuItemInfo(hMenu, (uint)itemPosition, true, ref menuItemInfo) &&
-                (menuItemInfo.fState & MFS_DISABLED) != 0 &&
-                (menuItemInfo.fType & MFT_SEPARATOR) == 0)
+            if (!form.IsDisposed)
             {
-                RemoveMenu(hMenu, (uint)itemPosition, MF_BYPOSITION);
-                continue;
+                ShowWindow(form.Handle, SW_RESTORE);
             }
-            itemPosition++;
         }
-    }
 
-    public static void EnableSysClose(this Form form, bool enable) =>
-        EnableMenuItem(GetSystemMenu(form.Handle, false), SC_CLOSE, enable ? MF_ENABLED : MF_GRAYED);
+        public bool IsForegroundWindow()
+        {
+            if (form.IsDisposed)
+            {
+                return false;
+            }
+
+            return form.MdiChildren.Select(f => f.Handle)
+                    .Union(form.OwnedForms.Select(f => f.Handle)
+                    .Union(new[] { form.Handle }))
+                    .Contains(GetForegroundWindow());
+        }
+
+        // http://pietschsoft.com/post/2009/01/26/CSharp-Flash-Window-in-Taskbar-via-Win32-FlashWindowEx.aspx
+        public void Flash() =>
+            Flash(form, FLASHW_ALL | FLASHW_TIMERNOFG, uint.MaxValue);
+
+        public void Flash(uint count) =>
+            Flash(form, FLASHW_ALL, count);
+
+        private void Flash(uint flags, uint timeout)
+        {
+            if (form.IsDisposed)
+            {
+                return;
+            }
+
+            var fi = Create_FLASHWINFO(form.Handle, flags, timeout, 0);
+            FlashWindowEx(ref fi);
+        }
+
+        public void StartFlashing() =>
+            Flash(form, uint.MaxValue);
+
+        public void StopFlashing() =>
+            Flash(form, FLASHW_STOP, uint.MaxValue);
+
+        public void RemoveSystemMenuDisabledItems()
+        {
+            if (form.IsDisposed)
+            {
+                return;
+            }
+
+            var hMenu = GetSystemMenu(form.Handle, false);
+            if (hMenu == IntPtr.Zero)
+            {
+                return;
+            }
+
+            var menuItemInfo =  new MENUITEMINFO
+            {
+                cbSize = (uint)Marshal.SizeOf(typeof(MENUITEMINFO)),
+                fMask = MIIM_STATE | MIIM_FTYPE
+            };
+
+            for (var itemPosition = 0; itemPosition < GetMenuItemCount(hMenu);)
+            {
+                if (GetMenuItemInfo(hMenu, (uint)itemPosition, true, ref menuItemInfo) &&
+                    (menuItemInfo.fState & MFS_DISABLED) != 0 &&
+                    (menuItemInfo.fType & MFT_SEPARATOR) == 0)
+                {
+                    RemoveMenu(hMenu, (uint)itemPosition, MF_BYPOSITION);
+                    continue;
+                }
+                itemPosition++;
+            }
+        }
+
+        public void EnableSysClose(bool enable) =>
+            EnableMenuItem(GetSystemMenu(form.Handle, false), SC_CLOSE, enable ? MF_ENABLED : MF_GRAYED);
+    }
 
     /// <summary>
     /// Stop flashing. The system restores the window to its original state.
@@ -269,14 +275,20 @@ public static partial class Win32Utils
     public static bool AttachConsole() =>
         AttachConsole(ATTACH_PARENT_PROCESS);
 
-    public static void PostMessage(this IntPtr handle, uint msg, object data) =>
-        PostMessage(handle, msg, IntPtr.Zero, GCHandle.ToIntPtr(GCHandle.Alloc(data)));
-
-    public static T GetPostMessageData<T>(this Message msg)
+    extension(IntPtr handle)
     {
-        var gcHandle = GCHandle.FromIntPtr(msg.LParam);
-        var data = (T)gcHandle.Target;
-        gcHandle.Free();
-        return data;
+        public void PostMessage(uint msg, object data) =>
+            PostMessage(handle, msg, IntPtr.Zero, GCHandle.ToIntPtr(GCHandle.Alloc(data)));
+    }
+
+    extension(Message msg)
+    {
+        public T GetPostMessageData<T>()
+        {
+            var gcHandle = GCHandle.FromIntPtr(msg.LParam);
+            var data = (T)gcHandle.Target;
+            gcHandle.Free();
+            return data;
+        }
     }
 }

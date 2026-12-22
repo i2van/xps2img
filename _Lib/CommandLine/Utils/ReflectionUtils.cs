@@ -49,7 +49,7 @@ public static class ReflectionUtils
         }
     }
 
-    public static object GetDefaultValue(PropertyInfo propertyInfo)
+    private static object GetDefaultValue(PropertyInfo propertyInfo)
     {
         var defaultValueAttribute = propertyInfo.FirstOrDefaultAttribute<DefaultValueAttribute>();
         if (defaultValueAttribute != null)
@@ -69,22 +69,25 @@ public static class ReflectionUtils
     public static bool ForEachPropertyInfo(object optionsObject, Func<PropertyInfo, bool> propertyInfoAction) =>
         optionsObject.GetType().GetProperties(BindingFlags.Instance | BindingFlags.Public).Aggregate(true, (r, pi) => propertyInfoAction(pi) && r);
 
-    public static IEnumerable<T> GetCustomAttributes<T>(this MemberInfo memberInfo, bool inherit = true) where T : Attribute =>
-        memberInfo.GetCustomAttributes(typeof(T), inherit).OfType<T>();
+    extension(MemberInfo memberInfo)
+    {
+        private IEnumerable<T> GetCustomAttributes<T>(bool inherit = true) where T : Attribute =>
+            memberInfo.GetCustomAttributes(typeof(T), inherit).OfType<T>();
 
-    public static T FirstOrDefaultAttribute<T>(this MemberInfo memberInfo) where T : Attribute =>
-        memberInfo.GetCustomAttributes<T>().FirstOrDefault();
+        public T FirstOrDefaultAttribute<T>() where T : Attribute =>
+            memberInfo.GetCustomAttributes<T>().FirstOrDefault();
 
-    // ReSharper disable UnusedMember.Global
+        // ReSharper disable UnusedMember.Global
 
-    public static bool HasAttribute<T>(this MemberInfo memberInfo) where T : Attribute =>
-        FirstOrDefaultAttribute<T>(memberInfo) != null;
+        public bool HasAttribute<T>() where T : Attribute =>
+            FirstOrDefaultAttribute<T>(memberInfo) != null;
 
-    public static T FirstOrNewAttribute<T>(this MemberInfo memberInfo) where T : Attribute, new () =>
-        FirstOrDefaultAttribute<T>(memberInfo) ?? new T();
+        public T FirstOrNewAttribute<T>() where T : Attribute, new () =>
+            FirstOrDefaultAttribute<T>(memberInfo) ?? new T();
 
-    public static T FirstOrNewAttribute<T>(this MemberInfo memberInfo, Func<T> activator) where T : Attribute =>
-        FirstOrDefaultAttribute<T>(memberInfo) ?? activator();
+        public T FirstOrNewAttribute<T>(Func<T> activator) where T : Attribute =>
+            FirstOrDefaultAttribute<T>(memberInfo) ?? activator();
+    }
 
     public static string GetPropertyName(Expression<Func<object>> propertyExpression) =>
         (propertyExpression.Body is UnaryExpression unaryExpression
@@ -92,8 +95,11 @@ public static class ReflectionUtils
             : (MemberExpression) propertyExpression.Body
         ).Member.Name;
 
-    public static T DeepClone<T>(this T obj) =>
-        (T)DeepCloneObject(obj, new Dictionary<object, object>(ReferenceEqualityComparer.Instance));
+    extension<T>(T obj)
+    {
+        public T DeepClone() =>
+            (T)DeepCloneObject(obj, new Dictionary<object, object>(ReferenceEqualityComparer.Instance));
+    }
 
     private static readonly MethodInfo MemberwiseCloneMethod = typeof(object).GetMethod("MemberwiseClone", BindingFlags.Instance | BindingFlags.NonPublic);
 

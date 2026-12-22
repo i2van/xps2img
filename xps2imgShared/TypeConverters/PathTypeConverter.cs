@@ -8,7 +8,7 @@ using Xps2Img.Shared.CommandLine;
 
 namespace Xps2Img.Shared.TypeConverters;
 
-internal class PathTypeConverterStatic
+internal static class PathTypeConverterStatic
 {
     internal static readonly char[] FileNameTrimCharacters = "\"\x20\t\r\n".ToCharArray();
 }

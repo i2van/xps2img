@@ -13,7 +13,7 @@ using System.Security;
 namespace Xps2Img.Shared.Utils.System;
 
 [SuppressUnmanagedCodeSecurity]
-public static partial class SystemManagement
+internal static partial class SystemManagement
 {
     [DllImport("powrprof.dll")]
     private static extern bool GetPwrCapabilities(out SYSTEM_POWER_CAPABILITIES systemPowerCapabilites);

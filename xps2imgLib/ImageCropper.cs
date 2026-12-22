@@ -3,26 +3,29 @@ using System.Windows.Media.Imaging;
 
 namespace Xps2ImgLib;
 
-public static class ImageCropper
+internal static class ImageCropper
 {
-    public static Int32Rect GetCropRectangle(this BitmapSource bitmapSource, int pageCropThreshold, int xMargin = 0, int yMargin = 0)
+    extension(BitmapSource bitmapSource)
     {
-        var cropRectangle = bitmapSource.ProcessData(GetCropRectangle, pageCropThreshold);
-        return bitmapSource.AdjustСropRectangle(cropRectangle, xMargin, yMargin);
-    }
+        public Int32Rect GetCropRectangle(int pageCropThreshold, int xMargin = 0, int yMargin = 0)
+        {
+            var cropRectangle = bitmapSource.ProcessData(GetCropRectangle, pageCropThreshold);
+            return bitmapSource.AdjustСropRectangle(cropRectangle, xMargin, yMargin);
+        }
 
-    public static BitmapSource Crop(this BitmapSource bitmapSource, int pageCropThreshold, int xMargin = 0, int yMargin = 0) =>
-        Crop(bitmapSource, bitmapSource.GetCropRectangle(pageCropThreshold, xMargin, yMargin));
+        public BitmapSource Crop(int pageCropThreshold, int xMargin = 0, int yMargin = 0) =>
+            Crop(bitmapSource, bitmapSource.GetCropRectangle(pageCropThreshold, xMargin, yMargin));
 
-    public static BitmapSource Crop(this BitmapSource bitmapSource, Int32Rect cropRectangle = default) =>
-        new CroppedBitmap(bitmapSource, bitmapSource.AdjustСropRectangle(cropRectangle, 0, 0));
+        public BitmapSource Crop(Int32Rect cropRectangle = default) =>
+            new CroppedBitmap(bitmapSource, bitmapSource.AdjustСropRectangle(cropRectangle, 0, 0));
 
-    private static Int32Rect AdjustСropRectangle(this BitmapSource bitmapSource, Int32Rect cropRectangle, int xMargin, int yMargin)
-    {
-        var x = AdjustPosition(cropRectangle.X, xMargin);
-        var y = AdjustPosition(cropRectangle.Y, yMargin);
+        private Int32Rect AdjustСropRectangle(Int32Rect cropRectangle, int xMargin, int yMargin)
+        {
+            var x = AdjustPosition(cropRectangle.X, xMargin);
+            var y = AdjustPosition(cropRectangle.Y, yMargin);
 
-        return new Int32Rect(x, y, AdjustSize(x, cropRectangle.Width, xMargin, bitmapSource.PixelWidth), AdjustSize(y, cropRectangle.Height, yMargin, bitmapSource.PixelHeight));
+            return new Int32Rect(x, y, AdjustSize(x, cropRectangle.Width, xMargin, bitmapSource.PixelWidth), AdjustSize(y, cropRectangle.Height, yMargin, bitmapSource.PixelHeight));
+        }
     }
 
     private static int AdjustPosition(int original, int adjust)

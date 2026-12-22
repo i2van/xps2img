@@ -28,7 +28,7 @@ using ReturnCode = Xps2Img.Shared.CommandLine.CommandLine.ReturnCode;
 
 namespace Xps2ImgUI;
 
-public partial class MainForm : Form, IFormLocalization, ISettings
+public sealed partial class MainForm : Form, IFormLocalization, ISettings
 {
     public MainForm()
     {
@@ -384,7 +384,7 @@ public partial class MainForm : Form, IFormLocalization, ISettings
     private Xps2ImgModel _model;
 
     [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
-    public Xps2ImgModel Model
+    internal Xps2ImgModel Model
     {
         get => _model;
         set

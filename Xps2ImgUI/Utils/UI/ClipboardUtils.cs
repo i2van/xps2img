@@ -5,7 +5,7 @@ using System.Windows.Forms;
 
 namespace Xps2ImgUI.Utils.UI;
 
-public static class ClipboardUtils
+internal static class ClipboardUtils
 {
     private const int RetryTimes = 10;
     private const int RetryDelayMilliseconds = 100;

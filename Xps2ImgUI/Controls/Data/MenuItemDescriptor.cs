@@ -4,13 +4,13 @@ using System.Windows.Forms;
 
 namespace Xps2ImgUI.Controls.Data;
 
-public class MenuItemDescriptor
+internal readonly record struct MenuItemDescriptor
 {
     public Func<string> Title { get; }
     public EventHandler Command { get; }
 
-    public Func<bool> CheckedGetter { get; }
-    public Action<bool> CheckedSetter { get; }
+    private Func<bool> CheckedGetter { get; }
+    private Action<bool> CheckedSetter { get; }
 
     public MenuItemDescriptor(Func<string> title = null, Action command = null, Func<bool> checkedGetter = null, Action<bool> checkedSetter = null)
     {
@@ -26,7 +26,7 @@ public class MenuItemDescriptor
     public bool Checkable =>
         CheckedGetter != null;
 
-    public bool HasCommand =>
+    private bool HasCommand =>
         Command != null;
 
     public bool Enabled =>
@@ -39,6 +39,10 @@ public class MenuItemDescriptor
             return;
         }
 
+        // Struct instance members cannot be captured.
+        var checkedGetter = CheckedGetter;
+        var checkedSetter = CheckedSetter;
+
         var toolStripMenuItem = toolStripItem as ToolStripMenuItem;
         Debug.Assert(toolStripMenuItem != null, "ToolStripMenuItem type expected");
 
@@ -46,13 +50,13 @@ public class MenuItemDescriptor
 
         if (toolStripMenuItem.Owner is ContextMenuStrip)
         {
-            toolStripMenuItem.Checked = CheckedGetter();
+            toolStripMenuItem.Checked = checkedGetter();
         }
         else
         {
             if (toolStripMenuItem.Owner is ToolStripDropDown toolStripDropDown)
             {
-                toolStripDropDown.Opening += delegate { toolStripMenuItem.Checked = CheckedGetter(); };
+                toolStripDropDown.Opening += delegate { toolStripMenuItem.Checked = checkedGetter(); };
             }
             else
             {
@@ -60,7 +64,7 @@ public class MenuItemDescriptor
             }
         }
 
-        toolStripMenuItem.CheckedChanged += delegate { CheckedSetter(toolStripMenuItem.Checked); };
+        toolStripMenuItem.CheckedChanged += delegate { checkedSetter(toolStripMenuItem.Checked); };
     }
 
 }

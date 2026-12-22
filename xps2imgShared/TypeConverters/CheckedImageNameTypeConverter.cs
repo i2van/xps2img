@@ -6,7 +6,7 @@ using Xps2Img.Shared.CommandLine;
 
 namespace Xps2Img.Shared.TypeConverters;
 
-public class CheckedImageNameTypeConverter : TypeConverter
+public sealed class CheckedImageNameTypeConverter : TypeConverter
 {
     public override bool CanConvertFrom(ITypeDescriptorContext context, Type sourceType) =>
         sourceType == typeof(string);

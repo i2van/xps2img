@@ -5,7 +5,7 @@ namespace Xps2Img.Shared.Localization;
 
 public static class LocalizationManager
 {
-    public static event EventHandler UICultureChanged;
+    internal static event EventHandler UICultureChanged;
 
     // ReSharper disable UnusedMember.Global
 

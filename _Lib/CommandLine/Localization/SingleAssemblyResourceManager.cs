@@ -5,7 +5,7 @@ using System.Resources;
 
 namespace CommandLine.Localization;
 
-public class SingleAssemblyResourceManager : ResourceManager
+public sealed class SingleAssemblyResourceManager : ResourceManager
 {
     private readonly Type _type;
     private readonly Dictionary<string, ResourceSet> _resourceSets = new Dictionary<string, ResourceSet>();

@@ -2,7 +2,7 @@
 
 namespace Xps2Img.Shared.Dialogs;
 
-public partial class IntForm : BaseForm, IFormValue<int?>
+public sealed partial class IntForm : BaseForm, IFormValue<int?>
 {
     public IntForm() =>
         InitializeComponent();

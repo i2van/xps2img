@@ -2,6 +2,6 @@
 
 namespace Xps2Img.Shared.TypeConverters;
 
-public class FilePathTypeConverter : PathTypeConverter<FilePathValidator>
+public sealed class FilePathTypeConverter : PathTypeConverter<FilePathValidator>
 {
 }

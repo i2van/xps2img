@@ -14,6 +14,7 @@ using Xps2Img.Shared.Localization.Forms;
 using Xps2ImgLib.Utils.Disposables;
 
 using Xps2ImgUI.Controls;
+using Xps2ImgUI.Controls.Data;
 using Xps2ImgUI.Controls.PropertyGridEx.ToolStripEx;
 
 using Xps2ImgUI.Model;
@@ -22,7 +23,7 @@ using Xps2ImgUI.Utils.UI;
 
 namespace Xps2ImgUI;
 
-public partial class PreferencesForm : Form, IFormLocalization
+internal sealed partial class PreferencesForm : Form, IFormLocalization
 {
     private readonly Action<Preferences> _classicLookChanged;
     private readonly Action<Preferences> _alwaysResumeChanged;
@@ -37,13 +38,13 @@ public partial class PreferencesForm : Form, IFormLocalization
     private ToolStripSplitButton _resetToolStripButton;
     private ToolStripSplitButton _languageToolStripSplitButton;
 
-    private static readonly (string Category, Func<string> Label)[] ResetCategories =
-    {
-        (Preferences.Categories.Interface,     () => Resources.Strings.Preferences_InterfaceCategory),
-        (Preferences.Categories.Conversion,    () => Resources.Strings.Preferences_ConversionCategory),
-        (Preferences.Categories.Confirmations, () => Resources.Strings.Preferences_ConfirmationsCategory),
-        (Preferences.Categories.Updates,       () => Resources.Strings.Preferences_UpdatesCategory)
-    };
+    private static readonly ResetCategory[] ResetCategories =
+    [
+        new(Preferences.Categories.Interface,     static () => Resources.Strings.Preferences_InterfaceCategory),
+        new(Preferences.Categories.Conversion,    static () => Resources.Strings.Preferences_ConversionCategory),
+        new(Preferences.Categories.Confirmations, static () => Resources.Strings.Preferences_ConfirmationsCategory),
+        new(Preferences.Categories.Updates,       static () => Resources.Strings.Preferences_UpdatesCategory)
+    ];
 
     private bool IsRunning =>
         _model.IsStopPending || _model.IsRunning;
@@ -200,7 +201,7 @@ public partial class PreferencesForm : Form, IFormLocalization
     private ToolStripButtonItem[] ResetCategoryItems() =>
         ResetCategories
             .Select(category => new ToolStripButtonItem(
-                () => preferencesPropertyGrid.GetResetCategoryText(category.Category, category.Label()),
+                () => preferencesPropertyGrid.GetResetCategoryText(category.Name, category.Label()),
                 delegate { PropertyGridResetGroupCallback(category.Label(), false); }))
             .ToArray();
 
@@ -208,7 +209,7 @@ public partial class PreferencesForm : Form, IFormLocalization
     {
         for (var i = 0; i < ResetCategories.Length; i++)
         {
-            _resetToolStripButton.DropDownItems[i].Enabled = preferencesPropertyGrid.IsResetByCategoryEnabled(ResetCategories[i].Category);
+            _resetToolStripButton.DropDownItems[i].Enabled = preferencesPropertyGrid.IsResetByCategoryEnabled(ResetCategories[i].Name);
         }
 
         preferencesPropertyGrid.UpdateResetToolStripSplitButton(_resetToolStripButton);

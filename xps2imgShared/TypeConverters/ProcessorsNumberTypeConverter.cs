@@ -7,11 +7,11 @@ using Xps2Img.Shared.CommandLine;
 
 namespace Xps2Img.Shared.TypeConverters;
 
-public class ProcessorsNumberTypeConverter : TypeConverter
+public sealed class ProcessorsNumberTypeConverter : TypeConverter
 {
     public const int AutoValue = 0;
 
-    public static int[] Processors =>
+    private static int[] Processors =>
         Enumerable.Range(0, Environment.ProcessorCount + 1).ToArray();
 
     private static bool IsProcessorsCountValid(int processorsNumber) =>

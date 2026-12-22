@@ -4,7 +4,7 @@ using CommandLine.Interfaces;
 
 namespace CommandLine.Strings;
 
-public class DefaultStringsSourceKeyProvider : IStringsSourceKeyProvider
+public sealed class DefaultStringsSourceKeyProvider : IStringsSourceKeyProvider
 {
     public string FormatKey(Type type, string id, string idCategory) =>
         $"{type.Name}_{id}{idCategory}"; // Type_IdCategory

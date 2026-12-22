@@ -6,7 +6,7 @@ using Xps2Img.Shared.Attributes.UI;
 
 namespace Xps2Img.Shared.Localization;
 
-public class FilterableCustomTypeDescriptor: LocalizableTypeDescriptor
+public sealed class FilterableCustomTypeDescriptor: LocalizableTypeDescriptor
 {
     private readonly object _object;
 

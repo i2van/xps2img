@@ -5,7 +5,7 @@ using CommandLine.Interfaces;
 
 namespace CommandLine.Validation.Validators;
 
-public class EnumValidator : ValidatorBase
+public sealed class EnumValidator : ValidatorBase
 {
     public static IValidator Create(object validation)
     {

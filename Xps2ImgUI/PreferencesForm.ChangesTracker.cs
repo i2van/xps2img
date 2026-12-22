@@ -6,9 +6,9 @@ using Xps2ImgUI.Settings;
 
 namespace Xps2ImgUI;
 
-public partial class PreferencesForm
+internal partial class PreferencesForm
 {
-    private class ChangesTracker
+    private sealed class ChangesTracker
     {
         private readonly LanguagesSupported _originalApplicationLanguage;
 

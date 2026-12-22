@@ -7,7 +7,7 @@ using Xps2Img.Shared.Utils;
 
 namespace Xps2ImgUI.Utils.UI;
 
-public static partial class Explorer
+internal static partial class Explorer
 {
     public static void Browse(string pathOrFile)
     {

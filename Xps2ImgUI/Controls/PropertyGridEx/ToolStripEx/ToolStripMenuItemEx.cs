@@ -4,7 +4,7 @@ using System.Windows.Forms;
 
 namespace Xps2ImgUI.Controls.PropertyGridEx.ToolStripEx;
 
-class ToolStripMenuItemEx : ToolStripMenuItem, ILocalizableToolStripItem
+internal sealed class ToolStripMenuItemEx : ToolStripMenuItem, ILocalizableToolStripItem
 {
     private readonly LocalizableToolStripItem _localizableToolStripItem;
 

@@ -2,7 +2,7 @@
 
 namespace Xps2ImgLib.Utils.Disposables;
 
-public sealed class EmptyDisposable : IDisposable
+internal sealed class EmptyDisposable : IDisposable
 {
     private EmptyDisposable()
     {

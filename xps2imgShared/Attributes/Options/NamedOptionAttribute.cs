@@ -4,7 +4,7 @@ using System.Globalization;
 namespace Xps2Img.Shared.Attributes.Options;
 
 [AttributeUsage(AttributeTargets.Property)]
-public class OptionAttribute : BaseOptionAttribute
+public sealed class OptionAttribute : BaseOptionAttribute
 {
     public OptionAttribute(string name) :
         base(false, name)

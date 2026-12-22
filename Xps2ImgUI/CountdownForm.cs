@@ -10,7 +10,7 @@ using Xps2ImgUI.Utils.UI;
 
 namespace Xps2ImgUI;
 
-public partial class CountdownForm : Form, IFormLocalization
+internal sealed partial class CountdownForm : Form, IFormLocalization
 {
     private const string HotKeyMarker = "&";
 

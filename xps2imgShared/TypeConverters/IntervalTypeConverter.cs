@@ -8,7 +8,7 @@ using Xps2Img.Shared.CommandLine;
 namespace Xps2Img.Shared.TypeConverters;
 
 // ReSharper disable once UnusedMember.Global
-public class IntervalTypeConverter : TypeConverter
+public sealed class IntervalTypeConverter : TypeConverter
 {
     public override bool CanConvertTo(ITypeDescriptorContext context, Type destinationType) =>
         destinationType == typeof(string);

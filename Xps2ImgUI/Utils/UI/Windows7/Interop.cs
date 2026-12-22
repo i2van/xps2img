@@ -10,7 +10,7 @@ using System.Runtime.InteropServices;
 namespace Windows7.DesktopIntegration.Interop;
 
 [StructLayout(LayoutKind.Sequential)]
-public struct RECT
+internal struct RECT
 {
     public int left;
     public int top;
@@ -27,7 +27,7 @@ public struct RECT
 }
 
 [Flags]
-public enum TBPFLAG
+internal enum TBPFLAG
 {
     TBPF_NOPROGRESS = 0,
     TBPF_INDETERMINATE = 0x1,
@@ -37,14 +37,14 @@ public enum TBPFLAG
 }
 
 [Flags]
-public enum TBATFLAG
+internal enum TBATFLAG
 {
     TBATF_USEMDITHUMBNAIL = 0x1,
     TBATF_USEMDILIVEPREVIEW = 0x2
 }
 
 [Flags]
-public enum THBMASK
+internal enum THBMASK
 {
     THB_BITMAP = 0x1,
     THB_ICON = 0x2,
@@ -53,7 +53,7 @@ public enum THBMASK
 }
 
 [Flags]
-public enum THBFLAGS
+internal enum THBFLAGS
 {
     THBF_ENABLED = 0,
     THBF_DISABLED = 0x1,
@@ -63,7 +63,7 @@ public enum THBFLAGS
 }
 
 [StructLayout(LayoutKind.Sequential, CharSet = CharSet.Auto)]
-public struct THUMBBUTTON
+internal struct THUMBBUTTON
 {
     [MarshalAs(UnmanagedType.U4)]
     public THBMASK dwMask;

@@ -4,7 +4,7 @@ namespace Xps2ImgLib;
 
 public partial class Converter
 {
-    private class Mediator : IMediator
+    private sealed class Mediator : IMediator
     {
         private Action _actionDispose;
 

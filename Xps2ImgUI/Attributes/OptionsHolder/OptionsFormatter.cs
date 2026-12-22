@@ -10,19 +10,9 @@ using Xps2Img.Shared.Utils;
 
 namespace Xps2ImgUI.Attributes.OptionsHolder;
 
-public static class OptionsFormatter
+internal static class OptionsFormatter
 {
-    private class OptionFormatInfo
-    {
-        public readonly string Short;
-        public readonly string Long;
-
-        public OptionFormatInfo(string @short, string @long)
-        {
-            Short = @short;
-            Long = @long;
-        }
-    }
+    private readonly record struct OptionFormatInfo(string Short, string Long);
 
     public static string GetOptionValue(bool exceptionIfNoRequired, bool includeFiltered, BaseOptionAttribute optionAttribute, object boundObject)
     {

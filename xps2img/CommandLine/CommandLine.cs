@@ -15,7 +15,7 @@ using ReturnCode = Xps2Img.Shared.CommandLine.CommandLine.ReturnCode;
 
 namespace Xps2Img.CommandLine;
 
-public static class CommandLine
+internal static class CommandLine
 {
     #region Methods.
 

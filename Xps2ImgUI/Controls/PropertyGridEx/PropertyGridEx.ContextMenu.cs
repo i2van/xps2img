@@ -12,7 +12,7 @@ using Xps2ImgUI.Utils.UI;
 
 namespace Xps2ImgUI.Controls.PropertyGridEx;
 
-public partial class PropertyGridEx
+internal partial class PropertyGridEx
 {
     private static readonly Point InvalidPosition  = new Point(int.MinValue, int.MinValue);
     private static readonly Point NegativePosition = new Point(-1, -1);
@@ -163,7 +163,7 @@ public partial class PropertyGridEx
     public string GetResetCategoryText(string categoryName, string categoryLabel) =>
         string.Format(ResetItemText, GetResetText(categoryName + "Category", categoryLabel));
 
-    public string GetResetAllText() =>
+    private string GetResetAllText() =>
         string.Format(ResetAllItemText,
                       HasSelectedObject
                           ? GetLocalizedString(string.Format(ResetAllTextKeyFormat, SelectedObject.GetType().Name), string.Empty)

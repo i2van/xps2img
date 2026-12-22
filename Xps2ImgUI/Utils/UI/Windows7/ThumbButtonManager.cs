@@ -10,14 +10,14 @@ using System.Windows.Forms;
 // ReSharper disable CheckNamespace
 namespace Windows7.DesktopIntegration;
 
-public class ThumbButtonManager
+internal sealed class ThumbButtonManager
 {
     public ThumbButtonManager(IntPtr hwnd) => _hwnd = hwnd;
 
     public ThumbButton CreateThumbButton(Icon icon, string tooltip, EventHandler clickEventHandler) =>
         CreateThumbButton(_currentButtonId++, icon, tooltip, clickEventHandler);
 
-    public ThumbButton CreateThumbButton(uint id, Icon icon, string tooltip, EventHandler clickEventHandler) =>
+    private ThumbButton CreateThumbButton(uint id, Icon icon, string tooltip, EventHandler clickEventHandler) =>
         new ThumbButton(this, id, icon, tooltip, clickEventHandler);
 
     public void AddThumbButtons(params ThumbButton[] buttons)

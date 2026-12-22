@@ -4,7 +4,7 @@ using System.Windows;
 namespace Xps2ImgLib;
 
 // ReSharper disable once IdentifierTypo
-public static unsafe class ImageMeasurer
+internal static unsafe class ImageMeasurer
 {
     public static Int32Rect GetCropRectangle(void* bitmap, int stride, int width, int height, int colorToSkipThreshold)
     {

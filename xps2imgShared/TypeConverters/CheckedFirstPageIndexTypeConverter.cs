@@ -7,7 +7,7 @@ using Xps2Img.Shared.CommandLine;
 
 namespace Xps2Img.Shared.TypeConverters;
 
-public partial class CheckedFirstPageIndexTypeConverter : CheckedNullableIntTypeConverter
+public sealed partial class CheckedFirstPageIndexTypeConverter : CheckedNullableIntTypeConverter
 {
     [GeneratedRegex(Options.ValidationExpressions.Regexps.FirstPageIndex)]
     private static partial Regex FirstPageIndexRegex();

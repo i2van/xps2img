@@ -13,7 +13,7 @@ namespace Windows7.DesktopIntegration.Interop;
 [ComImportAttribute]
 [GuidAttribute("ea1afb91-9e28-4b86-90e9-9e9f8a5eefaf")]
 [InterfaceTypeAttribute(ComInterfaceType.InterfaceIsIUnknown)]
-public interface ITaskbarList3
+internal interface ITaskbarList3
 {
     // ITaskbarList
     [PreserveSig]
@@ -67,7 +67,7 @@ public interface ITaskbarList3
 [ComImportAttribute]
 internal class TaskbarList { }
 
-internal class TaskbarListStub : ITaskbarList3
+internal sealed class TaskbarListStub : ITaskbarList3
 {
     public void HrInit() { }
     public void AddTab(IntPtr hwnd) { }

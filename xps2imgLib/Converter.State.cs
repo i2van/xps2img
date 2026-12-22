@@ -2,10 +2,10 @@
 
 public partial class Converter
 {
-    public class State
+    public sealed class State
     {
-        public int ActivePage { get; set; }
-        public int ActivePageIndex { get; set; }
+        public int ActivePage { get; internal set; }
+        public int ActivePageIndex { get; internal set; }
 
         // ReSharper disable once MemberCanBePrivate.Global
         public int LastPage { get; private set; }
@@ -13,7 +13,7 @@ public partial class Converter
         // ReSharper disable once MemberCanBePrivate.Global
         public int TotalPages { get; private set; }
 
-        public bool HasPageCount =>
+        internal bool HasPageCount =>
             TotalPages != 0;
 
         public void SetLastAndTotalPages(int lastPage, int totalPages)

@@ -8,7 +8,7 @@ using System.Windows.Forms;
 
 namespace Xps2Img.Shared.Controls;
 
-public partial class IntControl : UserControl
+internal sealed partial class IntControl : UserControl
 {
     private const string TrackingCategory = "Tracking";
 

@@ -3,7 +3,7 @@
 namespace Xps2Img.Shared.Attributes.UI;
 
 [AttributeUsage(AttributeTargets.Property, AllowMultiple = true)]
-public class DynamicPropertyFilterAttribute : Attribute
+public sealed class DynamicPropertyFilterAttribute : Attribute
 {
     public string PropertyName { get; }
     public object ShowOn { get; }

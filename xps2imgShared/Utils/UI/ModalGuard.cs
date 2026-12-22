@@ -4,7 +4,7 @@ using Xps2ImgLib.Utils.Disposables;
 
 namespace Xps2Img.Shared.Utils.UI;
 
-public class ModalGuard : EnterLeaveDisposableActions
+public sealed class ModalGuard : EnterLeaveDisposableActions
 {
     private static int _counter;
 

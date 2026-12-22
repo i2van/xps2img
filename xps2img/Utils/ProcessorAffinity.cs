@@ -8,7 +8,7 @@ using System.Runtime.InteropServices;
 
 namespace Xps2Img.Utils;
 
-public static partial class ProcessorAffinity
+internal static partial class ProcessorAffinity
 {
     private static readonly IntPtr CurrentProcess = new IntPtr(-1);
 

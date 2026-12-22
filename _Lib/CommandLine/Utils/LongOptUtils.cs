@@ -7,12 +7,15 @@ namespace CommandLine.Utils;
 
 internal static class LongOptUtils
 {
-    public static string BuildOptString(this IEnumerable<LongOpt> longOpts)
+    extension(IEnumerable<LongOpt> longOpts)
     {
-        return longOpts.Aggregate(string.Empty,
-          (current, longOpt) =>
-            current + ((char)longOpt.Val +
-                        (longOpt.HasArg == Argument.Required ? ":" :
-                            longOpt.HasArg == Argument.Optional ? "::" : string.Empty)));
+        public string BuildOptString()
+        {
+            return longOpts.Aggregate(string.Empty,
+              (current, longOpt) =>
+                current + ((char)longOpt.Val +
+                            (longOpt.HasArg == Argument.Required ? ":" :
+                                longOpt.HasArg == Argument.Optional ? "::" : string.Empty)));
+        }
     }
 }

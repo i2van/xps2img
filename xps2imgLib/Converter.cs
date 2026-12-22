@@ -15,7 +15,7 @@ using Xps2ImgLib.Utils.Disposables;
 
 namespace Xps2ImgLib;
 
-public partial class Converter : IDisposable
+public sealed partial class Converter : IDisposable
 {
     private readonly Func<bool> _cancelConversionFunc;
     private readonly IMediator _mediator;
@@ -326,12 +326,12 @@ public partial class Converter : IDisposable
             {
                 CheckIfCancelled();
 
-                if (ConverterParameters.ConverterOutOfMemoryStrategy == null || ++triesCount >= ConverterParameters.ConverterOutOfMemoryStrategy.Tries)
+                if (ConverterParameters.ConverterOutOfMemoryStrategy is not { } outOfMemoryStrategy || ++triesCount >= outOfMemoryStrategy.Tries)
                 {
                     throw;
                 }
 
-                Thread.Sleep(ConverterParameters.ConverterOutOfMemoryStrategy.SleepInterval);
+                Thread.Sleep(outOfMemoryStrategy.SleepInterval);
             }
         }
     }

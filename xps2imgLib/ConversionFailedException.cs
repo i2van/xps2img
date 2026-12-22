@@ -3,7 +3,7 @@
 namespace Xps2ImgLib;
 
 [Serializable]
-public class ConversionFailedException : ConversionException
+public sealed class ConversionFailedException : ConversionException
 {
     public int Page { get; private set; }
 

@@ -3,7 +3,7 @@
 namespace CommandLine.Validation;
 
 [Serializable]
-public class ValidationException : Exception
+public sealed class ValidationException : Exception
 {
     public ValidationException()
     {

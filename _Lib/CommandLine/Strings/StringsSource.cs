@@ -3,7 +3,7 @@ using System.Reflection;
 
 namespace CommandLine.Strings;
 
-public class StringsSource
+public sealed class StringsSource
 {
     public Type Type { get; }
 

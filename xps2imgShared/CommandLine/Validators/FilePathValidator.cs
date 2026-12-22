@@ -1,6 +1,6 @@
 ﻿namespace Xps2Img.Shared.CommandLine.Validators;
 
-public class FilePathValidator : PathValidator
+public sealed class FilePathValidator : PathValidator
 {
     protected override string Message => Resources.Strings.FilePathIsNotValid;
 }

@@ -4,7 +4,7 @@ using System.Text;
 
 namespace CommandLine.Utils;
 
-public static class ColumnFormatter
+internal static class ColumnFormatter
 {
     public const char Separator = '\x07';
     private static readonly char[] SeparatorArray = { Separator };

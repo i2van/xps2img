@@ -3,7 +3,7 @@ using System.Windows.Forms.Design;
 
 namespace Xps2ImgUI.Controls.PropertyGridEx;
 
-public class PropertyGridExServiceProvider : IServiceProvider
+internal sealed class PropertyGridExServiceProvider : IServiceProvider
 {
     private readonly PropertyGridExUIService _service;
 

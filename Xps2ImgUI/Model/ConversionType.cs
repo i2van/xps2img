@@ -1,6 +1,6 @@
 ﻿namespace Xps2ImgUI.Model;
 
-public enum ConversionType
+internal enum ConversionType
 {
     Convert,
     Resume,

@@ -7,21 +7,9 @@ using Xps2ImgUI.Utils.UI;
 // ReSharper disable CheckNamespace
 namespace Windows7.Dialogs;
 
-public class TaskDialogCommandInfo
-{
-    public TaskDialogCommandInfo(DialogResult dialogResult, string text, string instruction = null)
-    {
-        Text = text;
-        DialogResult = dialogResult;
-        Instruction = instruction;
-    }
+internal readonly record struct TaskDialogCommandInfo(DialogResult DialogResult, string Text, string Instruction = null);
 
-    public readonly string Text;
-    public readonly string Instruction;
-    public readonly DialogResult DialogResult;
-}
-
-public static class TaskDialogUtils
+internal static class TaskDialogUtils
 {
     public const DialogResult NotSupported = DialogResult.None;
 

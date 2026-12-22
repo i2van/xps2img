@@ -23,7 +23,7 @@ using Xps2ImgUI.Utils.UI;
 
 namespace Xps2ImgUI.Utils;
 
-public partial class UpdateManager : IUpdateManager
+internal sealed partial class UpdateManager : IUpdateManager
 {
     public const string ManualCheckUrl      = ReleasesUrl;
     public const string ManualDownloadUrl   = ReleasesUrl;

@@ -8,25 +8,28 @@ using Xps2ImgLib.Utils.Disposables;
 
 namespace Xps2ImgLib;
 
-public static partial class ImageProcessor
+internal static partial class ImageProcessor
 {
-    public static T ProcessData<T, TParam>(this BitmapSource bitmapFrame, Func<Parameters<TParam>, T> processData, TParam parameter)
+    extension(BitmapSource bitmapFrame)
     {
-        var handle = bitmapFrame.GetHandle();
-
-        var lockHandle = IntPtr.Zero;
-
-        // ReSharper disable once AccessToModifiedClosure
-        using (new DisposableAction(() => lockHandle.ToSafeHandle().Dispose()))
+        public T ProcessData<T, TParam>(Func<Parameters<TParam>, T> processData, TParam parameter)
         {
-            var int32Rect = new Int32Rect(0, 0, bitmapFrame.PixelWidth, bitmapFrame.PixelHeight);
+            var handle = bitmapFrame.GetHandle();
 
-            Lock(handle, ref int32Rect, LockFlags.MIL_LOCK_READ, out lockHandle).CheckHResult();
+            var lockHandle = IntPtr.Zero;
 
-            GetDataPointer(lockHandle, out _, out var data).CheckHResult();
-            GetStride(lockHandle, out var stride).CheckHResult();
+            // ReSharper disable once AccessToModifiedClosure
+            using (new DisposableAction(() => lockHandle.ToSafeHandle().Dispose()))
+            {
+                var int32Rect = new Int32Rect(0, 0, bitmapFrame.PixelWidth, bitmapFrame.PixelHeight);
 
-            return processData(Parameters.Create(data, stride, int32Rect.Width, int32Rect.Height, parameter));
+                Lock(handle, ref int32Rect, LockFlags.MIL_LOCK_READ, out lockHandle).CheckHResult();
+
+                GetDataPointer(lockHandle, out _, out var data).CheckHResult();
+                GetStride(lockHandle, out var stride).CheckHResult();
+
+                return processData(Parameters.Create(data, stride, int32Rect.Width, int32Rect.Height, parameter));
+            }
         }
     }
 

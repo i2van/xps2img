@@ -1,6 +1,6 @@
 ﻿namespace Xps2Img.Shared.TypeEditors.Dialogs;
 
-public class DpiEditor : IntEditor
+public sealed class DpiEditor : IntEditor
 {
     protected override int DefaultValue =>
         Controls.Settings.Dpi.DefaultValue;

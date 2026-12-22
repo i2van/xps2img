@@ -4,7 +4,7 @@ using System.Globalization;
 namespace Xps2Img.Shared.CommandLine;
 
 [Serializable]
-public class Interval : IEquatable<Interval>
+public sealed class Interval : IEquatable<Interval>
 {
     public const int MinValue = 1;
     public const int MaxValue = 100000;
@@ -45,7 +45,7 @@ public class Interval : IEquatable<Interval>
 
     public int End { get; private set; }
 
-    public bool HasParityValue =>
+    internal bool HasParityValue =>
         Begin < 0;
 
     private bool HasOneValue =>
@@ -72,7 +72,7 @@ public class Interval : IEquatable<Interval>
         }
     }
 
-    public bool LessThan(int val) =>
+    internal bool LessThan(int val) =>
         val >= Math.Abs(Begin) && (HasMaxValue || val >= End);
 
     internal void SetEndValue(int endValue)

@@ -7,7 +7,7 @@ using PixelFormat = System.Windows.Media.PixelFormat;
 
 namespace Xps2ImgLib;
 
-public static class ImagePixelFormatConverter
+internal static class ImagePixelFormatConverter
 {
     private static readonly Dictionary<ImagePixelFormat, PixelFormat> ImagePixelFormats = new Dictionary<ImagePixelFormat, PixelFormat>
     {
@@ -32,35 +32,38 @@ public static class ImagePixelFormatConverter
         [ImagePixelFormat.Palette1] = 2
     };
 
-    public static BitmapSource Convert(this BitmapSource bitmapSource, ImagePixelFormat imagePixelFormat)
+    extension(BitmapSource bitmapSource)
     {
-        if (imagePixelFormat == ImagePixelFormat.Auto)
+        public BitmapSource Convert(ImagePixelFormat imagePixelFormat)
         {
-            return bitmapSource;
+            if (imagePixelFormat == ImagePixelFormat.Auto)
+            {
+                return bitmapSource;
+            }
+
+            var formatConvertedBitmap = new FormatConvertedBitmap();
+
+            formatConvertedBitmap.BeginInit();
+
+            formatConvertedBitmap.Source = bitmapSource;
+            formatConvertedBitmap.DestinationFormat = GetPixelFormat();
+
+            if (TryGetPaletteSize(out var paletteSize))
+            {
+                formatConvertedBitmap.DestinationPalette = new BitmapPalette(bitmapSource, paletteSize);
+            }
+
+            formatConvertedBitmap.EndInit();
+
+            return formatConvertedBitmap;
+
+            PixelFormat GetPixelFormat() =>
+                ImagePixelFormats.TryGetValue(imagePixelFormat, out var pixelFormat)
+                    ? pixelFormat
+                    : throw new ArgumentOutOfRangeException(nameof(imagePixelFormat), imagePixelFormat, $"Unexpected: Unknown {nameof(ImagePixelFormat)}");
+
+            bool TryGetPaletteSize(out int size) =>
+                PaletteSizes.TryGetValue(imagePixelFormat, out size);
         }
-
-        var formatConvertedBitmap = new FormatConvertedBitmap();
-
-        formatConvertedBitmap.BeginInit();
-
-        formatConvertedBitmap.Source = bitmapSource;
-        formatConvertedBitmap.DestinationFormat = GetPixelFormat();
-
-        if (TryGetPaletteSize(out var paletteSize))
-        {
-            formatConvertedBitmap.DestinationPalette = new BitmapPalette(bitmapSource, paletteSize);
-        }
-
-        formatConvertedBitmap.EndInit();
-
-        return formatConvertedBitmap;
-
-        PixelFormat GetPixelFormat() =>
-            ImagePixelFormats.TryGetValue(imagePixelFormat, out var pixelFormat)
-                ? pixelFormat
-                : throw new ArgumentOutOfRangeException(nameof(imagePixelFormat), imagePixelFormat, $"Unexpected: Unknown {nameof(ImagePixelFormat)}");
-
-        bool TryGetPaletteSize(out int size) =>
-            PaletteSizes.TryGetValue(imagePixelFormat, out size);
     }
 }

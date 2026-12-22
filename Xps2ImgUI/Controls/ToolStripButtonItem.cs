@@ -3,7 +3,7 @@ using System.Windows.Forms;
 
 namespace Xps2ImgUI.Controls;
 
-public class ToolStripButtonItem
+internal sealed class ToolStripButtonItem
 {
     private const string Separator = "-";
 
@@ -12,7 +12,7 @@ public class ToolStripButtonItem
 
     public ToolStripItem ToolStripItem { get; set; }
 
-    public string Text =>
+    private string Text =>
         TextFunc?.Invoke() ?? Separator;
 
     public bool IsSeparator =>

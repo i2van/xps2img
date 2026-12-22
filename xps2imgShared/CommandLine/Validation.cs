@@ -4,7 +4,7 @@ using CommandLine.Validation;
 
 namespace Xps2Img.Shared.CommandLine;
 
-public static class Validation
+internal static class Validation
 {
     public static void ValidateProperty(object propertyValue, object validatorExpression, Func<string, bool> predicate = null)
     {

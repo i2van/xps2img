@@ -17,7 +17,7 @@ using ReturnCode = Xps2Img.Shared.CommandLine.CommandLine.ReturnCode;
 
 namespace Xps2ImgUI.Model;
 
-public partial class Xps2ImgModel
+internal partial class Xps2ImgModel
 {
     private static readonly int _originalWorkerThreads;
     private static readonly int _originalCompletionPortThreads;
@@ -356,7 +356,7 @@ public partial class Xps2ImgModel
 
     private ProcessPriorityClass _originalProcessPriorityClass;
 
-    private class ProcessLastPage
+    private sealed class ProcessLastPage
     {
         public Process Process { get; }
         public int Page { get; set; }

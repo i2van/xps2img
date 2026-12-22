@@ -3,7 +3,7 @@ using System.Windows.Media.Imaging;
 
 namespace Xps2ImgLib;
 
-public interface IPageRenderer
+internal interface IPageRenderer
 {
     Converter.Parameters Parameters { get; }
 

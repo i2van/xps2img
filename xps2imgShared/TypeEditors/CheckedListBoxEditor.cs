@@ -11,7 +11,7 @@ namespace Xps2Img.Shared.TypeEditors;
 
 public abstract class CheckedListBoxEditor<T> : UITypeEditor
 {
-    protected class ListItem
+    protected sealed class ListItem
     {
         public T Item { get; set; }
         public bool Checked { get; set; }

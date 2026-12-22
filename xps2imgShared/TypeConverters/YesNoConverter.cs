@@ -4,7 +4,7 @@ using System.Globalization;
 
 namespace Xps2Img.Shared.TypeConverters;
 
-public class YesNoConverter : BooleanConverter
+public sealed class YesNoConverter : BooleanConverter
 {
     // No standard values (no drop-down) yet not exclusive, so the grid treats the value as editable and keeps the label enabled.
     public override bool GetStandardValuesSupported(ITypeDescriptorContext context) =>

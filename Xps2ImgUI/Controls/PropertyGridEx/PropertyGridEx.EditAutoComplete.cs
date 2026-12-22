@@ -2,9 +2,9 @@
 
 namespace Xps2ImgUI.Controls.PropertyGridEx;
 
-public partial class PropertyGridEx
+internal partial class PropertyGridEx
 {
-    public class EditAutoComplete
+    public sealed class EditAutoComplete
     {
         public string PropName { get; }
         public AutoCompleteMode AutoCompleteMode { get; }

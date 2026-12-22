@@ -34,10 +34,10 @@ public static class PathUtils
         }
     }
 
-    public static string GetAbsolutePath(string path) =>
+    private static string GetAbsolutePath(string path) =>
         GetAbsolutePath(null, path);
 
-    public static string GetAbsolutePath(string basePath, string path)
+    private static string GetAbsolutePath(string basePath, string path)
     {
         var currentDirectory = Path.GetFullPath(".");
 

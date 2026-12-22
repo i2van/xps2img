@@ -10,7 +10,7 @@ using Gnu.Getopt;
 
 namespace CommandLine.GetOpt;
 
-internal class LongOptEx : LongOpt
+internal sealed class LongOptEx : LongOpt
 {
     private const string Unnamed = "UnnamedE7CD7C04EA3D40178BBB8AB31CE75FDA";
 
@@ -71,7 +71,7 @@ internal class LongOptEx : LongOpt
         return propertyValue;
     }
 
-    public string Description { get; set; }
+    public string Description { get; }
     public string DescriptionKey { get; set; }
 
     public bool HasDescription => !string.IsNullOrEmpty(Description);

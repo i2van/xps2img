@@ -2,7 +2,7 @@
 
 namespace Xps2ImgUI.Settings;
 
-public interface ISettings
+internal interface ISettings
 {
     object GetSettings();
     void SetSettings(object serialized);

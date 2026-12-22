@@ -9,7 +9,7 @@ using Xps2ImgUI.Utils.UI;
 
 namespace Xps2ImgUI;
 
-public partial class UpdateDownloadForm : Form, IFormLocalization
+internal sealed partial class UpdateDownloadForm : Form, IFormLocalization
 {
     private string _textFormat;
 

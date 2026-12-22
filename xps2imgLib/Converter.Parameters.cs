@@ -5,9 +5,9 @@ namespace Xps2ImgLib;
 
 public partial class Converter
 {
-    public class Parameters
+    public sealed class Parameters
     {
-        public class RenderOptions
+        public sealed class RenderOptions
         {
             public bool HighQualityBitmapScalingMode { get; set; } = true;
 
@@ -16,21 +16,10 @@ public partial class Converter
             public bool ClearTypeTextRenderingMode { get; set; } = true;
         }
 
-        public class OutOfMemoryStrategy
+        public readonly record struct OutOfMemoryStrategy(int Tries, TimeSpan SleepInterval)
         {
             public static readonly OutOfMemoryStrategy Default = new OutOfMemoryStrategy(10, TimeSpan.FromSeconds(30));
             public static readonly OutOfMemoryStrategy Fit     = new OutOfMemoryStrategy(5,  TimeSpan.FromSeconds(2));
-
-            public TimeSpan SleepInterval { get; }
-
-            public int Tries { get; }
-
-            // ReSharper disable once MemberCanBePrivate.Global
-            public OutOfMemoryStrategy(int tries, TimeSpan sleepInterval)
-            {
-                Tries = tries;
-                SleepInterval = sleepInterval;
-            }
         }
 
         // ReSharper disable once UnusedAutoPropertyAccessor.Global
@@ -65,6 +54,6 @@ public partial class Converter
 
         public RenderOptions XpsRenderOptions { get; set; } = new RenderOptions();
 
-        public OutOfMemoryStrategy ConverterOutOfMemoryStrategy { get; set; } = OutOfMemoryStrategy.Default;
+        public OutOfMemoryStrategy? ConverterOutOfMemoryStrategy { get; set; } = OutOfMemoryStrategy.Default;
     }
 }

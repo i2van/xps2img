@@ -3,7 +3,7 @@ using System.Windows.Forms;
 
 namespace Xps2Img.Shared.Controls;
 
-public class CustomCheckedListBox : CheckedListBox
+internal sealed class CustomCheckedListBox : CheckedListBox
 {
     public bool ExitedByEscape { get; private set; }
 

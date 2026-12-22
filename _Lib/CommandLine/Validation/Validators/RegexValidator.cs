@@ -5,7 +5,7 @@ using CommandLine.Interfaces;
 
 namespace CommandLine.Validation.Validators;
 
-public partial class RegexValidator : ValidatorBase
+public sealed partial class RegexValidator : ValidatorBase
 {
     [GeneratedRegex(@"^/(?<regex>[\s\S]+?)/(?<options>[ims]*)$")]
     private static partial Regex Filter();

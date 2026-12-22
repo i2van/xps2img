@@ -5,7 +5,7 @@ using System.Globalization;
 
 namespace Xps2Img.Shared.TypeConverters;
 
-public class ProcessPriorityClassTypeConverter : OptionsEnumConverter<ProcessPriorityClass>
+public sealed class ProcessPriorityClassTypeConverter : OptionsEnumConverter<ProcessPriorityClass>
 {
     public const ProcessPriorityClass Auto = 0;
 

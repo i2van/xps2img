@@ -8,7 +8,7 @@ using Xps2Img.Shared.CommandLine.Validators;
 
 namespace Xps2Img.Shared.TypeConverters;
 
-public class PagesTypeConverter : TypeConverter
+public sealed class PagesTypeConverter : TypeConverter
 {
     public override bool CanConvertFrom(ITypeDescriptorContext context, Type sourceType) =>
         sourceType == typeof(string);

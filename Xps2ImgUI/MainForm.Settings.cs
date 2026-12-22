@@ -13,7 +13,7 @@ namespace Xps2ImgUI;
 public partial class MainForm
 {
     [Serializable]
-    public class Settings
+    public sealed class Settings
     {
         public PropertySort PropertySort { get; set; }
         public PropertySort PreferencesPropertySort { get; set; }

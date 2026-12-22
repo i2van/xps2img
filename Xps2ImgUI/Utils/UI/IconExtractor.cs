@@ -16,7 +16,7 @@ using System.Runtime.InteropServices;
 namespace TKageyu.Utils;
 
 [SuppressUnmanagedCodeSecurity]
-public partial class IconExtractor : IDisposable
+internal sealed partial class IconExtractor : IDisposable
 {
     #region Win32 interop.
 
@@ -73,12 +73,12 @@ public partial class IconExtractor : IDisposable
 
     #region Managed Types
     
-    private class IconResInfo
+    private sealed class IconResInfo
     {
         public readonly List<ResourceName> IconNames = new List<ResourceName>();
     }
 
-    private class ResourceName
+    private sealed class ResourceName
     {
         private IntPtr Id { get; }
         private string Name { get; }
@@ -133,9 +133,9 @@ public partial class IconExtractor : IDisposable
     #region Public Properties
 
     // Full path 
-    public string FileName { get; }
+    private string FileName { get; }
 
-    public int IconCount => _resInfo.IconNames.Count;
+    private int IconCount => _resInfo.IconNames.Count;
 
     #endregion
 

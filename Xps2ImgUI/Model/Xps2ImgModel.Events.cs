@@ -10,7 +10,7 @@ using Xps2Img.Shared.Utils;
 
 namespace Xps2ImgUI.Model;
 
-public partial class Xps2ImgModel
+internal partial class Xps2ImgModel
 {
     [GeneratedRegex(@"^\[\s*(?<percent>\d+)%\].+?\s*[^\d]+(?<page>\d+)\s+\(\s*(?<pages>\d+/\d+)\).+?'(?<file>.+)'")]
     private static partial Regex OutputRegex();

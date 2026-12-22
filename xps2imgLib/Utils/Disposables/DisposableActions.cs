@@ -2,7 +2,7 @@
 
 namespace Xps2ImgLib.Utils.Disposables;
 
-public class DisposableActions : IDisposable
+public sealed class DisposableActions : IDisposable
 {
     private readonly Action[] _leaveActions;
 

@@ -187,10 +187,10 @@ public partial class MainForm
 
         for (var i = 0; i < ResetCategories.Length; i++)
         {
-            _resetToolStripButton.DropDownItems[i].Enabled = !settingsPropertyGrid.ReadOnly && settingsPropertyGrid.IsResetByCategoryEnabled(ResetCategories[i].Category);
+            _resetToolStripButton.DropDownItems[i].Enabled = !settingsPropertyGrid.ReadOnly && settingsPropertyGrid.IsResetByCategoryEnabled(ResetCategories[i].Name);
         }
 
-        _resetToolStripButton.Enabled = ResetCategories.Any(category => settingsPropertyGrid.IsResetByCategoryEnabled(category.Category));
+        _resetToolStripButton.Enabled = ResetCategories.Any(category => settingsPropertyGrid.IsResetByCategoryEnabled(category.Name));
 
         settingsPropertyGrid.UpdateResetToolStripSplitButton(_resetToolStripButton);
     }

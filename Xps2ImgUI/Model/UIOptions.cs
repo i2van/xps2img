@@ -9,7 +9,7 @@ using UIOption = Xps2Img.Shared.Attributes.Options.OptionAttribute;
 namespace Xps2ImgUI.Model;
 
 // ReSharper disable once InconsistentNaming
-public class UIOptions : Options, ICustomTypeDescriptor
+public sealed class UIOptions : Options, ICustomTypeDescriptor
 {
     private readonly FilterableCustomTypeDescriptor _facade;
 

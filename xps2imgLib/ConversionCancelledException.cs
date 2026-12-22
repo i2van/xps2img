@@ -3,7 +3,7 @@
 namespace Xps2ImgLib;
 
 [Serializable]
-public class ConversionCancelledException : ConversionException
+public sealed class ConversionCancelledException : ConversionException
 {
     public ConversionCancelledException()
     {

@@ -6,7 +6,7 @@ using System.Windows.Forms.VisualStyles;
 
 namespace Xps2Img.Shared.TypeEditors;
 
-public class CheckBoxGlyphEditor : UITypeEditor
+public sealed class CheckBoxGlyphEditor : UITypeEditor
 {
     public override bool GetPaintValueSupported(ITypeDescriptorContext context) =>
         true;

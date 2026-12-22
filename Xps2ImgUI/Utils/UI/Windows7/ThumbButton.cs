@@ -6,7 +6,7 @@ using Windows7.DesktopIntegration.Interop;
 // ReSharper disable CheckNamespace
 namespace Windows7.DesktopIntegration;
 
-public class ThumbButton
+internal sealed class ThumbButton
 {
     private readonly ThumbButtonManager _manager;
 
@@ -21,7 +21,7 @@ public class ThumbButton
         Clicked += clickEventHandler;
     }
 
-    public uint Id { get; set; }
+    public uint Id { get; }
     public Icon Icon { get; set; }
     public string Tooltip { get; set; }
 
@@ -75,7 +75,7 @@ public class ThumbButton
         }
     }
 
-    public event EventHandler Clicked;
+    private event EventHandler Clicked;
 
     internal void FireClick() =>
         Clicked?.Invoke(this, EventArgs.Empty);

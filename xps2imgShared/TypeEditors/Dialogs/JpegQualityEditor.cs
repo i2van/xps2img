@@ -2,7 +2,7 @@
 
 namespace Xps2Img.Shared.TypeEditors.Dialogs;
 
-public class JpegQualityEditor : IntEditor
+public sealed class JpegQualityEditor : IntEditor
 {
     protected override int DefaultValue =>
         Options.Defaults.JpegQualityValue;

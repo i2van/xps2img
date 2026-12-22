@@ -130,7 +130,7 @@ public class OptionAttribute : Attribute
 }
 
 [AttributeUsage(AttributeTargets.Property)]
-public class UnnamedOptionAttribute : OptionAttribute
+public sealed class UnnamedOptionAttribute : OptionAttribute
 {
     public UnnamedOptionAttribute(bool isRequired = true) :
         base(null, isRequired)

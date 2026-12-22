@@ -6,7 +6,7 @@ using Xps2Img.Shared.Resources;
 
 namespace Xps2ImgTests;
 
-public class LocalizablePropertyDescriptorTests
+public sealed class LocalizablePropertyDescriptorTests
 {
     public enum Mode
     {
@@ -14,7 +14,7 @@ public class LocalizablePropertyDescriptorTests
         Second
     }
 
-    private class Settings
+    private sealed class Settings
     {
         [DefaultValue("Second")]
         public Mode Mode { get; set; }

@@ -6,7 +6,7 @@ using CommandLine.Interfaces;
 
 namespace CommandLine.Validation.Validators;
 
-public partial class IntValidator : ValidatorBase
+public sealed partial class IntValidator : ValidatorBase
 {
     [GeneratedRegex(@"^\s*(?<lowerBound>0*[1-9]\d{1,7})\s*-\s*(?<upperBound>0*[1-9]\d{1,7})\s*$")]
     private static partial Regex Filter();

@@ -3,7 +3,7 @@
 namespace Xps2Img.Shared.Attributes.Options;
 
 [AttributeUsage(AttributeTargets.Property)]
-public class UnnamedOptionAttribute : BaseOptionAttribute
+public sealed class UnnamedOptionAttribute : BaseOptionAttribute
 {
     public UnnamedOptionAttribute() :
         this(true)

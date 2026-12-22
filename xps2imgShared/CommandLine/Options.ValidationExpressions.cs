@@ -5,7 +5,7 @@ namespace Xps2Img.Shared.CommandLine;
 // ReSharper disable once ClassNeverInstantiated.Global
 public partial class Options
 {
-    public static class ValidationExpressions
+    internal static class ValidationExpressions
     {
         public static class Regexps
         {

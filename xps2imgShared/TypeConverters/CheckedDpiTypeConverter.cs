@@ -5,7 +5,7 @@ using Xps2Img.Shared.CommandLine;
 
 namespace Xps2Img.Shared.TypeConverters;
 
-public class CheckedDpiTypeConverter : DpiTypeConverter
+public sealed class CheckedDpiTypeConverter : DpiTypeConverter
 {
     public override object ConvertFrom(ITypeDescriptorContext context, CultureInfo culture, object value)
     {

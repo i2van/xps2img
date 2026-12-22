@@ -136,7 +136,7 @@ public partial class MainForm
         );
 
         var useFullExePathMenuItemDescriptor = GetCommandLineMenuItems().Last();
-        Debug.Assert(useFullExePathMenuItemDescriptor != null && useFullExePathMenuItemDescriptor.Checkable);
+        Debug.Assert(useFullExePathMenuItemDescriptor.Checkable);
         var useFullExePathToolStripMenuItem  = new ToolStripMenuItemEx(useFullExePathMenuItemDescriptor.Title);
 
         _showCommandLineToolStripButton.DropDownItems.Add(useFullExePathToolStripMenuItem);
@@ -204,16 +204,16 @@ public partial class MainForm
     private ToolStripSplitButton _showCommandLineToolStripButton;
     private ToolStripMenuItem _shortenExtensionToolStripMenuItem;
 
-    private static readonly (string Category, Func<string> Label)[] ResetCategories =
-    {
-        (Options.Categories.Parameters, () => Xps2Img.Shared.Resources.Strings.Options_ParametersCategory),
-        (Options.Categories.Options,    () => Xps2Img.Shared.Resources.Strings.Options_OptionsCategory)
-    };
+    private static readonly ResetCategory[] ResetCategories =
+    [
+        new(Options.Categories.Parameters, static () => Xps2Img.Shared.Resources.Strings.Options_ParametersCategory),
+        new(Options.Categories.Options,    static () => Xps2Img.Shared.Resources.Strings.Options_OptionsCategory)
+    ];
 
     private ToolStripButtonItem[] ResetCategoryItems() =>
         ResetCategories
             .Select(category => new ToolStripButtonItem(
-                () => settingsPropertyGrid.GetResetCategoryText(category.Category, category.Label()),
+                () => settingsPropertyGrid.GetResetCategoryText(category.Name, category.Label()),
                 delegate { PropertyGridResetGroupCallback(category.Label(), false); }))
             .ToArray();
 

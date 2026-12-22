@@ -2,7 +2,7 @@
 
 namespace Xps2ImgUI.Model;
 
-public class ConversionProgressEventArgs: EventArgs
+internal sealed class ConversionProgressEventArgs: EventArgs
 {
     public double Percent { get; }
     public int Page { get; }

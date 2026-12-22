@@ -7,7 +7,7 @@ using Xps2ImgUI.Utils.UI;
 
 namespace Xps2ImgUI.Controls;
 
-public class RichTextBoxEx : RichTextBox
+internal sealed class RichTextBoxEx : RichTextBox
 {
     protected override void WndProc(ref Message m)
     {

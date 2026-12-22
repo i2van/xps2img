@@ -7,7 +7,7 @@ using Size = System.Drawing.Size;
 
 namespace Xps2ImgLib;
 
-public static class ImageWriter
+internal static class ImageWriter
 {
     private static BitmapEncoder CreateEncoder(ImageType imageType, ImageOptions imageOptions)
     {

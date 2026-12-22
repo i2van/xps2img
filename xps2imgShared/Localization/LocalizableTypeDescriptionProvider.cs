@@ -5,7 +5,7 @@ using System.ComponentModel;
 
 namespace Xps2Img.Shared.Localization;
 
-public class LocalizableTypeDescriptionProvider : TypeDescriptionProvider
+public sealed class LocalizableTypeDescriptionProvider : TypeDescriptionProvider
 {
     private readonly ICustomTypeDescriptor _customTypeDescriptor;
 

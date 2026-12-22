@@ -14,7 +14,7 @@ using Windows7.DesktopIntegration.Interop;
 namespace Windows7.DesktopIntegration;
 
 [SuppressUnmanagedCodeSecurity]
-public static partial class Windows7Taskbar
+internal static partial class Windows7Taskbar
 {
     #region Infrastructure
 
@@ -112,27 +112,33 @@ public static partial class Windows7Taskbar
     private static void SetProgressState(IntPtr hwnd, ThumbnailProgressState state) =>
         TaskbarList.SetProgressState(hwnd, (TBPFLAG)state);
 
-    public static void SetProgressState(this Form form, ThumbnailProgressState state)
+    extension(Form form)
     {
-        if (form.IsDisposed)
+        public void SetProgressState(ThumbnailProgressState state)
         {
-            return;
-        }
+            if (form.IsDisposed)
+            {
+                return;
+            }
 
-        SetProgressState(form.Handle, state);
+            SetProgressState(form.Handle, state);
+        }
     }
 
     private static void SetProgressValue(IntPtr hwnd, int current, int maximum) =>
         TaskbarList.SetProgressValue(hwnd, (ulong)current, (ulong)maximum);
 
-    public static void SetProgressValue(this Form form, int current, int maximum)
+    extension(Form form)
     {
-        if (form.IsDisposed)
+        public void SetProgressValue(int current, int maximum)
         {
-            return;
-        }
+            if (form.IsDisposed)
+            {
+                return;
+            }
 
-        SetProgressValue(form.Handle, current, maximum);
+            SetProgressValue(form.Handle, current, maximum);
+        }
     }
 
     #endregion

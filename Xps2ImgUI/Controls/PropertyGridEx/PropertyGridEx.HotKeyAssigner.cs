@@ -5,11 +5,11 @@ using System.Linq;
 
 namespace Xps2ImgUI.Controls.PropertyGridEx;
 
-public partial class PropertyGridEx
+internal partial class PropertyGridEx
 {
-    private class HotKeyAssigner
+    private sealed class HotKeyAssigner
     {
-        private class CaseInsensitiveCharEqualityComparer : IEqualityComparer<char>
+        private sealed class CaseInsensitiveCharEqualityComparer : IEqualityComparer<char>
         {
             private readonly CultureInfo _cultureInfo;
 

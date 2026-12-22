@@ -7,7 +7,7 @@ using Xps2ImgUI.Utils.Interfaces;
 
 namespace Xps2ImgUI.Utils.Stubs;
 
-public class UpdateManager : IUpdateManager
+internal sealed class UpdateManager : IUpdateManager
 {
     public bool HasUpdate => true;
 

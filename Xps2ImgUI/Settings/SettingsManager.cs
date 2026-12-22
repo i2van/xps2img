@@ -19,7 +19,7 @@ using Xps2ImgUI.Model;
 
 namespace Xps2ImgUI.Settings;
 
-public static class SettingsManager
+internal static class SettingsManager
 {
     private const string SettingsFolder   = "Settings";
     private const string SettingsFileName = Program.ProductName + "UI.settings";

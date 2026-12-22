@@ -7,7 +7,7 @@ using Microsoft.Win32;
 namespace Xps2Img.Shared.Utils.System;
 
 [Flags]
-public enum ShutdownType
+internal enum ShutdownType
 {
     Forced          = 4,
     LogOff          = 0,
@@ -23,7 +23,7 @@ public enum ShutdownType
     Exit            = 32
 };
 
-public static partial class SystemManagement
+internal static partial class SystemManagement
 {
     public static bool CanHibernate =>
         GetPwrCapabilities().HiberFilePresent;

@@ -5,7 +5,7 @@ using System.ComponentModel;
 
 namespace Xps2ImgUI.Utils.Interfaces;
 
-public interface IUpdateManager
+internal interface IUpdateManager
 {
     bool HasUpdate { get; }
     string WhatsNew { get; }

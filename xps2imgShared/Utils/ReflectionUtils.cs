@@ -3,7 +3,7 @@ using System.Reflection;
 
 namespace Xps2Img.Shared.Utils;
 
-public static class ReflectionUtils
+internal static class ReflectionUtils
 {
     private static readonly Dictionary<string, PropertyInfo> CachedProperties = new Dictionary<string, PropertyInfo>();
 

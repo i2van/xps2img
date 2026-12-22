@@ -3,7 +3,7 @@ using System.Windows.Forms;
 
 namespace Xps2ImgUI.Utils.UI;
 
-public static partial class HelpUtils
+internal static partial class HelpUtils
 {
     public static void ShowHelpTableOfContents() =>
         ShowHelpTopic(HelpTopicContents);

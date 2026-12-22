@@ -8,7 +8,7 @@ using Xps2Img.Shared.CommandLine;
 
 namespace Xps2ImgTests;
 
-public class IntervalsUnitTest
+public sealed class IntervalsUnitTest
 {
     [Test]
     public async Task Intervals_Split_Succeeded()

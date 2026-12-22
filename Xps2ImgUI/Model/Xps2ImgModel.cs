@@ -12,7 +12,7 @@ using Xps2ImgUI.Attributes.OptionsHolder;
 
 namespace Xps2ImgUI.Model;
 
-public partial class Xps2ImgModel : IDisposable
+internal sealed partial class Xps2ImgModel : IDisposable
 {
     public Xps2ImgModel()
         : this(null)

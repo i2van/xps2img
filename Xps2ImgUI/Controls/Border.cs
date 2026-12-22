@@ -3,7 +3,7 @@ using System.Windows.Forms;
 
 namespace Xps2ImgUI.Controls;
 
-public class Border : Panel
+internal sealed class Border : Panel
 {
     public Border()
     {

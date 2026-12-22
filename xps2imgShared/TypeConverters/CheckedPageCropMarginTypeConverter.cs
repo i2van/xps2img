@@ -5,7 +5,7 @@ using Xps2Img.Shared.CommandLine;
 
 namespace Xps2Img.Shared.TypeConverters;
 
-public class CheckedPageCropMarginTypeConverter : PageCropMarginTypeConverter
+public sealed class CheckedPageCropMarginTypeConverter : PageCropMarginTypeConverter
 {
     public override object ConvertFrom(ITypeDescriptorContext context, CultureInfo culture, object value)
     {

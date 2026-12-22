@@ -4,7 +4,7 @@ using Xps2Img.Shared.Utils;
 
 namespace Xps2ImgTests;
 
-public class StringUtilsTests
+public sealed class StringUtilsTests
 {
     [Test]
     [Arguments(@"at A.B() in C:\Users\jdoe\src\A.cs:line 48", @"at A.B() in C:\Users\%USERNAME%\src\A.cs:line 48")]

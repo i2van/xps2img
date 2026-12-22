@@ -6,7 +6,7 @@ using System.Windows.Media.Imaging;
 
 namespace Xps2ImgLib;
 
-public class PageRenderer : IPageRenderer
+internal sealed class PageRenderer : IPageRenderer
 {
     private readonly DocumentPaginator _documentPaginator;
     private readonly int _pageNumber;

@@ -9,7 +9,7 @@ using Xps2Img.Shared.Attributes.Options;
 
 namespace Xps2ImgUI.Attributes.OptionsHolder;
 
-public class OptionsHolder<T> where T: class
+internal sealed class OptionsHolder<T> where T: class
 {
     private List<BaseOptionAttribute> _optionAttributes;
 

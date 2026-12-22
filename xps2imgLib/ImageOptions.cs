@@ -1,6 +1,6 @@
 ﻿namespace Xps2ImgLib;
 
-public class ImageOptions
+public sealed class ImageOptions
 {
     public ImageOptions() :
         this(Default.JpegQualityLevel, Default.TiffCompression)

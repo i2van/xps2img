@@ -11,15 +11,18 @@ public static class FormLocalizationManager
     static FormLocalizationManager() =>
         LocalizationManager.UICultureChanged += OnUICultureChanged;
 
-    public static void EnableFormLocalization(this IFormLocalization formLocalization)
+    extension(IFormLocalization formLocalization)
     {
-        Debug.Assert(!FormLocalizations.Contains(formLocalization));
+        public void EnableFormLocalization()
+        {
+            Debug.Assert(!FormLocalizations.Contains(formLocalization));
 
-        FormLocalizations.Add(formLocalization);
+            FormLocalizations.Add(formLocalization);
 
-        formLocalization.Closed += OnClosed;
+            formLocalization.Closed += OnClosed;
 
-        formLocalization.UICultureChanged();
+            formLocalization.UICultureChanged();
+        }
     }
 
     private static void OnClosed(object sender, EventArgs e)

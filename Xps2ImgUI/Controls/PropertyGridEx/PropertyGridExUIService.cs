@@ -13,7 +13,7 @@ namespace Xps2ImgUI.Controls.PropertyGridEx;
 
 // http://social.msdn.microsoft.com/Forums/da-DK/winforms/thread/fa180d07-9c1f-4125-981b-b4ea783cd451
 // ReSharper disable once InconsistentNaming
-public class PropertyGridExUIService : IUIService
+internal sealed class PropertyGridExUIService : IUIService
 {
     private readonly PropertyGridEx _propertyGrid;
 

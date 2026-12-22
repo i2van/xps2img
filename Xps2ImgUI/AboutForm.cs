@@ -11,7 +11,7 @@ using Xps2ImgUI.Utils.UI;
 
 namespace Xps2ImgUI;
 
-public partial class AboutForm : Form, IFormLocalization
+internal sealed partial class AboutForm : Form, IFormLocalization
 {
     public AboutForm()
     {
