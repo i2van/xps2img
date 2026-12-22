@@ -33,7 +33,8 @@ namespace Xps2ImgUI.Utils
 
         internal const string SetupDownload     = "Xps2ImgSetup-{0}-{1}.exe";
 
-        internal static readonly string Architecture = RuntimeInformation.ProcessArchitecture.ToString().ToLowerInvariant();
+        // Setup matching OS, e.g. x64 for x86 application on 64-bit Windows.
+        internal static readonly string Architecture = RuntimeInformation.OSArchitecture.ToString().ToLowerInvariant();
 
         private static readonly string DownloadFolder =
             $"xps2img-update-{Guid.NewGuid().ToString().Split('-')[0]}";

@@ -2,12 +2,16 @@
 
 function InitializeSetup: Boolean;
 begin
-  Result := IsUpdate or SingleSetupInstance_InitializeSetup;
+  Result := ArchitectureCheck_InitializeSetup;
+  if Result then
+    Result := IsUpdate or SingleSetupInstance_InitializeSetup;
 end;
 
 procedure InitializeWizard;
 begin
   SingleSetupInstance_InitializeWizard;
+
+  ArchitectureCheck_InitializeWizard;
 
   AddUseCurrentDirCheckBox;
 
@@ -50,8 +54,22 @@ begin
   SingleSetupInstance_DeinitializeSetup;
 end;
 
+function ShouldSkipPage(PageID: Integer): Boolean;
+begin
+  Result := ArchitectureCheck_ShouldSkipPage(PageID);
+end;
+
+#if !defined(DEBUG) && !defined(ISM_ExitSetupWithoutUserConfirmation)
+procedure CancelButtonClick(CurPageID: Integer; var Cancel, Confirm: Boolean);
+begin
+  ArchitectureCheck_CancelButtonClick(CurPageID, Confirm);
+end;
+#endif
+
 procedure CurPageChanged(CurPageID: Integer);
 begin
+  ArchitectureCheck_CurPageChanged(CurPageID);
+
   case CurPageID of
     wpSelectDir:
     begin

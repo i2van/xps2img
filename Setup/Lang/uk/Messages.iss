@@ -28,3 +28,11 @@
 #define protected Msg_SetupModePortable                 "&Портативно"
 
 #include "../Messages.iss"
+
+<LocalizedCustomMessage(ActiveLanguage, "ArchitectureCheck_Caption",                  "Архітектура програми встановлення")>
+<LocalizedCustomMessage(ActiveLanguage, "ArchitectureCheck_DescriptionCompatible",    "Для цього комп’ютера рекомендовано іншу програму встановлення.")>
+<LocalizedCustomMessage(ActiveLanguage, "ArchitectureCheck_DescriptionIncompatible",  "Цю програму встановлення неможливо запустити на цьому комп’ютері.")>
+<LocalizedCustomMessage(ActiveLanguage, "ArchitectureCheck_Message",                  "Ця програма встановлення призначена для Windows %1, але на цьому комп’ютері встановлено Windows %2.")>
+<LocalizedCustomMessage(ActiveLanguage, "ArchitectureCheck_Download",                 "Завантажте та запустіть %1 з:")>
+<LocalizedCustomMessage(ActiveLanguage, "ArchitectureCheck_Continue",                 "Щоб все ж встановити версію %1, натисніть «Далі».")>
+<LocalizedCustomMessage(ActiveLanguage, "ArchitectureCheck_SetupName",                "програму встановлення %1")>

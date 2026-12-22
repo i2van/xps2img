@@ -1,0 +1,310 @@
+; Setup architecture check.
+;
+; Unlike ArchitecturesAllowed, which only shows a generic error and exits, shows a wizard page
+; which names the setup matching this computer and links to its download page:
+;
+; - Setup is for this computer architecture: page is not shown.
+; - Setup can run on this computer, e.g. x86 setup on 64-bit Windows or x64 setup on ARM64 Windows 11:
+;   Next continues installation anyway; it is enabled ArchitectureCheck_ContinueDelay seconds after each page visit.
+;   Silent setup continues.
+; - Setup cannot run on this computer, e.g. x64 setup on 32-bit Windows: Next is hidden.
+;   Silent setup shows suppressible error message and exits.
+;
+; Usage (include before IncludeAll.isi):
+;
+;   #define ArchitectureCheck_Architecture      "x64"   ; Setup architecture: x86, x64 or arm64.
+;   #define ArchitectureCheck_DownloadURL       "..."   ; Optional, AppUpdatesURL by default.
+;   #define ArchitectureCheck_SetupFileName     "..."   ; Optional, %1 is replaced with architecture, e.g. "MySetup-%1-1.0.exe".
+;   #define ArchitectureCheck_ContinueDelay     5       ; Optional, seconds Next is disabled for if setup can continue, 5 by default.
+;
+;   #include "Include/Extra/Code/ArchitectureCheck.isi"
+;
+; Do not define ArchitecturesAllowed. ArchitecturesInstallIn64BitMode is defined by architecture, if not defined.
+;
+; Call from event functions:
+;
+;   InitializeSetup:    Result := ArchitectureCheck_InitializeSetup and ...;
+;   InitializeWizard:   ArchitectureCheck_InitializeWizard;
+;   ShouldSkipPage:     Result := ArchitectureCheck_ShouldSkipPage(PageID) or ...;
+;   CurPageChanged:     ArchitectureCheck_CurPageChanged(CurPageID);
+;   CancelButtonClick:  ArchitectureCheck_CancelButtonClick(CurPageID, Confirm);
+;
+; Messages ArchitectureCheck_* below are in English; override them for other languages, e.g. uk.ArchitectureCheck_Caption=...
+
+#ifndef __ISM_EXTRA_CODE_ARCHITECTURE_CHECK__
+#define __ISM_EXTRA_CODE_ARCHITECTURE_CHECK__
+
+#if VER < EncodeVer(6,3,0)
+    #error ArchitectureCheck requires Inno Setup 6.3 or later.
+#endif
+
+#ifndef ArchitectureCheck_Architecture
+    #error Define ArchitectureCheck_Architecture: x86, x64 or arm64.
+#endif
+
+#ifdef ArchitecturesAllowed
+    #error Do not define ArchitecturesAllowed with ArchitectureCheck: Setup would exit before showing the download page.
+#endif
+
+#ifndef ArchitectureCheck_DownloadURL
+    #ifdef AppUpdatesURL
+        #define ArchitectureCheck_DownloadURL AppUpdatesURL
+    #else
+        #error Define ArchitectureCheck_DownloadURL or AppUpdatesURL.
+    #endif
+#endif
+
+#ifndef ArchitectureCheck_ContinueDelay
+    #define ArchitectureCheck_ContinueDelay 5
+#endif
+
+#if ArchitectureCheck_Architecture == "x86"
+    #define private _ArchitectureCheck_IsCompatible "IsX86Compatible"
+#elif ArchitectureCheck_Architecture == "x64"
+    #define private _ArchitectureCheck_IsCompatible "IsX64Compatible"
+    #ifndef ArchitecturesInstallIn64BitMode
+        #define ArchitecturesInstallIn64BitMode x64compatible
+    #endif
+#elif ArchitectureCheck_Architecture == "arm64"
+    #define private _ArchitectureCheck_IsCompatible "IsArm64"
+    #ifndef ArchitecturesInstallIn64BitMode
+        #define ArchitecturesInstallIn64BitMode arm64
+    #endif
+#else
+    #error Unsupported ArchitectureCheck_Architecture: x86, x64 or arm64 expected.
+#endif
+
+[CustomMessages]
+ArchitectureCheck_Caption=Setup Architecture
+ArchitectureCheck_DescriptionCompatible=Another setup is recommended for this computer.
+ArchitectureCheck_DescriptionIncompatible=This setup cannot be run on this computer.
+ArchitectureCheck_Message=This setup is for %1 Windows, but this computer runs %2 Windows.
+ArchitectureCheck_Download=Please download and run %1 from:
+ArchitectureCheck_Continue=To install the %1 version anyway, click Next.
+ArchitectureCheck_SetupName=the %1 setup
+
+[Code]
+var
+  _ArchitectureCheck_Page: TWizardPage;
+  _ArchitectureCheck_IsShown: Boolean;
+  _ArchitectureCheck_CanContinue: Boolean;
+  _ArchitectureCheck_ContinueDelay: Integer;
+  _ArchitectureCheck_TimerID: UINT_PTR;
+  _ArchitectureCheck_NextCaption: String;
+
+function _ArchitectureCheck_SetTimer(hWnd: HWND; nIDEvent: UINT_PTR; uElapse: UINT; lpTimerFunc: NativeInt): UINT_PTR;
+external 'SetTimer@user32.dll stdcall';
+
+function _ArchitectureCheck_KillTimer(hWnd: HWND; nIDEvent: UINT_PTR): BOOL;
+external 'KillTimer@user32.dll stdcall';
+
+// Architecture of the setup matching this computer: x86, x64 or arm64.
+function ArchitectureCheck_MachineArchitecture: String;
+begin
+  if IsArm64 then
+    Result := 'arm64'
+  else if IsX64OS then
+    Result := 'x64'
+  else
+    Result := 'x86';
+end;
+
+// Setup is for this computer architecture.
+function ArchitectureCheck_IsMatching: Boolean;
+begin
+  Result := ArchitectureCheck_MachineArchitecture = '{#ArchitectureCheck_Architecture}';
+end;
+
+// Setup can run on this computer, maybe under emulation.
+function ArchitectureCheck_IsCompatible: Boolean;
+begin
+  Result := {#_ArchitectureCheck_IsCompatible};
+end;
+
+function _ArchitectureCheck_DisplayName(const Architecture: String): String;
+begin
+  if Architecture = 'arm64' then
+    Result := 'ARM64'
+  else
+    Result := Architecture;
+end;
+
+function _ArchitectureCheck_SetupName: String;
+begin
+#ifdef ArchitectureCheck_SetupFileName
+  Result := FmtMessage('{#ArchitectureCheck_SetupFileName}', [ArchitectureCheck_MachineArchitecture]);
+#else
+  Result := FmtMessage(CustomMessage('ArchitectureCheck_SetupName'), [_ArchitectureCheck_DisplayName(ArchitectureCheck_MachineArchitecture)]);
+#endif
+end;
+
+function _ArchitectureCheck_Message: String;
+begin
+  Result :=
+    FmtMessage(CustomMessage('ArchitectureCheck_Message'), [_ArchitectureCheck_DisplayName('{#ArchitectureCheck_Architecture}'), _ArchitectureCheck_DisplayName(ArchitectureCheck_MachineArchitecture)]) + #13#10#13#10 +
+    FmtMessage(CustomMessage('ArchitectureCheck_Download'), [_ArchitectureCheck_SetupName]);
+end;
+
+procedure _ArchitectureCheck_OnLinkClick(Sender: TObject; const Link: String; LinkType: TSysLinkType);
+var
+  ErrorCode: Integer;
+begin
+  ShellExecAsOriginalUser('open', Link, '', '', SW_SHOWNORMAL, ewNoWait, ErrorCode);
+end;
+
+function ArchitectureCheck_InitializeSetup: Boolean;
+begin
+  Result := True;
+
+  if ArchitectureCheck_IsMatching then Exit;
+
+  _ArchitectureCheck_CanContinue := ArchitectureCheck_IsCompatible;
+
+  Log(_ArchitectureCheck_Message + ' {#ArchitectureCheck_DownloadURL}');
+
+  if not WizardSilent then
+  begin
+    _ArchitectureCheck_IsShown := True;
+    Exit;
+  end;
+
+  if not _ArchitectureCheck_CanContinue then
+  begin
+    SuppressibleMsgBox(_ArchitectureCheck_Message + #13#10 + '{#ArchitectureCheck_DownloadURL}', mbCriticalError, MB_OK, IDOK);
+    Result := False;
+  end;
+end;
+
+procedure ArchitectureCheck_InitializeWizard;
+var
+  Description: String;
+  TextLeft, TextWidth: Integer;
+  Icon: TBitmapImage;
+  MessageLabel, ContinueLabel: TNewStaticText;
+  LinkLabel: TNewLinkLabel;
+begin
+  if not _ArchitectureCheck_IsShown then Exit;
+
+  if _ArchitectureCheck_CanContinue then
+    Description := CustomMessage('ArchitectureCheck_DescriptionCompatible')
+  else
+    Description := CustomMessage('ArchitectureCheck_DescriptionIncompatible');
+
+  _ArchitectureCheck_Page := CreateCustomPage(wpWelcome, CustomMessage('ArchitectureCheck_Caption'), Description);
+
+  Icon := TBitmapImage.Create(_ArchitectureCheck_Page);
+  Icon.Width := ScaleX(32);
+  Icon.Height := Icon.Width;
+  InitializeBitmapImageFromStockIcon(Icon, SIID_WARNING, clNone, []);
+  Icon.Parent := _ArchitectureCheck_Page.Surface;
+
+  TextLeft := Icon.Width + ScaleX(12);
+  TextWidth := _ArchitectureCheck_Page.SurfaceWidth - TextLeft;
+
+  MessageLabel := TNewStaticText.Create(_ArchitectureCheck_Page);
+  MessageLabel.Left := TextLeft;
+  MessageLabel.Width := TextWidth;
+  MessageLabel.WordWrap := True;
+  MessageLabel.Caption := _ArchitectureCheck_Message;
+  MessageLabel.Parent := _ArchitectureCheck_Page.Surface;
+
+  LinkLabel := TNewLinkLabel.Create(_ArchitectureCheck_Page);
+  LinkLabel.Left := TextLeft;
+  LinkLabel.Top := MessageLabel.Top + MessageLabel.Height + ScaleY(8);
+  LinkLabel.Caption := '<a href="{#ArchitectureCheck_DownloadURL}">{#ArchitectureCheck_DownloadURL}</a>';
+  LinkLabel.UseVisualStyle := True;
+  LinkLabel.OnLinkClick := @_ArchitectureCheck_OnLinkClick;
+  LinkLabel.Parent := _ArchitectureCheck_Page.Surface;
+
+  if not _ArchitectureCheck_CanContinue then Exit;
+
+  ContinueLabel := TNewStaticText.Create(_ArchitectureCheck_Page);
+  ContinueLabel.Left := TextLeft;
+  ContinueLabel.Top := LinkLabel.Top + LinkLabel.Height + ScaleY(16);
+  ContinueLabel.Width := TextWidth;
+  ContinueLabel.WordWrap := True;
+  ContinueLabel.Caption := FmtMessage(CustomMessage('ArchitectureCheck_Continue'), [_ArchitectureCheck_DisplayName('{#ArchitectureCheck_Architecture}')]);
+  ContinueLabel.Parent := _ArchitectureCheck_Page.Surface;
+end;
+
+function _ArchitectureCheck_IsPage(PageID: Integer): Boolean;
+begin
+  Result := False;
+  if _ArchitectureCheck_IsShown then
+    Result := PageID = _ArchitectureCheck_Page.ID;
+end;
+
+// If setup cannot continue, shows the architecture page only.
+function ArchitectureCheck_ShouldSkipPage(PageID: Integer): Boolean;
+begin
+  Result := False;
+  if _ArchitectureCheck_IsShown and not _ArchitectureCheck_CanContinue then
+    Result := not _ArchitectureCheck_IsPage(PageID);
+end;
+
+procedure _ArchitectureCheck_StopTimer;
+begin
+  if _ArchitectureCheck_TimerID = 0 then Exit;
+  _ArchitectureCheck_KillTimer(0, _ArchitectureCheck_TimerID);
+  _ArchitectureCheck_TimerID := 0;
+end;
+
+// Shows remaining seconds in Next caption while it is disabled.
+procedure _ArchitectureCheck_UpdateNextButton;
+begin
+  if _ArchitectureCheck_ContinueDelay > 0 then
+    WizardForm.NextButton.Caption := _ArchitectureCheck_NextCaption + ' (' + IntToStr(_ArchitectureCheck_ContinueDelay) + ')'
+  else
+    WizardForm.NextButton.Caption := _ArchitectureCheck_NextCaption;
+
+  WizardForm.NextButton.Enabled := _ArchitectureCheck_ContinueDelay <= 0;
+end;
+
+procedure _ArchitectureCheck_OnTimer(Wnd: HWND; Msg: UINT; TimerID: UINT_PTR; Time: DWORD);
+begin
+  if WizardForm = nil then Exit;
+
+  Dec(_ArchitectureCheck_ContinueDelay);
+  if _ArchitectureCheck_ContinueDelay <= 0 then
+    _ArchitectureCheck_StopTimer;
+
+  _ArchitectureCheck_UpdateNextButton;
+end;
+
+procedure ArchitectureCheck_CurPageChanged(CurPageID: Integer);
+begin
+  if not _ArchitectureCheck_IsShown then Exit;
+
+  // Page is left by Back during countdown, e.g. to Welcome page: countdown restarts on return.
+  if not _ArchitectureCheck_IsPage(CurPageID) then
+  begin
+    if _ArchitectureCheck_TimerID = 0 then Exit;
+    _ArchitectureCheck_StopTimer;
+    WizardForm.NextButton.Caption := _ArchitectureCheck_NextCaption;
+    WizardForm.NextButton.Enabled := True;
+    Exit;
+  end;
+
+  WizardForm.NextButton.Visible := _ArchitectureCheck_CanContinue;
+
+  if not _ArchitectureCheck_CanContinue then Exit;
+
+  _ArchitectureCheck_StopTimer;
+  _ArchitectureCheck_ContinueDelay := {#ArchitectureCheck_ContinueDelay};
+  _ArchitectureCheck_NextCaption := WizardForm.NextButton.Caption;
+  _ArchitectureCheck_UpdateNextButton;
+
+  if _ArchitectureCheck_ContinueDelay > 0 then
+    _ArchitectureCheck_TimerID := _ArchitectureCheck_SetTimer(0, 0, 1000, CreateCallback(@_ArchitectureCheck_OnTimer));
+end;
+
+procedure ArchitectureCheck_CancelButtonClick(CurPageID: Integer; var Confirm: Boolean);
+begin
+  if not _ArchitectureCheck_IsPage(CurPageID) then Exit;
+  Confirm := False;
+  _ArchitectureCheck_StopTimer;
+end;
+
+[/Code]
+
+#endif

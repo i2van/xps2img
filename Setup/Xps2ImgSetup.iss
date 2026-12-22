@@ -45,20 +45,14 @@
 #define AppUpdatesURL           "https://github.com/i2van/xps2img/releases"
 #define AppSupportURL           "https://github.com/i2van/xps2img/issues"
 
-#if AppArchitecture == "x86"
-    #define ArchitecturesAllowed            x86compatible
-#elif AppArchitecture == "x64"
-    #define ArchitecturesAllowed            x64compatible
-    #define ArchitecturesInstallIn64BitMode x64compatible
-#elif AppArchitecture == "arm64"
-    #define ArchitecturesAllowed            arm64
-    #define ArchitecturesInstallIn64BitMode arm64
-#else
-    #error Unsupported AppArchitecture: x86, x64 or arm64 expected.
-#endif
+#define SetupName               "Xps2ImgSetup"
 
 #define OutputDir               "_Output"
-#define OutputBaseFilename      "Xps2ImgSetup-" + AppArchitecture + "-" + AppVersion
+#define OutputBaseFilename      SetupName + "-" + AppArchitecture + "-" + AppVersion
+
+; Defines ArchitecturesInstallIn64BitMode.
+#define ArchitectureCheck_Architecture  AppArchitecture
+#define ArchitectureCheck_SetupFileName SetupName + "-%1-" + AppVersion + ".exe"
 
 #define Owner                   "Ivan Ivon"
 
@@ -97,6 +91,7 @@
 #include "Include/Extra/Code/CmdLine.isi"
 #include "Include/Extra/Code/Convert.isi"
 #include "Include/Extra/Code/MSXML.isi"
+#include "Include/Extra/Code/ArchitectureCheck.isi"
 
 #include "Code/Params.iss"
 #include "Code/Code.iss"
