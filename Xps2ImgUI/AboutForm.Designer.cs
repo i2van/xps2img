@@ -35,14 +35,16 @@
             this.aboutLabel = new System.Windows.Forms.Label();
             this.checkForUpdatesLinkLabel = new System.Windows.Forms.LinkLabel();
             this.historyLinkLabel = new System.Windows.Forms.LinkLabel();
+            this.bottomPanel = new System.Windows.Forms.Panel();
             ((System.ComponentModel.ISupportInitialize)(this.iconPictureBox)).BeginInit();
+            this.bottomPanel.SuspendLayout();
             this.SuspendLayout();
             // 
             // closeButton
             // 
-            this.closeButton.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
             this.closeButton.DialogResult = System.Windows.Forms.DialogResult.Cancel;
-            this.closeButton.Location = new System.Drawing.Point(264, 105);
+            this.closeButton.Dock = System.Windows.Forms.DockStyle.Right;
+            this.closeButton.Location = new System.Drawing.Point(255, 0);
             this.closeButton.Name = "closeButton";
             this.closeButton.Size = new System.Drawing.Size(75, 23);
             this.closeButton.TabIndex = 0;
@@ -59,15 +61,24 @@
             // 
             // copyrightLabel
             // 
-            this.copyrightLabel.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
-            this.copyrightLabel.AutoSize = true;
+            this.copyrightLabel.Dock = System.Windows.Forms.DockStyle.Fill;
             this.copyrightLabel.ForeColor = System.Drawing.SystemColors.ControlDark;
-            this.copyrightLabel.Location = new System.Drawing.Point(9, 110);
+            this.copyrightLabel.Location = new System.Drawing.Point(0, 0);
             this.copyrightLabel.Name = "copyrightLabel";
-            this.copyrightLabel.Size = new System.Drawing.Size(76, 13);
-            this.copyrightLabel.TabIndex = 3;
+            this.copyrightLabel.Size = new System.Drawing.Size(255, 23);
+            this.copyrightLabel.TabIndex = 1;
             this.copyrightLabel.Text = "copyrightLabel";
+            this.copyrightLabel.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            // 
+            // bottomPanel
+            // 
+            this.bottomPanel.Controls.Add(this.copyrightLabel);
+            this.bottomPanel.Controls.Add(this.closeButton);
+            this.bottomPanel.Dock = System.Windows.Forms.DockStyle.Bottom;
+            this.bottomPanel.Location = new System.Drawing.Point(9, 105);
+            this.bottomPanel.Name = "bottomPanel";
+            this.bottomPanel.Size = new System.Drawing.Size(330, 23);
+            this.bottomPanel.TabIndex = 0;
             // 
             // siteLinkLabel
             // 
@@ -83,8 +94,6 @@
             // 
             // aboutLabel
             // 
-            this.aboutLabel.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
             this.aboutLabel.AutoSize = true;
             this.aboutLabel.Location = new System.Drawing.Point(76, 12);
             this.aboutLabel.Name = "aboutLabel";
@@ -125,18 +134,19 @@
             this.Controls.Add(this.historyLinkLabel);
             this.Controls.Add(this.siteLinkLabel);
             this.Controls.Add(this.aboutLabel);
-            this.Controls.Add(this.copyrightLabel);
             this.Controls.Add(this.iconPictureBox);
-            this.Controls.Add(this.closeButton);
+            this.Controls.Add(this.bottomPanel);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog;
             this.HelpButton = true;
             this.MaximizeBox = false;
             this.MinimizeBox = false;
             this.Name = "AboutForm";
+            this.Padding = new System.Windows.Forms.Padding(9, 0, 12, 12);
             this.ShowInTaskbar = false;
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
             this.HelpButtonClicked += new System.ComponentModel.CancelEventHandler(this.AboutFormHelpButtonClicked);
             ((System.ComponentModel.ISupportInitialize)(this.iconPictureBox)).EndInit();
+            this.bottomPanel.ResumeLayout(false);
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -144,6 +154,7 @@
 
         #endregion
 
+        private System.Windows.Forms.Panel bottomPanel;
         private System.Windows.Forms.Button closeButton;
         private System.Windows.Forms.PictureBox iconPictureBox;
         private System.Windows.Forms.Label copyrightLabel;

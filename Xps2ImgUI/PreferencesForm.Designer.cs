@@ -31,40 +31,53 @@
             this.cancelButton = new System.Windows.Forms.Button();
             this.okButton = new System.Windows.Forms.Button();
             this.preferencesPropertyGrid = new Xps2ImgUI.Controls.PropertyGridEx.PropertyGridEx();
+            this.buttonsFlowLayoutPanel = new System.Windows.Forms.FlowLayoutPanel();
+            this.buttonsFlowLayoutPanel.SuspendLayout();
             this.SuspendLayout();
             // 
             // cancelButton
             // 
-            this.cancelButton.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
             this.cancelButton.DialogResult = System.Windows.Forms.DialogResult.Cancel;
-            this.cancelButton.Location = new System.Drawing.Point(430, 418);
+            this.cancelButton.Location = new System.Drawing.Point(423, 4);
+            this.cancelButton.Margin = new System.Windows.Forms.Padding(2, 4, 0, 0);
             this.cancelButton.Name = "cancelButton";
             this.cancelButton.Size = new System.Drawing.Size(75, 23);
-            this.cancelButton.TabIndex = 2;
+            this.cancelButton.TabIndex = 1;
             this.cancelButton.Text = "cancelButton";
             this.cancelButton.UseVisualStyleBackColor = true;
             // 
             // okButton
             // 
-            this.okButton.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
             this.okButton.DialogResult = System.Windows.Forms.DialogResult.OK;
-            this.okButton.Location = new System.Drawing.Point(353, 418);
+            this.okButton.Location = new System.Drawing.Point(346, 4);
+            this.okButton.Margin = new System.Windows.Forms.Padding(0, 4, 0, 0);
             this.okButton.Name = "okButton";
             this.okButton.Size = new System.Drawing.Size(75, 23);
-            this.okButton.TabIndex = 1;
+            this.okButton.TabIndex = 0;
             this.okButton.Text = "okButton";
             this.okButton.UseVisualStyleBackColor = true;
             // 
+            // buttonsFlowLayoutPanel
+            // 
+            this.buttonsFlowLayoutPanel.AutoSize = true;
+            this.buttonsFlowLayoutPanel.Controls.Add(this.cancelButton);
+            this.buttonsFlowLayoutPanel.Controls.Add(this.okButton);
+            this.buttonsFlowLayoutPanel.Dock = System.Windows.Forms.DockStyle.Bottom;
+            this.buttonsFlowLayoutPanel.FlowDirection = System.Windows.Forms.FlowDirection.RightToLeft;
+            this.buttonsFlowLayoutPanel.Location = new System.Drawing.Point(7, 414);
+            this.buttonsFlowLayoutPanel.Name = "buttonsFlowLayoutPanel";
+            this.buttonsFlowLayoutPanel.Size = new System.Drawing.Size(498, 27);
+            this.buttonsFlowLayoutPanel.TabIndex = 1;
+            this.buttonsFlowLayoutPanel.WrapContents = false;
+            // 
             // preferencesPropertyGrid
             // 
-            this.preferencesPropertyGrid.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
+            this.preferencesPropertyGrid.Dock = System.Windows.Forms.DockStyle.Fill;
             this.preferencesPropertyGrid.IsSplitterFixed = true;
             this.preferencesPropertyGrid.LineColor = System.Drawing.SystemColors.InactiveBorder;
             this.preferencesPropertyGrid.Location = new System.Drawing.Point(7, 1);
             this.preferencesPropertyGrid.Name = "preferencesPropertyGrid";
-            this.preferencesPropertyGrid.Size = new System.Drawing.Size(497, 413);
+            this.preferencesPropertyGrid.Size = new System.Drawing.Size(498, 413);
             this.preferencesPropertyGrid.TabIndex = 0;
             this.preferencesPropertyGrid.PropertyValueChanged += new System.Windows.Forms.PropertyValueChangedEventHandler(this.PreferencesPropertyGridPropertyValueChanged);
             // 
@@ -76,22 +89,24 @@
             this.CancelButton = this.cancelButton;
             this.ClientSize = new System.Drawing.Size(512, 447);
             this.Controls.Add(this.preferencesPropertyGrid);
-            this.Controls.Add(this.okButton);
-            this.Controls.Add(this.cancelButton);
+            this.Controls.Add(this.buttonsFlowLayoutPanel);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog;
             this.HelpButton = true;
             this.MaximizeBox = false;
             this.MinimizeBox = false;
             this.Name = "PreferencesForm";
+            this.Padding = new System.Windows.Forms.Padding(7, 1, 7, 6);
             this.ShowInTaskbar = false;
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
             this.HelpButtonClicked += new System.ComponentModel.CancelEventHandler(this.PreferencesFormHelpButtonClicked);
+            this.buttonsFlowLayoutPanel.ResumeLayout(false);
             this.ResumeLayout(false);
 
         }
 
         #endregion
 
+        private System.Windows.Forms.FlowLayoutPanel buttonsFlowLayoutPanel;
         private System.Windows.Forms.Button cancelButton;
         private System.Windows.Forms.Button okButton;
         private Controls.PropertyGridEx.PropertyGridEx preferencesPropertyGrid;
