@@ -13,6 +13,7 @@ using Xps2Img.Shared.Utils;
 
 using Xps2ImgUI.Attributes.OptionsHolder;
 using Xps2ImgUI.Model;
+using Xps2ImgUI.Utils.UI;
 
 namespace Xps2ImgUI;
 
@@ -175,7 +176,7 @@ public partial class MainForm
 
     private void UpdateShowCommandLineCommand()
     {
-        _showCommandLineToolStripButton.Image = IsCommandLineVisible ? Resources.Images.CommandLineHide : Resources.Images.CommandLine;
+        settingsPropertyGrid.SetGlyph(_showCommandLineToolStripButton, IsCommandLineVisible ? Glyphs.HideCommandLine : Glyphs.ShowCommandLine);
         _showCommandLineToolStripButton.ToolTipText = GetShowCommandLineToolTipText();
 
         settingsPropertyGrid.UpdateToolStripToolTip();

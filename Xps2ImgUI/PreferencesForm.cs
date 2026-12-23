@@ -110,7 +110,7 @@ internal sealed partial class PreferencesForm : Form, IFormLocalization
 
         // Reset: the default click clears all preferences, the drop-down mirrors the grid context menu.
         _resetToolStripButton = preferencesPropertyGrid.AddToolStripSplitButton(
-            Resources.Images.Eraser,
+            Glyphs.Reset,
             () => Resources.Strings.ResetToDefaults,
             delegate { preferencesPropertyGrid.ResetAllAction!(); },
             preferencesPropertyGrid.CreateResetToolStripButtonItems(ResetCategoryItems()));

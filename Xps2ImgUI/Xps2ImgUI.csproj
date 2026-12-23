@@ -16,11 +16,9 @@
   <ItemGroup>
     <Compile Remove="Utils\Stubs\UpdateManager.cs" />
     <EmbeddedResource Update="Resources\Icons.resx" />
-    <EmbeddedResource Update="Resources\Images.resx" />
     <EmbeddedResource Update="Resources\Strings.resx" />
     <EmbeddedResource Update="Resources\Strings.uk.resx" />
     <Content Include="Resources\Ico\*.ico" />
-    <Content Include="Resources\Png\**\*.png" />
   </ItemGroup>
 
   <ItemGroup>

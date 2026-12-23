@@ -95,11 +95,14 @@ internal sealed partial class PropertyGridEx : PropertyGrid, IMessageFilter
 
         // Add a custom service provider to give us control over the property value error dialog shown to the user.
         propertyGridViewType.GetProperty("ServiceProvider", InstanceNonPublic | BindingFlags.Public)?.SetValue(_propertyGridView, new PropertyGridExServiceProvider(this));
+
+        InitGlyphs();
     }
 
     protected override void OnSystemColorsChanged(EventArgs e)
     {
         // https://stackoverflow.com/questions/7581892/toolstripbutton-disappear-from-propertygrid-when-user-log-in-to-windows
+        UpdateGlyphImages();
     }
 
     protected override void OnHandleCreated(EventArgs e)
@@ -257,11 +260,11 @@ internal sealed partial class PropertyGridEx : PropertyGrid, IMessageFilter
         return AddToolStripSplitButton(toolStripSplitButton, eventHandler, items);
     }
 
-    public ToolStripSplitButton AddToolStripSplitButton(Image image, Func<string> updateToolTipText, EventHandler eventHandler, params ToolStripButtonItem[] items)
+    public ToolStripSplitButton AddToolStripSplitButton(string glyph, Func<string> updateToolTipText, EventHandler eventHandler, params ToolStripButtonItem[] items)
     {
         var toolStripSplitButton = AddToolStripSplitButton((Func<string>?)null, updateToolTipText, eventHandler, items);
 
-        toolStripSplitButton.Image = image;
+        SetGlyph(toolStripSplitButton, glyph);
 
         return toolStripSplitButton;
     }
