@@ -246,14 +246,10 @@ internal sealed partial class PropertyGridEx : PropertyGrid, IMessageFilter
         }
     }
 
-    public ToolStripSplitButton AddToolStripSplitButton(Func<string>? updateText, Func<string>? updateToolTipText, Func<Image>? updateImage, EventHandler eventHandler, params ToolStripButtonItem[] items) =>
-        AddToolStripSplitButton(updateImage?.Invoke(), updateText, updateToolTipText, updateImage, eventHandler, items);
-
-    private ToolStripSplitButton AddToolStripSplitButton(Image? image, Func<string>? updateText, Func<string>? updateToolTipText, Func<Image>? updateImage, EventHandler eventHandler, params ToolStripButtonItem[] items)
+    public ToolStripSplitButton AddToolStripSplitButton(Func<string>? updateText, Func<string>? updateToolTipText, EventHandler eventHandler, params ToolStripButtonItem[] items)
     {
-        var toolStripSplitButton = new ToolStripSplitButtonEx(updateText, updateToolTipText, updateImage)
+        var toolStripSplitButton = new ToolStripSplitButtonEx(updateText, updateToolTipText)
         {
-            Image = image,
             AutoToolTip = UseAutoToolTip,
             ImageScaling = ItemImageScaling
         };
@@ -261,11 +257,14 @@ internal sealed partial class PropertyGridEx : PropertyGrid, IMessageFilter
         return AddToolStripSplitButton(toolStripSplitButton, eventHandler, items);
     }
 
-    public ToolStripSplitButton AddToolStripSplitButton(Image image, Func<string> updateToolTipText, EventHandler eventHandler, params ToolStripButtonItem[] items) =>
-        AddToolStripSplitButton(image, null, updateToolTipText, null, eventHandler, items);
+    public ToolStripSplitButton AddToolStripSplitButton(Image image, Func<string> updateToolTipText, EventHandler eventHandler, params ToolStripButtonItem[] items)
+    {
+        var toolStripSplitButton = AddToolStripSplitButton((Func<string>?)null, updateToolTipText, eventHandler, items);
 
-    public ToolStripSplitButton AddToolStripSplitButton(Func<string> updateToolTipText, Func<Image> updateImage, EventHandler eventHandler, params ToolStripButtonItem[] items) =>
-        AddToolStripSplitButton(updateImage(), null, updateToolTipText, updateImage, eventHandler, items);
+        toolStripSplitButton.Image = image;
+
+        return toolStripSplitButton;
+    }
 
     private ToolStripSplitButton AddToolStripSplitButton(ToolStripSplitButton toolStripSplitButton, EventHandler eventHandler, params ToolStripButtonItem[] items)
     {

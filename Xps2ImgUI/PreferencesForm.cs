@@ -1,6 +1,5 @@
 ﻿using System;
 using System.ComponentModel;
-using System.Drawing;
 using System.Linq;
 using System.Reflection;
 using System.Windows.Forms;
@@ -119,8 +118,8 @@ internal sealed partial class PreferencesForm : Form, IFormLocalization
 
         // Languages.
         _languageToolStripSplitButton = preferencesPropertyGrid.AddToolStripSplitButton(
+            () => GetLanguageName(Preferences.ApplicationLanguage),
             () => string.Format(Resources.Strings.Preferences_ApplicationLanguageName, GetLanguageName(Preferences.ApplicationLanguage)),
-            () => GetLanguageImage(Preferences.ApplicationLanguage),
             LanguageToolStripSplitButtonClick
         );
 
@@ -156,9 +155,6 @@ internal sealed partial class PreferencesForm : Form, IFormLocalization
     private static string GetLanguageName(LanguagesSupported languageSupported) =>
         Xps2Img.Shared.Resources.Strings.ResourceManager.GetString($"LanguagesSupported_{languageSupported}Value")!;
 
-    private static Image GetLanguageImage(LanguagesSupported languageSupported) =>
-        (Image)Resources.Images.ResourceManager.GetObject(languageSupported.ToString())!;
-
     private void UpdateLanguagesList(ToolStripDropDownItem toolStripSplitButton)
     {
         toolStripSplitButton.DropDown.Items.Clear();
@@ -167,9 +163,7 @@ internal sealed partial class PreferencesForm : Form, IFormLocalization
         {
             var languageSupportedLocal = languageSupported;
 
-            var toolStripMenuItemEx = new ToolStripMenuItemEx(
-                () => GetLanguageName(languageSupportedLocal),
-                updateImage: () => GetLanguageImage(languageSupportedLocal));
+            var toolStripMenuItemEx = new ToolStripMenuItemEx(() => GetLanguageName(languageSupportedLocal));
 
             toolStripMenuItemEx.Click += OnToolStripMenuItemExOnClick;
 

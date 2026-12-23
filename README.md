@@ -426,7 +426,7 @@ One of:
 
 #### Application Language
 
-User interface language. Selected via the flag drop-down at the top-right corner of the Preferences dialog.
+User interface language. Selected via the language name drop-down at the top-right corner of the Preferences dialog.
 
 #### Interface
 

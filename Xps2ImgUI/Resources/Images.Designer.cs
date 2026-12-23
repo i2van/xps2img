@@ -93,16 +93,6 @@ namespace Xps2ImgUI.Resources {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap English {
-            get {
-                object obj = ResourceManager.GetObject("English", resourceCulture);
-                return ((System.Drawing.Bitmap)(obj));
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized resource of type System.Drawing.Bitmap.
-        /// </summary>
         internal static System.Drawing.Bitmap Eraser {
             get {
                 object obj = ResourceManager.GetObject("Eraser", resourceCulture);
@@ -136,16 +126,6 @@ namespace Xps2ImgUI.Resources {
         internal static System.Drawing.Bitmap Preferences {
             get {
                 object obj = ResourceManager.GetObject("Preferences", resourceCulture);
-                return ((System.Drawing.Bitmap)(obj));
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized resource of type System.Drawing.Bitmap.
-        /// </summary>
-        internal static System.Drawing.Bitmap Ukrainian {
-            get {
-                object obj = ResourceManager.GetObject("Ukrainian", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }

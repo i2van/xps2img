@@ -1,5 +1,4 @@
 ﻿using System;
-using System.Drawing;
 using System.Windows.Forms;
 
 namespace Xps2ImgUI.Controls.PropertyGridEx.ToolStripEx;
@@ -8,8 +7,8 @@ internal sealed class ToolStripMenuItemEx : ToolStripMenuItem, ILocalizableToolS
 {
     private readonly LocalizableToolStripItem _localizableToolStripItem;
 
-    public ToolStripMenuItemEx(Func<string>? updateText, Func<string>? updateToolTipText = null, Func<Image>? updateImage = null) =>
-        _localizableToolStripItem = new LocalizableToolStripItem(this, updateText, updateToolTipText, updateImage);
+    public ToolStripMenuItemEx(Func<string>? updateText, Func<string>? updateToolTipText = null) =>
+        _localizableToolStripItem = new LocalizableToolStripItem(this, updateText, updateToolTipText);
 
     public void RefreshLocalization() =>
         _localizableToolStripItem.RefreshLocalization();
