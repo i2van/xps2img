@@ -14,6 +14,8 @@ public sealed class CheckBoxGlyphEditor : UITypeEditor
 {
     private const float DesignSize      = 13f;
     private const float DesignDpi       = 96f;
+    // Aligns check box with text of the other values.
+    private const float DesignLeft      = 3f;
     // GDI+ draws pens up to 1.5 px wide as pale hairlines.
     private const float DesignTickWidth = 1.6f;
 
@@ -28,8 +30,9 @@ public sealed class CheckBoxGlyphEditor : UITypeEditor
     public override void PaintValue(PaintValueEventArgs e)
     {
         var bounds = e.Bounds;
-        var size = Math.Min(bounds.Height, (int)Math.Round(DesignSize * GetDpi(e) / DesignDpi));
-        var location = new Point(bounds.X, bounds.Y + (bounds.Height - size) / 2);
+        var dpiScale = GetDpi(e) / DesignDpi;
+        var size = Math.Min(bounds.Height, (int)Math.Round(DesignSize * dpiScale));
+        var location = new Point(bounds.X + (int)Math.Ceiling(DesignLeft * dpiScale), bounds.Y + (bounds.Height - size) / 2);
 
         DrawCheckBox(e.Graphics, new Rectangle(location, new Size(size, size)), (bool)e.Value!, IsReadOnly(e.Context));
 
