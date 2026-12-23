@@ -678,16 +678,19 @@ internal sealed class SplitButton : Button
 
         SplitMenuShowing?.Invoke(this, EventArgs.Empty);
 
+        // Themed button border is drawn one pixel inside the control at any DPI.
+        var menuLeft = Application.RenderWithVisualStyles ? 1 : 0;
+
         var menuBottom = PointToScreen(new Point(0, Height)).Y + SplitMenuStrip.PreferredSize.Height;
 
         // The menu is shifted over the button if it does not fit below.
         if (menuBottom > Screen.FromControl(this).WorkingArea.Bottom)
         {
-            SplitMenuStrip.Show(this, Point.Empty, ToolStripDropDownDirection.AboveRight);
+            SplitMenuStrip.Show(this, new Point(menuLeft, 0), ToolStripDropDownDirection.AboveRight);
         }
         else
         {
-            SplitMenuStrip.Show(this, new Point(0, Height), ToolStripDropDownDirection.BelowRight);
+            SplitMenuStrip.Show(this, new Point(menuLeft, Height), ToolStripDropDownDirection.BelowRight);
         }
     }
 
