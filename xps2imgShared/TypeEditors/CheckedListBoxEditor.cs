@@ -38,7 +38,12 @@ public abstract class CheckedListBoxEditor<T> : UITypeEditor where T : notnull
                 checkedListBox.Items.Add(checkItem, checkItem.Checked);
             }
 
-            checkedListBox.Height = Math.Min(checkedListBox.Items.Count, 8) * checkedListBox.ItemHeight;
+            // Drop-down is sized before the list gets the grid font.
+            var gridFont = (windowsFormsEditorService as Control)?.Font ?? checkedListBox.Font;
+            var textHeight = Math.Max(gridFont.Height, TextRenderer.MeasureText("0", gridFont).Height);
+            var itemHeight = checkedListBox.ItemHeight - checkedListBox.Font.Height + textHeight;
+
+            checkedListBox.Height = Math.Min(checkedListBox.Items.Count, 8) * itemHeight;
 
             checkedListBox.ItemCheck += CheckedListBoxOnItemCheck;
             windowsFormsEditorService.DropDownControl(checkedListBox);

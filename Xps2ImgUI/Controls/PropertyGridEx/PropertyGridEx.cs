@@ -113,6 +113,8 @@ internal sealed partial class PropertyGridEx : PropertyGrid, IMessageFilter
 
         AddMessageFilter(true);
         ScheduleDocLines();
+
+        BeginInvoke(new Action(MoveDropDownToGridDisplay));
     }
 
     protected override void OnVisibleChanged(EventArgs e)

@@ -21,6 +21,12 @@ public abstract class FormEditorBase<T, TV> : UITypeEditor where T: Form, IFormV
         {
             InitForm(form, context, (TV)value!);
 
+            // Drop-down is sized before the form is scaled by the grid font.
+            if (windowsFormsEditorService is Control grid)
+            {
+                form.Height = (int)Math.Ceiling((double)form.Height * GetTextHeight(grid) / GetTextHeight(form));
+            }
+
             form.FormClosing += FormClosing;
             windowsFormsEditorService.DropDownControl(form);
             form.FormClosing -= FormClosing;
@@ -29,6 +35,9 @@ public abstract class FormEditorBase<T, TV> : UITypeEditor where T: Form, IFormV
 
             void FormClosing(object? sender, FormClosingEventArgs e) =>
                 windowsFormsEditorService.CloseDropDown();
+
+            static int GetTextHeight(Control control) =>
+                TextRenderer.MeasureText("0", control.Font).Height;
         }
     }
 
