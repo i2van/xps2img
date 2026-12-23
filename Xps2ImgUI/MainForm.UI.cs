@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Drawing;
 using System.Globalization;
 using System.IO;
 using System.Linq;
@@ -52,7 +53,37 @@ public partial class MainForm
 
         convertButton.ContextMenuStrip = isRunningBool ? null : convertContextMenuStrip;
 
+        _isStopButtonShown = isRunningBool;
+
         UpdateThumbButtons(isRunningBool);
+    }
+
+    // Called again when Explorer is restarted, so buttons should reflect the current state.
+    private void CreateThumbButtons()
+    {
+        DisposeThumbButtons();
+
+        _thumbButtonManager = new ThumbButtonManager(Handle);
+
+        _thumbButton = _thumbButtonManager.CreateThumbButton(Glyphs.CreateTaskbarIcon(_isStopButtonShown ? Glyphs.Stop : Glyphs.Play), ConvertButtonCleanText, delegate { ExecuteConversion(ExecuteFlags.Convert | ExecuteFlags.ActivateWindow); });
+        _thumbButton.DismissOnClick = true;
+
+        _thumbButtonBrowse = _thumbButtonManager.CreateThumbButton(Glyphs.CreateTaskbarIcon(Glyphs.BrowseImages), BrowseImagesButtonText, BrowseConvertedImagesToolStripButtonClick);
+        _thumbButtonBrowse.DismissOnClick = true;
+
+        _thumbButtonManager.AddThumbButtons(_thumbButton, _thumbButtonBrowse);
+
+        // Updates taskbar, so buttons should be added already.
+        _thumbButton.Enabled = convertButton.Enabled;
+    }
+
+    private void DisposeThumbButtons()
+    {
+        _thumbButton?.Icon.Dispose();
+        _thumbButtonBrowse?.Icon.Dispose();
+
+        _thumbButton = _thumbButtonBrowse = null;
+        _thumbButtonManager = null;
     }
 
     private void UpdateThumbButtons(bool isRunning)
@@ -62,18 +93,26 @@ public partial class MainForm
             return;
         }
 
+        Icon?[] oldIcons = [_thumbButton?.Icon, _thumbButtonBrowse?.Icon];
+
         if (_thumbButton is not null)
         {
             _thumbButton.Tooltip = ConvertButtonCleanText;
-            _thumbButton.Icon = isRunning ? Resources.Icons.Stop : Resources.Icons.Play;
+            _thumbButton.Icon = Glyphs.CreateTaskbarIcon(isRunning ? Glyphs.Stop : Glyphs.Play);
         }
 
         if (_thumbButtonBrowse is not null)
         {
             _thumbButtonBrowse.Tooltip = BrowseImagesButtonText;
+            _thumbButtonBrowse.Icon = Glyphs.CreateTaskbarIcon(Glyphs.BrowseImages);
         }
 
         _thumbButtonManager.RefreshThumbButtons();
+
+        foreach (var oldIcon in oldIcons)
+        {
+            oldIcon?.Dispose();
+        }
     }
 
     private void UpdateRunningStatus(bool isRunning)
@@ -224,6 +263,8 @@ public partial class MainForm
 
     // Unlike Model.IsRunning it is reset after worker has finished and exit code is known. UI thread only.
     private bool _isConversionActive;
+
+    private bool _isStopButtonShown;
 
     private string? _srcFileDisplayName;
     private string _uiCommandLine = null!;

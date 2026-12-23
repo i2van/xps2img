@@ -82,6 +82,15 @@ public sealed partial class MainForm : Form, IFormLocalization, ISettings
         }
     }
 
+    private void OnUserPreferenceChanged(object? sender, UserPreferenceChangedEventArgs e)
+    {
+        // Taskbar theme might be changed.
+        if (e.Category is UserPreferenceCategory.General or UserPreferenceCategory.Color)
+        {
+            this.InvokeIfNeeded(() => UpdateThumbButtons(_isStopButtonShown));
+        }
+    }
+
     private bool PropertyGridResetGroupCallback(string label, bool check)
     {
         if (check)
@@ -121,6 +130,7 @@ public sealed partial class MainForm : Form, IFormLocalization, ISettings
         _elapsedTimer.Tick += delegate { UpdateProgress(true); };
 
         SystemEvents.SessionSwitch += OnSessionSwitch;
+        SystemEvents.UserPreferenceChanged += OnUserPreferenceChanged;
 
         RegisterCultureSpecificConvertButtonSize();
 
@@ -239,6 +249,10 @@ public sealed partial class MainForm : Form, IFormLocalization, ISettings
     protected override void OnFormClosed(FormClosedEventArgs e)
     {
         SystemEvents.SessionSwitch -= OnSessionSwitch;
+        SystemEvents.UserPreferenceChanged -= OnUserPreferenceChanged;
+
+        DisposeThumbButtons();
+
         base.OnFormClosed(e);
     }
 
@@ -263,15 +277,7 @@ public sealed partial class MainForm : Form, IFormLocalization, ISettings
     {
         if (m.Msg == Windows7Taskbar.WM_TaskbarButtonCreated)
         {
-            _thumbButtonManager = new ThumbButtonManager(Handle);
-
-            _thumbButton       = _thumbButtonManager.CreateThumbButton(Resources.Icons.Play, ConvertButtonCleanText, delegate { ExecuteConversion(ExecuteFlags.Convert | ExecuteFlags.ActivateWindow); });
-            _thumbButton.DismissOnClick = true;
-
-            _thumbButtonBrowse = _thumbButtonManager.CreateThumbButton(Resources.Icons.BrowseImages, BrowseImagesButtonText, BrowseConvertedImagesToolStripButtonClick);
-            _thumbButtonBrowse.DismissOnClick = true;
-
-            _thumbButtonManager.AddThumbButtons(_thumbButton, _thumbButtonBrowse);
+            CreateThumbButtons();
         }
 
         _thumbButtonManager?.DispatchMessage(ref m);

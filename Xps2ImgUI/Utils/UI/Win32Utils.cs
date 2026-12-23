@@ -200,6 +200,10 @@ internal static partial class Win32Utils
     [return: MarshalAs(UnmanagedType.Bool)]
     private static partial bool FlashWindowEx(ref FLASHWINFO pwfi);
 
+    [LibraryImport("user32.dll")]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    public static partial bool DestroyIcon(IntPtr hIcon);
+
     private const uint SW_RESTORE = 0x09;
 
     [LibraryImport("user32.dll")]
