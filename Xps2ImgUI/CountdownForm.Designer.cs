@@ -49,7 +49,7 @@
             // 
             this.cancelButton.DialogResult = System.Windows.Forms.DialogResult.Cancel;
             this.cancelButton.Location = new System.Drawing.Point(436, 8);
-            this.cancelButton.Margin = new System.Windows.Forms.Padding(2, 8, 0, 3);
+            this.cancelButton.Margin = new System.Windows.Forms.Padding(3, 8, 0, 3);
             this.cancelButton.Name = "cancelButton";
             this.cancelButton.Size = new System.Drawing.Size(75, 23);
             this.cancelButton.TabIndex = 1;
@@ -60,7 +60,7 @@
             // 
             this.okButton.AutoSize = true;
             this.okButton.DialogResult = System.Windows.Forms.DialogResult.OK;
-            this.okButton.Location = new System.Drawing.Point(359, 8);
+            this.okButton.Location = new System.Drawing.Point(358, 8);
             this.okButton.Margin = new System.Windows.Forms.Padding(0, 8, 0, 3);
             this.okButton.Name = "okButton";
             this.okButton.Size = new System.Drawing.Size(75, 23);

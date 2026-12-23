@@ -51,15 +51,15 @@
             // buttonsSpacerPanel
             // 
             this.buttonsSpacerPanel.Dock = System.Windows.Forms.DockStyle.Right;
-            this.buttonsSpacerPanel.Location = new System.Drawing.Point(260, 0);
+            this.buttonsSpacerPanel.Location = new System.Drawing.Point(259, 0);
             this.buttonsSpacerPanel.Name = "buttonsSpacerPanel";
-            this.buttonsSpacerPanel.Size = new System.Drawing.Size(2, 23);
+            this.buttonsSpacerPanel.Size = new System.Drawing.Size(3, 23);
             this.buttonsSpacerPanel.TabIndex = 1;
             // 
             // okButton
             // 
             this.okButton.Dock = System.Windows.Forms.DockStyle.Right;
-            this.okButton.Location = new System.Drawing.Point(185, 0);
+            this.okButton.Location = new System.Drawing.Point(184, 0);
             this.okButton.Name = "okButton";
             this.okButton.Size = new System.Drawing.Size(75, 23);
             this.okButton.TabIndex = 0;
