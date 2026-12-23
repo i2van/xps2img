@@ -273,7 +273,9 @@ internal sealed partial class PropertyGridEx : PropertyGrid, IMessageFilter
 
     private ToolStripSplitButton AddToolStripSplitButton(ToolStripSplitButton toolStripSplitButton, EventHandler eventHandler, params ToolStripButtonItem[] items)
     {
-        toolStripSplitButton.DropDownOpening += (sender, eventArgs) => UpdateToolTip(null);
+        // Unlike DropDownOpening, DropDownOpened is also raised for DropDown.Show().
+        toolStripSplitButton.DropDownOpened += delegate { SuspendToolTips(toolStripSplitButton); };
+        toolStripSplitButton.DropDownClosed += delegate { ResumeToolTips(toolStripSplitButton); };
 
         _toolStrip.Items.Add(toolStripSplitButton);
         toolStripSplitButton.ButtonClick += eventHandler;
@@ -540,8 +542,30 @@ internal sealed partial class PropertyGridEx : PropertyGrid, IMessageFilter
             (ResetByCategoryFilter is null || ResetByCategoryFilter(propertyInfo));
     }
 
+    private void SuspendToolTips(ToolStripItem openedItem)
+    {
+        _openedItem = openedItem;
+
+        // ShowItemToolTips does not hide the tooltip which is already shown.
+        UpdateToolTip(null);
+        _toolStrip.ShowItemToolTips = false;
+    }
+
+    private void ResumeToolTips(ToolStripItem closedItem)
+    {
+        // Another menu might have been opened before this one is closed.
+        if (_openedItem != closedItem)
+        {
+            return;
+        }
+
+        _openedItem = null;
+        _toolStrip.ShowItemToolTips = true;
+    }
+
+    // Refresh must be false: otherwise the active item is kept and its tooltip is shown again.
     private void UpdateToolTip(object? obj) =>
-        _updateToolTipMethodInfo.Invoke(_toolStrip, new object?[] { obj, true });
+        _updateToolTipMethodInfo.Invoke(_toolStrip, new[] { obj, false });
 
     public void UpdateToolStripToolTip()
     {
@@ -825,6 +849,8 @@ internal sealed partial class PropertyGridEx : PropertyGrid, IMessageFilter
     private readonly PropertyInfo _propertyGridViewValuePaintIndentPropertyInfo;
 
     private readonly MethodInfo _updateToolTipMethodInfo;
+
+    private ToolStripItem? _openedItem;
 
     private Color _backColorOriginal;
 
