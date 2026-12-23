@@ -55,9 +55,14 @@ jobs:
 
     - name: Test ${{env.NAME}} ${{env.CONFIG}}
       if: ${{matrix.arch == 'x64'}}
-      run: dotnet test --solution ${{env.NAME}}.slnx --configuration ${{env.CONFIG}} --no-build --report-trx
+      run: dotnet test --solution ${{env.NAME}}.slnx --configuration ${{env.CONFIG}} --no-build --report-trx --results-directory TestResults/${{env.CONFIG}}
 
-    - name: Create ${{env.NAME}} ${{env.CONFIG}} test report
+    # Some checks and their tests exist in the Debug configuration only.
+    - name: Test ${{env.NAME}} Debug
+      if: ${{matrix.arch == 'x64'}}
+      run: dotnet test --solution ${{env.NAME}}.slnx --configuration Debug --report-trx --results-directory TestResults/Debug
+
+    - name: Create ${{env.NAME}} test report
       uses: dorny/test-reporter@v3.3.1
       if: ${{matrix.arch == 'x64' && (success() || failure())}}
       with:
