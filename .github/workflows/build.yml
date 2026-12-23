@@ -15,7 +15,66 @@ env:
   INNO_SETUP_VERSION: 7.1.1
 
 jobs:
+  test:
+    name: test (${{matrix.arch}})
+    runs-on: ${{matrix.runner}}
+
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: x86
+            runner: windows-latest
+          - arch: x64
+            runner: windows-latest
+          - arch: arm64
+            runner: windows-11-arm
+
+    steps:
+
+    # Check out
+
+    - name: Check out ${{env.NAME}}
+      uses: actions/checkout@v7.0.1
+
+    # Set up
+
+    # Tests run on the architecture of the SDK.
+    - name: Setup .NET ${{matrix.arch}}
+      uses: actions/setup-dotnet@v6.1.0
+      with:
+        global-json-file: global.json
+        architecture: ${{matrix.arch}}
+
+    # Restore
+
+    - name: Restore ${{env.NAME}}.slnx
+      run: dotnet restore ${{env.NAME}}.slnx
+
+    # Build
+
+    - name: Build ${{env.NAME}} ${{env.CONFIG}}
+      run: dotnet build ${{env.NAME}}.slnx --configuration ${{env.CONFIG}} --no-restore
+
+    # Test
+
+    - name: Test ${{env.NAME}} ${{env.CONFIG}}
+      run: dotnet test --solution ${{env.NAME}}.slnx --configuration ${{env.CONFIG}} --no-build --report-trx --results-directory TestResults/${{env.CONFIG}}
+
+    # Some checks and their tests exist in the Debug configuration only.
+    - name: Test ${{env.NAME}} Debug
+      run: dotnet test --solution ${{env.NAME}}.slnx --configuration Debug --report-trx --results-directory TestResults/Debug
+
+    - name: Create ${{env.NAME}} test report
+      uses: dorny/test-reporter@v3.3.1
+      if: ${{success() || failure()}}
+      with:
+        name: tests (${{matrix.arch}})
+        path: '**/*.trx'
+        reporter: dotnet-trx
+
   build:
+    needs: test
     runs-on: windows-latest
 
     strategy:
@@ -44,31 +103,6 @@ jobs:
 
     - name: Restore ${{env.NAME}}.slnx
       run: dotnet restore ${{env.NAME}}.slnx
-
-    # Build and test once: the code is architecture-neutral.
-
-    - name: Build ${{env.NAME}} ${{env.CONFIG}}
-      if: ${{matrix.arch == 'x64'}}
-      run: dotnet build ${{env.NAME}}.slnx --configuration ${{env.CONFIG}} --no-restore
-
-    # Test
-
-    - name: Test ${{env.NAME}} ${{env.CONFIG}}
-      if: ${{matrix.arch == 'x64'}}
-      run: dotnet test --solution ${{env.NAME}}.slnx --configuration ${{env.CONFIG}} --no-build --report-trx --results-directory TestResults/${{env.CONFIG}}
-
-    # Some checks and their tests exist in the Debug configuration only.
-    - name: Test ${{env.NAME}} Debug
-      if: ${{matrix.arch == 'x64'}}
-      run: dotnet test --solution ${{env.NAME}}.slnx --configuration Debug --report-trx --results-directory TestResults/Debug
-
-    - name: Create ${{env.NAME}} test report
-      uses: dorny/test-reporter@v3.3.1
-      if: ${{matrix.arch == 'x64' && (success() || failure())}}
-      with:
-        name: tests
-        path: '**/*.trx'
-        reporter: dotnet-trx
 
     # Publish single-file executables to _bin/<Config>/publish/<Arch>
 
