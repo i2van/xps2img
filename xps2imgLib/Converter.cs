@@ -1,7 +1,6 @@
 ﻿using System;
 using System.IO;
 using System.Linq;
-using System.Reflection;
 using System.Text;
 using System.Threading;
 using System.Windows;
@@ -81,14 +80,8 @@ public sealed partial class Converter : IDisposable
         PageCount = _documentPaginator.PageCount;
     }
 
-    private static void FixDocumentMemoryLeak()
-    {
-        const BindingFlags invokeBindingFlags = BindingFlags.InvokeMethod | BindingFlags.NonPublic;
-
-        var contextLayoutManagerType = Assembly.GetAssembly(typeof(UIElement))!.GetType("System.Windows.ContextLayoutManager")!;
-        var contextLayoutManager = contextLayoutManagerType.InvokeMember("From", invokeBindingFlags | BindingFlags.Static, null, null, new object[] { Dispatcher.CurrentDispatcher });
-        contextLayoutManagerType.InvokeMember("UpdateLayout", invokeBindingFlags | BindingFlags.Instance, null, contextLayoutManager, null);
-    }
+    private static void FixDocumentMemoryLeak() =>
+        Dispatcher.CurrentDispatcher.UpdateLayout();
 
     private void CloseDocument()
     {
@@ -283,7 +276,7 @@ public sealed partial class Converter : IDisposable
         }
     }
 
-    private void SetVisualProperties(DependencyObject visual)
+    private void SetVisualProperties(Visual visual)
     {
         var xpsRenderOptions = ConverterParameters.XpsRenderOptions;
 
@@ -297,15 +290,14 @@ public sealed partial class Converter : IDisposable
             RenderOptions.SetBitmapScalingMode(visual, BitmapScalingMode.HighQuality);
         }
 
-        SetPropertyValue(xpsRenderOptions.AnimatedTextHintingMode,    "VisualTextHintingMode",   TextHintingMode.Animated);
-        SetPropertyValue(xpsRenderOptions.ClearTypeTextRenderingMode, "VisualTextRenderingMode", TextRenderingMode.ClearType);
-
-        void SetPropertyValue<T>(bool set, string propertyName, T value)
+        if (xpsRenderOptions.AnimatedTextHintingMode)
         {
-            if (set)
-            {
-                typeof(Visual).GetProperty(propertyName, BindingFlags.Instance | BindingFlags.NonPublic)?.SetValue(visual, value, null);
-            }
+            visual.SetTextHintingMode(TextHintingMode.Animated);
+        }
+
+        if (xpsRenderOptions.ClearTypeTextRenderingMode)
+        {
+            visual.SetTextRenderingMode(TextRenderingMode.ClearType);
         }
     }
 

@@ -1,6 +1,5 @@
 ﻿using System;
 using System.Collections;
-using System.Reflection;
 using System.Windows.Forms;
 using System.Windows.Forms.Design;
 
@@ -26,8 +25,8 @@ internal sealed class PropertyGridExUIService : IUIService
         {
             var propertyDescriptor = _propertyGrid.SelectedGridItem!.PropertyDescriptor;
 
-            // Extract the error details from the GridErrorDialog instance.
-            var detailsTextBox = (TextBox?)form.GetType().GetField("_detailsTextBox", BindingFlags.NonPublic | BindingFlags.Instance)?.GetValue(form);
+            // Editors show their own dialogs using this service as well.
+            var detailsTextBox = form.GetType().Name == "GridErrorDialog" ? WinFormsAccessors.DetailsTextBox(form) : null;
             var displayName = propertyDescriptor?.DisplayName;
 
             var title = string.Format(Resources.Strings.ValidationErrorFormat, displayName);

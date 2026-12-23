@@ -10,9 +10,8 @@ internal partial class PropertyGridEx
 {
     private static readonly Size LogicalImageSize = new(16, 16);
 
-    private static readonly MethodInfo? RescaleConstantsMethodInfo = typeof(PropertyGrid).GetMethod("RescaleConstants", InstanceNonPublic, Type.EmptyTypes);
-    private static readonly PropertyInfo? DeviceDpiPropertyInfo = typeof(Control).GetProperty("DeviceDpiInternal", InstanceNonPublic);
-    private static readonly PropertyInfo? OriginalDeviceDpiPropertyInfo = typeof(Control).GetProperty("OriginalDeviceDpiInternal", InstanceNonPublic);
+    // UnsafeAccessor does not support fields of non-public types.
+    private const BindingFlags InstanceNonPublic = BindingFlags.Instance | BindingFlags.NonPublic;
 
     // Called on handle creation as well, before the first layout.
     protected override void RescaleConstantsForDpi(int deviceDpiOld, int deviceDpiNew)
@@ -58,7 +57,7 @@ internal partial class PropertyGridEx
 
         if (dropDownFieldInfo.GetValue(_propertyGridView) is not Form dropDown)
         {
-            dropDown = (Form)Activator.CreateInstance(dropDownFieldInfo.FieldType, InstanceNonPublic, null, [_propertyGridView], null)!;
+            dropDown = (Form)WinFormsAccessors.CreateDropDownHolder(_propertyGridView);
             dropDownFieldInfo.SetValue(_propertyGridView, dropDown);
         }
 
@@ -72,8 +71,7 @@ internal partial class PropertyGridEx
         dropDown.Location = _propertyGridView.PointToScreen(Point.Empty);
 
         // WinForms is not notified about DPI change of the hidden drop-down.
-        Debug.Assert(DeviceDpiPropertyInfo is not null);
-        DeviceDpiPropertyInfo?.SetValue(dropDown, DeviceDpi);
+        WinFormsAccessors.SetDeviceDpi(dropDown, DeviceDpi);
 
         ResetDropDownList();
     }
@@ -96,11 +94,8 @@ internal partial class PropertyGridEx
     // While original DPI differs from the current one WinForms recreates toolbar on each layout, so all custom buttons are lost.
     private void ApplyDpi()
     {
-        Debug.Assert(RescaleConstantsMethodInfo is not null);
-        Debug.Assert(OriginalDeviceDpiPropertyInfo is not null);
-
-        RescaleConstantsMethodInfo?.Invoke(this, null);
-        OriginalDeviceDpiPropertyInfo?.SetValue(this, DeviceDpi);
+        WinFormsAccessors.RescaleConstants(this);
+        WinFormsAccessors.SetOriginalDeviceDpi(this, DeviceDpi);
 
         _toolStrip.ImageScalingSize = LogicalToDeviceUnits(LogicalImageSize);
         UpdateGlyphImages();

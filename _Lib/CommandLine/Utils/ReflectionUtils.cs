@@ -5,6 +5,7 @@ using System.ComponentModel;
 using System.Linq;
 using System.Linq.Expressions;
 using System.Reflection;
+using System.Runtime.CompilerServices;
 
 namespace CommandLine.Utils;
 
@@ -101,7 +102,8 @@ public static class ReflectionUtils
             (T)DeepCloneObject(obj, new Dictionary<object, object>(ReferenceEqualityComparer.Instance))!;
     }
 
-    private static readonly MethodInfo MemberwiseCloneMethod = typeof(object).GetMethod("MemberwiseClone", BindingFlags.Instance | BindingFlags.NonPublic)!;
+    [UnsafeAccessor(UnsafeAccessorKind.Method)]
+    private static extern object MemberwiseClone(object obj);
 
     private static object? DeepCloneObject(object? obj, IDictionary<object, object> clones)
     {
@@ -136,7 +138,7 @@ public static class ReflectionUtils
                 return clonedList;
         }
 
-        var clone = MemberwiseCloneMethod.Invoke(obj, null)!;
+        var clone = MemberwiseClone(obj);
         clones[obj] = clone;
 
         for (var type = obj.GetType(); type is not null && type != typeof(object); type = type.BaseType)
@@ -155,9 +157,8 @@ public static class ReflectionUtils
 
     // ReSharper restore UnusedMember.Global
 
-    private static readonly FieldInfo? ReadOnlyBackingField =
-        typeof(ReadOnlyAttribute).GetField("isReadOnly", BindingFlags.NonPublic | BindingFlags.Instance) ??
-        typeof(ReadOnlyAttribute).GetField("<IsReadOnly>k__BackingField", BindingFlags.NonPublic | BindingFlags.Instance);
+    [UnsafeAccessor(UnsafeAccessorKind.Field, Name = "<IsReadOnly>k__BackingField")]
+    private static extern ref bool IsReadOnlyField(ReadOnlyAttribute readOnlyAttribute);
 
     public static void SetReadOnly<T>(bool readOnly, string propertyName)
     {
@@ -168,6 +169,6 @@ public static class ReflectionUtils
             return;
         }
 
-        ReadOnlyBackingField?.SetValue(readOnlyAttribute, readOnly);
+        IsReadOnlyField(readOnlyAttribute) = readOnly;
     }
 }

@@ -1,35 +1,52 @@
 ﻿using System;
-using System.Diagnostics.CodeAnalysis;
 using System.Reflection;
+using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
+using System.Windows.Media;
 using System.Windows.Media.Imaging;
+using System.Windows.Threading;
 
 using Xps2ImgLib.Utils.Disposables;
 
 namespace Xps2ImgLib.Utils;
 
+// Accessor signatures should match PresentationCore ones exactly, otherwise MissingMethodException is thrown on the first call.
 internal static class PresentationCoreUtils
 {
-    private const BindingFlags NonPublicInstanceBindingFlags = BindingFlags.Instance | BindingFlags.NonPublic;
+    private const string AssemblySuffix = ", PresentationCore";
 
-    private static Assembly? _presentationCoreAssembly;
+    private const string BitmapSourceSafeMILHandle = "System.Windows.Media.Imaging.BitmapSourceSafeMILHandle" + AssemblySuffix;
+    private const string ContextLayoutManager      = "System.Windows.ContextLayoutManager" + AssemblySuffix;
+    private const string SafeMILHandle             = "System.Windows.Media.SafeMILHandle" + AssemblySuffix;
 
-    private static PropertyInfo? _wicSourceHandlePropertyPropertyInfo;
-    private static FieldInfo? _handleFieldInfo;
+    // UnsafeAccessor does not support non-public value types.
+    private static readonly MethodInfo? CheckMethodInfo = typeof(BitmapSource).Assembly.GetType("MS.Internal.HRESULT")?.GetMethod("Check");
 
-    private static ConstructorInfo? _safeHandleConstructorInfo;
+    [UnsafeAccessor(UnsafeAccessorKind.Method, Name = "get_WicSourceHandle")]
+    [return: UnsafeAccessorType(BitmapSourceSafeMILHandle)]
+    private static extern object GetWicSourceHandle(BitmapSource bitmapSource);
 
-    private static MethodInfo? _checkMethodInfo;
+    [UnsafeAccessor(UnsafeAccessorKind.Constructor)]
+    [return: UnsafeAccessorType(SafeMILHandle)]
+    private static extern object CreateSafeMILHandle(IntPtr handle);
 
-    [MemberNotNull(nameof(_presentationCoreAssembly))]
-    private static void LoadAssembly()
+    [UnsafeAccessor(UnsafeAccessorKind.StaticMethod, Name = "From")]
+    [return: UnsafeAccessorType(ContextLayoutManager)]
+    private static extern object GetContextLayoutManager([UnsafeAccessorType(ContextLayoutManager)] object? type, Dispatcher dispatcher);
+
+    [UnsafeAccessor(UnsafeAccessorKind.Method, Name = "UpdateLayout")]
+    private static extern void UpdateContextLayout([UnsafeAccessorType(ContextLayoutManager)] object contextLayoutManager);
+
+    [UnsafeAccessor(UnsafeAccessorKind.Method, Name = "set_VisualTextHintingMode")]
+    public static extern void SetTextHintingMode(this Visual visual, TextHintingMode textHintingMode);
+
+    [UnsafeAccessor(UnsafeAccessorKind.Method, Name = "set_VisualTextRenderingMode")]
+    public static extern void SetTextRenderingMode(this Visual visual, TextRenderingMode textRenderingMode);
+
+    extension(Dispatcher dispatcher)
     {
-        if(_presentationCoreAssembly is null)
-        { 
-            #pragma warning disable 618
-            _presentationCoreAssembly = Assembly.LoadWithPartialName("PresentationCore")!;
-            #pragma warning restore 618
-        }
+        public void UpdateLayout() =>
+            UpdateContextLayout(GetContextLayoutManager(null, dispatcher));
     }
 
     extension(int code)
@@ -41,16 +58,7 @@ internal static class PresentationCoreUtils
                 return;
             }
 
-            if (_checkMethodInfo is null)
-            {
-                LoadAssembly();
-
-                var type = _presentationCoreAssembly.GetType("MS.Internal.HRESULT");
-
-                _checkMethodInfo = type?.GetMethod("Check");
-            }
-
-            _checkMethodInfo?.Invoke(null, new object[] { code });
+            CheckMethodInfo?.Invoke(null, [code]);
 
             Marshal.ThrowExceptionForHR(code);
         }
@@ -58,38 +66,15 @@ internal static class PresentationCoreUtils
 
     extension(BitmapSource bitmapSource)
     {
-        [SuppressMessage("ReSharper", "PossibleNullReferenceException")]
-        public IntPtr GetHandle()
-        {
-            LoadAssembly();
-            
-            if (_wicSourceHandlePropertyPropertyInfo is null)
-            {
-                _wicSourceHandlePropertyPropertyInfo = bitmapSource.GetType().GetProperty("WicSourceHandle", NonPublicInstanceBindingFlags)!;
-                _handleFieldInfo = _wicSourceHandlePropertyPropertyInfo.PropertyType.GetField("handle", NonPublicInstanceBindingFlags);
-            }
-
-            return (IntPtr)_handleFieldInfo!.GetValue(_wicSourceHandlePropertyPropertyInfo.GetValue(bitmapSource, null))!;
-        }
+        public IntPtr GetHandle() =>
+            ((SafeHandle)GetWicSourceHandle(bitmapSource)).DangerousGetHandle();
     }
 
     extension(IntPtr handle)
     {
-        public IDisposable ToSafeHandle()
-        {
-            if (handle == IntPtr.Zero)
-            {
-                return EmptyDisposable.Default;
-            }
-
-            if (_safeHandleConstructorInfo is null)
-            {
-                LoadAssembly();
-
-                _safeHandleConstructorInfo = _presentationCoreAssembly.GetType("System.Windows.Media.SafeMILHandle")!.GetConstructor(NonPublicInstanceBindingFlags, null, new[] { typeof(IntPtr) }, null);
-            }
-
-            return (IDisposable?)_safeHandleConstructorInfo?.Invoke(new object[] { handle }) ?? EmptyDisposable.Default;
-        }
+        public IDisposable ToSafeHandle() =>
+            handle == IntPtr.Zero
+                ? EmptyDisposable.Default
+                : (IDisposable)CreateSafeMILHandle(handle);
     }
 }

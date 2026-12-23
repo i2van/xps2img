@@ -27,7 +27,6 @@ internal sealed partial class PropertyGridEx : PropertyGrid, IMessageFilter
     private const int          LabelColumn       = 1;
     private const int          ValueColumn       = 2;
     private const long         PreviousKeyStateFlag = 1L << 30;
-    private const BindingFlags InstanceNonPublic = BindingFlags.Instance | BindingFlags.NonPublic;
     private const ToolStripItemImageScaling ItemImageScaling = ToolStripItemImageScaling.SizeToFit;
 
     public PropertyGridEx()
@@ -37,9 +36,6 @@ internal sealed partial class PropertyGridEx : PropertyGrid, IMessageFilter
         _toolStrip = (ToolStrip)controls.FirstOrDefault(c => c is ToolStrip)!;
         Debug.Assert(_toolStrip is not null);
 
-        _updateToolTipMethodInfo = typeof(ToolStrip).GetMethod("UpdateToolTip", InstanceNonPublic)!;
-        Debug.Assert(_updateToolTipMethodInfo is not null);
-
         _docComment = controls.FirstOrDefault(c => c.GetType().Name == "HelpPane")!;
         Debug.Assert(_docComment is not null);
 
@@ -47,24 +43,10 @@ internal sealed partial class PropertyGridEx : PropertyGrid, IMessageFilter
         _docComment.HandleCreated += delegate { ScheduleDocLines(); };
         _docComment.VisibleChanged += delegate { ScheduleDocLines(); };
 
-        // ReSharper disable once PossibleNullReferenceException
-        var docCommentType = _docComment.GetType();
-
-        _docLinesPropertyInfo = docCommentType.GetProperty("Lines")!;
-        _docFontPropertyInfo  = docCommentType.GetProperty("Font")!;
-
-        // Without UserSized the grid layout resets the description pane to its optimal height.
-        _docUserSizedPropertyInfo = docCommentType.GetProperty("UserSized", InstanceNonPublic);
-        Debug.Assert(_docUserSizedPropertyInfo is not null);
-
         _propertyGridView = controls.FirstOrDefault(c => c.GetType().Name == "PropertyGridView")!;
         Debug.Assert(_propertyGridView is not null);
 
-        // ReSharper disable once PossibleNullReferenceException
-        var propertyGridViewType = _propertyGridView.GetType();
-
-        Editor = (TextBox)propertyGridViewType.GetProperty("EditTextBox", InstanceNonPublic)?.GetValue(_propertyGridView, null)!;
-        Debug.Assert(Editor is not null);
+        Editor = (TextBox)WinFormsAccessors.GetEditTextBox(_propertyGridView);
 
         // Check box rows show only the check box: the in-place text editor is kept hidden for them.
         Editor.VisibleChanged += delegate
@@ -75,26 +57,8 @@ internal sealed partial class PropertyGridEx : PropertyGrid, IMessageFilter
             }
         };
 
-        _propertyGridViewGetRectangleMethodInfo = propertyGridViewType.GetMethod("GetRectangle", BindingFlags.Instance | BindingFlags.Public, null, new[] { typeof(int), typeof(int) }, null)!;
-        Debug.Assert(_propertyGridViewGetRectangleMethodInfo is not null);
-
-        _propertyGridViewValuePaintIndentPropertyInfo = propertyGridViewType.GetProperty("ValuePaintIndent", BindingFlags.Instance | BindingFlags.Public)!;
-        Debug.Assert(_propertyGridViewValuePaintIndentPropertyInfo is not null);
-
-        _propertyGridViewEnsurePendingChangesCommittedMethodInfo = propertyGridViewType.GetMethod("EnsurePendingChangesCommitted", InstanceNonPublic | BindingFlags.Public)!;
-        Debug.Assert(_propertyGridViewEnsurePendingChangesCommittedMethodInfo is not null);
-
-        _propertyGridViewFindPositionMethodInfo = propertyGridViewType.GetMethod("FindPosition", InstanceNonPublic)!;
-        Debug.Assert(_propertyGridViewFindPositionMethodInfo is not null);
-
-        _propertyGridViewGetGridEntryFromRowMethodInfo = propertyGridViewType.GetMethod("GetGridEntryFromRow", InstanceNonPublic)!;
-        Debug.Assert(_propertyGridViewGetGridEntryFromRowMethodInfo is not null);
-
-        _propertyGridViewSplitterInsideMethodInfo = propertyGridViewType.GetMethod("SplitterInside", InstanceNonPublic)!;
-        Debug.Assert(_propertyGridViewSplitterInsideMethodInfo is not null);
-
         // Add a custom service provider to give us control over the property value error dialog shown to the user.
-        propertyGridViewType.GetProperty("ServiceProvider", InstanceNonPublic | BindingFlags.Public)?.SetValue(_propertyGridView, new PropertyGridExServiceProvider(this));
+        WinFormsAccessors.SetServiceProvider(_propertyGridView, new PropertyGridExServiceProvider(this));
 
         InitGlyphs();
     }
@@ -139,11 +103,12 @@ internal sealed partial class PropertyGridEx : PropertyGrid, IMessageFilter
             return;
         }
 
-        _docUserSizedPropertyInfo?.SetValue(_docComment, true);
+        // Without UserSized the grid layout resets the description pane to its optimal height.
+        WinFormsAccessors.SetUserSized(_docComment, true);
 
         if (DocLines != lines)
         {
-            _docLinesPropertyInfo.SetValue(_docComment, lines, null);
+            WinFormsAccessors.SetLines(_docComment, lines);
         }
     }
 
@@ -322,10 +287,7 @@ internal sealed partial class PropertyGridEx : PropertyGrid, IMessageFilter
         _toolStrip.Items.Add(new ToolStripSeparator { Alignment = alignRight ? ToolStripItemAlignment.Right : ToolStripItemAlignment.Left });
 
     private void MoveSplitterTo(int x) =>
-        _propertyGridView
-            .GetType()
-            .GetMethod("MoveSplitterTo", BindingFlags.NonPublic | BindingFlags.Instance)
-            ?.Invoke(_propertyGridView, new object[] { x });
+        WinFormsAccessors.MoveSplitterTo(_propertyGridView, x);
 
     public void MoveSplitterByPercent(int percent) =>
         MoveSplitterTo(_propertyGridView.Width * percent / 100);
@@ -347,19 +309,17 @@ internal sealed partial class PropertyGridEx : PropertyGrid, IMessageFilter
 
     // ReSharper disable once UnusedMember.Global
     public void EnsurePendingChangesCommitted() =>
-        _propertyGridViewEnsurePendingChangesCommittedMethodInfo.Invoke(_propertyGridView, new object[0]);
+        WinFormsAccessors.EnsurePendingChangesCommitted(_propertyGridView);
 
     public new bool Validate()
     {
         HasErrors = false;
-        _propertyGridViewEnsurePendingChangesCommittedMethodInfo.Invoke(_propertyGridView, new object[0]);
+        WinFormsAccessors.EnsurePendingChangesCommitted(_propertyGridView);
         var isValid = !HasErrors;
         HasErrors = false;
 
         return isValid;
     }
-
-    private readonly PropertyInfo _docLinesPropertyInfo;
 
     public void UpdateLayout() =>
         OnResize(EventArgs.Empty);
@@ -378,14 +338,13 @@ internal sealed partial class PropertyGridEx : PropertyGrid, IMessageFilter
         base.Focused || _propertyGridView.Focused || Editor.Focused;
 
     private int? _pendingDocLines;
-    private readonly PropertyInfo? _docUserSizedPropertyInfo;
 
     [Browsable(false)]
     [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
     public int DocLines
     {
         // ReSharper disable once UnusedMember.Global
-        get => (int)_docLinesPropertyInfo.GetValue(_docComment, null)!;
+        get => WinFormsAccessors.GetLines(_docComment);
         set
         {
             _pendingDocLines = value;
@@ -393,14 +352,12 @@ internal sealed partial class PropertyGridEx : PropertyGrid, IMessageFilter
         }
     }
 
-    private readonly PropertyInfo _docFontPropertyInfo;
-
     [Browsable(false)]
     [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
     public Font DocFont
     {
-        get => (Font)_docFontPropertyInfo.GetValue(_docComment, null)!;
-        set => _docFontPropertyInfo.SetValue(_docComment, value, null);
+        get => _docComment.Font;
+        set => _docComment.Font = value;
     }
 
     [Category(ExtendedCategory)]
@@ -564,16 +521,17 @@ internal sealed partial class PropertyGridEx : PropertyGrid, IMessageFilter
     }
 
     // Refresh must be false: otherwise the active item is kept and its tooltip is shown again.
-    private void UpdateToolTip(object? obj) =>
-        _updateToolTipMethodInfo.Invoke(_toolStrip, new[] { obj, false });
+    private void UpdateToolTip(ToolStripItem? item) =>
+        WinFormsAccessors.UpdateToolTip(_toolStrip, item, false);
 
     public void UpdateToolStripToolTip()
     {
-        var oldValue = CurrentlyActiveTooltipItem.GetValue(_toolStrip);
+        ref var activeItem = ref WinFormsAccessors.CurrentlyActiveTooltipItem(_toolStrip);
+        var oldItem = activeItem;
 
-        CurrentlyActiveTooltipItem.SetValue(_toolStrip, null);
+        activeItem = null;
 
-        UpdateToolTip(oldValue);
+        UpdateToolTip(oldItem);
     }
 
     [Browsable(false)]
@@ -717,18 +675,18 @@ internal sealed partial class PropertyGridEx : PropertyGrid, IMessageFilter
         return false;
 
         bool IsInsideSplitter(Point point) =>
-            (bool)_propertyGridViewSplitterInsideMethodInfo.Invoke(_propertyGridView, new object[] { point.X })!;
+            WinFormsAccessors.SplitterInside(_propertyGridView, point.X);
     }
 
     // Check box rows handle their own clicks: a press over the glyph toggles it, and a double-click on the label or elsewhere in the value cell toggles it.
     private bool HandleCheckBoxClick(Point point, bool doubleClick)
     {
-        if ((bool)_propertyGridViewSplitterInsideMethodInfo.Invoke(_propertyGridView, new object[] { point.X })!)
+        if (WinFormsAccessors.SplitterInside(_propertyGridView, point.X))
         {
             return false;
         }
 
-        var position = (Point)_propertyGridViewFindPositionMethodInfo.Invoke(_propertyGridView, new object[] { point.X, point.Y })!;
+        var position = WinFormsAccessors.FindPosition(_propertyGridView, point.X, point.Y);
         if (position == InvalidPosition)
         {
             return false;
@@ -761,8 +719,8 @@ internal sealed partial class PropertyGridEx : PropertyGrid, IMessageFilter
         _propertyGridView.Focus();
         SelectedGridItem = gridItem;
 
-        var cell = (Rectangle)_propertyGridViewGetRectangleMethodInfo.Invoke(_propertyGridView, new object[] { position.Y, ValueColumn })!;
-        var glyphWidth = (int)_propertyGridViewValuePaintIndentPropertyInfo.GetValue(_propertyGridView)!;
+        var cell = WinFormsAccessors.GetRectangle(_propertyGridView, position.Y, ValueColumn);
+        var glyphWidth = WinFormsAccessors.GetValuePaintIndent(_propertyGridView);
 
         var insideGlyph = point.X >= cell.X && point.X < cell.X + glyphWidth;
 
@@ -777,12 +735,12 @@ internal sealed partial class PropertyGridEx : PropertyGrid, IMessageFilter
 
     private GridItem? GetGridItemAt(Point point)
     {
-        var position = (Point)_propertyGridViewFindPositionMethodInfo.Invoke(_propertyGridView, new object[] { point.X, point.Y })!;
+        var position = WinFormsAccessors.FindPosition(_propertyGridView, point.X, point.Y);
         return position == InvalidPosition ? null : GetGridItemAtRow(position.Y);
     }
 
     private GridItem? GetGridItemAtRow(int row) =>
-        _propertyGridViewGetGridEntryFromRowMethodInfo.Invoke(_propertyGridView, new object[] { row }) as GridItem;
+        WinFormsAccessors.GetGridEntryFromRow(_propertyGridView, row) as GridItem;
 
     private static bool IsCheckBoxGridItem([NotNullWhen(true)] GridItem? gridItem)
     {
@@ -841,22 +799,10 @@ internal sealed partial class PropertyGridEx : PropertyGrid, IMessageFilter
 
     private readonly Control _propertyGridView;
 
-    private readonly MethodInfo _propertyGridViewEnsurePendingChangesCommittedMethodInfo;
-    private readonly MethodInfo _propertyGridViewFindPositionMethodInfo;
-    private readonly MethodInfo _propertyGridViewGetGridEntryFromRowMethodInfo;
-    private readonly MethodInfo _propertyGridViewSplitterInsideMethodInfo;
-    private readonly MethodInfo _propertyGridViewGetRectangleMethodInfo;
-    private readonly PropertyInfo _propertyGridViewValuePaintIndentPropertyInfo;
-
-    private readonly MethodInfo _updateToolTipMethodInfo;
-
     private ToolStripItem? _openedItem;
 
     private Color _backColorOriginal;
 
     private bool _isMessageFilterAdded;
     private HashSet<string>? _useF4OnDoubleClickForProperties;
-
-    private FieldInfo CurrentlyActiveTooltipItem =>
-        typeof(ToolStrip).GetField("_currentlyActiveTooltipItem", InstanceNonPublic)!;
 }

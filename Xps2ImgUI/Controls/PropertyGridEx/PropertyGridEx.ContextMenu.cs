@@ -249,14 +249,12 @@ internal partial class PropertyGridEx
     {
         var point = screenPoint ?? _propertyGridView.PointToClient(Cursor.Position);
 
-        point = (Point)_propertyGridViewFindPositionMethodInfo.Invoke(_propertyGridView, new object[] { point.X, point.Y })!;
+        point = WinFormsAccessors.FindPosition(_propertyGridView, point.X, point.Y);
         if (point == InvalidPosition)
         {
             return false;
         }
 
-        var gridEntry = _propertyGridViewGetGridEntryFromRowMethodInfo.Invoke(_propertyGridView, new object[] { point.Y });
-
-        return ReferenceEquals(SelectedGridItem, gridEntry);
+        return ReferenceEquals(SelectedGridItem, GetGridItemAtRow(point.Y));
     }
 }
