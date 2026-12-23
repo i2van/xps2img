@@ -122,6 +122,14 @@ internal static partial class Win32Utils
                 }
                 itemPosition++;
             }
+
+            // Only Move, separator and Close are left.
+            if (GetMenuItemCount(hMenu) == 3 &&
+                GetMenuItemInfo(hMenu, 1, true, ref menuItemInfo) &&
+                (menuItemInfo.fType & MFT_SEPARATOR) != 0)
+            {
+                RemoveMenu(hMenu, 1, MF_BYPOSITION);
+            }
         }
 
         public void EnableSysClose(bool enable) =>
