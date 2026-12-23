@@ -15,7 +15,7 @@ public sealed class CheckBoxGlyphEditor : UITypeEditor
     private const float DesignSize      = 13f;
     private const float DesignDpi       = 96f;
     // Aligns check box with text of the other values.
-    private const float DesignLeft      = 3f;
+    private const float DesignLeft      = 2f;
     // GDI+ draws pens up to 1.5 px wide as pale hairlines.
     private const float DesignTickWidth = 1.6f;
 
