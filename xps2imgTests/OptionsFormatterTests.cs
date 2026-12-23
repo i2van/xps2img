@@ -5,6 +5,8 @@ using CommandLine;
 
 using Xps2Img.Shared.CommandLine;
 
+using Xps2ImgLib;
+
 using Xps2ImgUI.Attributes.OptionsHolder;
 
 namespace Xps2ImgTests;
@@ -152,5 +154,15 @@ public sealed class OptionsFormatterTests
 
         await Assert.That(options.ImageName).IsEqualTo(imageName);
         await Assert.That(options.IgnoreErrors).IsTrue();
+    }
+
+    [Test]
+    [Arguments(ImageType.Png, false)]
+    [Arguments(ImageType.Jpeg, true)]
+    public async Task FormatCommandLine_SkipsFilteredOption(ImageType fileType, bool isFormatted)
+    {
+        var options = new OptionsHolder<Options> { OptionsObject = new Options { FileType = fileType, JpegQuality = 42 } };
+
+        await Assert.That(options.FormatCommandLine(false, false, null).Contains("42")).IsEqualTo(isFormatted);
     }
 }

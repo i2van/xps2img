@@ -7,18 +7,24 @@
     <AssemblyName>Xps2ImgTests</AssemblyName>
     <IsPackable>false</IsPackable>
     <IsTestProject>true</IsTestProject>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
   </PropertyGroup>
 
   <ItemGroup>
     <PackageReference Include="TUnit" />
   </ItemGroup>
 
+  <!-- Portable mode keeps settings tests away from the user settings. -->
   <ItemGroup>
-    <Compile Include="..\Xps2ImgUI\Attributes\OptionsHolder\*.cs" LinkBase="OptionsHolder" />
+    <None Include="..\Xps2ImgUI\xps2imgUI.exe.portable" Link="Xps2ImgTests.exe.portable" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\_Lib\CommandLine\CommandLine.csproj" />
+    <ProjectReference Include="..\xps2imgLib\xps2imgLib.csproj" />
     <ProjectReference Include="..\xps2imgShared\xps2imgShared.csproj" />
+    <ProjectReference Include="..\Xps2ImgUI\Xps2ImgUI.csproj" />
   </ItemGroup>
 
 </Project>

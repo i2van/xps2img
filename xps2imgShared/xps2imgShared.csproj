@@ -9,6 +9,10 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <InternalsVisibleTo Include="Xps2ImgTests" />
+  </ItemGroup>
+
+  <ItemGroup>
     <PackageReference Include="Grammatica" />
     <PackageReference Include="System.Management" />
   </ItemGroup>
