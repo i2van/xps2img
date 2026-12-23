@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.Diagnostics;
 using System.Drawing;
 using System.IO;
@@ -64,7 +65,16 @@ static partial class Program
         Application.SetCompatibleTextRenderingDefault(false);
 
         AppDomain.CurrentDomain.UnhandledException += (sender, e) => HandleException(e.ExceptionObject as Exception);
-        Application.ThreadException += (sender, e) => HandleException(e.Exception);
+        Application.ThreadException += static (sender, e) =>
+        {
+            HandleException(e.Exception);
+
+            // Minimized window would be left open otherwise.
+            if (_isBatchMode)
+            {
+                Environment.Exit(ReturnCode.Failed);
+            }
+        };
 
         LocalizationManager.SetUICulture((int)LanguagesSupported.English);
         
@@ -75,9 +85,12 @@ static partial class Program
 
         Parser.RegisterStringsSource<Xps2Img.Shared.Resources.Strings>();
 
-        string? invalidPathMessage = null;
+        string? invalidOptionMessage = null;
 
-        var options = Parser.IsUsageRequested(args) ? null : Parser.Parse<UIOptions>(args, Parser.ApplicationName, true, InvalidOptionAction);
+        HashSet<string> commandLineOptionNames = [];
+        HashSet<string> settingsOptionNames = [];
+
+        var options = Parser.IsUsageRequested(args) ? null : Parser.Parse<UIOptions>(args, Parser.ApplicationName, true, InvalidOptionAction, name => commandLineOptionNames.Add(name));
 
         var mainForm = new MainForm { Icon = Icon.ExtractAssociatedIcon(Application.ExecutablePath) };
 
@@ -85,13 +98,34 @@ static partial class Program
 
         if (options is not null)
         {
-            mainForm.Model = SettingsManager.IsSettingFile(options.SrcFile)
-                                ? SettingsManager.LoadSettings(options.SrcFile)
-                                : new Xps2ImgModel(options);
+            CheckBatchOption(options, args, InvalidOptionAction);
 
             _isBatchMode = options.Batch;
 
-            if (mainForm.Model.IsBatchMode && HasBatchArgumentsError(mainForm.Model, invalidPathMessage))
+            if (_isBatchMode && HasBatchInvalidOption(invalidOptionMessage))
+            {
+                return;
+            }
+
+            if (SettingsManager.IsSettingFile(options.SrcFile))
+            {
+                var settingsModel = SettingsManager.LoadSettings(options.SrcFile, InvalidOptionAction, name => settingsOptionNames.Add(name));
+
+                if (options.Batch || settingsModel.IsBatchMode)
+                {
+                    ApplyBatchOptions(options, settingsModel.OptionsObject);
+                }
+
+                mainForm.Model = settingsModel;
+            }
+            else
+            {
+                mainForm.Model = new Xps2ImgModel(options);
+            }
+
+            _isBatchMode = mainForm.Model.IsBatchMode;
+
+            if (_isBatchMode && HasBatchArgumentsError(mainForm.Model, invalidOptionMessage))
             {
                 return;
             }
@@ -111,7 +145,7 @@ static partial class Program
             SettingsManager.SerializeSettings(mainForm);
         }
 
-        Environment.ExitCode = model.ExitCode;
+        Environment.ExitCode = model.PublicExitCode;
 
         if (model.ShutdownRequested)
         {
@@ -124,23 +158,64 @@ static partial class Program
         }
         #endif
 
-        // Ignored output folder would be replaced with the default one: batch might convert to or delete from the wrong folder.
-        void InvalidOptionAction(string propertyName, string message)
+        // Ignored option would be replaced with the default one: batch might convert or delete wrong images.
+        void InvalidOptionAction(string? propertyName, string message) =>
+            invalidOptionMessage ??= propertyName is null
+                                        ? message
+                                        : $"{MainForm.GetOptionDisplayName(propertyName) ?? propertyName}: {message}";
+
+        // Batch, clean and post action are never saved to the settings file, so they are taken from the command line only.
+        void ApplyBatchOptions(UIOptions commandLineOptions, UIOptions settingsOptions)
         {
-            if (propertyName is Options.Properties.SrcFile or Options.Properties.OutDir)
+            settingsOptions.Clean = commandLineOptions.Clean;
+            settingsOptions.PostAction = commandLineOptions.PostAction;
+            settingsOptions.Batch = true;
+
+            string[] allowedOptionNames = [nameof(Options.SrcFile), nameof(Options.Batch), nameof(Options.Clean), nameof(Options.PostAction), nameof(Options.Silent)];
+            foreach (var name in commandLineOptionNames.Except(allowedOptionNames))
             {
-                invalidPathMessage ??= $"{MainForm.GetOptionDisplayName(propertyName)}: {message}";
+                InvalidOptionAction(name, "option can not be used with settings file");
+            }
+
+            string[] commandLineOnlyOptionNames = [nameof(Options.Clean), nameof(Options.PostAction)];
+            foreach (var name in settingsOptionNames.Intersect(commandLineOnlyOptionNames))
+            {
+                InvalidOptionAction(name, "option can not be used in settings file, specify it in command line");
             }
         }
     }
 
-    // Nobody can fix arguments in batch mode, so exit instead of waiting for user input.
-    private static bool HasBatchArgumentsError(Xps2ImgModel model, string? invalidPathMessage)
+    // Batch option might be taken as a value of the preceding option if that value is missing, or be rejected if value is specified for it.
+    public static void CheckBatchOption(UIOptions options, string[] args, Action<string?, string> invalidOptionAction)
     {
-        if (invalidPathMessage is not null)
+        string[] batchOptions = [$"-{Options.ShortOptions.Batch}", $"--{Options.Names.Batch}"];
+        if (options.Batch || !args.Any(arg => batchOptions.Contains(arg) || arg.StartsWith($"--{Options.Names.Batch}=", StringComparison.Ordinal)))
         {
-            MainForm.WriteToParentConsole(invalidPathMessage.AppendDot());
-            Environment.ExitCode = ReturnCode.InvalidArg;
+            return;
+        }
+
+        // Message is used only if parser has not reported invalid option already.
+        invalidOptionAction(nameof(Options.Batch), "option is used as value of the preceding option");
+        options.Batch = true;
+    }
+
+    private static bool HasBatchInvalidOption(string? invalidOptionMessage)
+    {
+        if (invalidOptionMessage is null)
+        {
+            return false;
+        }
+
+        MainForm.WriteToParentConsole(invalidOptionMessage.AppendDot());
+        Environment.ExitCode = ReturnCode.InvalidArg;
+        return true;
+    }
+
+    // Nobody can fix arguments in batch mode, so exit instead of waiting for user input.
+    private static bool HasBatchArgumentsError(Xps2ImgModel model, string? invalidOptionMessage)
+    {
+        if (HasBatchInvalidOption(invalidOptionMessage))
+        {
             return true;
         }
 
@@ -169,6 +244,21 @@ static partial class Program
                                 .Message;
                                 #endif
 
+        // Nobody can close message box in batch mode.
+        if (_isBatchMode)
+        {
+            try
+            {
+                MainForm.WriteToParentConsole((ex?.Message ?? exceptionMessage).AppendDot());
+            }
+            catch
+            {
+                // Ignored.
+            }
+
+            return;
+        }
+
         using (new ModalGuard())
         {
             var form = Application.OpenForms.Cast<IWin32Window>().FirstOrDefault();
@@ -190,11 +280,6 @@ static partial class Program
             var dialogResult = TaskDialogUtils.NotSupported;
             try
             {
-                if (_isBatchMode)
-                {
-                    return;
-                }
-
                 dialogResult = TaskDialogUtils.Show(handle,
                     Resources.Strings.WindowTitle,
                     Resources.Strings.UnexpectedErrorOccured,

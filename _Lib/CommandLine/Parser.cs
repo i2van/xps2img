@@ -78,8 +78,8 @@ public static partial class Parser
 
     // ReSharper restore UnusedMember.Global
 
-    public static T? Parse<T>(string cmdline, string applicationName, bool ignoreErrors) where T : class =>
-        Parse<T>(CommandLineToArgv(cmdline), applicationName, ignoreErrors);
+    public static T? Parse<T>(string cmdline, string applicationName, bool ignoreErrors, Action<string?, string>? invalidOptionAction = null, Action<string>? optionAction = null) where T : class =>
+        Parse<T>(CommandLineToArgv(cmdline), applicationName, ignoreErrors, invalidOptionAction, optionAction);
 
     public static T? Parse<T>(string[] args) where T : class =>
         Parse<T>(args, ApplicationName);
@@ -87,8 +87,9 @@ public static partial class Parser
     public static T? Parse<T>(string[] args, string applicationName) where T : class =>
         Parse<T>(args, applicationName, false);
 
-    // invalidOptionAction accepts property name and error message; it is called even if errors are ignored.
-    public static T? Parse<T>(string[] args, string applicationName, bool ignoreErrors, Action<string, string>? invalidOptionAction = null) where T : class
+    // invalidOptionAction accepts property name (null if option is unknown, has no value or argument is unexpected) and error message; it is called even if errors are ignored.
+    // optionAction accepts property name of every option specified, even if its value is default or invalid.
+    public static T? Parse<T>(string[] args, string applicationName, bool ignoreErrors, Action<string?, string>? invalidOptionAction = null, Action<string>? optionAction = null) where T : class
     {
         var optionsObjectType = typeof(T);
 
@@ -107,12 +108,26 @@ public static partial class Parser
         // Named args.
         while ((opt = getopt.getopt()) != -1)
         {
-            if (!ignoreErrors && opt == '?')
+            if (opt == '?')
             {
-                return null;
+                // Optopt is not printable for unknown long options and for ones without short option; Optind is already advanced for them.
+                var option = getopt.Optopt > ShortOptionType.Auto ? $"-{(char)getopt.Optopt}" : args[Math.Max(getopt.Optind - 1, 0)];
+                invalidOptionAction?.Invoke(null, $"option '{option}' is invalid or its value is missing");
+
+                if (!ignoreErrors)
+                {
+                    return null;
+                }
+
+                continue;
             }
 
-            longOpts.FirstOrDefault(l => l.Val == opt)?.SetPropertyValue(getopt.Optarg, DisplayError);
+            var namedOption = longOpts.FirstOrDefault(l => l.Val == opt);
+            if (namedOption is not null)
+            {
+                optionAction?.Invoke(namedOption.BoundPropertyName);
+                namedOption.SetPropertyValue(getopt.Optarg, DisplayError);
+            }
         }
 
         var unnamedArgsLen = args.Length - getopt.Optind;
@@ -125,9 +140,10 @@ public static partial class Parser
         var currentOption = 0;
         foreach (var longOptEx in longOpts)
         {
+            // Properties of the derived class go first, so named options might precede unnamed ones.
             if (!longOptEx.IsUnnamed)
             {
-                break;
+                continue;
             }
 
             var hasUnnamedOption = currentOption < unnamedArgs.Length;
@@ -140,7 +156,21 @@ public static partial class Parser
 
             if (hasUnnamedOption)
             {
+                optionAction?.Invoke(longOptEx.BoundPropertyName);
                 longOptEx.SetPropertyValue(unnamedArgs[currentOption++], DisplayError);
+            }
+        }
+
+        // Most likely path with spaces is not quoted, so wrong folder would be used.
+        if (currentOption < unnamedArgs.Length)
+        {
+            var message = $"argument '{unnamedArgs[currentOption]}' is unexpected, path with spaces should be quoted";
+            invalidOptionAction?.Invoke(null, message);
+
+            if (!ignoreErrors)
+            {
+                Console.Error.WriteLine("{0}: {1}", ApplicationName, message);
+                isValid = false;
             }
         }
 

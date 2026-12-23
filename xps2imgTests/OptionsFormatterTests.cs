@@ -1,4 +1,5 @@
-﻿using System.Threading.Tasks;
+﻿using System.Collections.Generic;
+using System.Threading.Tasks;
 
 using CommandLine;
 
@@ -81,6 +82,65 @@ public sealed class OptionsFormatterTests
 
         await Assert.That(options.OutDir).IsEqualTo(expectedOutDir);
         await Assert.That(invalidProperty).IsEqualTo(expectedOutDir is null ? nameof(Options.OutDir) : null);
+    }
+
+    [Test]
+    [Arguments("file.xps -p invalid", nameof(Options.Pages), "")]
+    [Arguments("file.xps -f invalid", nameof(Options.FileType), "")]
+    [Arguments("file.xps -f Png,Jpeg", nameof(Options.FileType), "")]
+    [Arguments("file.xps -f 100", nameof(Options.FileType), "")]
+    [Arguments("file.xps --clean -p", null, "'-p'")]
+    [Arguments("file.xps -@ --clean", null, "'-@'")]
+    [Arguments("file.xps --clean -@g", null, "'-@'")]
+    [Arguments("file.xps --unknown --clean", null, "'--unknown'")]
+    [Arguments("file.xps --clean=1", null, "'--clean=1'")]
+    [Arguments(@"file.xps C:\Project Images --clean", null, "'Images'")]
+    public async Task Parse_ReportsInvalidOptionsIfErrorsAreIgnored(string commandLine, string? expectedPropertyName, string expectedMessage)
+    {
+        List<ParseError> errors = [];
+
+        var options = Parser.Parse<Options>(commandLine, Parser.ApplicationName, true, (propertyName, message) => errors.Add(new ParseError(propertyName, message)));
+
+        await Assert.That(options).IsNotNull();
+        await Assert.That(errors.Count).IsEqualTo(1);
+        await Assert.That(errors[0].PropertyName).IsEqualTo(expectedPropertyName);
+        await Assert.That(errors[0].Message.Contains(expectedMessage)).IsTrue();
+    }
+
+    private readonly record struct ParseError(string? PropertyName, string Message);
+
+    [Test]
+    public async Task Parse_UnexpectedArgumentIsInvalid() =>
+        await Assert.That(Parser.Parse<Options>("file.xps images extra", false)).IsNull();
+
+    [Test]
+    public async Task Parse_ReportsSpecifiedOptionsEvenIfValueIsDefault()
+    {
+        List<string> names = [];
+
+        Parser.Parse<Options>("file.xps --clean -f png", Parser.ApplicationName, true, null, names.Add);
+
+        await Assert.That(string.Join(',', names)).IsEqualTo("Clean,FileType,SrcFile");
+    }
+
+    // Same as UIOptions: option of the derived class goes before unnamed options.
+    private sealed class DerivedOptions : Options
+    {
+        [Option(ShortOptions.SilentMode, ArgumentExpectancy.No)]
+        public override bool Silent { get; set; }
+    }
+
+    [Test]
+    [Arguments("file.xps images -s")]
+    [Arguments("--silent file.xps images")]
+    public async Task Parse_UnnamedOptionsAreSetIfDerivedClassHasOptions(string commandLine)
+    {
+        var options = Parser.Parse<DerivedOptions>(commandLine, false);
+
+        await Assert.That(options).IsNotNull();
+        await Assert.That(options!.SrcFile).IsEqualTo("file.xps");
+        await Assert.That(options.OutDir).IsEqualTo("images");
+        await Assert.That(options.Silent).IsTrue();
     }
 
     [Test]

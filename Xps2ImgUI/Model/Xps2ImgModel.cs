@@ -11,6 +11,8 @@ using Xps2Img.Shared.Utils;
 
 using Xps2ImgUI.Attributes.OptionsHolder;
 
+using ReturnCode = Xps2Img.Shared.CommandLine.CommandLine.ReturnCode;
+
 namespace Xps2ImgUI.Model;
 
 internal sealed partial class Xps2ImgModel : IDisposable
@@ -59,13 +61,22 @@ internal sealed partial class Xps2ImgModel : IDisposable
         LaunchInternal(conversionType);
     }
 
+    // Conversion itself is not cancelled.
     public void CancelShutdownRequest() =>
-        IsUserCancelled = true;
+        IsShutdownCancelled = true;
 
     public void Cancel()
     {
         CancelShutdownRequest();
+        IsUserCancelled = true;
         Stop();
+    }
+
+    // Exit code setter keeps code of the finished conversion, but there was no conversion yet.
+    public void CancelPendingLaunch()
+    {
+        CancelShutdownRequest();
+        Interlocked.Exchange(ref _processExitCode, ReturnCode.UserCancelled);
     }
 
     private void Stop()
@@ -203,10 +214,12 @@ internal sealed partial class Xps2ImgModel : IDisposable
     public PostAction ShutdownType =>
         OptionsObject.PostAction;
 
+    // Successful batch is always treated as started.
     public bool ShutdownRequested =>
         ShutdownType != PostAction.DoNothing
         && !IsDeleteMode
-        && (IsBatchMode || IsProgressStarted && !IsUserCancelled);
+        && !IsShutdownCancelled
+        && (IsProgressStarted || IsBatchMode && ExitCode == ExitOK);
 
     public int PagesProcessedTotal =>
         _pagesProcessedDelta + _pagesProcessed;
@@ -214,25 +227,26 @@ internal sealed partial class Xps2ImgModel : IDisposable
     public int PagesTotal
     {
         get;
-        private set
-        {
-            field = value > 0 ? value : 1;
-            _errorPages = new BitArray(field + 1);
-        }
+        private set => field = value > 0 ? value : 1;
     }
 
+    // Indexed by document page number.
     private BitArray _errorPages = null!;
 
     public List<Interval> ErrorPages =>
         _errorPages.FromBitArray();
 
-    private const int ExitOK = Xps2Img.Shared.CommandLine.CommandLine.ReturnCode.InternalOK;
+    private const int ExitOK = ReturnCode.InternalOK;
 
     public int ExitCode
     {
         get => Interlocked.CompareExchange(ref _processExitCode, 0, 0);
         set => Interlocked.CompareExchange(ref _processExitCode, value, ExitOK);
     }
+
+    // Internal code is for processes launched by UI only.
+    public int PublicExitCode =>
+        ExitCode is var exitCode && exitCode == ExitOK ? ReturnCode.OK : exitCode;
 
     public event EventHandler? OptionsObjectChanged;
 

@@ -19,6 +19,8 @@ public partial class Converter
         private Action? _currentAction;
         private Exception? _exception;
 
+        private bool _isDisposing;
+
         public void Init(Action actionCreate, Action actionDispose)
         {
             _actionDispose = actionDispose;
@@ -53,7 +55,12 @@ public partial class Converter
                 catch (Exception ex)
                 {
                     _exception = ex;
-                    SwitchToMainAndWait();
+
+                    // Main thread waits for this thread to finish.
+                    if (!_isDisposing)
+                    {
+                        SwitchToMainAndWait();
+                    }
                 }
             }
         }
@@ -134,13 +141,24 @@ public partial class Converter
         public void FireOnProgress(ProgressEventArgs args)
         {
             SetEventArgs(args);
-            SwitchToMainAndWait();
+            SwitchToMainAndWaitForEventHandler();
         }
 
         public void FireOnError(ErrorEventArgs args)
         {
             SetEventArgs(args);
+            SwitchToMainAndWaitForEventHandler();
+        }
+
+        // Conversion should not be continued if event handler has failed.
+        private void SwitchToMainAndWaitForEventHandler()
+        {
             SwitchToMainAndWait();
+
+            if (_isDisposing)
+            {
+                throw new ConversionCancelledException();
+            }
         }
 
         private static void FireIfNotNull<T>(T? args, Action<T> fireAction) where T : EventArgs
@@ -153,6 +171,8 @@ public partial class Converter
 
         public void Dispose()
         {
+            _isDisposing = true;
+
             RequestStop();
             SwitchToWorker();
 

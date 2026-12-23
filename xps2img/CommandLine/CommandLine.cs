@@ -83,6 +83,12 @@ internal static class CommandLine
 
         Console.Error.WriteLine(ProcessOutput.Encode(message, launchedAsInternal));
 
+        // Exception of the failed page always has inner one, otherwise page is an exit code.
+        if (conversionException is { InnerException: null, Page: ReturnCode.InvalidPages })
+        {
+            return ReturnCode.InvalidPages;
+        }
+
         return !launchedAsInternal || conversionException is null
                 ? ReturnCode.Failed
                 : page != -1

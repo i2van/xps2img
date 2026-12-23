@@ -86,15 +86,11 @@ public partial class MainForm
 
         UpdateConvertButtons(isRunning);
 
-        settingsPropertyGrid.ReadOnly = isRunning;
+        UpdateSettingsControls();
 
-        _shortenExtensionToolStripMenuItem.Enabled =
-            _resetToolStripButton!.Enabled =
-                _loadToolStripButton.Enabled = !isRunning;
-        
         progressBar.Value = 0;
 
-        // Worker might be not started yet, so do not rely on Model.IsRunning.
+        // Worker might be finished already, so do not rely on Model.IsRunning.
         if (isRunning)
         {
             return;
@@ -111,6 +107,16 @@ public partial class MainForm
                 base.Activate();
             }
         }
+    }
+
+    // Failed conversion might be still stopping, so model should not be changed or replaced until it is completed.
+    private void UpdateSettingsControls()
+    {
+        settingsPropertyGrid.ReadOnly = _isConversionActive;
+
+        _shortenExtensionToolStripMenuItem.Enabled =
+            _resetToolStripButton!.Enabled =
+                _loadToolStripButton.Enabled = !_isConversionActive;
     }
 
     private void UpdateElapsedTime(bool reset = false)
@@ -214,6 +220,9 @@ public partial class MainForm
     private volatile ConversionProgressEventArgs? _conversionProgressEventArgs;
 
     private volatile bool _conversionFailed;
+
+    // Unlike Model.IsRunning it is reset after worker has finished and exit code is known. UI thread only.
+    private bool _isConversionActive;
 
     private string? _srcFileDisplayName;
     private string _uiCommandLine = null!;

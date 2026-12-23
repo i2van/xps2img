@@ -29,19 +29,22 @@ internal partial class Xps2ImgModel
     {
         _conversionType = conversionType;
 
+        // Reset state before worker is queued, otherwise worker might discard cancellation.
         IsStopPending = false;
+        IsErrorReported = false;
+        IsProgressStarted = false;
+        IsUserCancelled = false;
+        IsShutdownCancelled = false;
+
+        _processExitCode = ExitOK;
+
+        IsRunning = true;
 
         ThreadPool.QueueUserWorkItem(_ => WorkerThread());
     }
 
     private void WorkerInit()
     {
-        IsRunning = true;
-        IsErrorReported = false;
-        IsProgressStarted = false;
-        IsUserCancelled = false;
-
-        _processExitCode = ExitOK;
         _threadsLeft = 0;
         _pagesProcessed = 0;
 
@@ -67,6 +70,12 @@ internal partial class Xps2ImgModel
 
         foreach (var interval in intervals)
         {
+            // Conversion might be cancelled while document was being opened.
+            if (IsStopPending)
+            {
+                break;
+            }
+
             var processCommandLine = string.Format("{0} -" + Options.ShortOptions.Pages + " \"{1}\" {2}",
                                         FormatCommandLine(Options.ExcludedOnLaunch),
                                         IntervalUtils.ToString(interval),
@@ -103,23 +112,21 @@ internal partial class Xps2ImgModel
         AdjustMinThreads(0);
     }
 
+    // Cancellation takes precedence over errors which happened after it.
+    private void SetErrorExitCode(int exitCode) =>
+        ExitCode = IsUserCancelled ? ReturnCode.UserCancelled : exitCode;
+
     private void WorkerError(Exception ex)
     {
+        SetErrorExitCode(ReturnCode.Failed);
+
         Stop();
 
         WaitAllWorkers(false);
 
-        var launchFailed = LaunchFailed;
-        if (launchFailed is null)
-        {
-            throw ex;
-        }
-
-        ExitCode = ReturnCode.Failed;
-
         if (!IsErrorReported)
         {
-            launchFailed(this, new ThreadExceptionEventArgs(ex));
+            LaunchFailed?.Invoke(this, new ThreadExceptionEventArgs(ex));
         }
     }
 
@@ -205,10 +212,13 @@ internal partial class Xps2ImgModel
 
         if (!intervals.Validate(pageCount))
         {
+            SetErrorExitCode(ReturnCode.InvalidPages);
             throw new IndexOutOfRangeException(string.Format(Resources.Strings.PagesSpecifiedAreOutOfRangeFormat, pageCount)); 
         }
 
         intervals.SetEndValue(pageCount);
+
+        _errorPages = new BitArray(pageCount + 1);
 
         return intervals;
     }
@@ -294,7 +304,7 @@ internal partial class Xps2ImgModel
             StandardErrorEncoding = consoleEncoding
         };
 
-        var process = new Process { StartInfo = processStartInfo, EnableRaisingEvents = true };
+        var process = new Process { StartInfo = processStartInfo };
 
         process.OutputDataReceived += OutputDataReceivedHandler;
         process.ErrorDataReceived += ErrorDataReceivedHandler;
@@ -304,6 +314,9 @@ internal partial class Xps2ImgModel
 
         process.BeginOutputReadLine();
         process.BeginErrorReadLine();
+
+        // ExitedHandler waits for the output, so it should be called after reading has been started. Event is raised even if process has exited already.
+        process.EnableRaisingEvents = true;
 
         return process;
     }
@@ -349,6 +362,14 @@ internal partial class Xps2ImgModel
     {
         get => InterlockedUtils.Get(ref _isUserCancelled);
         set => InterlockedUtils.Set(ref _isUserCancelled, value);
+    }
+
+    private int _isShutdownCancelled;
+
+    private bool IsShutdownCancelled
+    {
+        get => InterlockedUtils.Get(ref _isShutdownCancelled);
+        set => InterlockedUtils.Set(ref _isShutdownCancelled, value);
     }
 
     private EventWaitHandle? _cancelEvent;

@@ -1,6 +1,9 @@
 ﻿using System;
 using System.ComponentModel;
 using System.Globalization;
+
+using CommandLine;
+
 using Xps2Img.Shared.CommandLine;
 using Xps2Img.Shared.Localization;
 
@@ -31,6 +34,8 @@ public sealed class UIOptions : Options, ICustomTypeDescriptor
         set { }
     }
 
+    // Attributes of the overridden property are not inherited. Option is accepted but has no effect.
+    [Option(ShortOptions.SilentMode, ArgumentExpectancy.No)]
     public override bool Silent
     {
         get => false;
@@ -38,6 +43,7 @@ public sealed class UIOptions : Options, ICustomTypeDescriptor
     }
 
 #if !DEBUG
+    // Option is not registered intentionally: batch should reject it rather than write files.
     public override bool Test
     {
         get => false;

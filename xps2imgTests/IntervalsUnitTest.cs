@@ -44,6 +44,18 @@ public sealed class IntervalsUnitTest
     }
 
     [Test]
+    [Arguments("2*", 3, 2, "2")]
+    [Arguments("2*", 5, 8, "2|4")]
+    [Arguments("2*", 7, 2, "2|4,6")]
+    public async Task Intervals_Split_HasNoEmptyIntervals(string pages, int pageCount, int splitBy, string expectedPages)
+    {
+        var intervals = IntervalParser.Parse(pages);
+        intervals.SetEndValue(pageCount);
+
+        await Assert.That(string.Join('|', intervals.SplitBy(splitBy).ConvertAll(static i => IntervalUtils.ToString(i)))).IsEqualTo(expectedPages);
+    }
+
+    [Test]
     public async Task Intervals_FromBitArray_Succeeded()
     {
         await IntervalsFromBitArrayAndAssert(new[] {new Interval(2), new Interval(8), new Interval(10, 13)},

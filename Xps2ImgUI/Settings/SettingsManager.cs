@@ -44,10 +44,34 @@ internal static class SettingsManager
         }
     }
 
-    public static Xps2ImgModel LoadSettings(string file)
+    public static Xps2ImgModel LoadSettings(string file, Action<string?, string>? invalidOptionAction = null, Action<string>? optionAction = null)
     {
         var commandLine = string.Join(StringUtils.SpaceString, File.ReadAllLines(file));
-        return new Xps2ImgModel(Parser.Parse<UIOptions>(commandLine, true));
+
+        // Everything after zero character is ignored by command line parser.
+        if (commandLine.Contains(char.MinValue))
+        {
+            invalidOptionAction?.Invoke(null, $"settings file '{file}' is damaged");
+        }
+
+        var args = Parser.CommandLineToArgv(commandLine);
+        var hasInvalidOption = false;
+        var options = Parser.Parse<UIOptions>(args, Parser.ApplicationName, true, InvalidOptionAction, optionAction);
+
+        // Batch is not possible if settings are loaded from the main window.
+        // If all options are valid then batch option is a value of another one, e.g. image prefix.
+        if (options is not null && invalidOptionAction is not null && hasInvalidOption)
+        {
+            Program.CheckBatchOption(options, args, invalidOptionAction);
+        }
+
+        return new Xps2ImgModel(options);
+
+        void InvalidOptionAction(string? propertyName, string message)
+        {
+            hasInvalidOption = true;
+            invalidOptionAction?.Invoke(propertyName, message);
+        }
     }
 
     private static string? ConvertToStringWith<T>(object? value, string? prefix = null, bool convert = true) where T : TypeConverter, new() =>

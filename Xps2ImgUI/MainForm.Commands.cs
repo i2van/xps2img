@@ -127,12 +127,18 @@ public partial class MainForm
     {
         if (Model.IsRunning)
         {
-            if (_preferences.ConfirmOnStop && !ShowConfirmationMessageBox(Resources.Strings.ConversionStopConfirmation) || !Model.IsRunning)
+            if (Model.IsUserMode && _preferences.ConfirmOnStop && !ShowConfirmationMessageBox(Resources.Strings.ConversionStopConfirmation) || !Model.IsRunning)
             {
                 return;
             }
 
             StopConversion();
+            return;
+        }
+
+        // Previous conversion is still stopping.
+        if (_isConversionActive)
+        {
             return;
         }
 
@@ -167,6 +173,8 @@ public partial class MainForm
         _elapsedTimer.Start();
 
         Model.Launch(conversionType);
+
+        _isConversionActive = true;
 
         UpdateRunningStatus(true);
     }

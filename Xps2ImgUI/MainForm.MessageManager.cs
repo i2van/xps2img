@@ -1,4 +1,6 @@
 ﻿using System;
+using System.IO;
+using System.Text;
 using System.Windows.Forms;
 
 using Windows7.Dialogs;
@@ -44,13 +46,30 @@ public partial class MainForm
 
     internal static void WriteToParentConsole(string message)
     {
-        if (!Win32Utils.AttachConsole())
-        {
-            return;
-        }
+        // Output might be redirected even if parent process has no console. Nothing is written if there is no output at all.
+        var isConsoleAttached = Win32Utils.AttachConsole();
 
-        Console.WriteLine(message);
-        Win32Utils.FreeConsole();
+        try
+        {
+            // Console.Out keeps handle of the console attached first, which is not valid after console has been freed.
+            using (var output = Console.OpenStandardOutput())
+            {
+                // Without console output encoding is ANSI one, which might have no characters of the message.
+                var encoding = isConsoleAttached ? Console.OutputEncoding : Encoding.UTF8;
+                output.Write(encoding.GetBytes(message + Environment.NewLine));
+            }
+        }
+        catch (IOException)
+        {
+            // Exit code should not depend on whether message has been written.
+        }
+        finally
+        {
+            if (isConsoleAttached)
+            {
+                Win32Utils.FreeConsole();
+            }
+        }
     }
 
     private DialogResult ShowMessageBox(string text, MessageBoxButtons buttons, MessageBoxIcon icon, MessageBoxDefaultButton messageBoxDefaultButton = MessageBoxDefaultButton.Button1)

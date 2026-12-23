@@ -161,7 +161,14 @@ public static class IntervalUtils
                 {
                     intervalLength = bits.Length;
                 }
-                splitIntervals.Add(FromBitArray(bits, ref lastIndex, intervalLength));
+
+                var splitInterval = FromBitArray(bits, ref lastIndex, intervalLength);
+
+                // Trailing pages might be not selected, and empty interval means all pages.
+                if (splitInterval.Count > 0)
+                {
+                    splitIntervals.Add(splitInterval);
+                }
             }
 
             return splitIntervals;

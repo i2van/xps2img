@@ -9,6 +9,8 @@ using System.Threading;
 using Xps2Img.Shared.Internal;
 using Xps2Img.Shared.Utils;
 
+using ReturnCode = Xps2Img.Shared.CommandLine.CommandLine.ReturnCode;
+
 namespace Xps2ImgUI.Model;
 
 internal partial class Xps2ImgModel
@@ -81,8 +83,6 @@ internal partial class Xps2ImgModel
 
         ProcessOutput.TryDecode(e.Data, out var errorMessage);
 
-        var isErrorReported = InterlockedUtils.GetAndSet(ref _isErrorReported, true);
-
         var args = GetConversionErrorEventArgs(errorMessage);
 
         if (FailedPageNumberRegistered(args))
@@ -90,8 +90,14 @@ internal partial class Xps2ImgModel
             return;
         }
 
-        if (!IgnoreErrors)
+        // Ignored page errors are not reported, so they should not hide this one.
+        var isErrorReported = InterlockedUtils.GetAndSet(ref _isErrorReported, true);
+
+        // Errors are never ignored on clean.
+        if (!IgnoreErrors || IsDeleteMode)
         {
+            // Process has not exited yet, but closing application from now on is not a cancellation.
+            SetErrorExitCode(ReturnCode.Failed);
             Stop();
         }
 
@@ -134,7 +140,15 @@ internal partial class Xps2ImgModel
 
         try
         {
-            ExitCode = process.ExitCode;               
+            // Wait until redirected output is processed, otherwise last progress and errors might be lost.
+            process.WaitForExit();
+
+            if (process.ExitCode != ExitOK)
+            {
+                // Process launched internally might return failed page number, which is not a valid exit code.
+                SetErrorExitCode(ReturnCode.Failed);
+            }
+
             FreeProcessResources(process);
         }
         // ReSharper disable once CatchAllClause

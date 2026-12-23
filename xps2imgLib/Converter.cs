@@ -1,5 +1,6 @@
 ﻿using System;
 using System.IO;
+using System.Linq;
 using System.Reflection;
 using System.Text;
 using System.Threading;
@@ -229,6 +230,11 @@ public sealed partial class Converter : IDisposable
             // Render page.
             ImageWriter.Write(fileName, new PageRenderer(_documentPaginator, docPageNumber - 1, parameters, RenderPageToBitmap, FireOnProgress, CheckIfCancelled));
         }
+        catch (ConversionCancelledException)
+        {
+            // Conversion is never cancelled while image is being written, so existing image is intact.
+            throw;
+        }
         catch(Exception ex)
         {
             DeleteImage(parameters, fileName);
@@ -263,8 +269,14 @@ public sealed partial class Converter : IDisposable
         // ReSharper disable once EmptyGeneralCatchClause
         try
         {
-            File.Delete("thumbs.db");
-            Directory.Delete(activeDir);
+            const string thumbsFileName = "thumbs.db";
+
+            // Thumbnails are deleted only along with the folder.
+            if (Directory.EnumerateFileSystemEntries(activeDir).All(static entry => thumbsFileName.Equals(Path.GetFileName(entry), StringComparison.OrdinalIgnoreCase)))
+            {
+                File.Delete(Path.Combine(activeDir, thumbsFileName));
+                Directory.Delete(activeDir);
+            }
         }
         catch
         {

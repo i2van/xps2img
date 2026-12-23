@@ -33,6 +33,9 @@ public partial class MainForm
     private void BatchLaunchIdle(object? sender, EventArgs eventArgs)
     {
         UnregisterIdleHandler(BatchLaunchIdle);
+
+        _isBatchLaunched = true;
+
         if (Model.Clean)
         {
             ExecuteDeleteImages();
@@ -44,7 +47,7 @@ public partial class MainForm
     }
 
     private void MainFormDragEnter(object? sender, DragEventArgs e) =>
-        e.Effect = Model.IsRunning || string.IsNullOrWhiteSpace(GetDragFile(e.Data!))
+        e.Effect = _isConversionActive || Model.IsRunning || string.IsNullOrWhiteSpace(GetDragFile(e.Data!))
                      ? DragDropEffects.None
                      : DragDropEffects.Copy;
 
@@ -64,7 +67,16 @@ public partial class MainForm
         _handle.PostMessage(WmProgress, e);
 
     private void ErrorDataReceived(object? sender, ConversionErrorEventArgs e) =>
-        this.InvokeIfNeeded(() => UpdateFailedStatus(e.Message, page: e.Page));
+        this.InvokeIfNeeded(() =>
+        {
+            // Controls are enabled when conversion is completed.
+            if (_isConversionActive && !Model.IsRunning)
+            {
+                EnableConvertControls(ControlState.Default);
+            }
+
+            UpdateFailedStatus(e.Message, page: e.Page);
+        });
 
     private void HandleErrorPages()
     {
@@ -93,12 +105,18 @@ public partial class MainForm
     {
         if (_conversionFailed)
         {
-            this.InvokeIfNeeded(() => EnableConvertControls());
+            this.InvokeIfNeeded(() =>
+            {
+                _isConversionActive = false;
+                UpdateSettingsControls();
+                EnableConvertControls();
+            });
             return;
         }
 
         this.InvokeIfNeeded(() =>
         {
+            _isConversionActive = false;
             UpdateRunningStatus(false);
             EnableConvertControls();
             FlashForm();
@@ -129,12 +147,19 @@ public partial class MainForm
             return;
         }
 
-        this.InvokeIfNeeded(() => EnableConvertControls());
+        this.InvokeIfNeeded(() =>
+        {
+            // Conversion might be cancelled already.
+            if (Model.IsRunning)
+            {
+                EnableConvertControls();
+            }
+        });
     }
 
     private void CloseFormHandler(object? sender, EventArgs e)
     {
-        if (Model.IsRunning)
+        if (_isConversionActive || Model.IsRunning)
         {
             return;
         }
@@ -188,7 +213,7 @@ public partial class MainForm
             _resetToolStripButton.DropDownItems[i].Enabled = !settingsPropertyGrid.ReadOnly && settingsPropertyGrid.IsResetByCategoryEnabled(ResetCategories[i].Name);
         }
 
-        _resetToolStripButton.Enabled = ResetCategories.Any(category => settingsPropertyGrid.IsResetByCategoryEnabled(category.Name));
+        _resetToolStripButton.Enabled = !settingsPropertyGrid.ReadOnly && ResetCategories.Any(category => settingsPropertyGrid.IsResetByCategoryEnabled(category.Name));
 
         settingsPropertyGrid.UpdateResetToolStripSplitButton(_resetToolStripButton);
     }
@@ -319,6 +344,7 @@ public partial class MainForm
     }
 
     private bool _autoClosed;
+    private bool _isBatchLaunched;
 
     private bool? _activeAlwaysResume;
     private bool? _useFullExePath;

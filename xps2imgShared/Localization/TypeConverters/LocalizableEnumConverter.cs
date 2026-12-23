@@ -47,6 +47,15 @@ public class LocalizableEnumConverter : EnumConverter
     private object ParseEnum(string value) =>
         Enum.Parse(EnumType, value, true);
 
+    // Enum.Parse combines comma-separated values even if enum has no flags, and accepts any number.
+    private object ParseSingleEnum(string value)
+    {
+        var enumValue = ParseEnum(value);
+        return !value.Contains(',') && Enum.IsDefined(EnumType, enumValue)
+                ? enumValue
+                : throw new ArgumentException($"Requested value '{value}' was not found.");
+    }
+
     public override object? ConvertTo(ITypeDescriptorContext? context, CultureInfo? culture, object? value, Type destinationType)
     {
         InitCultureEnumValues();
@@ -60,7 +69,7 @@ public class LocalizableEnumConverter : EnumConverter
 
         var str = (string)value;
         return IsInvariant(culture)
-                   ? ParseEnum(str.RemoveSpaces())
+                   ? ParseSingleEnum(str.RemoveSpaces())
                    : str is null
                        ? "<UNKNOWN ENUM VALUE>"
                        : _cultureInfoToEnumValue[CurrentUICulture][str];

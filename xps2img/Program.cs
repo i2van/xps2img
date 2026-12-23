@@ -106,7 +106,7 @@ internal static class Program
                 Win32.SetConsoleCtrlHandler(_ => RequestCancellation(true), true);
             }
 
-            _isOutputRedirected = Win32.IsOutputRedirected();
+            _isOutputRedirected = Console.IsOutputRedirected;
             _outToConsole = !(_isOutputRedirected || _launchedAsInternal);
 
             if (_outToConsole)
@@ -145,10 +145,19 @@ internal static class Program
         }
         catch (Exception ex)
         {
+            // Cancellation requested while error is being displayed should not hide it.
+            var cancelledByUser = _cancelledByUser;
+
             exitCode = DisplayError(ex);
+
+            // Document might fail to open after cancellation.
+            if (cancelledByUser)
+            {
+                exitCode = ReturnCode.UserCancelled;
+            }
         }
 
-        if (conversionStarted && options!.PostAction != PostAction.Exit)
+        if (conversionStarted && !_cancelledByUser && options!.PostAction != PostAction.Exit)
         {
             SystemManagementUtils.Shutdown(options.PostAction);
         }
@@ -161,8 +170,9 @@ internal static class Program
 
     private static bool RequestCancellation(bool isUserCancelled = false)
     {
-        _cancelled = true;
+        // Conversion stops as soon as it sees _cancelled, so exit code should be known already.
         _cancelledByUser = isUserCancelled;
+        _cancelled = true;
         _cancellationTimer = new Timer(_ => Environment.Exit(ExitCode), null, (long)TimeSpan.FromSeconds(ForceExitAfterSecondsPassed).TotalMilliseconds, Timeout.Infinite);
         return true;
     }
@@ -354,14 +364,26 @@ internal static class Program
 
         if (_launchedAsInteractive)
         {
-            Console.Title = string.Format(Resources.Strings.Template_ProgressTitle,
+            SetConsoleTitle(string.Format(Resources.Strings.Template_ProgressTitle,
                 percent,
                 converterState.ActivePageIndex,
                 converterState.TotalPages,
                 Path.GetFileName(args.FullFileName),
                 Path.GetFileNameWithoutExtension(_srcFile),
                 timeLeft,
-                timeElapsed);
+                timeElapsed));
+        }
+    }
+
+    private static void SetConsoleTitle(string title)
+    {
+        try
+        {
+            Console.Title = title;
+        }
+        catch (IOException)
+        {
+            // There is no console.
         }
     }
 

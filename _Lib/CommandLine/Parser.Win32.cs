@@ -18,7 +18,7 @@ public static partial class Parser
         return CommandLineToArgv(Environment.CommandLine);
     }
 
-    private static string[] CommandLineToArgv(string cmdline)
+    public static string[] CommandLineToArgv(string cmdline)
     {
         if (string.IsNullOrEmpty(cmdline))
         {

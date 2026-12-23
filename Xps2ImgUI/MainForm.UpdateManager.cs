@@ -42,7 +42,7 @@ public partial class MainForm
 
         using (new DisposableAction(() => CheckForUpdatesEnabled = true))
         {
-            if (Model.ShutdownRequested)
+            if (Model.IsBatchMode || Model.ShutdownRequested)
             {
                 return;
             }

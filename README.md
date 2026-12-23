@@ -97,7 +97,7 @@ One of:
 - `exit`
 
 > [!NOTE]
-> If conversion fails on startup error message will be shown and no action executed. Active only during conversion session.
+> If conversion fails on startup error message will be shown and no action executed. No action is executed if conversion is cancelled. Active only during conversion session.
 
 ### Pages
 
@@ -394,8 +394,10 @@ Starts GUI Frontend in batch mode.
 Features:
 
 - Application is started minimized.
-- All [CLI options](#command-line-options) are supported.
-- Error messages are printed to parent process console.
+- All [CLI options](#command-line-options) are supported except [test mode](#test-mode). [Silent](#silent) option has no effect.
+- Settings file (`.x2i`) can be specified instead of the XPS file. Only batch, [clean](#clean) and [after conversion](#after-conversion) options can be used with it, and the last two can not be set in the file itself.
+- Error messages are printed to parent process console or to redirected standard output (in UTF-8 if parent process has no console).
+- If any option is invalid or there are unexpected arguments (for example, path with spaces is not quoted) nothing is converted or deleted.
 - On success, error or cancel/close application returns corresponding [exit code](#exit-codes).
 - Copy batch command-line via command-line panel drop-down menu **Copy UI Batch Command Line to Clipboard** item and use it in [batch](http://en.wikipedia.org/wiki/Windows_batch_file) script as is.
 
@@ -481,7 +483,7 @@ Ask confirmation on images deletion. Yes by default.
 
 ##### Confirm Exit
 
-Ask confirmation on application exit if conversion is in progress. Yes by default.
+Ask confirmation on application exit if conversion is in progress. Yes by default. Never asked in [batch mode](#batch-mode).
 
 ##### Confirm Stop Conversion
 

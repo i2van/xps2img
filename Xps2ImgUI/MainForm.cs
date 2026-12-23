@@ -68,6 +68,13 @@ public sealed partial class MainForm : Form, IFormLocalization, ISettings
         {
             StopConversion();
 
+            // Nobody can close message box in batch mode.
+            if (Model.IsBatchMode)
+            {
+                ShowErrorMessageBox(Resources.Strings.UserSwitchStoppedConversion);
+                return;
+            }
+
             ShowMessageBox(Resources.Strings.UserSwitchStoppedConversion, MessageBoxButtons.OK, MessageBoxIcon.Warning);
 
             Model.CanResume = false;
@@ -196,10 +203,12 @@ public sealed partial class MainForm : Form, IFormLocalization, ISettings
         {
             Activate();
 
-            e.Cancel = _preferences.ConfirmOnExit && !ShowConfirmationMessageBox(Resources.Strings.ClosingConfirmation);
+            // Nobody can confirm exit in batch mode.
+            e.Cancel = Model.IsUserMode && _preferences.ConfirmOnExit && !ShowConfirmationMessageBox(Resources.Strings.ClosingConfirmation);
 
             if (!e.Cancel)
             {
+                EnableConvertControls(ControlState.Default);
                 Model.Cancel();
                 RegisterIdleHandler(CloseFormHandler, true);
                 e.Cancel = true;
@@ -209,6 +218,19 @@ public sealed partial class MainForm : Form, IFormLocalization, ISettings
         if (!_autoClosed)
         {
             Model.CancelShutdownRequest();
+        }
+
+        // Closed without waiting for worker, so its exit code is not known yet.
+        if (_isConversionActive && !e.Cancel)
+        {
+            Model.ExitCode = ReturnCode.UserCancelled;
+        }
+
+        // Closed before batch has been launched.
+        if (Model.IsBatchMode && !_isBatchLaunched && !e.Cancel)
+        {
+            Model.CancelPendingLaunch();
+            ShowErrorMessageBox(Resources.Strings.ConversionWasAbortedByUser);
         }
 
         base.OnFormClosing(e);
@@ -413,6 +435,9 @@ public sealed partial class MainForm : Form, IFormLocalization, ISettings
             _model.OptionsObjectChanged -= OptionsObjectChanged;
 
             _model.Dispose();
+
+            // Completed event of the previous model will not be received.
+            _isConversionActive = false;
         }
 
         _model = model;
