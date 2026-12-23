@@ -60,7 +60,20 @@ internal sealed partial class CountdownForm : Form, IFormLocalization
 
         countdownTimer.Start();
         base.OnLoad(args);
+
+        FitHeight();
     }
+
+    protected override void OnDpiChanged(DpiChangedEventArgs e)
+    {
+        base.OnDpiChanged(e);
+
+        FitHeight();
+    }
+
+    // Form and its controls are scaled differently.
+    private void FitHeight() =>
+        ClientSize = ClientSize with { Height = buttonsTableLayoutPanel.Bottom + Padding.Bottom };
 
     protected override void OnFormClosed(FormClosedEventArgs e)
     {
