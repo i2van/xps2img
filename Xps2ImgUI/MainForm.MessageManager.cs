@@ -12,7 +12,7 @@ namespace Xps2ImgUI;
 
 public partial class MainForm
 {
-    private void ShowErrorMessageBox(string text, Exception? exception = null, bool error = true, string? taskInstruction = null, string? taskText = null, string? closeText = null)
+    private void ShowErrorMessageBox(string text, string? details = null, bool error = true, string? taskInstruction = null, string? taskText = null, string? closeText = null)
     {
         var message = text.AppendDot();
 
@@ -33,7 +33,7 @@ public partial class MainForm
                                 taskInstruction,
                                 taskText.AppendDot(),
                                 error ? TaskDialogIcon.Error : TaskDialogIcon.Warning,
-                                t => AddExceptionDetails(t, exception),
+                                t => AddDetails(t, details),
                                 new TaskDialogCommandInfo(DialogResult.Cancel, closeText));
 
         if(dialogResult == TaskDialogUtils.NotSupported)

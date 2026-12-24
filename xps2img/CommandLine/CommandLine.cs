@@ -69,21 +69,24 @@ internal static class CommandLine
     {
         var exceptionHint = GetExceptionHint(ex);
 
-        var exceptionMessage = ex
-                                #if DEBUG
-                                .ToString();
-                                #else
-                                .Message;
-                                #endif
+        #if DEBUG
+        var exceptionMessage = launchedAsInternal ? ex.Message : ex.ToString();
+        #else
+        var exceptionMessage = ex.Message;
+        #endif
 
         var hintFormat = string.IsNullOrWhiteSpace(exceptionHint)
                            ? string.Empty
                            : string.Format((launchedAsInternal ? "{0}{0}" : "\x20") + "{{2}}", Environment.NewLine);
 
-        return string.Format("{0}: {1}" + hintFormat,
-                             GetErrorHeader(GetPage(ex), launchedAsInternal),
-                             exceptionMessage,
-                             exceptionHint);
+        var errorMessage = string.Format("{0}: {1}" + hintFormat,
+                                         GetErrorHeader(GetPage(ex), launchedAsInternal),
+                                         exceptionMessage,
+                                         exceptionHint);
+
+        return launchedAsInternal
+                ? ProcessOutput.AppendDetails(errorMessage, ex.ToString())
+                : errorMessage;
     }
 
     public static int DisplayError(Exception ex, bool launchedAsInternal)

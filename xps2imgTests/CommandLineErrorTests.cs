@@ -3,6 +3,8 @@ using System.Globalization;
 using System.IO;
 using System.Threading.Tasks;
 
+using Xps2Img.Shared.Internal;
+
 using Xps2ImgLib;
 
 using ConsoleCommandLine = Xps2Img.CommandLine.CommandLine;
@@ -28,10 +30,25 @@ public sealed class CommandLineErrorTests
     }
 
     [Test]
-    public async Task GetErrorMessage_IsNotChangedForInternal()
+    public async Task GetErrorMessage_HasSeparateDetailsForInternal()
     {
-        await Assert.That(ConsoleCommandLine.GetErrorMessage(PageException, true)).StartsWith("17: " + GetText(PageException));
-        await Assert.That(ConsoleCommandLine.GetErrorMessage(ExitCodeException, true)).StartsWith("-1: " + GetText(ExitCodeException));
+        await AssertMessage(PageException, "17: Failure");
+        await AssertMessage(ExitCodeException, "-1: Failure");
+
+        static async Task AssertMessage(Exception ex, string expectedMessage)
+        {
+            var message = ProcessOutput.RemoveDetails(ConsoleCommandLine.GetErrorMessage(ex, true), out var details);
+
+            await Assert.That(message).IsEqualTo(expectedMessage);
+            await Assert.That(details).IsEqualTo(ex.ToString());
+        }
+    }
+
+    [Test]
+    public async Task RemoveDetails_KeepsMessageWithoutDetails()
+    {
+        await Assert.That(ProcessOutput.RemoveDetails("17: Failure", out var details)).IsEqualTo("17: Failure");
+        await Assert.That(details).IsNull();
     }
 
     private static string GetText(Exception ex) =>

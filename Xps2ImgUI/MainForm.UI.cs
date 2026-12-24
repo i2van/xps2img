@@ -181,7 +181,7 @@ public partial class MainForm
                     Resources.Strings.ElapsedTimeTextTemplateShort);
     }
     
-    private void UpdateFailedStatus(string message, Exception? exception = null, int? page = null)
+    private void UpdateFailedStatus(string message, string? details = null, int? page = null)
     {
         _conversionFailed = true;
 
@@ -196,7 +196,7 @@ public partial class MainForm
 
         UpdateRunningStatus(false);
 
-        ShowErrorMessageBox(message, exception, true, Resources.Strings.ConversionFailed, message, Resources.Strings.BackToApplication);
+        ShowErrorMessageBox(message, details, true, Resources.Strings.ConversionFailed, message, Resources.Strings.BackToApplication);
     }
 
     private void UpdateCommandLine(bool canResume = false)

@@ -75,7 +75,7 @@ public partial class MainForm
                 EnableConvertControls(ControlState.Default);
             }
 
-            UpdateFailedStatus(e.Message, page: e.Page);
+            UpdateFailedStatus(e.Message, e.Details, e.Page);
         });
 
     private void HandleErrorPages()
@@ -135,7 +135,7 @@ public partial class MainForm
         
         this.InvokeIfNeeded(() =>
         {
-            UpdateFailedStatus(message, e.Exception);
+            UpdateFailedStatus(message, e.Exception.ToString());
             EnableConvertControls();
         });
     }

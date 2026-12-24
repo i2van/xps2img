@@ -124,8 +124,10 @@ internal partial class Xps2ImgModel
 
     private static ConversionErrorEventArgs GetConversionErrorEventArgs(string errorMessage)
     {
+        errorMessage = ProcessOutput.RemoveDetails(errorMessage, out var details);
+
         var match = ErrorMessageRegex().Match(errorMessage);
-        return new ConversionErrorEventArgs(GetMatchedValue(match, "message", errorMessage), GetMatchedValue(match, "page"));
+        return new ConversionErrorEventArgs(GetMatchedValue(match, "message", errorMessage), details, GetMatchedValue(match, "page"));
     }
 
     [return: NotNullIfNotNull(nameof(defaultValue))]
