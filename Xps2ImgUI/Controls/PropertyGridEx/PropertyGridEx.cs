@@ -652,7 +652,7 @@ internal sealed partial class PropertyGridEx : PropertyGrid, IMessageFilter
             return true;
         }
 
-        if (m.Msg == Win32Utils.Messages.WM_KEYDOWN && m.WParam.ToInt32() == Win32Utils.Keys.VK_SPACE && IsCheckBoxGridItem(SelectedGridItem))
+        if (m.Msg == Win32Utils.Messages.WM_KEYDOWN && m.WParam.ToInt32() is Win32Utils.Keys.VK_SPACE or Win32Utils.Keys.VK_F4 && IsCheckBoxGridItem(SelectedGridItem))
         {
             if ((m.LParam.ToInt64() & PreviousKeyStateFlag) == 0)
             {

@@ -1,12 +1,15 @@
 ﻿using System;
 using System.ComponentModel;
 using System.Drawing;
+using System.Drawing.Design;
 using System.Linq;
 using System.Reflection;
 using System.Runtime.InteropServices;
 using System.Windows.Forms;
 
 using System.Threading.Tasks;
+
+using Xps2Img.Shared.TypeEditors;
 
 using Xps2ImgUI.Controls.PropertyGridEx;
 
@@ -24,6 +27,9 @@ public sealed class WinFormsAccessorsTests
         public string Text { get; set; } = "value";
 
         public DayOfWeek Day { get; set; }
+
+        [Editor(typeof(CheckBoxGlyphEditor), typeof(UITypeEditor))]
+        public bool Check { get; set; }
     }
 
     private sealed class GridForm : Form
@@ -327,6 +333,32 @@ public sealed class WinFormsAccessorsTests
         });
 
         await Assert.That(result).IsEqualTo(new ListResult(new ListBrowsing(true, expectedIndex, DayOfWeek.Wednesday), true, expectedDay));
+    }
+
+    private readonly record struct CheckBoxToggling(bool Pressed, bool Held, bool PressedAgain);
+
+    [Test]
+    [Arguments(Keys.Space)]
+    [Arguments(Keys.F4)]
+    public async Task CheckBox_IsToggledOncePerKeyPress(Keys key)
+    {
+        const int previousKeyState = 1 << 30;
+
+        var toggling = WithGrid(form =>
+        {
+            form.Grid.SelectedGridItem = (GridItem)WinFormsAccessors.GetGridEntryFromRow(form.View, form.GetRow(nameof(Sample.Check)))!;
+
+            return new CheckBoxToggling(Press(0), Press(previousKeyState), Press(0));
+
+            bool Press(int keyState)
+            {
+                PostMessage(form.View.Handle, WM_KEYDOWN, (IntPtr)(int)key, (IntPtr)keyState);
+                Application.DoEvents();
+                return ((Sample)form.Grid.SelectedObject!).Check;
+            }
+        });
+
+        await Assert.That(toggling).IsEqualTo(new CheckBoxToggling(true, true, false));
     }
 
     [Test]
