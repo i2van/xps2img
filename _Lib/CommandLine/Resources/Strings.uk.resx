@@ -120,7 +120,7 @@
   <!-- ReSharper disable MarkupTextTypo -->
   <data name="Format_Alternatives" xml:space="preserve">
     <value>
-Одне із:
+Одне з:
   {0}</value>
     <comment>
 One of:
@@ -137,7 +137,7 @@ One of:
     <comment> [options]</comment>
   </data>
   <data name="Format_Usage" xml:space="preserve">
-    <value>Вживання: {0}</value>
+    <value>Використання: {0}</value>
     <comment>Usage: {0}</comment>
   </data>
   <data name="Message_MandatoryArgs" xml:space="preserve">
@@ -151,19 +151,31 @@ One of:
   </data>
   <data name="Validation_EnumValidator" xml:space="preserve">
     <value>значення не належить до списку</value>
-    <comment>value is not in list</comment>
+    <comment>value is not in the list</comment>
   </data>
   <data name="Validation_IntValidator" xml:space="preserve">
     <value>значення повинно бути між {0} та {1}</value>
     <comment>value should be between {0} and {1}</comment>
   </data>
   <data name="Validation_NoValidator" xml:space="preserve">
-    <value>Неочикувана помилка: Неможливо створити валідатор для виразу</value>
-    <comment>UNEXPECTED: No validator found for validation expression</comment>
+    <value>Неочікувана помилка: Неможливо створити валідатор для виразу</value>
+    <comment>UNEXPECTED: No validator found for the validation expression</comment>
   </data>
   <data name="Validation_RegexValidator" xml:space="preserve">
-    <value>неприпустиме значення. Перегляньте довідку, буть ласка</value>
-    <comment>value is not valid. Please refer help for details</comment>
+    <value>неприпустиме значення. Перегляньте довідку, будь ласка</value>
+    <comment>value is not valid. Please refer to help for details</comment>
+  </data>
+  <data name="Format_OptionError" xml:space="preserve">
+    <value>{0}: опція '{1}': {2}</value>
+    <comment>{0}: option '{1}' {2}</comment>
+  </data>
+  <data name="Message_InvalidOption" xml:space="preserve">
+    <value>опція '{0}' неприпустима або її значення не вказано</value>
+    <comment>option '{0}' is invalid or its value is missing</comment>
+  </data>
+  <data name="Message_UnexpectedArgument" xml:space="preserve">
+    <value>неочікуваний аргумент '{0}'; шлях із пробілами потрібно взяти в лапки</value>
+    <comment>argument '{0}' is unexpected; a path with spaces should be quoted</comment>
   </data>
   <!-- ReSharper restore MarkupTextTypo -->
 </root>

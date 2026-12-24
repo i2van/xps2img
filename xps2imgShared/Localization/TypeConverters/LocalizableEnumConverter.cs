@@ -28,7 +28,7 @@ public class LocalizableEnumConverter : EnumConverter
     private static CultureInfo CurrentUICulture =>
         Thread.CurrentThread.CurrentUICulture;
 
-    private static bool IsInvariant(CultureInfo? culture) =>
+    internal static bool IsInvariant(CultureInfo? culture) =>
         culture is null or { Name: null or "" };
 
     private void InitCultureEnumValues()
@@ -48,13 +48,10 @@ public class LocalizableEnumConverter : EnumConverter
         Enum.Parse(EnumType, value, true);
 
     // Enum.Parse combines comma-separated values even if enum has no flags, and accepts any number.
-    private object ParseSingleEnum(string value)
-    {
-        var enumValue = ParseEnum(value);
-        return !value.Contains(',') && Enum.IsDefined(EnumType, enumValue)
-                ? enumValue
-                : throw new ArgumentException($"Requested value '{value}' was not found.");
-    }
+    private object ParseSingleEnum(string value) =>
+        Enum.TryParse(EnumType, value, true, out var enumValue) && !value.Contains(',') && Enum.IsDefined(EnumType, enumValue)
+            ? enumValue
+            : throw new ArgumentException(string.Format(Resources.Strings.EnumValueIsNotValidFormat, value));
 
     public override object? ConvertTo(ITypeDescriptorContext? context, CultureInfo? culture, object? value, Type destinationType)
     {

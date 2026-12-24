@@ -24,7 +24,7 @@ public sealed class ProcessorsNumberTypeConverter : TypeConverter
     {
         var strValue = value as string;
 
-        return Validation.IsAutoValue(strValue)
+        return Validation.IsAutoValue(strValue, culture)
                 ? AutoValue
                 : int.TryParse(strValue, out var processorsNumber) && IsProcessorsCountValid(processorsNumber)
                     ? processorsNumber
@@ -42,7 +42,7 @@ public sealed class ProcessorsNumberTypeConverter : TypeConverter
 
         return IsProcessorsCountValid(processorsNumber)
                 ? value.ToString()
-                : Resources.Strings.Auto;
+                : Validation.GetAutoValue(culture);
     }
 
     public override bool GetStandardValuesSupported(ITypeDescriptorContext? context) =>

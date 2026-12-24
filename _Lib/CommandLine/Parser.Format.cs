@@ -108,8 +108,7 @@ public static partial class Parser
                                         ? Enum.GetNames(longOpt.GetPropertyValue()!.GetType())
                                         : (typeConverter.GetStandardValues() ?? new object[0])
                                             .Cast<object>()
-                                            .Where(o => o is Enum)
-                                            .Select(o => o.ToString()!)
+                                            .Select(o => typeConverter.ConvertToInvariantString(o)!)
                                             .ToArray()
                                     , x => x.ToLowerInvariant())));
             }

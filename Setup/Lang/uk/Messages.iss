@@ -4,9 +4,9 @@
 #define protected ActiveLanguageName                    "Ukrainian"
 #define protected MessagesFile                          "compiler:Languages\Ukrainian.isl"
 
-#define protected Help                                  AppName + " Довідка (Англійською)"
-#define protected License                               AppName + " Ліцензія (Англійською)"
-#define protected ViewHelp                              "Показати " + AppName + " довідку (Англійською)"
+#define protected Help                                  "Довідка " + AppName + " (англійською)"
+#define protected License                               "Ліцензія " + AppName + " (англійською)"
+#define protected ViewHelp                              "Показати довідку " + AppName + " (англійською)"
 #define protected Menu_WebSite                          "%1 в Інтернеті"
 
 #define protected Task_RegisterFileAssociations         "Р&еєструвати файлові асоціації"
@@ -14,7 +14,7 @@
 
 #define protected Msg_InstallToCurrentDirectory         "Встановити у &поточну папку"
 
-#define protected Msg_KeepSettingsTitle                 "Налаштування програми будуть видалені."
+#define protected Msg_KeepSettingsTitle                 "Налаштування програми буде видалено."
 #define protected Msg_KeepSettingsInstruction           "Чи ви бажаєте залишити налаштування програми?"
 #define protected Msg_KeepSettingsYes                   "Так, залишити налаштування"
 #define protected Msg_KeepSettingsNo                    "Ні, видалити налаштування"
@@ -34,5 +34,5 @@
 <LocalizedCustomMessage(ActiveLanguage, "ArchitectureCheck_DescriptionIncompatible",  "Цю програму встановлення неможливо запустити на цьому комп’ютері.")>
 <LocalizedCustomMessage(ActiveLanguage, "ArchitectureCheck_Message",                  "Ця програма встановлення призначена для Windows %1, але на цьому комп’ютері встановлено Windows %2.")>
 <LocalizedCustomMessage(ActiveLanguage, "ArchitectureCheck_Download",                 "Завантажте та запустіть %1 з:")>
-<LocalizedCustomMessage(ActiveLanguage, "ArchitectureCheck_Continue",                 "Щоб все ж встановити версію %1, натисніть «Далі».")>
+<LocalizedCustomMessage(ActiveLanguage, "ArchitectureCheck_Continue",                 "Щоб усе ж встановити версію %1, натисніть «Далі».")>
 <LocalizedCustomMessage(ActiveLanguage, "ArchitectureCheck_SetupName",                "програму встановлення %1")>

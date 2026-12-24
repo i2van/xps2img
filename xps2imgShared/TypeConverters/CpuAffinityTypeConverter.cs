@@ -23,7 +23,7 @@ public sealed class CpuAffinityTypeConverter: TypeConverter
     {
         if (value is not int[] { Length: > 0 } processors)
         {
-            return Resources.Strings.Auto;
+            return Validation.GetAutoValue(culture);
         }
 
         return AdjustWithProcessors(Parse(string.Join(",", processors.Select(static p => p.ToString(CultureInfo.InvariantCulture)))).ToString(FirstProcessorIndex));
@@ -39,7 +39,7 @@ public sealed class CpuAffinityTypeConverter: TypeConverter
     {
         var strValue = value as string;
 
-        if (string.IsNullOrWhiteSpace(strValue) || Validation.IsAutoValue(strValue))
+        if (string.IsNullOrWhiteSpace(strValue) || Validation.IsAutoValue(strValue, culture))
         {
             return null;
         }

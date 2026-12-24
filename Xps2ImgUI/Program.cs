@@ -174,13 +174,13 @@ static partial class Program
             string[] allowedOptionNames = [nameof(Options.SrcFile), nameof(Options.Batch), nameof(Options.Clean), nameof(Options.PostAction), nameof(Options.Silent)];
             foreach (var name in commandLineOptionNames.Except(allowedOptionNames))
             {
-                InvalidOptionAction(name, "option can not be used with settings file");
+                InvalidOptionAction(name, Resources.Strings.OptionIsNotAllowedWithSettingsFile);
             }
 
             string[] commandLineOnlyOptionNames = [nameof(Options.Clean), nameof(Options.PostAction)];
             foreach (var name in settingsOptionNames.Intersect(commandLineOnlyOptionNames))
             {
-                InvalidOptionAction(name, "option can not be used in settings file, specify it in command line");
+                InvalidOptionAction(name, Resources.Strings.OptionIsNotAllowedInSettingsFile);
             }
         }
     }
@@ -195,7 +195,7 @@ static partial class Program
         }
 
         // Message is used only if parser has not reported invalid option already.
-        invalidOptionAction(nameof(Options.Batch), "option is used as value of the preceding option");
+        invalidOptionAction(nameof(Options.Batch), Resources.Strings.BatchOptionIsUsedAsValue);
         options.Batch = true;
     }
 

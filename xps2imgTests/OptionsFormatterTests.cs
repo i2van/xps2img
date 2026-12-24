@@ -1,4 +1,7 @@
 ﻿using System.Collections.Generic;
+using System.Diagnostics;
+using System.Globalization;
+using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 
 using CommandLine;
@@ -107,6 +110,42 @@ public sealed class OptionsFormatterTests
         await Assert.That(errors.Count).IsEqualTo(1);
         await Assert.That(errors[0].PropertyName).IsEqualTo(expectedPropertyName);
         await Assert.That(errors[0].Message.Contains(expectedMessage)).IsTrue();
+    }
+
+    [Test]
+    [Arguments("Auto", 0, true)]
+    [Arguments("auto", 0, true)]
+    [Arguments("High", (int)ProcessPriorityClass.High, true)]
+    [Arguments("Автоматично", 0, false)]
+    public async Task Parse_AcceptsOnlyEnglishValuesIfLanguageIsUkrainian(string value, int expectedPriority, bool isValid)
+    {
+        CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo("uk-UA");
+
+        List<ParseError> errors = [];
+
+        var options = Parser.Parse<Options>(["file.xps", "-c", value], Parser.ApplicationName, true, (propertyName, message) => errors.Add(new ParseError(propertyName, message)))!;
+
+        await Assert.That((int)options.ProcessPriority).IsEqualTo(expectedPriority);
+        await Assert.That(errors.Count).IsEqualTo(isValid ? 0 : 1);
+    }
+
+    [Test]
+    public async Task GetUsageString_ListsAutoProcessPriorityInEnglishIfLanguageIsUkrainian()
+    {
+        CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo("uk-UA");
+
+        var usage = Parser.GetUsageString<Options>();
+        var processPriority = usage[usage.IndexOf("--process-priority")..usage.IndexOf("--cpu-affinity")];
+
+        await Assert.That(Regex.IsMatch(processPriority, @"^\s+auto\s+idle\s", RegexOptions.Multiline)).IsTrue();
+    }
+
+    [Test]
+    public async Task FormatCommandLine_AutoIsNotLocalizedIfLanguageIsUkrainian()
+    {
+        CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo("uk-UA");
+
+        await Assert.That(Format(new Options { SrcFile = "file.xps", ProcessorsNumber = int.MaxValue })).Contains("=Auto");
     }
 
     private readonly record struct ParseError(string? PropertyName, string Message);

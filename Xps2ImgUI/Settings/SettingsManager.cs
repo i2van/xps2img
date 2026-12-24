@@ -22,6 +22,9 @@ namespace Xps2ImgUI.Settings;
 
 internal static class SettingsManager
 {
+    // Must not be localized and must match AppName of the setup.
+    private const string DataFolderName   = "XPS to Images Converter";
+
     private const string SettingsFolder   = "Settings";
     private const string SettingsFileName = Program.ProductName + "UI.settings";
 
@@ -51,7 +54,7 @@ internal static class SettingsManager
         // Everything after zero character is ignored by command line parser.
         if (commandLine.Contains(char.MinValue))
         {
-            invalidOptionAction?.Invoke(null, $"settings file '{file}' is damaged");
+            invalidOptionAction?.Invoke(null, string.Format(Resources.Strings.SettingsFileIsDamagedFormat, file));
         }
 
         var args = Parser.CommandLineToArgv(commandLine);
@@ -204,7 +207,7 @@ internal static class SettingsManager
 
         DataFolder = IsPortable
                         ? rootFolder
-                        : Path.Combine(rootFolder, Resources.Strings.WindowTitle);
+                        : Path.Combine(rootFolder, DataFolderName);
     }
 
     private static string EnsureDataFolder()

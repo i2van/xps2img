@@ -118,20 +118,24 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="ValueIsNotValidIntegerNumber" xml:space="preserve">
-    <value>Value is not valid integer number</value>
-    <comment>Value is not valid integer number</comment>
+    <value>Value is not a valid integer</value>
+    <comment>Value is not a valid integer</comment>
+  </data>
+  <data name="EnumValueIsNotValidFormat" xml:space="preserve">
+    <value>value '{0}' is not valid</value>
+    <comment>value '{0}' is not valid</comment>
   </data>
   <data name="ValueIsNotValidGeneric" xml:space="preserve">
-    <value>Value is not valid. Please refer help for details</value>
-    <comment>Value is not valid. Please refer help for details</comment>
+    <value>Value is not valid. Please refer to help for details</value>
+    <comment>Value is not valid. Please refer to help for details</comment>
   </data>
   <data name="FolderPathIsNotValid" xml:space="preserve">
-    <value>Value is not valid folder name</value>
-    <comment>Value is not valid folder name</comment>
+    <value>Value is not a valid folder name</value>
+    <comment>Value is not a valid folder name</comment>
   </data>
   <data name="FilePathIsNotValid" xml:space="preserve">
-    <value>Value is not valid file name</value>
-    <comment>Value is not valid file name</comment>
+    <value>Value is not a valid file name</value>
+    <comment>Value is not a valid file name</comment>
   </data>
   <data name="FilterAllFiles" xml:space="preserve">
     <value>All Files (*.*)|*.*</value>
@@ -154,8 +158,8 @@
     <comment>Select Executable File</comment>
   </data>
   <data name="SpecifyImagesFolder" xml:space="preserve">
-    <value>Specify folder to store images. If not set new folder named as document will be created next to it.</value>
-    <comment>Specify folder to store images. If not set new folder named as document will be created in folder where document is.</comment>
+    <value>Specify a folder to store images in. If not set, a new folder named after the document will be created next to it.</value>
+    <comment>Specify a folder to store images in. If not set, a new folder named after the document will be created next to it.</comment>
   </data>
   <data name="Auto" xml:space="preserve">
     <value>Auto</value>
@@ -170,8 +174,8 @@
     <comment>Do nothing</comment>
   </data>
   <data name="PostAction_ShutdownValue" xml:space="preserve">
-    <value>Shutdown</value>
-    <comment>Shutdown</comment>
+    <value>Shut down</value>
+    <comment>Shut down</comment>
   </data>
   <data name="PostAction_RebootValue" xml:space="preserve">
     <value>Reboot</value>
@@ -218,8 +222,8 @@
     <comment>High</comment>
   </data>
   <data name="Options_Description" xml:space="preserve">
-    <value>&#xA;Converts XPS (XML Paper Specification) document to set of images.</value>
-    <comment>&#xA;Converts XPS (XML Paper Specification) document to set of images.</comment>
+    <value>&#xA;Converts an XPS (XML Paper Specification) document to a set of images.</value>
+    <comment>&#xA;Converts an XPS (XML Paper Specification) document to a set of images.</comment>
   </data>
   <data name="Options_SrcFileName" xml:space="preserve">
     <value>XPS Document</value>
@@ -258,32 +262,32 @@
     <comment>Output Folder</comment>
   </data>
   <data name="Options_OutDirDescription" xml:space="preserve">
-    <value>Folder to store images to. Empty by default. If empty new folder named as document will be created next to it.</value>
-    <comment>Folder to store images to. Empty by default. If empty new folder named as document will be created next to it.</comment>
+    <value>Folder to store images in. Empty by default. If empty, a new folder named after the document will be created next to it.</value>
+    <comment>Folder to store images in. Empty by default. If empty, a new folder named after the document will be created next to it.</comment>
   </data>
   <data name="Options_OutDirCmdDescription" xml:space="preserve">
-    <value>Output folder&#xA;  new document named folder will be created next to document by default</value>
-    <comment>Output folder&#xA;  new document named folder will be created next to document by default</comment>
+    <value>Output folder&#xA;  a new folder named after the document will be created next to it by default</value>
+    <comment>Output folder&#xA;  a new folder named after the document will be created next to it by default</comment>
   </data>
   <data name="Options_PostActionName" xml:space="preserve">
     <value>After Conversion</value>
     <comment>After Conversion</comment>
   </data>
   <data name="Options_PostActionDescription" xml:space="preserve">
-    <value>Action to execute after conversion succeeded. Do nothing by default.</value>
-    <comment>Action to execute after conversion succeeded. Do nothing by default.</comment>
+    <value>Action to execute after a successful conversion. Do nothing by default.</value>
+    <comment>Action to execute after a successful conversion. Do nothing by default.</comment>
   </data>
   <data name="Options_PostActionCmdDescription" xml:space="preserve">
-    <value>Action to execute after conversion succeeded</value>
-    <comment>Action to execute after conversion succeeded</comment>
+    <value>Action to execute after a successful conversion</value>
+    <comment>Action to execute after a successful conversion</comment>
   </data>
   <data name="Options_PagesName" xml:space="preserve">
     <value>Pages</value>
     <comment>Pages</comment>
   </data>
   <data name="Options_PagesDescription" xml:space="preserve">
-    <value>Space or comma separated set of page numbers, page ranges or page parities. All pages by default.&#xA;&#xA;Page number for single page, e.g. 3 is 3rd page.&#xA;Page number followed by asterisk (*) character for parity pages, e.g. 1* is each odd page.&#xA;Minus (-) character followed by page number for inclusive pages range starting from the first page, e.g. -10 are pages from 1 to 10.&#xA;Page number followed by minus (-) character for inclusive pages range up to the last page, e.g. 10- are pages from 10 to last.&#xA;Page numbers separated by minus (-) character for inclusive pages range, e.g. 1-10 are pages from 1 to 10.</value>
-    <comment>>Space or comma separated set of page numbers, page ranges or page parities. All pages by default.&#xA;&#xA;Page number for single page, e.g. 3 is 3rd page.&#xA;Page number followed by asterisk (*) character for parity pages, e.g. 1* is each odd page.&#xA;Minus (-) character followed by page number for inclusive pages range starting from the first page, e.g. -10 are pages from 1 to 10.&#xA;Page number followed by minus (-) character for inclusive pages range up to the last page, e.g. 10- are pages from 10 to last.&#xA;Page numbers separated by minus (-) character for inclusive pages range, e.g. 1-10 are pages from 1 to 10.</comment>
+    <value>Space or comma-separated set of page numbers, page ranges or page parities. All pages by default.&#xA;&#xA;Page number for a single page, e.g. 3 is the 3rd page.&#xA;Page number followed by an asterisk (*) character for parity pages, e.g. 1* is each odd page.&#xA;Minus (-) character followed by a page number for an inclusive page range starting from the first page, e.g. -10 are pages from 1 to 10.&#xA;Page number followed by a minus (-) character for an inclusive page range up to the last page, e.g. 10- are pages from 10 to the last.&#xA;Page numbers separated by a minus (-) character for an inclusive page range, e.g. 1-10 are pages from 1 to 10.</value>
+    <comment>Space or comma-separated set of page numbers, page ranges or page parities. All pages by default.&#xA;&#xA;Page number for a single page, e.g. 3 is the 3rd page.&#xA;Page number followed by an asterisk (*) character for parity pages, e.g. 1* is each odd page.&#xA;Minus (-) character followed by a page number for an inclusive page range starting from the first page, e.g. -10 are pages from 1 to 10.&#xA;Page number followed by a minus (-) character for an inclusive page range up to the last page, e.g. 10- are pages from 10 to the last.&#xA;Page numbers separated by a minus (-) character for an inclusive page range, e.g. 1-10 are pages from 1 to 10.</comment>
   </data>
   <data name="Options_PagesCmdDescription" xml:space="preserve">
     <value>Pages&#xA;  all by default&#xA;Syntax:&#xA;  all:      1-&#xA;  single:   3&#xA;  parity:   1*&#xA;  set:      1,3&#xA;  range:    1-10 or -10 or 10-&#xA;  combined: 2*,-3,5,7-9,15-</value>
@@ -306,8 +310,8 @@
     <comment>JPEG Quality</comment>
   </data>
   <data name="Options_JpegQualityDescription" xml:space="preserve">
-    <value>JPEG quality percentage. 85 by default.</value>
-    <comment>JPEG quality percentage. 85 by default.</comment>
+    <value>JPEG quality percentage (10-100). 85 by default.</value>
+    <comment>JPEG quality percentage (10-100). 85 by default.</comment>
   </data>
   <data name="Options_JpegQualityCmdDescription" xml:space="preserve">
     <value>JPEG quality percentage (10-100)</value>
@@ -319,12 +323,12 @@
   </data>
   <!-- ReSharper disable MarkupTextTypo -->
   <data name="Options_TiffCompressionDescription" xml:space="preserve">
-    <value>TIFF compression method. ZIP by default. CCITT G3, CCITT G4 produce black and white images.</value>
-    <comment>TIFF compression method. ZIP by default. CCITT G3, CCITT G4 produce black and white images.</comment>
+    <value>TIFF compression method. ZIP by default. CCITT G3 and CCITT G4 produce black-and-white images.</value>
+    <comment>TIFF compression method. ZIP by default. CCITT G3 and CCITT G4 produce black-and-white images.</comment>
   </data>
   <data name="Options_TiffCompressionCmdDescription" xml:space="preserve">
-    <value>TIFF compression method&#xA;  CCITT G3, CCITT G4 produce black and white images</value>
-    <comment>TIFF compression method&#xA;  CCITT G3, CCITT G4 produce black and white images</comment>
+    <value>TIFF compression method&#xA;  CCITT G3 and CCITT G4 produce black-and-white images</value>
+    <comment>TIFF compression method&#xA;  CCITT G3 and CCITT G4 produce black-and-white images</comment>
   </data>
   <!-- ReSharper restore MarkupTextTypo -->
   <data name="Options_PreferDpiOverSizeName" xml:space="preserve">
@@ -340,12 +344,12 @@
     <comment>Image Size</comment>
   </data>
   <data name="Options_RequiredSizeDescription" xml:space="preserve">
-    <value>Image width or height.&#xA;&#xA;Width size for width only, e.g. 2000.&#xA;X character (x) followed by height size for height only, e.g. x1000.</value>
-    <comment>Image width or height.&#xA;&#xA;Width size for width only, e.g. 2000.&#xA;X character (x) followed by height size for height only, e.g. x1000.</comment>
+    <value>Image width or height.&#xA;&#xA;Number for width only, e.g. 2000.&#xA;X character (x) followed by a number for height only, e.g. x1000.</value>
+    <comment>Image width or height.&#xA;&#xA;Number for width only, e.g. 2000.&#xA;X character (x) followed by a number for height only, e.g. x1000.</comment>
   </data>
   <data name="Options_RequiredSizeCmdDescription" xml:space="preserve">
-    <value>Image width or height (greater or equal 10)&#xA;  DPI is ignored when specified&#xA;Syntax:&#xA;  width only:  2000&#xA;  height only: x1000</value>
-    <comment>Image width or height (greater or equal 10)&#xA;  DPI is ignored when specified&#xA;Syntax:&#xA;  width only:  2000&#xA;  height only: x1000</comment>
+    <value>Image width or height (greater than or equal to 10)&#xA;  DPI is ignored when specified&#xA;Syntax:&#xA;  width only:  2000&#xA;  height only: x1000</value>
+    <comment>Image width or height (greater than or equal to 10)&#xA;  DPI is ignored when specified&#xA;Syntax:&#xA;  width only:  2000&#xA;  height only: x1000</comment>
   </data>
   <data name="Options_DpiName" xml:space="preserve">
     <value>Image DPI</value>
@@ -472,24 +476,24 @@
     <comment>Cropped Margins</comment>
   </data>
   <data name="Options_PageCropMarginDescription" xml:space="preserve">
-    <value>Cropped margins width and height. 3x3 by default.&#xA;&#xA;Margin size for left and right margins, e.g. 20.&#xA;X character (x) followed by margin size for top and bottom margins, e.g. x10.&#xA;Margin sizes separated by X character (x) for both, e.g. 20x10.</value>
-    <comment>Cropped margins width and height. 3x3 by default.&#xA;&#xA;Margin size for left and right margins, e.g. 20.&#xA;X character (x) followed by margin size for top and bottom margins, e.g. x10.&#xA;Margin sizes separated by X character (x) for both, e.g. 20x10.</comment>
+    <value>Cropped margin width and height. 3x3 by default.&#xA;&#xA;Margin size for left and right margins, e.g. 10.&#xA;X character (x) followed by a margin size for top and bottom margins, e.g. x10.&#xA;Margin sizes separated by an X character (x) for both, e.g. 20x10.</value>
+    <comment>Cropped margin width and height. 3x3 by default.&#xA;&#xA;Margin size for left and right margins, e.g. 10.&#xA;X character (x) followed by a margin size for top and bottom margins, e.g. x10.&#xA;Margin sizes separated by an X character (x) for both, e.g. 20x10.</comment>
   </data>
   <data name="Options_PageCropMarginCmdDescription" xml:space="preserve">
-    <value>Cropped margins&#xA;  3x3 by default&#xA;Syntax:&#xA;  left and right: 20&#xA;  top and bottom: x10&#xA;  both:           20x10</value>
-    <comment>Cropped margins&#xA;  3x3 by default&#xA;Syntax:&#xA;  left and right: 20&#xA;  top and bottom: x10&#xA;  both:           20x10</comment>
+    <value>Cropped margins&#xA;  3x3 by default&#xA;Syntax:&#xA;  left and right: 10&#xA;  top and bottom: x10&#xA;  both:           20x10</value>
+    <comment>Cropped margins&#xA;  3x3 by default&#xA;Syntax:&#xA;  left and right: 10&#xA;  top and bottom: x10&#xA;  both:           20x10</comment>
   </data>
   <data name="Options_UseFileNameAsImageNameName" xml:space="preserve">
     <value>Image Prefix Includes Document Name</value>
     <comment>Image Prefix Includes Document Name</comment>
   </data>
   <data name="Options_UseFileNameAsImageNameDescription" xml:space="preserve">
-    <value>Use document name as image prefix, e.g. DocumentName-01.png. No by default.</value>
-    <comment>Use document name as image prefix, e.g. DocumentName-01.png. No by default.</comment>
+    <value>Use the document name as the image prefix, e.g. MyDocument-01.png. No by default.</value>
+    <comment>Use the document name as the image prefix, e.g. MyDocument-01.png. No by default.</comment>
   </data>
   <data name="Options_UseFileNameAsImageNameCmdDescription" xml:space="preserve">
-    <value>Use document name as image prefix, e.g. DocumentName-01.png</value>
-    <comment>Use document name as image prefix, e.g. DocumentName-01.png</comment>
+    <value>Use the document name as the image prefix, e.g. MyDocument-01.png</value>
+    <comment>Use the document name as the image prefix, e.g. MyDocument-01.png</comment>
   </data>
   <data name="Options_ImageNameName" xml:space="preserve">
     <value>Image Prefix</value>
@@ -500,16 +504,16 @@
     <comment>Image name prefix. Empty by default. &lt;&gt;:&quot;/\|?* characters are not allowed.</comment>
   </data>
   <data name="Options_ImageNameCmdDescription" xml:space="preserve">
-    <value>Image name prefix. &lt;&gt;:&quot;/\|?* characters are not allowed&#xA;  none if omitted: 01.png&#xA;  name of document if empty (-i &quot;&quot;): DocumentName-01.png</value>
-    <comment>Image name prefix. &lt;&gt;:&quot;/\|?* characters are not allowed&#xA;  none if omitted: 01.png&#xA;  name of document if empty (-i &quot;&quot;): DocumentName-01.png</comment>
+    <value>Image name prefix. &lt;&gt;:&quot;/\|?* characters are not allowed&#xA;  none if omitted: 01.png&#xA;  name of document if empty (-i &quot;&quot;): MyDocument-01.png</value>
+    <comment>Image name prefix. &lt;&gt;:&quot;/\|?* characters are not allowed&#xA;  none if omitted: 01.png&#xA;  name of document if empty (-i &quot;&quot;): MyDocument-01.png</comment>
   </data>
   <data name="Options_FirstPageIndexName" xml:space="preserve">
     <value>First Page Index</value>
     <comment>First Page Index</comment>
   </data>
   <data name="Options_FirstPageIndexDescription" xml:space="preserve">
-    <value>Document start page or desired and actual page numbers in any order. 1 by default.&#xA;&#xA;Page number, e.g. 5.&#xA;Desired and actual page numbers separated by space ( ) or minus (-) character in any order, e.g. &quot;96 100&quot; or 96-100.</value>
-    <comment>Document start page or desired and actual page numbers in any order. 1 by default.&#xA;&#xA;Page number, e.g. 5.&#xA;Desired and actual page numbers separated by space ( ) or minus (-) character in any order, e.g. &quot;96 100&quot; or 96-100.</comment>
+    <value>Document start page or desired and actual page numbers in any order. 1 by default.&#xA;&#xA;Page number, e.g. 5.&#xA;Desired and actual page numbers separated by a space ( ) or minus (-) character in any order, e.g. &quot;96 100&quot; or 96-100.</value>
+    <comment>Document start page or desired and actual page numbers in any order. 1 by default.&#xA;&#xA;Page number, e.g. 5.&#xA;Desired and actual page numbers separated by a space ( ) or minus (-) character in any order, e.g. &quot;96 100&quot; or 96-100.</comment>
   </data>
   <data name="Options_FirstPageIndexCmdDescription" xml:space="preserve">
     <value>Document start page or desired and actual page numbers in any order&#xA;  1 by default&#xA;Syntax:&#xA;  numeric: 5&#xA;  desired and actual page numbers: &quot;96 100&quot; or 96-100</value>
@@ -544,32 +548,32 @@
     <comment>Processors Priority</comment>
   </data>
   <data name="Options_ProcessPriorityDescription" xml:space="preserve">
-    <value>Document processors priority. Normal by default.</value>
-    <comment>Document processors priority. Normal by default.</comment>
+    <value>Document processors priority. Auto by default.</value>
+    <comment>Document processors priority. Auto by default.</comment>
   </data>
   <data name="Options_ProcessPriorityCmdDescription" xml:space="preserve">
-    <value>Document processors priority&#xA;  normal by default</value>
-    <comment>Document processors priority&#xA;  normal by default</comment>
+    <value>Document processors priority&#xA;  auto by default</value>
+    <comment>Document processors priority&#xA;  auto by default</comment>
   </data>
   <data name="Options_CpuAffinityName" xml:space="preserve">
     <value>Processors Affinity</value>
     <comment>Processors Affinity</comment>
   </data>
   <data name="Options_CpuAffinityDescription" xml:space="preserve">
-    <value>Space or comma separated set of CPUs, CPU ranges or CPU parities process will be executed on. All CPUs by default.&#xA;&#xA;CPU number for single CPU, e.g. 0 is 1st CPU.&#xA;CPU number followed by asterisk (*) character for parity CPUs, e.g. 1* is each odd CPU.&#xA;Minus (-) character followed by CPU number for inclusive CPUs range starting from the zero CPU, e.g. -7 are CPUs from 0 to 7.&#xA;CPU number followed by minus (-) character for inclusive CPUs range up to the last page, e.g. 1- are CPUs from 1st to last.&#xA;CPU numbers separated by minus (-) character for inclusive CPUs range, e.g. 0-7 are CPUs from 0 to 7.</value>
-    <comment>Space or comma separated set of CPUs, CPU ranges or CPU parities process will be executed on. All CPUs by default.&#xA;&#xA;CPU number for single CPU, e.g. 0 is 1st CPU.&#xA;CPU number followed by asterisk (*) character for parity CPUs, e.g. 1* is each odd CPU.&#xA;Minus (-) character followed by CPU number for inclusive CPUs range starting from the zero CPU, e.g. -7 are CPUs from 0 to 7.&#xA;CPU number followed by minus (-) character for inclusive CPUs range up to the last page, e.g. 1- are CPUs from 1st to last.&#xA;CPU numbers separated by minus (-) character for inclusive CPUs range, e.g. 0-7 are CPUs from 0 to 7.</comment>
+    <value>Space or comma-separated set of CPUs, CPU ranges or CPU parities the process will be executed on. All CPUs by default.&#xA;&#xA;CPU number for a single CPU, e.g. 0 is the 1st CPU.&#xA;CPU number followed by an asterisk (*) character for parity CPUs, e.g. 1* is each odd CPU.&#xA;Minus (-) character followed by a CPU number for an inclusive CPU range starting from CPU 0, e.g. -7 are CPUs from 0 to 7.&#xA;CPU number followed by a minus (-) character for an inclusive CPU range up to the last CPU, e.g. 1- are CPUs from 1 to the last.&#xA;CPU numbers separated by a minus (-) character for an inclusive CPU range, e.g. 0-7 are CPUs from 0 to 7.</value>
+    <comment>Space or comma-separated set of CPUs, CPU ranges or CPU parities the process will be executed on. All CPUs by default.&#xA;&#xA;CPU number for a single CPU, e.g. 0 is the 1st CPU.&#xA;CPU number followed by an asterisk (*) character for parity CPUs, e.g. 1* is each odd CPU.&#xA;Minus (-) character followed by a CPU number for an inclusive CPU range starting from CPU 0, e.g. -7 are CPUs from 0 to 7.&#xA;CPU number followed by a minus (-) character for an inclusive CPU range up to the last CPU, e.g. 1- are CPUs from 1 to the last.&#xA;CPU numbers separated by a minus (-) character for an inclusive CPU range, e.g. 0-7 are CPUs from 0 to 7.</comment>
   </data>
   <data name="Options_CpuAffinityCmdDescription" xml:space="preserve">
-    <value>CPUs process will be executed on&#xA;  all by default&#xA;Syntax:&#xA;  all:      0-&#xA;  single:   0&#xA;  parity:   1*&#xA;  set:      0,3&#xA;  range:    1-7 or -7 or 1-&#xA;  combined: 1*,-2,3-4,5-</value>
-    <comment>CPUs process will be executed on&#xA;  all by default&#xA;Syntax:&#xA;  all:      0-&#xA;  single:   0&#xA;  parity:   1*&#xA;  set:      0,3&#xA;  range:    1-7 or -7 or 1-&#xA;  combined: 1*,-2,3-4,5-</comment>
+    <value>CPUs the process will be executed on&#xA;  all by default&#xA;Syntax:&#xA;  all:      0-&#xA;  single:   0&#xA;  parity:   1*&#xA;  set:      0,3&#xA;  range:    1-7 or -7 or 1-&#xA;  combined: 1*,-2,3-4,5-</value>
+    <comment>CPUs the process will be executed on&#xA;  all by default&#xA;Syntax:&#xA;  all:      0-&#xA;  single:   0&#xA;  parity:   1*&#xA;  set:      0,3&#xA;  range:    1-7 or -7 or 1-&#xA;  combined: 1*,-2,3-4,5-</comment>
   </data>
   <data name="Options_IgnoreExistingName" xml:space="preserve">
     <value>Ignore Existing Images</value>
     <comment>Ignore Existing Images</comment>
   </data>
   <data name="Options_IgnoreExistingDescription" xml:space="preserve">
-    <value>Do not overwrite existing images. No by default. Will be reset if any image related option is changed.</value>
-    <comment>Do not overwrite existing images. No by default. Will be reset if any image related option is changed.</comment>
+    <value>Do not overwrite existing images. No by default. Will be reset if any image-related option is changed.</value>
+    <comment>Do not overwrite existing images. No by default. Will be reset if any image-related option is changed.</comment>
   </data>
   <data name="Options_IgnoreExistingCmdDescription" xml:space="preserve">
     <value>Do not overwrite existing images</value>
@@ -592,8 +596,8 @@
     <comment>Silent</comment>
   </data>
   <data name="Options_SilentDescription" xml:space="preserve">
-    <value>Silent mode: shown no progress</value>
-    <comment>Silent mode: shown no progress</comment>
+    <value>Silent mode: show no progress</value>
+    <comment>Silent mode: show no progress</comment>
   </data>
   <data name="Options_TestName" xml:space="preserve">
     <value>Test Mode</value>

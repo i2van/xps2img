@@ -126,8 +126,8 @@
     <comment>[{{4,3}}%] {{5}}/{{6}} Converting page {0} ({1}/{{2}}) into '{{3}}'...</comment>
   </data>
   <data name="Error_PagesRange" xml:space="preserve">
-    <value>Pages specified are out of document pages range. {0} is the last one.</value>
-    <comment>Pages specified are out of document pages range. {0} is the last one.</comment>
+    <value>Specified pages are out of the document page range. Page {0} is the last one.</value>
+    <comment>Specified pages are out of the document page range. Page {0} is the last one.</comment>
   </data>
   <data name="Template_CleanProgress" xml:space="preserve">
     <value>[{{4,3}}%] {{5}}/{{6}} Deleting image {0} ({1}/{{2}}) at '{{3}}'...</value>
@@ -146,12 +146,12 @@
     <comment>Make sure you have sufficient drive access rights and enough storage space.</comment>
   </data>
   <data name="Message_FileAccess" xml:space="preserve">
-    <value>Make sure file is accessible and not read-only.</value>
-    <comment>Make sure file is accessible and not read-only.</comment>
+    <value>Make sure the file is accessible and not read-only.</value>
+    <comment>Make sure the file is accessible and not read-only.</comment>
   </data>
   <data name="Message_Memory" xml:space="preserve">
-    <value>Please reduce one or some of the following: Processors / Image DPI / Image Size.</value>
-    <comment>Please reduce one or some of the following: Processors / Image DPI / Image Size.</comment>
+    <value>Please reduce one or more of the following: Processors / Image DPI / Image Size.</value>
+    <comment>Please reduce one or more of the following: Processors / Image DPI / Image Size.</comment>
   </data>
   <!-- ReSharper disable once NotOverriddenInSpecificCulture -->
   <data name="Template_ProgressTitle" xml:space="preserve">

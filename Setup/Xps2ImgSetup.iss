@@ -61,7 +61,7 @@
 #define VersionInfoDescription  AppName + " Setup"
 #define VersionInfoOriginalFileName OutputBaseFilename + ".exe"
 
-#define AppComments             "XPS (XML Paper Specification) document to set of images conversion utility."
+#define AppComments             "Utility for converting XPS (XML Paper Specification) documents to sets of images."
 #define AppContact              VersionInfoCompany
 #define AppPublisher            Owner + " (" + VersionInfoCompany + ")"
 #define AppReadmeFile           "https://github.com/i2van/xps2img#readme"

@@ -97,6 +97,15 @@ namespace Xps2ImgUI.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to option is used as the value of the preceding option.
+        /// </summary>
+        internal static string BatchOptionIsUsedAsValue {
+            get {
+                return ResourceManager.GetString("BatchOptionIsUsedAsValue", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Browse Images.
         /// </summary>
         internal static string BrowseImages {
@@ -124,7 +133,7 @@ namespace Xps2ImgUI.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to \n\n● Cancel reverts to previous valid value.\n● OK returns to value editing..
+        ///   Looks up a localized string similar to \n\n● Cancel reverts to the previous valid value.\n● OK returns to value editing..
         /// </summary>
         internal static string CancelToUsePreviousValidValue {
             get {
@@ -205,7 +214,7 @@ namespace Xps2ImgUI.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Currently executing conversion will be aborted..
+        ///   Looks up a localized string similar to The currently running conversion will be aborted..
         /// </summary>
         internal static string ClosingConfirmation {
             get {
@@ -250,7 +259,7 @@ namespace Xps2ImgUI.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Conversion was aborted by user..
+        ///   Looks up a localized string similar to Conversion was aborted by the user..
         /// </summary>
         internal static string ConversionWasAbortedByUser {
             get {
@@ -385,7 +394,7 @@ namespace Xps2ImgUI.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Download failed. Application Web site will be opened..
+        ///   Looks up a localized string similar to Download failed. The application website will be opened..
         /// </summary>
         internal static string DownloadFailedWarning {
             get {
@@ -484,7 +493,7 @@ namespace Xps2ImgUI.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Visit Web Site.
+        ///   Looks up a localized string similar to Visit Website.
         /// </summary>
         internal static string HelpAbout_SiteLinkLabel {
             get {
@@ -556,7 +565,7 @@ namespace Xps2ImgUI.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to New version is available. Application will be updated..
+        ///   Looks up a localized string similar to A new version is available. The application will be updated..
         /// </summary>
         internal static string NewUpdateIsAvailable {
             get {
@@ -592,7 +601,7 @@ namespace Xps2ImgUI.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to  Not converted page numbers: {0}..
+        ///   Looks up a localized string similar to Unconverted page numbers: {0}..
         /// </summary>
         internal static string NotConvertedPageNumbers {
             get {
@@ -601,13 +610,31 @@ namespace Xps2ImgUI.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to  Not converted page numbers: {0}. Confirm to copy them to clipboard.
+        ///   Looks up a localized string similar to Unconverted page numbers: {0}. Confirm to copy them to the clipboard.
         ///
         ///.
         /// </summary>
         internal static string NotConvertedPageNumbersConfirmToCopy {
             get {
                 return ResourceManager.GetString("NotConvertedPageNumbersConfirmToCopy", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to option cannot be used in a settings file; specify it on the command line.
+        /// </summary>
+        internal static string OptionIsNotAllowedInSettingsFile {
+            get {
+                return ResourceManager.GetString("OptionIsNotAllowedInSettingsFile", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to option cannot be used with a settings file.
+        /// </summary>
+        internal static string OptionIsNotAllowedWithSettingsFile {
+            get {
+                return ResourceManager.GetString("OptionIsNotAllowedWithSettingsFile", resourceCulture);
             }
         }
         
@@ -621,7 +648,7 @@ namespace Xps2ImgUI.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Pages specified are out of document pages range. #{0} is the last one..
+        ///   Looks up a localized string similar to Specified pages are out of the document page range. Page {0} is the last one..
         /// </summary>
         internal static string PagesSpecifiedAreOutOfRangeFormat {
             get {
@@ -630,7 +657,7 @@ namespace Xps2ImgUI.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to This parameter is required and could not be empty..
+        ///   Looks up a localized string similar to This parameter is required and cannot be empty..
         /// </summary>
         internal static string ParameterIsRequired {
             get {
@@ -648,7 +675,7 @@ namespace Xps2ImgUI.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Always resume last conversion if applicable instead of starting new one. No by default..
+        ///   Looks up a localized string similar to Always resume the last conversion, if applicable, instead of starting a new one. No by default..
         /// </summary>
         internal static string Preferences_AlwaysResumeDescription {
             get {
@@ -702,7 +729,7 @@ namespace Xps2ImgUI.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Auto save parameters and options on exit. Yes by default. If not set default parameters and options will be used next time..
+        ///   Looks up a localized string similar to Auto save parameters and options on exit. Yes by default. If not set, default parameters and options will be used next time..
         /// </summary>
         internal static string Preferences_AutoSaveSettingsDescription {
             get {
@@ -720,7 +747,7 @@ namespace Xps2ImgUI.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Updates check interval. Monthly by default..
+        ///   Looks up a localized string similar to Update check interval. Monthly by default..
         /// </summary>
         internal static string Preferences_CheckForUpdatesDescription {
             get {
@@ -738,7 +765,7 @@ namespace Xps2ImgUI.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Use application system look. No by default..
+        ///   Looks up a localized string similar to Use the system look for the application. No by default..
         /// </summary>
         internal static string Preferences_ClassicLookDescription {
             get {
@@ -765,7 +792,7 @@ namespace Xps2ImgUI.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Ask confirmation on after conversion action. Yes by default..
+        ///   Looks up a localized string similar to Ask for confirmation before the after-conversion action. Yes by default..
         /// </summary>
         internal static string Preferences_ConfirmOnAfterConversionDescription {
             get {
@@ -783,7 +810,7 @@ namespace Xps2ImgUI.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Ask confirmation on images deletion. Yes by default..
+        ///   Looks up a localized string similar to Ask for confirmation before deleting images. Yes by default..
         /// </summary>
         internal static string Preferences_ConfirmOnDeleteDescription {
             get {
@@ -801,7 +828,7 @@ namespace Xps2ImgUI.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Ask confirmation on application exit if conversion is in progress. Yes by default..
+        ///   Looks up a localized string similar to Ask for confirmation on application exit if a conversion is in progress. Yes by default..
         /// </summary>
         internal static string Preferences_ConfirmOnExitDescription {
             get {
@@ -819,7 +846,7 @@ namespace Xps2ImgUI.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Ask confirmation on conversion stop. No by default..
+        ///   Looks up a localized string similar to Ask for confirmation before stopping a conversion. No by default..
         /// </summary>
         internal static string Preferences_ConfirmOnStopDescription {
             get {
@@ -846,7 +873,7 @@ namespace Xps2ImgUI.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Flash application window when conversion is completed. Yes by default..
+        ///   Looks up a localized string similar to Flash the application window when the conversion is completed. Yes by default..
         /// </summary>
         internal static string Preferences_FlashWhenCompletedDescription {
             get {
@@ -891,7 +918,7 @@ namespace Xps2ImgUI.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Show last operation elapsed time and conversion statistics in application title. Yes by default..
+        ///   Looks up a localized string similar to Show the elapsed time of the last operation and conversion statistics in the application title. Yes by default..
         /// </summary>
         internal static string Preferences_ShowElapsedTimeAndStatisticsDescription {
             get {
@@ -909,7 +936,7 @@ namespace Xps2ImgUI.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Suggest resuming last conversion if applicable instead of starting new one. Yes by default..
+        ///   Looks up a localized string similar to Suggest resuming the last conversion, if applicable, instead of starting a new one. Yes by default..
         /// </summary>
         internal static string Preferences_SuggestResumeDescription {
             get {
@@ -945,7 +972,7 @@ namespace Xps2ImgUI.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Use full executable path at command line. Yes by default..
+        ///   Looks up a localized string similar to Use the full executable path in the command line. Yes by default..
         /// </summary>
         internal static string Preferences_UseFullExePathDescription {
             get {
@@ -981,7 +1008,7 @@ namespace Xps2ImgUI.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Unexpected: xps2img.exe processor application has been terminated..
+        ///   Looks up a localized string similar to Unexpected: the xps2img.exe processor application has been terminated..
         /// </summary>
         internal static string ProcessorHasTerminated {
             get {
@@ -1089,7 +1116,7 @@ namespace Xps2ImgUI.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Would you like to resume last conversion instead of starting new one?.
+        ///   Looks up a localized string similar to Would you like to resume the last conversion instead of starting a new one?.
         /// </summary>
         internal static string ResumeLastConversionSuggestion {
             get {
@@ -1112,6 +1139,15 @@ namespace Xps2ImgUI.Resources {
         internal static string SaveSettingsTitle {
             get {
                 return ResourceManager.GetString("SaveSettingsTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to settings file &apos;{0}&apos; is damaged.
+        /// </summary>
+        internal static string SettingsFileIsDamagedFormat {
+            get {
+                return ResourceManager.GetString("SettingsFileIsDamagedFormat", resourceCulture);
             }
         }
         
@@ -1251,7 +1287,7 @@ namespace Xps2ImgUI.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Unexpected Error Occured.
+        ///   Looks up a localized string similar to Unexpected Error Occurred.
         /// </summary>
         internal static string UnexpectedErrorOccured {
             get {
@@ -1269,6 +1305,15 @@ namespace Xps2ImgUI.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to The update download link is missing..
+        /// </summary>
+        internal static string UpdateDownloadUrlIsNotSet {
+            get {
+                return ResourceManager.GetString("UpdateDownloadUrlIsNotSet", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Update Failed.
         /// </summary>
         internal static string UpdateFailed {
@@ -1278,11 +1323,20 @@ namespace Xps2ImgUI.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Update failed. Application Web site will be opened..
+        ///   Looks up a localized string similar to Update failed. The application website will be opened..
         /// </summary>
         internal static string UpdateFailedWarning {
             get {
                 return ResourceManager.GetString("UpdateFailedWarning", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The downloaded file was not found..
+        /// </summary>
+        internal static string UpdateFileIsNotFound {
+            get {
+                return ResourceManager.GetString("UpdateFileIsNotFound", resourceCulture);
             }
         }
         
@@ -1296,7 +1350,7 @@ namespace Xps2ImgUI.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Page #{0} conversion failed: {1}.
+        ///   Looks up a localized string similar to Page {0} conversion failed: {1}.
         /// </summary>
         internal static string UpdatePageFailedStatus {
             get {
@@ -1305,7 +1359,7 @@ namespace Xps2ImgUI.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Updates Check Failed.
+        ///   Looks up a localized string similar to Update Check Failed.
         /// </summary>
         internal static string UpdatesCheckFailed {
             get {
@@ -1314,7 +1368,7 @@ namespace Xps2ImgUI.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Check for updates failed. Application Web site will be opened..
+        ///   Looks up a localized string similar to Update check failed. The application website will be opened..
         /// </summary>
         internal static string UpdatesCheckFailedWarning {
             get {
@@ -1323,9 +1377,9 @@ namespace Xps2ImgUI.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to User switch was detected. It tends to produce empty images.
+        ///   Looks up a localized string similar to A user switch was detected. It tends to produce empty images.
         ///
-        ///Please restart conversion..
+        ///Please restart the conversion..
         /// </summary>
         internal static string UserSwitchStoppedConversion {
             get {
@@ -1429,7 +1483,7 @@ namespace Xps2ImgUI.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Would you like to abort conversion and close application?.
+        ///   Looks up a localized string similar to Would you like to abort the conversion and close the application?.
         /// </summary>
         internal static string WouldYouLikeToAbortConversionAndCloseApplication {
             get {
@@ -1447,7 +1501,7 @@ namespace Xps2ImgUI.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Would you like to copy page numbers to clipboard?.
+        ///   Looks up a localized string similar to Would you like to copy the page numbers to the clipboard?.
         /// </summary>
         internal static string WouldYouLikeToCopyPageNumbersToClipboard {
             get {
@@ -1456,7 +1510,7 @@ namespace Xps2ImgUI.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Would you like to delete images?.
+        ///   Looks up a localized string similar to Would you like to delete the images?.
         /// </summary>
         internal static string WouldYouLikeToDeleteImages {
             get {
@@ -1465,7 +1519,7 @@ namespace Xps2ImgUI.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Would you like to download and update manually?.
+        ///   Looks up a localized string similar to Would you like to download and install the update manually?.
         /// </summary>
         internal static string WouldYouLikeToDownloadAndUpdateManually {
             get {
@@ -1474,7 +1528,7 @@ namespace Xps2ImgUI.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Would you like to download it and update application?.
+        ///   Looks up a localized string similar to Would you like to download it and update the application?.
         /// </summary>
         internal static string WouldYouLikeToDownloadItAndUpdateApplication {
             get {
@@ -1483,7 +1537,7 @@ namespace Xps2ImgUI.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Would you like to download update manually?.
+        ///   Looks up a localized string similar to Would you like to download the update manually?.
         /// </summary>
         internal static string WouldYouLikeToDownloadUpdateManually {
             get {
@@ -1492,7 +1546,7 @@ namespace Xps2ImgUI.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Would you like to stop conversion?.
+        ///   Looks up a localized string similar to Would you like to stop the conversion?.
         /// </summary>
         internal static string WouldYouLikeToStopConversion {
             get {
@@ -1510,7 +1564,7 @@ namespace Xps2ImgUI.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to {1}{0}{0}Please make sure that xps2img.exe utility is present into the application folder..
+        ///   Looks up a localized string similar to {1}{0}{0}Please make sure that the xps2img.exe utility is present in the application folder..
         /// </summary>
         internal static string Xps2ImgNotFountFormat {
             get {

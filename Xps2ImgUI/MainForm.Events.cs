@@ -91,11 +91,11 @@ public partial class MainForm
 
         if (Model.IsBatchMode)
         {
-            ShowErrorMessageBox(Resources.Strings.ConversionCompletedWithErrors + string.Format(Resources.Strings.NotConvertedPageNumbers, pages));
+            ShowErrorMessageBox(Resources.Strings.ConversionCompletedWithErrors + StringUtils.SpaceString + string.Format(Resources.Strings.NotConvertedPageNumbers, pages));
             return;
         }
 
-        if (ShowConfirmationMessageBox(Resources.Strings.ConversionCompletedWithErrors, string.Format(Resources.Strings.NotConvertedPageNumbersConfirmToCopy, pages)))
+        if (ShowConfirmationMessageBox(Resources.Strings.ConversionCompletedWithErrors, StringUtils.SpaceString + string.Format(Resources.Strings.NotConvertedPageNumbersConfirmToCopy, pages)))
         {
             ClipboardUtils.CopyToClipboard(pages);
         }

@@ -112,7 +112,7 @@ public static partial class Parser
             {
                 // Optopt is not printable for unknown long options and for ones without short option; Optind is already advanced for them.
                 var option = getopt.Optopt > ShortOptionType.Auto ? $"-{(char)getopt.Optopt}" : args[Math.Max(getopt.Optind - 1, 0)];
-                invalidOptionAction?.Invoke(null, $"option '{option}' is invalid or its value is missing");
+                invalidOptionAction?.Invoke(null, string.Format(Resources.Strings.Message_InvalidOption, option));
 
                 if (!ignoreErrors)
                 {
@@ -164,7 +164,7 @@ public static partial class Parser
         // Most likely path with spaces is not quoted, so wrong folder would be used.
         if (currentOption < unnamedArgs.Length)
         {
-            var message = $"argument '{unnamedArgs[currentOption]}' is unexpected, path with spaces should be quoted";
+            var message = string.Format(Resources.Strings.Message_UnexpectedArgument, unnamedArgs[currentOption]);
             invalidOptionAction?.Invoke(null, message);
 
             if (!ignoreErrors)
@@ -182,7 +182,7 @@ public static partial class Parser
 
             if (!ignoreErrors)
             {
-                Console.Error.WriteLine("{0}: option '{1}' {2}", ApplicationName, longOptEx.OptionNameToString(), message);
+                Console.Error.WriteLine(Resources.Strings.Format_OptionError, ApplicationName, longOptEx.OptionNameToString(), message);
                 isValid = false;
             }
         }

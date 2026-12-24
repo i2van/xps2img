@@ -70,7 +70,7 @@ namespace Xps2Img.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Pages specified are out of document pages range. {0} is the last one..
+        ///   Looks up a localized string similar to Specified pages are out of the document page range. Page {0} is the last one..
         /// </summary>
         internal static string Error_PagesRange {
             get {
@@ -88,7 +88,7 @@ namespace Xps2Img.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Make sure file is accessible and not read-only..
+        ///   Looks up a localized string similar to Make sure the file is accessible and not read-only..
         /// </summary>
         internal static string Message_FileAccess {
             get {
@@ -97,7 +97,7 @@ namespace Xps2Img.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Please reduce one or some of the following: Processors / Image DPI / Image Size..
+        ///   Looks up a localized string similar to Please reduce one or more of the following: Processors / Image DPI / Image Size..
         /// </summary>
         internal static string Message_Memory {
             get {

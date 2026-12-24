@@ -149,20 +149,32 @@ One of:
     <comment>must be specified</comment>
   </data>
   <data name="Validation_EnumValidator" xml:space="preserve">
-    <value>value is not in list</value>
-    <comment>value is not in list</comment>
+    <value>value is not in the list</value>
+    <comment>value is not in the list</comment>
   </data>
   <data name="Validation_IntValidator" xml:space="preserve">
     <value>value should be between {0} and {1}</value>
     <comment>value should be between {0} and {1}</comment>
   </data>
   <data name="Validation_NoValidator" xml:space="preserve">
-    <value>UNEXPECTED: No validator found for validation expression</value>
-    <comment>UNEXPECTED: No validator found for validation expression</comment>
+    <value>UNEXPECTED: No validator found for the validation expression</value>
+    <comment>UNEXPECTED: No validator found for the validation expression</comment>
   </data>
   <data name="Validation_RegexValidator" xml:space="preserve">
-    <value>value is not valid. Please refer help for details</value>
-    <comment>value is not valid. Please refer help for details</comment>
+    <value>value is not valid. Please refer to help for details</value>
+    <comment>value is not valid. Please refer to help for details</comment>
+  </data>
+  <data name="Format_OptionError" xml:space="preserve">
+    <value>{0}: option '{1}' {2}</value>
+    <comment>{0}: option '{1}' {2}</comment>
+  </data>
+  <data name="Message_InvalidOption" xml:space="preserve">
+    <value>option '{0}' is invalid or its value is missing</value>
+    <comment>option '{0}' is invalid or its value is missing</comment>
+  </data>
+  <data name="Message_UnexpectedArgument" xml:space="preserve">
+    <value>argument '{0}' is unexpected; a path with spaces should be quoted</value>
+    <comment>argument '{0}' is unexpected; a path with spaces should be quoted</comment>
   </data>
   <!-- ReSharper disable NotOverriddenInSpecificCulture -->
   <data name="Format_ShortAndLongOpt" xml:space="preserve">

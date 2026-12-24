@@ -151,7 +151,16 @@ namespace Xps2Img.Shared.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Value is not valid file name.
+        ///   Looks up a localized string similar to value &apos;{0}&apos; is not valid.
+        /// </summary>
+        public static string EnumValueIsNotValidFormat {
+            get {
+                return ResourceManager.GetString("EnumValueIsNotValidFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Value is not a valid file name.
         /// </summary>
         public static string FilePathIsNotValid {
             get {
@@ -187,7 +196,7 @@ namespace Xps2Img.Shared.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Value is not valid folder name.
+        ///   Looks up a localized string similar to Value is not a valid folder name.
         /// </summary>
         public static string FolderPathIsNotValid {
             get {
@@ -394,7 +403,7 @@ namespace Xps2Img.Shared.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to CPUs process will be executed on
+        ///   Looks up a localized string similar to CPUs the process will be executed on
         ///  all by default
         ///Syntax:
         ///  all:      0-
@@ -411,13 +420,12 @@ namespace Xps2Img.Shared.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Space or comma separated set of CPUs, CPU ranges or CPU parities process will be executed on. All CPUs by default.
+        ///   Looks up a localized string similar to Space or comma-separated set of CPUs, CPU ranges or CPU parities the process will be executed on. All CPUs by default.
         ///
-        ///CPU number for single CPU, e.g. 0 is 1st CPU.
-        ///CPU number followed by asterisk (*) character for parity CPUs, e.g. 1* is each odd CPU.
-        ///Minus (-) character followed by CPU number for inclusive CPUs range starting from the zero CPU, e.g. -7 are CPUs from 0 to 7.
-        ///CPU number followed by minus (-) character  for inclusive CPUs range up to the last page, e.g. 1- are CPUs from 1st to last.
-        ///CPU numbers [rest of string was truncated]&quot;;.
+        ///CPU number for a single CPU, e.g. 0 is the 1st CPU.
+        ///CPU number followed by an asterisk (*) character for parity CPUs, e.g. 1* is each odd CPU.
+        ///Minus (-) character followed by a CPU number for an inclusive CPU range starting from CPU 0, e.g. -7 are CPUs from 0 to 7.
+        ///CPU number followed by a minus (-) character for an inclusive CPU range up to the last CPU, e.g. 1- are CPUs from 1 to the las [rest of string was truncated]&quot;;.
         /// </summary>
         public static string Options_CpuAffinityDescription {
             get {
@@ -436,7 +444,7 @@ namespace Xps2Img.Shared.Resources {
         
         /// <summary>
         ///   Looks up a localized string similar to 
-        ///Converts XPS (XML Paper Specification) document to set of images..
+        ///Converts an XPS (XML Paper Specification) document to a set of images..
         /// </summary>
         public static string Options_Description {
             get {
@@ -516,7 +524,7 @@ namespace Xps2Img.Shared.Resources {
         ///   Looks up a localized string similar to Document start page or desired and actual page numbers in any order. 1 by default.
         ///
         ///Page number, e.g. 5.
-        ///Desired and actual page numbers separated by space ( ) or minus (-) character in any order, e.g. &quot;96 100&quot; or 96-100..
+        ///Desired and actual page numbers separated by a space ( ) or minus (-) character in any order, e.g. &quot;96 100&quot; or 96-100..
         /// </summary>
         public static string Options_FirstPageIndexDescription {
             get {
@@ -570,7 +578,7 @@ namespace Xps2Img.Shared.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Do not overwrite existing images. No by default. Will be reset if any image related option is changed..
+        ///   Looks up a localized string similar to Do not overwrite existing images. No by default. Will be reset if any image-related option is changed..
         /// </summary>
         public static string Options_IgnoreExistingDescription {
             get {
@@ -590,7 +598,7 @@ namespace Xps2Img.Shared.Resources {
         /// <summary>
         ///   Looks up a localized string similar to Image name prefix. &lt;&gt;:&quot;/\|?* characters are not allowed
         ///  none if omitted: 01.png
-        ///  name of document if empty (-i &quot;&quot;): DocumentName-01.png.
+        ///  name of document if empty (-i &quot;&quot;): MyDocument-01.png.
         /// </summary>
         public static string Options_ImageNameCmdDescription {
             get {
@@ -653,7 +661,7 @@ namespace Xps2Img.Shared.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to JPEG quality percentage. 85 by default..
+        ///   Looks up a localized string similar to JPEG quality percentage (10-100). 85 by default..
         /// </summary>
         public static string Options_JpegQualityDescription {
             get {
@@ -681,7 +689,7 @@ namespace Xps2Img.Shared.Resources {
         
         /// <summary>
         ///   Looks up a localized string similar to Output folder
-        ///  new document named folder will be created next to document by default.
+        ///  a new folder named after the document will be created next to it by default.
         /// </summary>
         public static string Options_OutDirCmdDescription {
             get {
@@ -690,7 +698,7 @@ namespace Xps2Img.Shared.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Folder to store images to. Empty by default. If empty new folder named as document will be created next to it..
+        ///   Looks up a localized string similar to Folder to store images in. Empty by default. If empty, a new folder named after the document will be created next to it..
         /// </summary>
         public static string Options_OutDirDescription {
             get {
@@ -729,7 +737,7 @@ namespace Xps2Img.Shared.Resources {
         ///   Looks up a localized string similar to Cropped margins
         ///  3x3 by default
         ///Syntax:
-        ///  left and right: 20
+        ///  left and right: 10
         ///  top and bottom: x10
         ///  both:           20x10.
         /// </summary>
@@ -740,11 +748,11 @@ namespace Xps2Img.Shared.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Cropped margins width and height. 3x3 by default.
+        ///   Looks up a localized string similar to Cropped margin width and height. 3x3 by default.
         ///
-        ///Margin size for left and right margins, e.g. 20.
-        ///X character (x) followed by margin size for top and bottom margins, e.g. x10.
-        ///Margin sizes separated by X character (x) for both, e.g. 20x10..
+        ///Margin size for left and right margins, e.g. 10.
+        ///X character (x) followed by a margin size for top and bottom margins, e.g. x10.
+        ///Margin sizes separated by an X character (x) for both, e.g. 20x10..
         /// </summary>
         public static string Options_PageCropMarginDescription {
             get {
@@ -815,13 +823,12 @@ namespace Xps2Img.Shared.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Space or comma separated set of page numbers, page ranges or page parities. All pages by default.
+        ///   Looks up a localized string similar to Space or comma-separated set of page numbers, page ranges or page parities. All pages by default.
         ///
-        ///Page number for single page, e.g. 3 is 3rd page.
-        ///Page number followed by asterisk (*) character for parity pages, e.g. 1* is each odd page.
-        ///Minus (-) character followed by page number for inclusive pages range starting from the first page, e.g. -10 are pages from 1 to 10.
-        ///Page number followed by minus (-) character for inclusive pages range up to the last page, e.g. 10- are pages from 10 to last.
-        ///Page numbers  [rest of string was truncated]&quot;;.
+        ///Page number for a single page, e.g. 3 is the 3rd page.
+        ///Page number followed by an asterisk (*) character for parity pages, e.g. 1* is each odd page.
+        ///Minus (-) character followed by a page number for an inclusive page range starting from the first page, e.g. -10 are pages from 1 to 10.
+        ///Page number followed by a minus (-) character for an inclusive page range up to the last page, e.g. 10- are pages from 10 to th [rest of string was truncated]&quot;;.
         /// </summary>
         public static string Options_PagesDescription {
             get {
@@ -848,7 +855,7 @@ namespace Xps2Img.Shared.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Action to execute after conversion succeeded.
+        ///   Looks up a localized string similar to Action to execute after a successful conversion.
         /// </summary>
         public static string Options_PostActionCmdDescription {
             get {
@@ -857,7 +864,7 @@ namespace Xps2Img.Shared.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Action to execute after conversion succeeded. Do nothing by default..
+        ///   Looks up a localized string similar to Action to execute after a successful conversion. Do nothing by default..
         /// </summary>
         public static string Options_PostActionDescription {
             get {
@@ -939,7 +946,7 @@ namespace Xps2Img.Shared.Resources {
         
         /// <summary>
         ///   Looks up a localized string similar to Document processors priority
-        ///  normal by default.
+        ///  auto by default.
         /// </summary>
         public static string Options_ProcessPriorityCmdDescription {
             get {
@@ -948,7 +955,7 @@ namespace Xps2Img.Shared.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Document processors priority. Normal by default..
+        ///   Looks up a localized string similar to Document processors priority. Auto by default..
         /// </summary>
         public static string Options_ProcessPriorityDescription {
             get {
@@ -993,7 +1000,7 @@ namespace Xps2Img.Shared.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Image width or height (greater or equal 10)
+        ///   Looks up a localized string similar to Image width or height (greater than or equal to 10)
         ///  DPI is ignored when specified
         ///Syntax:
         ///  width only:  2000
@@ -1008,8 +1015,8 @@ namespace Xps2Img.Shared.Resources {
         /// <summary>
         ///   Looks up a localized string similar to Image width or height.
         ///
-        ///Width size for width only, e.g. 2000.
-        ///X character (x) followed by height size for height only, e.g. x1000..
+        ///Number for width only, e.g. 2000.
+        ///X character (x) followed by a number for height only, e.g. x1000..
         /// </summary>
         public static string Options_RequiredSizeDescription {
             get {
@@ -1036,7 +1043,7 @@ namespace Xps2Img.Shared.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Silent mode: shown no progress.
+        ///   Looks up a localized string similar to Silent mode: show no progress.
         /// </summary>
         public static string Options_SilentDescription {
             get {
@@ -1109,7 +1116,7 @@ namespace Xps2Img.Shared.Resources {
         
         /// <summary>
         ///   Looks up a localized string similar to TIFF compression method
-        ///  CCITT G3, CCITT G4 and RLE produce black and white images.
+        ///  CCITT G3 and CCITT G4 produce black-and-white images.
         /// </summary>
         public static string Options_TiffCompressionCmdDescription {
             get {
@@ -1118,7 +1125,7 @@ namespace Xps2Img.Shared.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to TIFF compression method. ZIP by default. CCITT G3, CCITT G4 and RLE produce black and white images..
+        ///   Looks up a localized string similar to TIFF compression method. ZIP by default. CCITT G3 and CCITT G4 produce black-and-white images..
         /// </summary>
         public static string Options_TiffCompressionDescription {
             get {
@@ -1136,7 +1143,7 @@ namespace Xps2Img.Shared.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Use document name as image prefix, e.g. DocumentName-01.png.
+        ///   Looks up a localized string similar to Use the document name as the image prefix, e.g. MyDocument-01.png.
         /// </summary>
         public static string Options_UseFileNameAsImageNameCmdDescription {
             get {
@@ -1145,7 +1152,7 @@ namespace Xps2Img.Shared.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Use document name as image prefix, e.g. DocumentName-01.png. No by default..
+        ///   Looks up a localized string similar to Use the document name as the image prefix, e.g. MyDocument-01.png. No by default..
         /// </summary>
         public static string Options_UseFileNameAsImageNameDescription {
             get {
@@ -1271,7 +1278,7 @@ namespace Xps2Img.Shared.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Shutdown.
+        ///   Looks up a localized string similar to Shut down.
         /// </summary>
         public static string PostAction_ShutdownValue {
             get {
@@ -1379,7 +1386,7 @@ namespace Xps2Img.Shared.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Specify folder to store images. If not set new folder named as document will be created next to it..
+        ///   Looks up a localized string similar to Specify a folder to store images in. If not set, a new folder named after the document will be created next to it..
         /// </summary>
         public static string SpecifyImagesFolder {
             get {
@@ -1442,7 +1449,7 @@ namespace Xps2Img.Shared.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Value is not valid. Please refer help for details.
+        ///   Looks up a localized string similar to Value is not valid. Please refer to help for details.
         /// </summary>
         public static string ValueIsNotValidGeneric {
             get {
@@ -1451,7 +1458,7 @@ namespace Xps2Img.Shared.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Value is not valid integer number.
+        ///   Looks up a localized string similar to Value is not a valid integer.
         /// </summary>
         public static string ValueIsNotValidIntegerNumber {
             get {

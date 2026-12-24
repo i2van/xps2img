@@ -3,6 +3,8 @@ using System.ComponentModel;
 using System.Diagnostics;
 using System.Globalization;
 
+using Xps2Img.Shared.CommandLine;
+
 namespace Xps2Img.Shared.TypeConverters;
 
 public sealed class ProcessPriorityClassTypeConverter : OptionsEnumConverter<ProcessPriorityClass>
@@ -24,11 +26,11 @@ public sealed class ProcessPriorityClassTypeConverter : OptionsEnumConverter<Pro
 
     public override object? ConvertTo(ITypeDescriptorContext? context, CultureInfo? culture, object? value, Type destinationType) =>
         value is not null && (ProcessPriorityClass)value == Auto
-            ? Resources.Strings.Auto
+            ? Validation.GetAutoValue(culture)
             : base.ConvertTo(context, culture, value, destinationType);
 
     public override object? ConvertFrom(ITypeDescriptorContext? context, CultureInfo? culture, object value) =>
-        Resources.Strings.Auto.Equals(value as string, StringComparison.OrdinalIgnoreCase)
+        Validation.IsAutoValue(value as string, culture)
             ? Auto
             : base.ConvertFrom(context, culture, value);
 }

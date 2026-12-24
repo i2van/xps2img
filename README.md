@@ -4,7 +4,7 @@
 [![Latest release](https://img.shields.io/github/downloads/i2van/xps2img/total.svg)](https://github.com/i2van/xps2img/releases/latest)
 [![License](https://img.shields.io/badge/license-MIT-yellow)](https://opensource.org/licenses/MIT)
 
-[XPS](http://en.wikipedia.org/wiki/XML_Paper_Specification "XML Paper Specification") document to set of images conversion utility for **Windows only**.
+Utility for converting [XPS](http://en.wikipedia.org/wiki/XML_Paper_Specification "XML Paper Specification") documents to sets of images. **Windows only**.
 
 - [Features](#features)
 - [System Requirements](#system-requirements)
@@ -21,18 +21,18 @@
 
 - Includes [CLI](#command-line-options) and [GUI Frontend](#gui-frontend) with full [command-line](#command-line-options) support.
 - Supports main [image formats](#image-type).
-- Converts images to specified [size](#image-size) or [DPI](#image-dpi).
+- Converts images to the specified [size](#image-size) or [DPI](#image-dpi).
 - Uses different [image pixel formats](#image-pixel-format).
 - Processes [page numbers or page number intervals](#pages).
-- Saves images named after [file name template](#image-prefix) to user specified [store path](#output-folder).
+- Saves images named after the [file name template](#image-prefix) to a user-specified [store path](#output-folder).
 - [Crops](#crop-white-margins) or [fits](#crop-white-margins) images.
 - Supports conversion [profiles](#profile).
-- Speedups conversion by using multiple [document processors](#processors).
+- Speeds up conversion by using multiple [document processors](#processors).
 - Runs on [Windows](#system-requirements) only.
 
 ## System Requirements
 
-- Windows 10 or later, x86, x64 or ARM64. Both [CLI](#command-line-options) and [GUI Frontend](#gui-frontend) are **Windows only**: they are built on WPF and Windows Forms.
+- Windows 10 or later, x86, x64, or ARM64. Both [CLI](#command-line-options) and [GUI Frontend](#gui-frontend) are **Windows only**: they are built on WPF and Windows Forms.
 - No .NET installation is required: executables are self-contained.
 
 ## Command-line Options
@@ -63,7 +63,7 @@ Document to process. Required.
 
 Output folder. Optional.
 
-New document named folder will be created next to document by default.
+A new folder named after the document will be created next to it by default.
 
 ### Profile
 
@@ -71,7 +71,7 @@ New document named folder will be created next to document by default.
 -j, --profile=profile
 ```
 
-Conversion profile. `default` by default.
+Conversion profile. `quality` by default.
 
 One of:
 
@@ -84,7 +84,7 @@ One of:
 -w, --post-action=action
 ```
 
-Action to execute after conversion succeeded.
+Action to execute after a successful conversion.
 
 One of:
 
@@ -97,7 +97,7 @@ One of:
 - `exit`
 
 > [!NOTE]
-> If conversion fails on startup error message will be shown and no action executed. No action is executed if conversion is cancelled. Active only during conversion session.
+> If conversion fails on startup, an error message will be shown and no action will be executed. No action is executed if the conversion is cancelled. Active only during the conversion session.
 
 ### Pages
 
@@ -133,7 +133,7 @@ One of:
 - `gif`
 
 > [!NOTE]
-> Specify [this option](#shorten-image-extension) to shorten image extension down to three characters.
+> Specify [this option](#shorten-image-extension) to shorten the image extension down to three characters.
 
 ### JPEG Quality
 
@@ -161,7 +161,7 @@ One of:
 - `zip`
 
 > [!NOTE]
-> CCITT G3, CCITT G4 produce black and white images.
+> CCITT G3 and CCITT G4 produce black-and-white images.
 
 ### Image Size
 
@@ -169,7 +169,7 @@ One of:
 -r, --required-size=size
 ```
 
-Image width or height (greater or equal 10). DPI is ignored when specified.
+Image width or height (greater than or equal to 10). DPI is ignored when specified.
 
 | Size        | Example |
 |-------------|---------|
@@ -208,7 +208,7 @@ Cropped margins. `3x3` by default.
 
 | Margins        | Example |
 |----------------|---------|
-| left and right | `20`    |
+| left and right | `10`    |
 | top and bottom | `x10`   |
 | both           | `20x10` |
 
@@ -257,10 +257,10 @@ Image pixel format.
 
 Image name prefix. `<>:"/\|?*` characters are not allowed.
 
-| Prefix                              | Example           |
-|-------------------------------------|-------------------|
-| none if omitted                     | `01.png`          |
-| name of document if empty (`-i ""`) | `document-01.png` |
+| Prefix                              | Example             |
+|-------------------------------------|---------------------|
+| none if omitted                     | `01.png`            |
+| name of document if empty (`-i ""`) | `MyDocument-01.png` |
 
 ### First Page Index
 
@@ -297,10 +297,11 @@ Shorten image extension down to three characters.
 -c, --process-priority=priority
 ```
 
-Document processors priority. `normal` by default.
+Document processors priority. `auto` by default.
 
 One of:
 
+- `auto` (priority is left unchanged)
 - `idle`
 - `belownormal`
 - `normal`
@@ -313,7 +314,7 @@ One of:
 -y, --cpu-affinity=affinity
 ```
 
-CPUs process will be executed on. All by default.
+CPUs the process will be executed on. All by default.
 
 | Affinity              | Description |
 |-----------------------|-------------|
@@ -333,7 +334,7 @@ CPUs process will be executed on. All by default.
 Do not overwrite existing images.
 
 > [!NOTE]
-> Will be reset if any image related option is changed.
+> Will be reset if any image-related option is changed.
 
 ### Ignore Conversion Errors
 
@@ -349,7 +350,7 @@ Ignore conversion errors.
 -s, --silent
 ```
 
-Silent mode: shown no progress.
+Silent mode: show no progress.
 
 ### Test Mode
 
@@ -369,17 +370,17 @@ Clean: delete images.
 
 ## GUI Frontend
 
-- Serves as frontend for `xps2img` [command-line](#command-line-options) utility.
-- Fully supports xps2img [CLI](#command-line-options)/[GUI](#gui-command-line-options) command-line.
+- Serves as a frontend for the `xps2img` [command-line](#command-line-options) utility.
+- Fully supports xps2img [CLI](#command-line-options)/[GUI](#gui-command-line-options) command line.
 - Supports [batch mode](#batch-mode).
-- Allows to resume conversion via **Convert** drop-down menu **Resume** item (only if no [options](#command-line-options) were changed and/or [GUI options](#gui-command-line-options) were alerted).
+- Allows resuming conversion via the **Convert** drop-down menu **Resume** item (only if no [options](#command-line-options) and/or [GUI options](#gui-command-line-options) were changed).
 
   > [!NOTE]
-  > Use Convert popup menu item to restart conversion regardless of resume status.
+  > Use the **Convert** popup menu item to restart the conversion regardless of resume status.
 
-- Allows converted images removal via **Convert** drop-down menu **Delete Images** item.
+- Allows removing converted images via the **Convert** drop-down menu **Delete Images** item.
 
-- Post conversion [action](#after-conversion) support.
+- Supports post-conversion [actions](#after-conversion).
 
 ### GUI Command-line Options
 
@@ -389,21 +390,21 @@ Clean: delete images.
 -b, --batch
 ```
 
-Starts GUI Frontend in batch mode.
+Starts the GUI Frontend in batch mode.
 
 Features:
 
-- Application is started minimized.
-- All [CLI options](#command-line-options) are supported except [test mode](#test-mode). [Silent](#silent) option has no effect.
-- Settings file (`.x2i`) can be specified instead of the XPS file. Only batch, [clean](#clean) and [after conversion](#after-conversion) options can be used with it, and the last two can not be set in the file itself.
-- Error messages are printed to parent process console or to redirected standard output (in UTF-8 if parent process has no console).
-- If any option is invalid or there are unexpected arguments (for example, path with spaces is not quoted) nothing is converted or deleted.
-- On success, error or cancel/close application returns corresponding [exit code](#exit-codes).
-- Copy batch command-line via command-line panel drop-down menu **Copy UI Batch Command Line to Clipboard** item and use it in [batch](http://en.wikipedia.org/wiki/Windows_batch_file) script as is.
+- The application is started minimized.
+- All [CLI options](#command-line-options) are supported except [test mode](#test-mode). The [silent](#silent) option has no effect.
+- A settings file (`.x2i`) can be specified instead of the XPS file. Only batch, [clean](#clean) and [after conversion](#after-conversion) options can be used with it, and the last two cannot be set in the file itself.
+- Error messages are printed to the parent process console or to the redirected standard output (in UTF-8 if the parent process has no console).
+- If any option is invalid or there are unexpected arguments (for example, a path with spaces is not quoted), nothing is converted or deleted.
+- On success, error or cancel/close, the application returns the corresponding [exit code](#exit-codes).
+- Copy the batch command line via the command-line panel drop-down menu **Copy UI Batch Command Line to Clipboard** item and use it in a [batch](http://en.wikipedia.org/wiki/Windows_batch_file) script as is.
 
 #### Image Prefix Includes Document Name
 
-Use document name as image prefix, e.g. `DocumentName-01.png`
+Use the document name as the image prefix, e.g. `MyDocument-01.png`
 
 #### Image DPI Instead of Size
 
@@ -420,7 +421,7 @@ Number of simultaneously running document processors. Number of logical CPUs by 
 One of:
 
 - `auto`
-- up to number of logical CPUs
+- up to the number of logical CPUs
 
 ### Preferences
 
@@ -436,32 +437,32 @@ Auto complete filenames in edit boxes. No by default.
 
 ##### Auto Save Parameters and Options
 
-Auto save parameters and options on exit. Yes by default. If not set default parameters and options will be used next time.
+Auto save parameters and options on exit. Yes by default. If not set, default parameters and options will be used next time.
 
 ##### Classic Look
 
-Use application system look. No by default.
+Use the system look for the application. No by default.
 
 ##### Flash When Completed
 
-Flash application window when conversion is completed. Yes by default.
+Flash the application window when the conversion is completed. Yes by default.
 
 ##### Show Elapsed Time and Statistics
 
-Show last operation elapsed time and conversion statistics in application title. Yes by default.
+Show the elapsed time of the last operation and conversion statistics in the application title. Yes by default.
 
 ##### Use Full Executable Path at Command Line
 
-Use full executable path at command line. Yes by default.
+Use the full executable path in the command line. Yes by default.
 
 #### Conversion
 
 > [!NOTE]
-> Resume is applicable only if no [parameters/options](#command-line-options) were changed and/or [GUI options](#gui-command-line-options) were/weren't alerted.
+> Resume is applicable only if no [parameters/options](#command-line-options) and/or [GUI options](#gui-command-line-options) were changed.
 
 ##### Always Resume
 
-Always resume last conversion if applicable instead of starting new one. No by default.
+Always resume the last conversion, if applicable, instead of starting a new one. No by default.
 
 ##### Shorten Image Extension
 
@@ -469,51 +470,51 @@ Shorten image extension down to three characters. No by default.
 
 ##### Suggest Resume
 
-Suggest resuming last conversion if applicable instead of starting new one. Yes by default.
+Suggest resuming the last conversion, if applicable, instead of starting a new one. Yes by default.
 
 #### Confirmations
 
 ##### Confirm After Conversion
 
-Ask confirmation on after conversion action. Yes by default.
+Ask for confirmation before the after-conversion action. Yes by default.
 
 ##### Confirm Delete
 
-Ask confirmation on images deletion. Yes by default.
+Ask for confirmation before deleting images. Yes by default.
 
 ##### Confirm Exit
 
-Ask confirmation on application exit if conversion is in progress. Yes by default. Never asked in [batch mode](#batch-mode).
+Ask for confirmation on application exit if a conversion is in progress. Yes by default. Never asked in [batch mode](#batch-mode).
 
 ##### Confirm Stop Conversion
 
-Ask confirmation on conversion stop. No by default.
+Ask for confirmation before stopping a conversion. No by default.
 
 #### Updates
 
 ##### Check for Updates
 
-Updates check interval. Monthly by default.
+Update check interval. Monthly by default.
 
 ## Hints and Tips
 
 ### XPS Conversion
 
-- PNG [Image Type](#image-type) provides best quality.
+- PNG [Image Type](#image-type) provides the best quality.
 - [Image DPI](#image-dpi) and [Image Size](#image-size) are mutually exclusive; the latter has higher priority.
-- Use [Image Pixel Format](#image-pixel-format) to specify image color depth.
-- [First Page Index](#first-page-index) is the number of document body first page. Useful for images names synchronization with book page numbers.
-- Document [Processors](#processors) speedup document processing up to number of CPUs times.
-- If conversion could not be performed due to insufficient memory try to reduce [Processors](#processors)/[Image DPI](#image-dpi)/[Image Size](#image-size).
-- [Ignore Existing Images](#ignore-existing-images) skips page conversion if image already exists.
-- [Ignore Conversion Errors](#ignore-conversion-errors) makes conversion completed regardless of errors. Failed pages will be reported at the end.
-- Use [Convert popup menu](#gui-frontend) to restart conversion regardless of resume status.
-- All [CLI](#command-line-options)/[GUI](#gui-command-line-options) command-line options can be used with [GUI Frontend](#gui-frontend).
+- Use [Image Pixel Format](#image-pixel-format) to specify the image color depth.
+- [First Page Index](#first-page-index) is the number of the first page of the document body. Useful for synchronizing image names with book page numbers.
+- Document [Processors](#processors) speed up document processing by up to the number of CPUs.
+- If conversion could not be performed due to insufficient memory, try to reduce [Processors](#processors)/[Image DPI](#image-dpi)/[Image Size](#image-size).
+- [Ignore Existing Images](#ignore-existing-images) skips page conversion if the image already exists.
+- [Ignore Conversion Errors](#ignore-conversion-errors) lets the conversion complete regardless of errors. Failed pages will be reported at the end.
+- Use the [Convert popup menu](#gui-frontend) to restart the conversion regardless of resume status.
+- All [CLI](#command-line-options)/[GUI](#gui-command-line-options) command-line options can be used with the [GUI Frontend](#gui-frontend).
 
 ### XPS Printing
 
 - Use any PDF reader for XPS printing.
-- Always print to [XPS](http://en.wikipedia.org/wiki/XML_Paper_Specification "XML Paper Specification"). OXPS file format is not supported.
+- Always print to [XPS](http://en.wikipedia.org/wiki/XML_Paper_Specification "XML Paper Specification"). The OXPS file format is not supported.
 - Use the following XPS printer settings for better quality: in the print dialog select **Microsoft XPS Document Writer**, open **Properties** → **Advanced...**, and under **Document Options** set **Images** to **PNG - Lossless compression**.
 
 ### Image Processing
@@ -530,12 +531,12 @@ Returned by both [CLI](#command-line-options) and [GUI Frontend](#gui-frontend).
 | 1    | Invalid [command-line](#command-line-options) arguments.                              |
 | 2    | No [command-line](#command-line-options) arguments were specified. Help is displayed. |
 | 3    | Conversion failed.                                                                    |
-| 4    | [Pages](#pages) specified are out of document pages range.                            |
-| 5    | Conversion was aborted by user.                                                       |
+| 4    | Specified [pages](#pages) are out of the document page range.                         |
+| 5    | Conversion was aborted by the user.                                                   |
 
 ### Batch Script Usage Example
 
-The following [batch](http://en.wikipedia.org/wiki/Windows_batch_file) script prints exit's code corresponding message.
+The following [batch](http://en.wikipedia.org/wiki/Windows_batch_file) script prints the message corresponding to the exit code.
 
 ```bat
 @echo off
@@ -544,8 +545,8 @@ if %errorlevel% equ 0 echo Conversion succeeded.
 if %errorlevel% equ 1 echo Invalid command-line arguments.
 if %errorlevel% equ 2 echo No command-line arguments were specified. Help is displayed.
 if %errorlevel% equ 3 echo Conversion failed.
-if %errorlevel% equ 4 echo Pages specified are out of document pages range.
-if %errorlevel% equ 5 echo Conversion was aborted by user.
+if %errorlevel% equ 4 echo Specified pages are out of the document page range.
+if %errorlevel% equ 5 echo Conversion was aborted by the user.
 if %errorlevel% geq 6 echo Unknown exit code.
 ```
 
@@ -560,11 +561,6 @@ if %errorlevel% geq 6 echo Unknown exit code.
 - [Flash Window in Taskbar via Win32 FlashWindowEx](http://pietschsoft.com/post/2009/01/27/csharp-flash-window-in-taskbar-via-win32-flashwindowex)
 - [Inno Setup Extensions Knowledge Base (ISXKB)](http://vincenzo.net/isxkb)
 - [SplitButton](http://wyday.com/splitbutton)
-
-### Media
-
-- [Icons & Icon Packs](http://iconspedia.com)
-- [Magnific](https://www.magnific.com/icons)
 
 ### Tools
 

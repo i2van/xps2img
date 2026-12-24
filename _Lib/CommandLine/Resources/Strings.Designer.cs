@@ -110,6 +110,15 @@ namespace CommandLine.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to {0}: option &apos;{1}&apos; {2}.
+        /// </summary>
+        internal static string Format_OptionError {
+            get {
+                return ResourceManager.GetString("Format_OptionError", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to {0}, {1}.
         /// </summary>
         internal static string Format_ShortAndLongOpt {
@@ -133,6 +142,15 @@ namespace CommandLine.Resources {
         internal static string Format_Usage {
             get {
                 return ResourceManager.GetString("Format_Usage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to option &apos;{0}&apos; is invalid or its value is missing.
+        /// </summary>
+        internal static string Message_InvalidOption {
+            get {
+                return ResourceManager.GetString("Message_InvalidOption", resourceCulture);
             }
         }
         
@@ -165,7 +183,16 @@ namespace CommandLine.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to value is not in list.
+        ///   Looks up a localized string similar to argument &apos;{0}&apos; is unexpected; a path with spaces should be quoted.
+        /// </summary>
+        internal static string Message_UnexpectedArgument {
+            get {
+                return ResourceManager.GetString("Message_UnexpectedArgument", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to value is not in the list.
         /// </summary>
         internal static string Validation_EnumValidator {
             get {
@@ -183,7 +210,7 @@ namespace CommandLine.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to UNEXPECTED: No validator found for validation expression.
+        ///   Looks up a localized string similar to UNEXPECTED: No validator found for the validation expression.
         /// </summary>
         internal static string Validation_NoValidator {
             get {
@@ -192,7 +219,7 @@ namespace CommandLine.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to value is not valid. Please refer help for details.
+        ///   Looks up a localized string similar to value is not valid. Please refer to help for details.
         /// </summary>
         internal static string Validation_RegexValidator {
             get {

@@ -1,6 +1,9 @@
 ﻿using System;
+using System.Globalization;
 
 using CommandLine.Validation;
+
+using Xps2Img.Shared.Localization.TypeConverters;
 
 namespace Xps2Img.Shared.CommandLine;
 
@@ -26,6 +29,10 @@ internal static class Validation
         }
     }
 
-    public static bool IsAutoValue(string? value) =>
-        Resources.Strings.Auto.Equals(value?.Trim(), StringComparison.OrdinalIgnoreCase);
+    // Command line values are never localized, they are converted using invariant culture.
+    public static string GetAutoValue(CultureInfo? culture) =>
+        LocalizableEnumConverter.IsInvariant(culture) ? Options.ValidationExpressions.AutoValue : Resources.Strings.Auto;
+
+    public static bool IsAutoValue(string? value, CultureInfo? culture) =>
+        GetAutoValue(culture).Equals(value?.Trim(), StringComparison.OrdinalIgnoreCase);
 }
