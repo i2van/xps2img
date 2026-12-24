@@ -1,15 +1,20 @@
-﻿using System.Diagnostics;
-using System.Threading.Tasks;
+﻿using System.Threading.Tasks;
 
 using Xps2Img.Shared.CommandLine;
-using Xps2Img.Shared.Diagnostics;
 using Xps2Img.Shared.Utils;
 using Xps2Img.Shared.Utils.System;
 
 using Xps2ImgLib;
 
 using Xps2ImgUI.Model;
+
+#if DEBUG
+using System.Diagnostics;
+
+using Xps2Img.Shared.Diagnostics;
+
 using Xps2ImgUI.Settings;
+#endif
 
 namespace Xps2ImgTests;
 
