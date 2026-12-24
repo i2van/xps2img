@@ -10,6 +10,9 @@ namespace Xps2ImgLib.Oxps;
 // Page markup which is already converted to XPS namespaces.
 internal static partial class OxpsMarkup
 {
+    [GeneratedRegex(@"\{StaticResource\s+(?<key>[^}\s]+)\s*\}")]
+    private static partial Regex StaticResourceRegex();
+
     public static readonly XNamespace Xps = OxpsConverter.XpsNamespace;
 
     private static readonly XName ResourceDictionary = Xps + "ResourceDictionary";
@@ -154,7 +157,4 @@ internal static partial class OxpsMarkup
 
     public static bool IsExternal(string uri) =>
         uri.StartsWith("//", StringComparison.Ordinal) || uri.Contains('\\') || Uri.TryCreate(uri, UriKind.Absolute, out _);
-
-    [GeneratedRegex(@"\{StaticResource\s+(?<key>[^}\s]+)\s*\}")]
-    private static partial Regex StaticResourceRegex();
 }

@@ -25,6 +25,12 @@ namespace Xps2ImgUI.Utils;
 
 internal sealed partial class UpdateManager : IUpdateManager
 {
+    [GeneratedRegex(@"^xps2imgsetup-(?<architecture>[a-z0-9]+)-(?<version>(?:\d+\.){3}\d+)\.exe$", RegexOptions.IgnoreCase)]
+    private static partial Regex SetupRegex();
+
+    [GeneratedRegex(@"^\s*[-*+]\s+", RegexOptions.Multiline)]
+    private static partial Regex WhatsNewBulletRegex();
+
     public const string ManualCheckUrl      = ReleasesUrl;
     public const string ManualDownloadUrl   = ReleasesUrl;
 
@@ -204,12 +210,6 @@ internal sealed partial class UpdateManager : IUpdateManager
             }
         }
     }
-
-    [GeneratedRegex(@"^xps2imgsetup-(?<architecture>[a-z0-9]+)-(?<version>(?:\d+\.){3}\d+)\.exe$", RegexOptions.IgnoreCase)]
-    private static partial Regex SetupRegex();
-
-    [GeneratedRegex(@"^\s*[-*+]\s+", RegexOptions.Multiline)]
-    private static partial Regex WhatsNewBulletRegex();
 
     private static string GetWhatsNew(IEnumerable<Release> releases) =>
         string.Join(Environment.NewLine + Environment.NewLine, releases.Select(static release =>

@@ -14,6 +14,9 @@ namespace Xps2ImgLib.Oxps;
 // OXPS and XPS differ in markup namespaces and relationship types only.
 internal static partial class OxpsConverter
 {
+    [GeneratedRegex(@"^(?<part>.+)/\[(?<index>\d+)\](\.last)?\.piece$", RegexOptions.IgnoreCase)]
+    private static partial Regex PieceRegex();
+
     public const string OxpsNamespace = "http://schemas.openxps.org/oxps/v1.0";
     public const string XpsNamespace  = "http://schemas.microsoft.com/xps/2005/06";
 
@@ -156,7 +159,4 @@ internal static partial class OxpsConverter
 
         return buffer.ToArray();
     }
-
-    [GeneratedRegex(@"^(?<part>.+)/\[(?<index>\d+)\](\.last)?\.piece$", RegexOptions.IgnoreCase)]
-    private static partial Regex PieceRegex();
 }
