@@ -76,8 +76,11 @@ internal sealed partial class UpdateManager : IUpdateManager
         #endif
     }
 
-    internal UpdateManager(string releasesApiUrl = ReleasesApiUrl) =>
+    internal UpdateManager(string releasesApiUrl = ReleasesApiUrl, bool canUseProxy = true)
+    {
         _releasesApiUrl = releasesApiUrl;
+        _canUseProxy = canUseProxy;
+    }
 
     public void CheckAsync(string version, bool silent = false)
     {
@@ -101,15 +104,22 @@ internal sealed partial class UpdateManager : IUpdateManager
         _download = Task.Run(() => DownloadAsyncInternal(previousDownload, url, fileName, cancellationToken));
     }
 
-    public void CancelDownload() =>
-        _downloadCancellation?.Cancel();
+    public void CancelDownload()
+    {
+        lock (_downloadLock)
+        {
+            _downloadCancellation?.Cancel();
+        }
+    }
+
+    internal Task DownloadTask => _download;
 
     public void InstallAsync() =>
         Task.Run(Install);
 
     private async Task CheckAsyncInternal(string version)
     {
-        _useProxy = true;
+        _useProxy = _canUseProxy;
         await CheckInternalAsync(version);
 
         if (CheckException is not null)
@@ -249,10 +259,35 @@ internal sealed partial class UpdateManager : IUpdateManager
             error = ex;
         }
 
-        var cancelled = cancellationToken.IsCancellationRequested;
-
-        if (downloadedFile is not null && (error is not null || cancelled))
+        if (error is not null)
         {
+            DeleteDownloadedFile();
+        }
+
+        // Nobody waits for the cancelled download, but the next one might be active already.
+        // Lock guarantees that nothing is reported once CancelDownload has returned.
+        lock (_downloadLock)
+        {
+            if (!cancellationToken.IsCancellationRequested)
+            {
+                _exception = error;
+                _downloadedFile = error is null ? downloadedFile : null;
+
+                DownloadFileCompleted?.Invoke(this, new AsyncCompletedEventArgs(error, false, null));
+
+                return;
+            }
+        }
+
+        DeleteDownloadedFile();
+
+        void DeleteDownloadedFile()
+        {
+            if (downloadedFile is null)
+            {
+                return;
+            }
+
             try
             {
                 File.Delete(downloadedFile);
@@ -262,17 +297,6 @@ internal sealed partial class UpdateManager : IUpdateManager
                 // Ignored.
             }
         }
-
-        // Nobody waits for the cancelled download, but the next one might be active already.
-        if (cancelled)
-        {
-            return;
-        }
-
-        _exception = error;
-        _downloadedFile = error is null ? downloadedFile : null;
-
-        DownloadFileCompleted?.Invoke(this, new AsyncCompletedEventArgs(error, false, null));
     }
 
     private async Task DownloadFileAsync(string url, string fileName, CancellationToken cancellationToken)
@@ -310,7 +334,12 @@ internal sealed partial class UpdateManager : IUpdateManager
             }
 
             lastProgressPercentage = progressPercentage;
-            DownloadProgressChanged?.Invoke(this, new ProgressChangedEventArgs(progressPercentage, null));
+
+            lock (_downloadLock)
+            {
+                cancellationToken.ThrowIfCancellationRequested();
+                DownloadProgressChanged?.Invoke(this, new ProgressChangedEventArgs(progressPercentage, null));
+            }
         }
     }
 
@@ -386,5 +415,8 @@ internal sealed partial class UpdateManager : IUpdateManager
 
     private Task _download = Task.CompletedTask;
 
+    private readonly Lock _downloadLock = new();
+
     private readonly string _releasesApiUrl;
+    private readonly bool _canUseProxy;
 }

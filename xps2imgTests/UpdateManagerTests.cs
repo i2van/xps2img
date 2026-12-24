@@ -26,7 +26,7 @@ public sealed class UpdateManagerTests
     {
         using var server = new UpdateServer();
 
-        var updateManager = new UpdateManager(server.ReleasesUrl);
+        var updateManager = new UpdateManager(server.ReleasesUrl, canUseProxy: false);
 
         var checkCompleted = NewCompletionSource<bool>();
         updateManager.CheckCompleted += delegate { checkCompleted.TrySetResult(true); };
@@ -74,7 +74,26 @@ public sealed class UpdateManagerTests
         }
         finally
         {
-            Directory.Delete(downloadFolder, true);
+            // Should not throw, otherwise the original test failure would be hidden.
+            updateManager.CancelDownload();
+            await updateManager.DownloadTask.WaitAsync(Timeout).ConfigureAwait(ConfigureAwaitOptions.SuppressThrowing);
+            await DeleteFolderAsync(downloadFolder);
+        }
+    }
+
+    private static async Task DeleteFolderAsync(string folder)
+    {
+        for (var attempt = 0; attempt < 50 && Directory.Exists(folder); attempt++)
+        {
+            try
+            {
+                Directory.Delete(folder, true);
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+            {
+                // File might be still in use, by antivirus for example.
+                await Task.Delay(100);
+            }
         }
     }
 
@@ -146,9 +165,9 @@ public sealed class UpdateManagerTests
 
                 var content = context.Request.Url!.AbsolutePath == "/releases"
                                 ? JsonSerializer.SerializeToUtf8Bytes(new[]
-                                    {
-                                        new { draft = false, prerelease = false, body = "", assets = new[] { new { name = FileName, browser_download_url = _url + FileName } } }
-                                    })
+                                  {
+                                      new { draft = false, prerelease = false, body = "", assets = new[] { new { name = FileName, browser_download_url = _url + FileName } } }
+                                  })
                                 : Content;
 
                 response.ContentLength64 = content.Length;
