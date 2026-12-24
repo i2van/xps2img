@@ -29,7 +29,6 @@ public partial class MainForm
 
         CheckForUpdatesEnabled = false;
 
-        _preferences.LastCheckedForUpdates = DateTime.UtcNow;
         _updateManager.CheckAsync(AssemblyInfo.FileVersion!, periodicUpdatesCheck);
     }
 
@@ -40,6 +39,14 @@ public partial class MainForm
             return;
         }
 
+        var checkException = _updateManager.CheckException;
+
+        // Failed check is repeated on the next launch.
+        if (checkException is null)
+        {
+            _preferences.LastCheckedForUpdates = DateTime.UtcNow;
+        }
+
         using (new DisposableAction(() => CheckForUpdatesEnabled = true))
         {
             if (Model.IsBatchMode || Model.ShutdownRequested)
@@ -47,9 +54,9 @@ public partial class MainForm
                 return;
             }
 
-            if (_updateManager.Failed)
+            if (checkException is not null)
             {
-                if (!_updateManager.Silent && ShowConfirmationMessageBox(Resources.Strings.UpdatesCheckFailedWarning, exception: _updateManager.Exception))
+                if (!_updateManager.Silent && ShowConfirmationMessageBox(Resources.Strings.UpdatesCheckFailedWarning, exception: checkException))
                 {
                     Explorer.ShellExecute(UpdateManager.ManualCheckUrl);
                 }

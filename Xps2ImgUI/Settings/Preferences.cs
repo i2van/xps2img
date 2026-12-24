@@ -4,6 +4,7 @@ using System.ComponentModel;
 using System.Drawing.Design;
 using System.Linq;
 using System.Reflection;
+using System.Xml.Serialization;
 
 using CommandLine.Utils;
 
@@ -101,23 +102,42 @@ public sealed partial class Preferences
 
     [Category(Categories.Updates)]
     [DefaultValue(CheckInterval.Monthly)]
+    [XmlIgnore]
     public CheckInterval CheckForUpdates { get; set; }
+
+    // Unknown value, e.g. Weekly of the previous versions, should not discard all the settings.
+    [Browsable(false)]
+    [XmlElement(nameof(CheckForUpdates))]
+    public string CheckForUpdatesSerialized
+    {
+        get => CheckForUpdates.ToString();
+        set => CheckForUpdates = Enum.TryParse<CheckInterval>(value, out var checkInterval) && Enum.IsDefined(checkInterval)
+                                    ? checkInterval
+                                    : CheckInterval.Monthly;
+    }
 
     [Browsable(false)]
     [DefaultValue(null)]
     public DateTime? LastCheckedForUpdates { get; set; }
 
     [Browsable(false)]
-    public bool ShouldCheckForUpdates =>
-        CheckForUpdates != CheckInterval.Never &&
-        (
-            !LastCheckedForUpdates.HasValue ||
-            (
-                CheckForUpdates == CheckInterval.Weekly
-                    ? LastCheckedForUpdates.Value.AddDays(7)
-                    : LastCheckedForUpdates.Value.AddMonths(1)
-            ) <= DateTime.UtcNow
-        );
+    public bool ShouldCheckForUpdates
+    {
+        get
+        {
+            if (CheckForUpdates == CheckInterval.Never)
+            {
+                return false;
+            }
+
+            var now = DateTime.UtcNow;
+
+            // Last check is in the future if system clock was wrong.
+            return LastCheckedForUpdates is not { } lastChecked ||
+                   lastChecked > now ||
+                   lastChecked.AddMonths(CheckForUpdates == CheckInterval.Quarterly ? 3 : 1) <= now;
+        }
+    }
 
     [Browsable(false)]
     public int WaitForShutdownSeconds => 45;
@@ -154,8 +174,8 @@ public sealed partial class Preferences
             yield return SuggestResume;
             yield return AutoCompleteFilenames;
             yield return CheckForUpdates == CheckInterval.Never;
-            yield return CheckForUpdates == CheckInterval.Weekly;
             yield return CheckForUpdates == CheckInterval.Monthly;
+            yield return CheckForUpdates == CheckInterval.Quarterly;
             yield return UseFullExePath;
             yield return ShortenExtension; // 15th bit. Change FieldsMask if new fields are added before.
             yield return ApplicationLanguage == LanguagesSupported.English; // Add more languages here.

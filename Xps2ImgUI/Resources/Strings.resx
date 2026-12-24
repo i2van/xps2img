@@ -704,13 +704,13 @@ What's new:
     <value>Never</value>
     <comment>Never</comment>
   </data>
-  <data name="CheckInterval_WeeklyValue" xml:space="preserve">
-    <value>Weekly</value>
-    <comment>Weekly</comment>
-  </data>
   <data name="CheckInterval_MonthlyValue" xml:space="preserve">
     <value>Monthly</value>
     <comment>Monthly</comment>
+  </data>
+  <data name="CheckInterval_QuarterlyValue" xml:space="preserve">
+    <value>Quarterly</value>
+    <comment>Quarterly</comment>
   </data>
   <data name="PropertyGrid_ResetItem" xml:space="preserve">
     <value>Reset {0}</value>

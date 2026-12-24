@@ -169,11 +169,11 @@ namespace Xps2ImgUI.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Weekly.
+        ///   Looks up a localized string similar to Quarterly.
         /// </summary>
-        internal static string CheckInterval_WeeklyValue {
+        internal static string CheckInterval_QuarterlyValue {
             get {
-                return ResourceManager.GetString("CheckInterval_WeeklyValue", resourceCulture);
+                return ResourceManager.GetString("CheckInterval_QuarterlyValue", resourceCulture);
             }
         }
         

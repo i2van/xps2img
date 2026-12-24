@@ -703,13 +703,13 @@
     <value>Ніколи</value>
     <comment>Never</comment>
   </data>
-  <data name="CheckInterval_WeeklyValue" xml:space="preserve">
-    <value>Щотижнево</value>
-    <comment>Weekly</comment>
-  </data>
   <data name="CheckInterval_MonthlyValue" xml:space="preserve">
     <value>Щомісячно</value>
     <comment>Monthly</comment>
+  </data>
+  <data name="CheckInterval_QuarterlyValue" xml:space="preserve">
+    <value>Щоквартально</value>
+    <comment>Quarterly</comment>
   </data>
   <data name="PropertyGrid_ResetItem" xml:space="preserve">
     <value>Повернути {0} в початковий стан</value>

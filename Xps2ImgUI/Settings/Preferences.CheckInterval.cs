@@ -5,7 +5,7 @@ public partial class Preferences
     public enum CheckInterval
     {
         Never,
-        Weekly,
-        Monthly
+        Monthly,
+        Quarterly
     }
 }

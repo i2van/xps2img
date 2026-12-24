@@ -19,6 +19,8 @@ internal sealed class UpdateManager : IUpdateManager
 
     public Exception? Exception => null;
 
+    public Exception? CheckException => null;
+
     public bool IsDownloadCancelled => false;
 
     public event EventHandler? CheckCompleted;

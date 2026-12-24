@@ -13,6 +13,7 @@ internal interface IUpdateManager
     bool Silent { get; }
 
     Exception? Exception { get; }
+    Exception? CheckException { get; }
 
     bool IsDownloadCancelled { get; }
 

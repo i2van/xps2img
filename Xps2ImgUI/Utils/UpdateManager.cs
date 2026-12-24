@@ -58,6 +58,9 @@ internal sealed partial class UpdateManager : IUpdateManager
 
     public Exception? Exception => _exception;
 
+    // Cancelled download might be completed after the next check, so check has its own exception.
+    public Exception? CheckException => _checkException;
+
     public bool IsDownloadCancelled
     {
         get => _isDownloadCancelled;
@@ -89,8 +92,11 @@ internal sealed partial class UpdateManager : IUpdateManager
         Task.Run(() => CheckAsyncInternal(version));
     }
 
-    public void DownloadAsync() =>
+    public void DownloadAsync()
+    {
+        _exception = null;
         Task.Run(DownloadAsyncInternal);
+    }
 
     public void CancelDownload()
     {
@@ -106,7 +112,7 @@ internal sealed partial class UpdateManager : IUpdateManager
         _useProxy = true;
         await CheckInternalAsync(version);
 
-        if (Failed)
+        if (CheckException is not null)
         {
             await Task.Delay(1000);
 
@@ -114,7 +120,7 @@ internal sealed partial class UpdateManager : IUpdateManager
             await CheckInternalAsync(version);
         }
 
-        if (Failed)
+        if (CheckException is not null)
         {
             _useProxy = false;
         }
@@ -126,7 +132,7 @@ internal sealed partial class UpdateManager : IUpdateManager
     {
         _hasUpdate = false;
         _downloadUrl = null;
-        _exception = null;
+        _checkException = null;
         _whatsNew = null;
 
         try
@@ -154,7 +160,7 @@ internal sealed partial class UpdateManager : IUpdateManager
         }
         catch (Exception ex)
         {
-            _exception = ex;
+            _checkException = ex;
         }
     }
 
@@ -364,6 +370,7 @@ internal sealed partial class UpdateManager : IUpdateManager
     private volatile bool _isDownloadCancelled;
 
     private volatile Exception? _exception;
+    private volatile Exception? _checkException;
 
     private volatile string? _downloadUrl;
     private volatile string? _downloadedFile;
