@@ -38,7 +38,7 @@
             this.resumeToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.toolStripSeparator = new System.Windows.Forms.ToolStripSeparator();
             this.deleteImagesToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.progressTableLayoutPanel = new System.Windows.Forms.TableLayoutPanel();
+            this.progressTableLayoutPanel = new Xps2ImgUI.Controls.ButtonsTableLayoutPanel();
             this.settingsPropertyGrid = new Xps2ImgUI.Controls.PropertyGridEx.PropertyGridEx();
             this.convertButton = new wyDay.Controls.SplitButton();
             this.settingsSplitContainer.Panel1.SuspendLayout();
@@ -214,7 +214,7 @@
     private System.Windows.Forms.ToolStripMenuItem convertToolStripMenuItem;
     private System.Windows.Forms.ToolStripSeparator toolStripSeparator;
     private System.Windows.Forms.ToolStripMenuItem resumeToolStripMenuItem;
-    private System.Windows.Forms.TableLayoutPanel progressTableLayoutPanel;
+    private Xps2ImgUI.Controls.ButtonsTableLayoutPanel progressTableLayoutPanel;
   }
 }
 

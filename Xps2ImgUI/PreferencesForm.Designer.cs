@@ -31,7 +31,7 @@
             this.cancelButton = new System.Windows.Forms.Button();
             this.okButton = new System.Windows.Forms.Button();
             this.preferencesPropertyGrid = new Xps2ImgUI.Controls.PropertyGridEx.PropertyGridEx();
-            this.buttonsFlowLayoutPanel = new System.Windows.Forms.FlowLayoutPanel();
+            this.buttonsFlowLayoutPanel = new Xps2ImgUI.Controls.ButtonsFlowLayoutPanel();
             this.buttonsFlowLayoutPanel.SuspendLayout();
             this.SuspendLayout();
             // 
@@ -106,7 +106,7 @@
 
         #endregion
 
-        private System.Windows.Forms.FlowLayoutPanel buttonsFlowLayoutPanel;
+        private Xps2ImgUI.Controls.ButtonsFlowLayoutPanel buttonsFlowLayoutPanel;
         private System.Windows.Forms.Button cancelButton;
         private System.Windows.Forms.Button okButton;
         private Controls.PropertyGridEx.PropertyGridEx preferencesPropertyGrid;
