@@ -70,6 +70,15 @@ namespace Xps2Img.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Page {0}.
+        /// </summary>
+        internal static string Error_PageHeader {
+            get {
+                return ResourceManager.GetString("Error_PageHeader", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Specified pages are out of the document page range. Page {0} is the last one..
         /// </summary>
         internal static string Error_PagesRange {

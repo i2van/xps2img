@@ -47,20 +47,27 @@ internal static class CommandLine
         GetExceptionHint<OutOfMemoryException>(ex, Resources.Strings.Message_Memory) ??
         string.Empty;
 
-    public static int DisplayError(Exception ex, bool launchedAsInternal)
+    // Exception of the failed page always has inner one, otherwise page is an exit code.
+    private static int GetPage(Exception ex) =>
+        ex is ConversionFailedException { InnerException: not null } conversionException
+            ? conversionException.Page
+            : -1;
+
+    private static string GetErrorHeader(int page, bool launchedAsInternal)
     {
-        if (ex is ConversionCancelledException)
+        if (launchedAsInternal)
         {
-            return ReturnCode.UserCancelled;
+            return page.ToString(CultureInfo.InvariantCulture);
         }
 
+        return page == -1
+                ? Resources.Strings.Error_Header
+                : $"{Resources.Strings.Error_Header}: {string.Format(Resources.Strings.Error_PageHeader, page)}";
+    }
+
+    internal static string GetErrorMessage(Exception ex, bool launchedAsInternal)
+    {
         var exceptionHint = GetExceptionHint(ex);
-
-        var conversionException = ex as ConversionFailedException;
-
-        var page = launchedAsInternal && conversionException is { InnerException: not null }
-                    ? conversionException.Page
-                    : -1;
 
         var exceptionMessage = ex
                                 #if DEBUG
@@ -73,16 +80,23 @@ internal static class CommandLine
                            ? string.Empty
                            : string.Format((launchedAsInternal ? "{0}{0}" : "\x20") + "{{2}}", Environment.NewLine);
 
-        var message = string.Format("{0}: {1}" + hintFormat,
-                                    launchedAsInternal
-                                        ? page.ToString(CultureInfo.InvariantCulture)
-                                        : Resources.Strings.Error_Header,
-                                    exceptionMessage,
-                                    exceptionHint);
+        return string.Format("{0}: {1}" + hintFormat,
+                             GetErrorHeader(GetPage(ex), launchedAsInternal),
+                             exceptionMessage,
+                             exceptionHint);
+    }
 
-        Console.Error.WriteLine(ProcessOutput.Encode(message, launchedAsInternal));
+    public static int DisplayError(Exception ex, bool launchedAsInternal)
+    {
+        if (ex is ConversionCancelledException)
+        {
+            return ReturnCode.UserCancelled;
+        }
 
-        // Exception of the failed page always has inner one, otherwise page is an exit code.
+        Console.Error.WriteLine(ProcessOutput.Encode(GetErrorMessage(ex, launchedAsInternal), launchedAsInternal));
+
+        var conversionException = ex as ConversionFailedException;
+
         if (conversionException is { InnerException: null, Page: ReturnCode.InvalidPages })
         {
             return ReturnCode.InvalidPages;
@@ -90,9 +104,7 @@ internal static class CommandLine
 
         return !launchedAsInternal || conversionException is null
                 ? ReturnCode.Failed
-                : page != -1
-                    ? page
-                    : conversionException.Page;
+                : conversionException.Page;
     }
 
     #endregion

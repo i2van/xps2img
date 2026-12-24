@@ -20,6 +20,10 @@
   </ItemGroup>
 
   <ItemGroup>
+    <InternalsVisibleTo Include="Xps2ImgTests" />
+  </ItemGroup>
+
+  <ItemGroup>
     <ProjectReference Include="..\xps2imgLib\xps2imgLib.csproj" />
     <ProjectReference Include="..\xps2imgShared\xps2imgShared.csproj" />
     <ProjectReference Include="..\_Lib\CommandLine\CommandLine.csproj" />

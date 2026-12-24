@@ -22,6 +22,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\_Lib\CommandLine\CommandLine.csproj" />
+    <ProjectReference Include="..\xps2img\xps2img.csproj" />
     <ProjectReference Include="..\xps2imgLib\xps2imgLib.csproj" />
     <ProjectReference Include="..\xps2imgShared\xps2imgShared.csproj" />
     <ProjectReference Include="..\Xps2ImgUI\Xps2ImgUI.csproj" />
