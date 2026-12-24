@@ -15,8 +15,6 @@ internal interface IUpdateManager
     Exception? Exception { get; }
     Exception? CheckException { get; }
 
-    bool IsDownloadCancelled { get; }
-
     event EventHandler? CheckCompleted;
     event EventHandler? InstallationLaunched;
     event AsyncCompletedEventHandler? DownloadFileCompleted;

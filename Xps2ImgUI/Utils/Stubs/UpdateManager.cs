@@ -21,8 +21,6 @@ internal sealed class UpdateManager : IUpdateManager
 
     public Exception? CheckException => null;
 
-    public bool IsDownloadCancelled => false;
-
     public event EventHandler? CheckCompleted;
     public event EventHandler? InstallationLaunched;
     public event AsyncCompletedEventHandler? DownloadFileCompleted;

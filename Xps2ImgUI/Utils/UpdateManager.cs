@@ -36,7 +36,7 @@ internal sealed partial class UpdateManager : IUpdateManager
     // Setup matching OS, e.g. x64 for x86 application on 64-bit Windows.
     internal static readonly string Architecture = RuntimeInformation.OSArchitecture.ToString().ToLowerInvariant();
 
-    private static readonly string DownloadFolder =
+    internal static readonly string DownloadFolder =
         $"xps2img-update-{Guid.NewGuid().ToString().Split('-')[0]}";
 
     // ReSharper disable once StringLiteralTypo
@@ -61,12 +61,6 @@ internal sealed partial class UpdateManager : IUpdateManager
     // Cancelled download might be completed after the next check, so check has its own exception.
     public Exception? CheckException => _checkException;
 
-    public bool IsDownloadCancelled
-    {
-        get => _isDownloadCancelled;
-        private set => _isDownloadCancelled = value;
-    }
-
     public event EventHandler? CheckCompleted;
     public event EventHandler? InstallationLaunched;
     public event AsyncCompletedEventHandler? DownloadFileCompleted;
@@ -82,9 +76,8 @@ internal sealed partial class UpdateManager : IUpdateManager
         #endif
     }
 
-    private UpdateManager()
-    {
-    }
+    internal UpdateManager(string releasesApiUrl = ReleasesApiUrl) =>
+        _releasesApiUrl = releasesApiUrl;
 
     public void CheckAsync(string version, bool silent = false)
     {
@@ -95,14 +88,21 @@ internal sealed partial class UpdateManager : IUpdateManager
     public void DownloadAsync()
     {
         _exception = null;
-        Task.Run(DownloadAsyncInternal);
+        _downloadedFile = null;
+
+        // Should be set before download is started, otherwise immediate cancellation is lost.
+        _downloadCancellation = new CancellationTokenSource();
+
+        var cancellationToken = _downloadCancellation.Token;
+        var previousDownload = _download;
+        var url = _downloadUrl;
+        var fileName = _downloadFileName;
+
+        _download = Task.Run(() => DownloadAsyncInternal(previousDownload, url, fileName, cancellationToken));
     }
 
-    public void CancelDownload()
-    {
-        IsDownloadCancelled = true;
+    public void CancelDownload() =>
         _downloadCancellation?.Cancel();
-    }
 
     public void InstallAsync() =>
         Task.Run(Install);
@@ -138,7 +138,7 @@ internal sealed partial class UpdateManager : IUpdateManager
         try
         {
             using var httpClient = CreateHttpClient();
-            using var releasesJson = JsonDocument.Parse(await httpClient.GetStringAsync(ReleasesApiUrl));
+            using var releasesJson = JsonDocument.Parse(await httpClient.GetStringAsync(_releasesApiUrl));
 
             var currentVersion = Version.Parse(version);
 
@@ -153,7 +153,7 @@ internal sealed partial class UpdateManager : IUpdateManager
 
             var latestRelease = newReleases[0];
 
-            _downloadedFile = latestRelease.FileName;
+            _downloadFileName = latestRelease.FileName;
             _downloadUrl = latestRelease.DownloadUrl;
             _whatsNew = GetWhatsNew(newReleases);
             _hasUpdate = true;
@@ -222,14 +222,17 @@ internal sealed partial class UpdateManager : IUpdateManager
         return httpClient;
     }
 
-    private async Task DownloadAsyncInternal()
+    private async Task DownloadAsyncInternal(Task previousDownload, string? url, string? fileName, CancellationToken cancellationToken)
     {
+        // Cancelled download might be still using the same file.
+        await previousDownload.ConfigureAwait(ConfigureAwaitOptions.SuppressThrowing);
+
+        string? downloadedFile = null;
         Exception? error = null;
-        var cancelled = false;
 
         try
         {
-            if (!HasUpdate || string.IsNullOrWhiteSpace(_downloadUrl))
+            if (string.IsNullOrWhiteSpace(url) || string.IsNullOrWhiteSpace(fileName))
             {
                 throw new InvalidOperationException(Resources.Strings.UpdateDownloadUrlIsNotSet);
             }
@@ -237,27 +240,22 @@ internal sealed partial class UpdateManager : IUpdateManager
             var downloadFolder = Path.Combine(Path.GetTempPath(), DownloadFolder);
             Directory.CreateDirectory(downloadFolder);
 
-            _downloadedFile = Path.Combine(downloadFolder, Path.GetFileName(_downloadedFile)!);
+            downloadedFile = Path.Combine(downloadFolder, Path.GetFileName(fileName));
 
-            IsDownloadCancelled = false;
-            _downloadCancellation = new CancellationTokenSource();
-
-            await DownloadFileAsync(_downloadUrl, _downloadedFile, _downloadCancellation.Token);
-        }
-        catch (OperationCanceledException) when (IsDownloadCancelled)
-        {
-            cancelled = true;
+            await DownloadFileAsync(url, downloadedFile, cancellationToken);
         }
         catch (Exception ex)
         {
             error = ex;
         }
 
-        if (error is not null || cancelled)
+        var cancelled = cancellationToken.IsCancellationRequested;
+
+        if (downloadedFile is not null && (error is not null || cancelled))
         {
             try
             {
-                File.Delete(_downloadedFile!);
+                File.Delete(downloadedFile);
             }
             catch
             {
@@ -265,9 +263,16 @@ internal sealed partial class UpdateManager : IUpdateManager
             }
         }
 
-        _exception = error;
+        // Nobody waits for the cancelled download, but the next one might be active already.
+        if (cancelled)
+        {
+            return;
+        }
 
-        DownloadFileCompleted?.Invoke(this, new AsyncCompletedEventArgs(error, cancelled, null));
+        _exception = error;
+        _downloadedFile = error is null ? downloadedFile : null;
+
+        DownloadFileCompleted?.Invoke(this, new AsyncCompletedEventArgs(error, false, null));
     }
 
     private async Task DownloadFileAsync(string url, string fileName, CancellationToken cancellationToken)
@@ -367,15 +372,19 @@ internal sealed partial class UpdateManager : IUpdateManager
 
     private volatile bool _useProxy;
     private volatile bool _hasUpdate;
-    private volatile bool _isDownloadCancelled;
 
     private volatile Exception? _exception;
     private volatile Exception? _checkException;
 
     private volatile string? _downloadUrl;
+    private volatile string? _downloadFileName;
     private volatile string? _downloadedFile;
 
     private volatile string? _whatsNew;
 
     private volatile CancellationTokenSource? _downloadCancellation;
+
+    private Task _download = Task.CompletedTask;
+
+    private readonly string _releasesApiUrl;
 }
