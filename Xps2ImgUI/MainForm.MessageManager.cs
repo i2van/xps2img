@@ -3,8 +3,6 @@ using System.IO;
 using System.Text;
 using System.Windows.Forms;
 
-using Windows7.Dialogs;
-
 using Xps2Img.Shared.Utils;
 using Xps2Img.Shared.Utils.UI;
 

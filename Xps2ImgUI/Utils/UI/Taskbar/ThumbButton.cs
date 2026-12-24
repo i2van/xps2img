@@ -1,10 +1,9 @@
 using System;
 using System.Drawing;
 
-using Windows7.DesktopIntegration.Interop;
+using Xps2ImgUI.Utils.UI.Taskbar.Interop;
 
-// ReSharper disable CheckNamespace
-namespace Windows7.DesktopIntegration;
+namespace Xps2ImgUI.Utils.UI.Taskbar;
 
 internal sealed class ThumbButton
 {

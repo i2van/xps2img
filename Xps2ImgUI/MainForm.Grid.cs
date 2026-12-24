@@ -4,8 +4,6 @@ using System.Diagnostics;
 using System.Linq;
 using System.Windows.Forms;
 
-using Windows7.DesktopIntegration;
-
 using Xps2Img.Shared.CommandLine;
 using Xps2Img.Shared.Utils.UI;
 
@@ -16,6 +14,7 @@ using Xps2ImgUI.Controls.PropertyGridEx.ToolStripEx;
 
 using Xps2ImgUI.Settings;
 using Xps2ImgUI.Utils.UI;
+using Xps2ImgUI.Utils.UI.Taskbar;
 
 namespace Xps2ImgUI;
 

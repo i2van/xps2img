@@ -3,10 +3,10 @@ using System.Collections;
 using System.Windows.Forms;
 using System.Windows.Forms.Design;
 
-using Windows7.Dialogs;
-
 using Xps2Img.Shared.Utils;
 using Xps2Img.Shared.Utils.UI;
+
+using Xps2ImgUI.Utils.UI;
 
 namespace Xps2ImgUI.Controls.PropertyGridEx;
 

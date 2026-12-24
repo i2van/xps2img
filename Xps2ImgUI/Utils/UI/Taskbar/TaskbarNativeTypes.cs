@@ -7,7 +7,7 @@ using System.Runtime.InteropServices;
 // ReSharper disable CheckNamespace
 // ReSharper disable InconsistentNaming
 
-namespace Windows7.DesktopIntegration.Interop;
+namespace Xps2ImgUI.Utils.UI.Taskbar.Interop;
 
 [StructLayout(LayoutKind.Sequential)]
 internal struct RECT

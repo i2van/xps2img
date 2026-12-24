@@ -7,7 +7,7 @@ using System.Security;
 // ReSharper disable CheckNamespace
 // ReSharper disable InconsistentNaming
 
-namespace Windows7.DesktopIntegration.Interop;
+namespace Xps2ImgUI.Utils.UI.Taskbar.Interop;
 
 [SuppressUnmanagedCodeSecurity]
 [ComImportAttribute]

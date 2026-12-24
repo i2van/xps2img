@@ -7,8 +7,7 @@ using System.Windows.Forms;
 // ReSharper disable IdentifierTypo
 // ReSharper disable InconsistentNaming
 
-// ReSharper disable CheckNamespace
-namespace Windows7.DesktopIntegration;
+namespace Xps2ImgUI.Utils.UI.Taskbar;
 
 internal sealed class ThumbButtonManager
 {
@@ -33,11 +32,11 @@ internal sealed class ThumbButtonManager
             var win32Buttons = _thumbButtons.Values.Select(thumbButton => thumbButton.Win32ThumbButton).ToArray();
             if (_buttonsLoaded)
             {
-                Windows7Taskbar.TaskbarList.ThumbBarUpdateButtons(_hwnd, (uint) win32Buttons.Length, win32Buttons);
+                TaskbarUtils.TaskbarList.ThumbBarUpdateButtons(_hwnd, (uint) win32Buttons.Length, win32Buttons);
             }
             else
             {
-                Windows7Taskbar.TaskbarList.ThumbBarAddButtons(_hwnd, (uint) win32Buttons.Length, win32Buttons);
+                TaskbarUtils.TaskbarList.ThumbBarAddButtons(_hwnd, (uint) win32Buttons.Length, win32Buttons);
                 _buttonsLoaded = true;
             }
         }

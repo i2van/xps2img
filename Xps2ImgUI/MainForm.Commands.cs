@@ -1,14 +1,11 @@
 ﻿using System;
 using System.Windows.Forms;
 
-
-using Windows7.DesktopIntegration;
-using Windows7.Dialogs;
-
 using Xps2Img.Shared.Utils.UI;
 
 using Xps2ImgUI.Model;
 using Xps2ImgUI.Utils.UI;
+using Xps2ImgUI.Utils.UI.Taskbar;
 
 namespace Xps2ImgUI;
 
@@ -162,7 +159,7 @@ public partial class MainForm
 
         Text = string.Format(Resources.Strings.WindowTitleLaunchingFormat, Resources.Strings.WindowTitle);
 
-        this.SetProgressState(Windows7Taskbar.ThumbnailProgressState.Indeterminate);
+        this.SetProgressState(TaskbarProgressState.Indeterminate);
 
         if (conversionType != ConversionType.Resume)
         {

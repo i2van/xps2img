@@ -3,18 +3,17 @@ using System.Runtime.InteropServices;
 using System.Security;
 using System.Windows.Forms;
 
-using Windows7.DesktopIntegration.Interop;
+using Xps2ImgUI.Utils.UI.Taskbar.Interop;
 
 // ReSharper disable UnusedMember.Global
 // ReSharper disable IdentifierTypo
 // ReSharper disable StringLiteralTypo
-// ReSharper disable CheckNamespace
 // ReSharper disable InconsistentNaming
 
-namespace Windows7.DesktopIntegration;
+namespace Xps2ImgUI.Utils.UI.Taskbar;
 
 [SuppressUnmanagedCodeSecurity]
-internal static partial class Windows7Taskbar
+internal static partial class TaskbarUtils
 {
     #region Infrastructure
 
@@ -82,39 +81,12 @@ internal static partial class Windows7Taskbar
 
     #region Taskbar Progress Bar
 
-    /// <summary>
-    /// Represents the thumbnail progress bar state.
-    /// </summary>
-    public enum ThumbnailProgressState
-    {
-        /// <summary>
-        /// No progress is displayed.
-        /// </summary>
-        NoProgress = 0,
-        /// <summary>
-        /// The progress is indeterminate (marquee).
-        /// </summary>
-        Indeterminate = 0x1,
-        /// <summary>
-        /// Normal progress is displayed.
-        /// </summary>
-        Normal = 0x2,
-        /// <summary>
-        /// An error occurred (red).
-        /// </summary>
-        Error = 0x4,
-        /// <summary>
-        /// The operation is paused (yellow).
-        /// </summary>
-        Paused = 0x8
-    }
-
-    private static void SetProgressState(IntPtr hwnd, ThumbnailProgressState state) =>
+    private static void SetProgressState(IntPtr hwnd, TaskbarProgressState state) =>
         TaskbarList.SetProgressState(hwnd, (TBPFLAG)state);
 
     extension(Form form)
     {
-        public void SetProgressState(ThumbnailProgressState state)
+        public void SetProgressState(TaskbarProgressState state)
         {
             if (form.IsDisposed)
             {

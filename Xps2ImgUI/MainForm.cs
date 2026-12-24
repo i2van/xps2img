@@ -8,8 +8,6 @@ using System.Windows.Forms;
 
 using Microsoft.Win32;
 
-using Windows7.DesktopIntegration;
-
 using Xps2Img.Shared.CommandLine;
 using Xps2Img.Shared.Localization;
 using Xps2Img.Shared.Localization.Forms;
@@ -24,6 +22,7 @@ using Xps2ImgUI.Settings;
 using Xps2ImgUI.Utils;
 using Xps2ImgUI.Utils.Interfaces;
 using Xps2ImgUI.Utils.UI;
+using Xps2ImgUI.Utils.UI.Taskbar;
 
 using ReturnCode = Xps2Img.Shared.CommandLine.CommandLine.ReturnCode;
 
@@ -275,7 +274,7 @@ public sealed partial class MainForm : Form, IFormLocalization, ISettings
 
     protected override void WndProc(ref Message m)
     {
-        if (m.Msg == Windows7Taskbar.WM_TaskbarButtonCreated)
+        if (m.Msg == TaskbarUtils.WM_TaskbarButtonCreated)
         {
             CreateThumbButtons();
         }

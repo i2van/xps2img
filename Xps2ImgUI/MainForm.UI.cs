@@ -4,8 +4,6 @@ using System.Globalization;
 using System.IO;
 using System.Linq;
 
-using Windows7.DesktopIntegration;
-
 using Xps2Img.Shared.Progress;
 
 using Timer = System.Windows.Forms.Timer;
@@ -15,6 +13,7 @@ using Xps2Img.Shared.Utils;
 using Xps2ImgUI.Attributes.OptionsHolder;
 using Xps2ImgUI.Model;
 using Xps2ImgUI.Utils.UI;
+using Xps2ImgUI.Utils.UI.Taskbar;
 
 namespace Xps2ImgUI;
 
@@ -136,7 +135,7 @@ public partial class MainForm
             return;
         }
 
-        this.SetProgressState(Windows7Taskbar.ThumbnailProgressState.NoProgress);
+        this.SetProgressState(TaskbarProgressState.NoProgress);
 
         // Shutdown is never requested on delete, but batch should exit anyway.
         if (Model.ShutdownRequested || Model.IsBatchMode)
@@ -186,7 +185,7 @@ public partial class MainForm
     {
         _conversionFailed = true;
 
-        this.SetProgressState(Windows7Taskbar.ThumbnailProgressState.Error);
+        this.SetProgressState(TaskbarProgressState.Error);
 
         FlashForm();
 

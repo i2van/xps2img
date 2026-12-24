@@ -9,8 +9,6 @@ using System.Windows.Forms;
 
 using CommandLine;
 
-using Windows7.Dialogs;
-
 using Xps2Img.Shared.CommandLine;
 using Xps2Img.Shared.Diagnostics;
 using Xps2Img.Shared.Enums;

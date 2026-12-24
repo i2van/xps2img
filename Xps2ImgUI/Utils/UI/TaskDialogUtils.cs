@@ -2,10 +2,8 @@ using System;
 using System.Windows.Forms;
 
 using Xps2Img.Shared.Utils.UI;
-using Xps2ImgUI.Utils.UI;
 
-// ReSharper disable CheckNamespace
-namespace Windows7.Dialogs;
+namespace Xps2ImgUI.Utils.UI;
 
 internal readonly record struct TaskDialogCommandInfo(DialogResult DialogResult, string? Text, string? Instruction = null);
 
