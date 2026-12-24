@@ -3,6 +3,7 @@ using System.ComponentModel;
 using System.Drawing;
 using System.Linq;
 using System.Reflection;
+using System.Runtime.InteropServices;
 using System.Windows.Forms;
 
 using System.Threading.Tasks;
@@ -21,6 +22,8 @@ public sealed class WinFormsAccessorsTests
     {
         [DefaultValue("default")]
         public string Text { get; set; } = "value";
+
+        public DayOfWeek Day { get; set; }
     }
 
     private sealed class GridForm : Form
@@ -253,6 +256,77 @@ public sealed class WinFormsAccessorsTests
 
         await Assert.That(dropDownList.IsReset).IsTrue();
         await Assert.That(dropDownList.IsDisposed).IsTrue();
+    }
+
+    private const uint WM_KEYDOWN = 0x0100;
+
+    [DllImport("user32.dll", EntryPoint = "PostMessageW")]
+    private static extern bool PostMessage(IntPtr hWnd, uint msg, IntPtr wParam, IntPtr lParam);
+
+    private readonly record struct ListBrowsing(bool IsOpen, int SelectedIndex, DayOfWeek Day);
+
+    private readonly record struct ListResult(ListBrowsing Browsing, bool IsClosedByKey, DayOfWeek Day);
+
+    [Test]
+    [Arguments(Keys.Up,       Keys.Enter,  2, DayOfWeek.Tuesday)]
+    [Arguments(Keys.Down,     Keys.Enter,  4, DayOfWeek.Thursday)]
+    [Arguments(Keys.Down,     Keys.F4,     4, DayOfWeek.Thursday)]
+    [Arguments(Keys.Down,     Keys.Escape, 4, DayOfWeek.Wednesday)]
+    [Arguments(Keys.PageDown, Keys.Enter,  6, DayOfWeek.Saturday)]
+    [Arguments(Keys.End,      Keys.Enter,  6, DayOfWeek.Saturday)]
+    public async Task DropDownList_CommitsOnlyChosenValue(Keys browseKey, Keys closeKey, int expectedIndex, DayOfWeek expectedDay)
+    {
+        var result = WithGrid(form =>
+        {
+            var sample = (Sample)form.Grid.SelectedObject!;
+            var list = (ListBox)WinFormsAccessors.GetDropDownListBox(form.View);
+            var browsing = new ListBrowsing();
+            var isClosedByKey = true;
+            var step = 0;
+
+            sample.Day = DayOfWeek.Wednesday;
+
+            // Closes the list, as the main window does for some of the properties.
+            form.Grid.PropertyValueChanged += delegate { form.Grid.Refresh(); };
+
+            // The drop-down button, which F4 depends on, is shown only in the focused grid.
+            form.Grid.Focus();
+            form.Grid.SelectedGridItem = (GridItem)WinFormsAccessors.GetGridEntryFromRow(form.View, form.GetRow(nameof(Sample.Day)))!;
+
+            // F4Selection returns only when the list is closed. Timer ticks come after the posted keys are processed.
+            using var timer = new Timer { Interval = 20 };
+            timer.Tick += delegate
+            {
+                switch (step++)
+                {
+                    case 0:
+                        Press(browseKey);
+                        break;
+                    case 1:
+                        browsing = new ListBrowsing(IsOpen(), list.SelectedIndex, sample.Day);
+                        Press(closeKey);
+                        break;
+                    default:
+                        // The last tick may come after the list is closed.
+                        isClosedByKey = !IsOpen();
+                        Invoke(form.View, "CloseDropDown");
+                        break;
+                }
+            };
+            timer.Start();
+
+            Invoke(form.View, "F4Selection", true);
+
+            return new ListResult(browsing, isClosedByKey, sample.Day);
+
+            bool IsOpen() =>
+                GetField(form.View, "_dropDownHolder").GetValue(form.View) is Form { Visible: true };
+
+            void Press(Keys key) =>
+                PostMessage(list.Handle, WM_KEYDOWN, (IntPtr)(int)key, IntPtr.Zero);
+        });
+
+        await Assert.That(result).IsEqualTo(new ListResult(new ListBrowsing(true, expectedIndex, DayOfWeek.Wednesday), true, expectedDay));
     }
 
     [Test]

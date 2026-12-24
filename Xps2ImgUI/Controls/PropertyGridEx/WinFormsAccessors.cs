@@ -13,6 +13,7 @@ internal static class WinFormsAccessors
 
     private const string PropertyGridView = PropertyGridInternal + "PropertyGridView" + AssemblySuffix;
     private const string DropDownHolder   = PropertyGridInternal + "PropertyGridView+DropDownHolder" + AssemblySuffix;
+    private const string GridViewListBox  = PropertyGridInternal + "PropertyGridView+GridViewListBox" + AssemblySuffix;
     private const string GridViewTextBox  = PropertyGridInternal + "PropertyGridView+GridViewTextBox" + AssemblySuffix;
     private const string GridEntry        = PropertyGridInternal + "GridEntry" + AssemblySuffix;
     private const string GridErrorDialog  = PropertyGridInternal + "GridErrorDialog" + AssemblySuffix;
@@ -46,6 +47,11 @@ internal static class WinFormsAccessors
     [UnsafeAccessor(UnsafeAccessorKind.Method, Name = "get_EditTextBox")]
     [return: UnsafeAccessorType(GridViewTextBox)]
     public static extern object GetEditTextBox([UnsafeAccessorType(PropertyGridView)] object propertyGridView);
+
+    // Creates the list if there is none.
+    [UnsafeAccessor(UnsafeAccessorKind.Method, Name = "get_DropDownListBox")]
+    [return: UnsafeAccessorType(GridViewListBox)]
+    public static extern object GetDropDownListBox([UnsafeAccessorType(PropertyGridView)] object propertyGridView);
 
     [UnsafeAccessor(UnsafeAccessorKind.Method, Name = "set_ServiceProvider")]
     public static extern void SetServiceProvider([UnsafeAccessorType(PropertyGridView)] object propertyGridView, IServiceProvider? serviceProvider);

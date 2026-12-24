@@ -37,6 +37,8 @@ internal static partial class Win32Utils
     {
         public const int VK_DELETE = 0x2E;
         public const int VK_SPACE = 0x20;
+        public const int VK_UP = 0x26;
+        public const int VK_DOWN = 0x28;
     }
 
     extension(IntPtr intPtr)

@@ -634,6 +634,11 @@ internal sealed partial class PropertyGridEx : PropertyGrid, IMessageFilter
             return true;
         }
 
+        if (m.Msg == Win32Utils.Messages.WM_KEYDOWN && HandleDropDownListKey(m.HWnd, m.WParam.ToInt32()))
+        {
+            return true;
+        }
+
         if (_propertyGridView.Handle != m.HWnd)
         {
             return false;
@@ -676,6 +681,25 @@ internal sealed partial class PropertyGridEx : PropertyGrid, IMessageFilter
 
         bool IsInsideSplitter(Point point) =>
             WinFormsAccessors.SplitterInside(_propertyGridView, point.X);
+    }
+
+    // WinForms commits the value on each Up/Down press in the opened list, and the grid refresh on value change closes it. Only the selection is moved here: it is committed when the list is closed, unless by Esc.
+    private bool HandleDropDownListKey(IntPtr handle, int key)
+    {
+        if (key is not (Win32Utils.Keys.VK_UP or Win32Utils.Keys.VK_DOWN) ||
+            FromHandle(handle) is not ListBox list ||
+            list != WinFormsAccessors.GetDropDownListBox(_propertyGridView))
+        {
+            return false;
+        }
+
+        var index = list.SelectedIndex + (key == Win32Utils.Keys.VK_UP ? -1 : 1);
+        if (index >= 0 && index < list.Items.Count)
+        {
+            list.SelectedIndex = index;
+        }
+
+        return true;
     }
 
     // Check box rows handle their own clicks: a press over the glyph toggles it, and a double-click on the label or elsewhere in the value cell toggles it.
