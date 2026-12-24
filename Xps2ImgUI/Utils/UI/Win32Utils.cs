@@ -23,11 +23,14 @@ internal static partial class Win32Utils
         public const uint WM_LBUTTONDBLCLK = 0x0203;
         public const uint WM_CONTEXTMENU = 0x007B;
         public const uint WM_KEYDOWN = 0x0100;
+        public const uint WM_SYSCOMMAND = 0x0112;
+        public const uint WM_INITMENUPOPUP = 0x0117;
     }
 
     public static class Consts
     {
         public const uint HTCAPTION = 2;
+        public const int SC_RESTORE = 0xF120;
     }
 
     public static class Keys
@@ -92,7 +95,7 @@ internal static partial class Win32Utils
         public void StopFlashing() =>
             Flash(form, FLASHW_STOP, uint.MaxValue);
 
-        public void RemoveSystemMenuDisabledItems()
+        public void RemoveSystemMenuDisabledItems(bool keepRestore = false)
         {
             if (form.IsDisposed)
             {
@@ -108,14 +111,15 @@ internal static partial class Win32Utils
             var menuItemInfo =  new MENUITEMINFO
             {
                 cbSize = (uint)Marshal.SizeOf(typeof(MENUITEMINFO)),
-                fMask = MIIM_STATE | MIIM_FTYPE
+                fMask = MIIM_STATE | MIIM_ID | MIIM_FTYPE
             };
 
             for (var itemPosition = 0; itemPosition < GetMenuItemCount(hMenu);)
             {
                 if (GetMenuItemInfo(hMenu, (uint)itemPosition, true, ref menuItemInfo) &&
                     (menuItemInfo.fState & MFS_DISABLED) != 0 &&
-                    (menuItemInfo.fType & MFT_SEPARATOR) == 0)
+                    (menuItemInfo.fType & MFT_SEPARATOR) == 0 &&
+                    !(keepRestore && menuItemInfo.wID == Consts.SC_RESTORE))
                 {
                     RemoveMenu(hMenu, (uint)itemPosition, MF_BYPOSITION);
                     continue;
@@ -134,6 +138,9 @@ internal static partial class Win32Utils
 
         public void EnableSysClose(bool enable) =>
             EnableMenuItem(GetSystemMenu(form.Handle, false), SC_CLOSE, enable ? MF_ENABLED : MF_GRAYED);
+
+        public void EnableSysRestore() =>
+            EnableMenuItem(GetSystemMenu(form.Handle, false), Consts.SC_RESTORE, MF_ENABLED);
     }
 
     /// <summary>
@@ -247,6 +254,7 @@ internal static partial class Win32Utils
     private static partial int EnableMenuItem(IntPtr hMenu, int wIDEnableItem, uint wEnable);
 
     private const uint MIIM_STATE    = 0x00000001;
+    private const uint MIIM_ID       = 0x00000002;
     private const uint MIIM_FTYPE    = 0x00000100;
 
     private const uint MFS_DISABLED  = 0x00000003;

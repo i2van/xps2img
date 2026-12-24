@@ -122,7 +122,7 @@ public sealed partial class MainForm : Form, IFormLocalization, ISettings
 
     protected override void OnLoad(EventArgs e)
     {
-        this.RemoveSystemMenuDisabledItems();
+        this.RemoveSystemMenuDisabledItems(keepRestore: true);
 
         _handle = Handle;
 
@@ -291,6 +291,19 @@ public sealed partial class MainForm : Form, IFormLocalization, ISettings
         if (m.Msg == Win32Utils.Messages.WM_NCLBUTTONDBLCLK && m.WParam.GetInt() == Win32Utils.Consts.HTCAPTION)
         {
             CenterToParent();
+        }
+
+        // System disables Restore for the normal window each time system menu is shown.
+        if (m.Msg == Win32Utils.Messages.WM_INITMENUPOPUP)
+        {
+            this.EnableSysRestore();
+        }
+
+        // Low-order four bits are used by the system.
+        if (m.Msg == Win32Utils.Messages.WM_SYSCOMMAND && (m.WParam.GetInt() & 0xFFF0) == Win32Utils.Consts.SC_RESTORE && WindowState == FormWindowState.Normal)
+        {
+            CenterToParent();
+            return;
         }
 
         try
