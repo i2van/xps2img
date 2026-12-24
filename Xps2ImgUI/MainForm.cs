@@ -302,7 +302,7 @@ public sealed partial class MainForm : Form, IFormLocalization, ISettings
         // Low-order four bits are used by the system.
         if (m.Msg == Win32Utils.Messages.WM_SYSCOMMAND && (m.WParam.GetInt() & 0xFFF0) == Win32Utils.Consts.SC_RESTORE && WindowState == FormWindowState.Normal)
         {
-            CenterToParent();
+            CenterToCurrentScreen();
             return;
         }
 
@@ -314,6 +314,16 @@ public sealed partial class MainForm : Form, IFormLocalization, ISettings
         {
             // Weird error under Vista+ when pressing F1 in editors of file open dialog.
         }
+    }
+
+    // CenterToParent uses the screen with the mouse pointer, which might be another one if system menu is used from keyboard.
+    private void CenterToCurrentScreen()
+    {
+        var workingArea = Screen.FromControl(this).WorkingArea;
+
+        Location = new Point(
+            Math.Max(workingArea.X, workingArea.X + (workingArea.Width - Width) / 2),
+            Math.Max(workingArea.Y, workingArea.Y + (workingArea.Height - Height) / 2));
     }
 
     private bool IsShutdownConfirmed()
