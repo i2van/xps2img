@@ -182,6 +182,26 @@ public sealed class CommandLineReflectionTests
         await Assert.That(invalidProperties[0]).IsEqualTo(nameof(ValidatedOptions.Rejected));
     }
 
+    public sealed class UsageOptions
+    {
+        [Option("First line\nSecond line", 's', ArgumentExpectancy.Required)]
+        public string? Short { get; set; }
+
+        [Option("Third line", 'l', ArgumentExpectancy.Required)]
+        public string? LongOption { get; set; }
+    }
+
+    [Test]
+    public async Task GetUsageString_AlignsDescriptionsWithSpaces()
+    {
+        var usage = CommandLine.Parser.GetUsageString<UsageOptions>();
+
+        await Assert.That(usage).DoesNotContain("\t");
+        await Assert.That(usage).Contains("  -s, --short=short         First line" + Environment.NewLine);
+        await Assert.That(usage).Contains(Environment.NewLine + new string(' ', 28) + "Second line" + Environment.NewLine);
+        await Assert.That(usage).Contains("  -l, --long-option=option  Third line" + Environment.NewLine);
+    }
+
 #if DEBUG
     public sealed class ReadOnlyOptions
     {

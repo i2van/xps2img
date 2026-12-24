@@ -9,7 +9,7 @@ internal static class ColumnFormatter
     public const char Separator = '\x07';
     private static readonly char[] SeparatorArray = { Separator };
 
-    private const int TabSize = 8;
+    private const int TabSize = 4;
 
     public static StringBuilder Format(IList<string> lines)
     {
@@ -48,25 +48,20 @@ internal static class ColumnFormatter
             }
         }
 
-        // Calculate number of tabs.
+        // Align column widths to the next tab stop.
         for (var col = 0; col < maxLength.Length; col++)
         {
-            maxLength[col] = maxLength[col] / TabSize + 1;
+            maxLength[col] = (maxLength[col] / TabSize + 1) * TabSize;
         }
 
         var stringBuilder = new StringBuilder((int)(resultLength * 1.2));
 
-        // Format tabs.
+        // Pad all columns but the last one.
         foreach (var row in splitLines)
         {
             for (var col = 0; col < maxLength.Length && col < row.Length; col++)
             {
-                var tabs = row[col].Length / TabSize;
-                stringBuilder.Append(row[col]);
-                if (col != maxLength.Length - 1)
-                {
-                    stringBuilder.Append(new string('\t', maxLength[col] - tabs));
-                }
+                stringBuilder.Append(col != maxLength.Length - 1 ? row[col].PadRight(maxLength[col]) : row[col]);
             }
             stringBuilder.AppendLine();
         }
