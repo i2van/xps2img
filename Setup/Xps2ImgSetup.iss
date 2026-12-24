@@ -82,6 +82,7 @@
 
 #define X2IFileExtension        "x2i"
 #define XPSFileExtension        "xps"
+#define OXPSFileExtension       "oxps"
 #define X2IFileDescription      AppName + " Settings"
 
 #include "Include/Defaults.isi"

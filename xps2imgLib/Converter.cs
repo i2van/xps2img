@@ -9,6 +9,7 @@ using System.Windows.Media.Imaging;
 using System.Windows.Threading;
 using System.Windows.Xps.Packaging;
 
+using Xps2ImgLib.Oxps;
 using Xps2ImgLib.Utils;
 using Xps2ImgLib.Utils.Disposables;
 
@@ -64,6 +65,9 @@ public sealed partial class Converter : IDisposable
 
     private XpsDocument? _xpsDocument;
 
+    // ReSharper disable once IdentifierTypo
+    private OxpsPaginator? _oxpsPaginator;
+
     // Set by OpenDocument, which constructor runs via mediator.
     // ReSharper disable once IdentifierTypo
     private DocumentPaginator _documentPaginator = null!;
@@ -73,8 +77,14 @@ public sealed partial class Converter : IDisposable
 
     private void OpenDocument()
     {
-        _xpsDocument = new XpsDocument(XpsFileName, FileAccess.Read);
-        _documentPaginator = (_xpsDocument.GetFixedDocumentSequence() ?? new FixedDocumentSequence()).DocumentPaginator;
+        _oxpsPaginator = OxpsPaginator.TryOpen(XpsFileName);
+
+        if (_oxpsPaginator is null)
+        {
+            _xpsDocument = new XpsDocument(XpsFileName, FileAccess.Read);
+        }
+
+        _documentPaginator = _oxpsPaginator ?? (_xpsDocument?.GetFixedDocumentSequence() ?? new FixedDocumentSequence()).DocumentPaginator;
 
         PageCount = _documentPaginator.PageCount;
     }
@@ -86,10 +96,11 @@ public sealed partial class Converter : IDisposable
     {
         try
         {
-            if (_xpsDocument is not null)
+            if (_xpsDocument is not null || _oxpsPaginator is not null)
             {
                 FixDocumentMemoryLeak();
-                _xpsDocument.Close();
+                _xpsDocument?.Close();
+                _oxpsPaginator?.Dispose();
             }
         }
         catch

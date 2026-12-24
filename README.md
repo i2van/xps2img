@@ -20,6 +20,7 @@ Utility for converting [XPS](http://en.wikipedia.org/wiki/XML_Paper_Specificatio
 ## Features
 
 - Includes [CLI](#command-line-options) and [GUI Frontend](#gui-frontend) with full [command-line](#command-line-options) support.
+- Supports both XPS and [OXPS](https://en.wikipedia.org/wiki/Open_XML_Paper_Specification "Open XML Paper Specification") documents.
 - Supports main [image formats](#image-type).
 - Converts images to the specified [size](#image-size) or [DPI](#image-dpi).
 - Uses different [image pixel formats](#image-pixel-format).
@@ -53,7 +54,7 @@ See also [exit codes](#exit-codes).
 src-file
 ```
 
-Document to process. Required.
+XPS or OXPS document to process. Required. The format is detected by the document content, not by the file extension.
 
 ### Output Folder
 
@@ -514,7 +515,7 @@ Update check interval. Monthly by default.
 ### XPS Printing
 
 - Use any PDF reader for XPS printing.
-- Always print to [XPS](http://en.wikipedia.org/wiki/XML_Paper_Specification "XML Paper Specification"). The OXPS file format is not supported.
+- Both XPS and OXPS file formats are supported.
 - Use the following XPS printer settings for better quality: in the print dialog select **Microsoft XPS Document Writer**, open **Properties** → **Advanced...**, and under **Document Options** set **Images** to **PNG - Lossless compression**.
 
 ### Image Processing

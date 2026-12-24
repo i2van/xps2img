@@ -111,7 +111,10 @@ begin
     ssPostInstall:
     begin
       if WizardIsTaskSelected('{#Task_RegisterExtension}') then
+      begin
         MRU_Append('{#XPSFileExtension}', '{#AppExe}');
+        MRU_Append('{#OXPSFileExtension}', '{#AppExe}');
+      end;
     end;
   end;
 end;
@@ -122,6 +125,7 @@ begin
     usPostUninstall:
     begin
       MRU_Remove('{#XPSFileExtension}', '{#AppExe}');
+      MRU_Remove('{#OXPSFileExtension}', '{#AppExe}');
     end;
 
     usUninstall:

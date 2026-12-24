@@ -187,7 +187,7 @@ namespace Xps2Img.Shared.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to XPS Documents (*.xps)|*.xps|.
+        ///   Looks up a localized string similar to XPS Documents (*.xps;*.oxps)|*.xps;*.oxps|.
         /// </summary>
         public static string FilterXPSFiles {
             get {

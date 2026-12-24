@@ -143,8 +143,8 @@
     <comment>All Files (*.*)|*.*</comment>
   </data>
   <data name="FilterXPSFiles" xml:space="preserve">
-    <value>XPS-документи (*.xps)|*.xps|</value>
-    <comment>XPS Documents (*.xps)|*.xps|</comment>
+    <value>XPS-документи (*.xps;*.oxps)|*.xps;*.oxps|</value>
+    <comment>XPS Documents (*.xps;*.oxps)|*.xps;*.oxps|</comment>
   </data>
   <data name="FilterExeFiles" xml:space="preserve">
     <value>Виконувані файли (*.exe)|*.exe|</value>
