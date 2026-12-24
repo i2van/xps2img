@@ -1,5 +1,6 @@
 ﻿using System;
 using System.IO;
+using System.IO.Packaging;
 using System.Linq;
 using System.Text;
 using System.Threading;
@@ -64,6 +65,7 @@ public sealed partial class Converter : IDisposable
     public int PageCount { get; private set; }
 
     private XpsDocument? _xpsDocument;
+    private Package? _xpsPackage;
 
     // ReSharper disable once IdentifierTypo
     private OxpsPaginator? _oxpsPaginator;
@@ -82,9 +84,12 @@ public sealed partial class Converter : IDisposable
         if (_oxpsPaginator is null)
         {
             _xpsDocument = new XpsDocument(XpsFileName, FileAccess.Read);
+            _xpsPackage  = Package.Open(XpsFileName, FileMode.Open, FileAccess.Read, FileShare.Read);
         }
 
-        _documentPaginator = _oxpsPaginator ?? (_xpsDocument?.GetFixedDocumentSequence() ?? new FixedDocumentSequence()).DocumentPaginator;
+        _documentPaginator = _oxpsPaginator
+                             ?? (DocumentPaginator?)XpsPaginator.TryCreate(_xpsDocument!, _xpsPackage!)
+                             ?? new FixedDocumentSequence().DocumentPaginator;
 
         PageCount = _documentPaginator.PageCount;
     }
@@ -100,6 +105,7 @@ public sealed partial class Converter : IDisposable
             {
                 FixDocumentMemoryLeak();
                 _xpsDocument?.Close();
+                _xpsPackage?.Close();
                 _oxpsPaginator?.Dispose();
             }
         }
@@ -125,7 +131,7 @@ public sealed partial class Converter : IDisposable
     {
         if (_disposed)
         {
-            throw new ObjectDisposedException("Document is already closed.");
+            throw new ObjectDisposedException(null, Resources.Strings.DocumentIsClosed);
         }
 
         _mediator.Convert(

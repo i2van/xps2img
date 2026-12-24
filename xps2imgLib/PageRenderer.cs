@@ -1,8 +1,10 @@
 ﻿using System;
 using System.Drawing;
+using System.IO;
 using System.Windows.Documents;
 using System.Windows.Markup;
 using System.Windows.Media.Imaging;
+using System.Xml;
 
 namespace Xps2ImgLib;
 
@@ -85,7 +87,7 @@ internal sealed class PageRenderer : IPageRenderer
                 }
             }
         }
-        catch (XamlParseException ex)
+        catch (Exception ex) when (ex is XamlParseException or XmlException or InvalidDataException)
         {
             throw new ConversionFailedException(ex.Message, pageNumber + 1, ex);
         }

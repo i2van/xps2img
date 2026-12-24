@@ -37,8 +37,7 @@ internal sealed class OxpsConvertedDocument : IDisposable
         {
             _xpsDocument = new XpsDocument(_package, CompressionOption.NotCompressed, _packageUri.AbsoluteUri);
 
-            DocumentPaginator = (_xpsDocument.GetFixedDocumentSequence() ?? throw new InvalidDataException("Document has no pages.")).DocumentPaginator;
-            DocumentPaginator.ComputePageCount();
+            DocumentPaginator = XpsPaginator.TryCreate(_xpsDocument, _package) ?? throw new InvalidDataException(Resources.Strings.DocumentHasNoPages);
         }
         catch
         {

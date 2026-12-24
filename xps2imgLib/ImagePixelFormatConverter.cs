@@ -60,7 +60,7 @@ internal static class ImagePixelFormatConverter
             PixelFormat GetPixelFormat() =>
                 ImagePixelFormats.TryGetValue(imagePixelFormat, out var pixelFormat)
                     ? pixelFormat
-                    : throw new ArgumentOutOfRangeException(nameof(imagePixelFormat), imagePixelFormat, $"Unexpected: Unknown {nameof(ImagePixelFormat)}");
+                    : throw new ArgumentOutOfRangeException(nameof(imagePixelFormat), imagePixelFormat, string.Format(Resources.Strings.UnexpectedValueFormat, nameof(ImagePixelFormat), imagePixelFormat));
 
             bool TryGetPaletteSize(out int size) =>
                 PaletteSizes.TryGetValue(imagePixelFormat, out size);

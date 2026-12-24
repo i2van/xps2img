@@ -1,5 +1,5 @@
 ﻿using System;
-using System.Collections.Generic;
+using System.Collections.Concurrent;
 using System.IO;
 using System.Windows.Media.Imaging;
 
@@ -20,25 +20,19 @@ internal static class ImageWriter
             ImageType.Tiff => new TiffBitmapEncoder { Compression = (System.Windows.Media.Imaging.TiffCompressOption) imageOptions.TiffCompression },
             ImageType.Bmp  => new BmpBitmapEncoder(),
             ImageType.Gif  => new GifBitmapEncoder(),
-            _ => throw new InvalidOperationException($"Unknown image type '{imageType}'")
+            _ => throw new InvalidOperationException(string.Format(Resources.Strings.UnexpectedValueFormat, nameof(ImageType), imageType))
         };
     }
 
-    private static readonly Dictionary<ImageType, string> ImageTypeExtensions = new Dictionary<ImageType, string>();
+    private static readonly ConcurrentDictionary<ImageType, string> ImageTypeExtensions = [];
 
     public static string GetImageExtension(ImageType imageType, bool shortenExtension)
     {
-        if (!ImageTypeExtensions.TryGetValue(imageType, out var extension))
-        {
-            extension = CreateEncoder(imageType, new ImageOptions()).CodecInfo.FileExtensions.Split(',')[0];
-            if (shortenExtension && extension.Length > 4)
-            {
-                extension = extension.Remove(extension.Length - 2, 1);
-            }
-            ImageTypeExtensions[imageType] = extension;
-        }
+        var extension = ImageTypeExtensions.GetOrAdd(imageType, static type => CreateEncoder(type, new ImageOptions()).CodecInfo.FileExtensions.Split(',')[0]);
 
-        return extension;
+        return shortenExtension && extension.Length > 4
+                ? extension.Remove(extension.Length - 2, 1)
+                : extension;
     }
 
     public static void Write(string fileName, IPageRenderer pageRenderer)
@@ -109,7 +103,7 @@ internal static class ImageWriter
             return CropToFit(pageRenderer);
         }
 
-        throw new ArgumentOutOfRangeException(nameof(pageRenderer), pageCrop, "UNEXPECTED: Unknown page crop value");
+        throw new ArgumentOutOfRangeException(nameof(pageRenderer), pageCrop, string.Format(Resources.Strings.UnexpectedValueFormat, nameof(PageCrop), pageCrop));
     }
 
     private static BitmapSource CropToFit(IPageRenderer pageRenderer)

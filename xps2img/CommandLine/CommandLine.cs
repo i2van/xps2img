@@ -1,7 +1,6 @@
 ﻿using System;
 using System.Globalization;
 using System.IO;
-using System.Windows.Markup;
 
 using CommandLine;
 
@@ -59,7 +58,7 @@ internal static class CommandLine
 
         var conversionException = ex as ConversionFailedException;
 
-        var page = launchedAsInternal && conversionException is { InnerException: XamlParseException }
+        var page = launchedAsInternal && conversionException is { InnerException: not null }
                     ? conversionException.Page
                     : -1;
 

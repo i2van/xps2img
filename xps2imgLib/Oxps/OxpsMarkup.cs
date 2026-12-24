@@ -152,7 +152,7 @@ internal static partial class OxpsMarkup
         }
     }
 
-    private static bool IsExternal(string uri) =>
+    public static bool IsExternal(string uri) =>
         uri.StartsWith("//", StringComparison.Ordinal) || uri.Contains('\\') || Uri.TryCreate(uri, UriKind.Absolute, out _);
 
     [GeneratedRegex(@"\{StaticResource\s+(?<key>[^}\s]+)\s*\}")]

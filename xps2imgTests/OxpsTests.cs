@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.IO;
 using System.IO.Compression;
 using System.Threading.Tasks;
@@ -106,8 +107,6 @@ public sealed class OxpsTests
 
     [Test]
     [Arguments("""<ObjectDataProvider xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" />""")]
-    [Arguments("""<Canvas Cursor="\\localhost\share\1.cur" />""")]
-    [Arguments("""<Canvas><Canvas.Cursor>\\localhost\share\1.cur</Canvas.Cursor></Canvas>""")]
     [Arguments("""<Glyphs xml:base="http://localhost/" FontUri="1.odttf" FontRenderingEmSize="10" OriginX="0" OriginY="0" UnicodeString="1" Fill="#FF000000" />""")]
     [Arguments("""<Canvas""")]
     public async Task Converter_RejectsInvalidPage(string content)
@@ -123,6 +122,196 @@ public sealed class OxpsTests
         var exception = await Assert.That(() => converter.Convert(CreateParameters(converter, folder.Path))).Throws<ConversionFailedException>();
 
         await Assert.That(exception!.Page).IsEqualTo(2);
+    }
+
+    // WPF is able to load the existing cursor, so the page is converted unless it is checked.
+    [Test]
+    [Arguments("""<Canvas Cursor="{cursor}" />""")]
+    [Arguments("""<Canvas><Canvas.Cursor>{cursor}</Canvas.Cursor></Canvas>""")]
+    [Arguments("""<Canvas FrameworkElement.Cursor="{cursor}" />""")]
+    [Arguments("""<Canvas xmlns:wpf="http://schemas.microsoft.com/winfx/2006/xaml/presentation" wpf:FrameworkElement.Cursor="{cursor}" />""")]
+    [Arguments("""<FixedPage.Resources><ResourceDictionary Source="../Resources/Shared.dict" /></FixedPage.Resources><Path Data="M 0,0 L 50,0 50,50 Z" Fill="{StaticResource Visual}" />""")]
+    public async Task Converter_RejectsCursor(string content)
+    {
+        using var folder = new TempFolder();
+
+        folder.SharedDictionary = AddCursor(
+            """
+            <ResourceDictionary xmlns="{ns}" xmlns:x="{ns}/resourcedictionary-key">
+              <VisualBrush x:Key="Visual" Viewbox="0,0,1,1" Viewport="0,0,1,1" ViewboxUnits="Absolute" ViewportUnits="Absolute">
+                <VisualBrush.Visual><Canvas Cursor="{cursor}" /></VisualBrush.Visual>
+              </VisualBrush>
+            </ResourceDictionary>
+            """);
+
+        var page = AddCursor($$"""<FixedPage xmlns="{ns}" Width="100" Height="100" xml:lang="en-US">{{content}}</FixedPage>""");
+
+        foreach (var ns in new[] { Xps, Oxps })
+        {
+            // Dictionary is shared by the last two pages.
+            var fileName = folder.CreateDocument(ns == Xps ? "document.xps" : "document.oxps", ns, CompatibilityPage, page, page);
+
+            using var converter = Converter.Create(fileName);
+
+            List<ConversionFailedException> exceptions = [];
+            converter.OnError += (_, args) => exceptions.Add((ConversionFailedException)args.Exception);
+
+            var parameters = CreateParameters(converter, folder.Path);
+            parameters.IgnoreErrors = true;
+
+            converter.Convert(parameters);
+
+            await Assert.That(string.Join(',', exceptions.ConvertAll(static ex => ex.Page))).IsEqualTo("2,3");
+            await Assert.That(exceptions.TrueForAll(static ex => ex.Message.Contains("Cursor"))).IsTrue();
+        }
+    }
+
+    [Test]
+    [Arguments("""<FixedDocument xmlns="{ns}" Cursor="{cursor}"><PageContent Source="../Pages/1.fpage" /></FixedDocument>""")]
+    [Arguments("""<FixedDocument xmlns="{ns}"><PageContent><FixedPage Width="100" Height="100"><Canvas Cursor="{cursor}" /></FixedPage></PageContent></FixedDocument>""")]
+    // WPF loads the first page along with the document.
+    [Arguments("""<FixedDocument xmlns="{ns}"><PageContent Source="../Pages/2.fpage" /><PageContent Source="../Pages/1.fpage" /></FixedDocument>""")]
+    // WPF uses the second page only.
+    [Arguments("""<FixedDocument xmlns="{ns}" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:v2="urn:v2"><mc:AlternateContent><mc:Choice Requires="v2"><PageContent Source="../Pages/1.fpage" /></mc:Choice><mc:Fallback><PageContent Source="../Pages/2.fpage" /></mc:Fallback></mc:AlternateContent></FixedDocument>""")]
+    public async Task Converter_RejectsDocumentWithCursor(string document)
+    {
+        using var folder = new TempFolder();
+
+        folder.Document = AddCursor(document);
+
+        var fileName = folder.CreateDocument("document.xps", Xps,
+            SharedDictionaryPage,
+            AddCursor("""<FixedPage xmlns="{ns}" Width="100" Height="100"><Canvas Cursor="{cursor}" /></FixedPage>"""));
+
+        var exception = await Assert.That(() => Converter.Create(fileName).Dispose()).Throws<InvalidDataException>();
+
+        await Assert.That(exception!.Message).Contains("Cursor");
+    }
+
+    private static string AddCursor(string markup) =>
+        markup.Replace("{cursor}", Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Windows), "Cursors", "aero_arrow.cur"));
+
+    [Test]
+    // The same document is used twice.
+    [Arguments("""<FixedDocumentSequence xmlns="{ns}"><DocumentReference Source="Documents/1.fdoc" /><DocumentReference Source="Documents/1.fdoc" /></FixedDocumentSequence>""", null, 2)]
+    [Arguments("""<FixedDocumentSequence xmlns="{ns}" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:v2="urn:v2"><mc:AlternateContent><mc:Choice Requires="v2"><DocumentReference Source="Documents/1.fdoc" /></mc:Choice><mc:Fallback><DocumentReference Source="Documents/1.fdoc" /></mc:Fallback></mc:AlternateContent></FixedDocumentSequence>""", null, 1)]
+    // Extensions are ignored by WPF.
+    [Arguments(null, """<FixedDocument xmlns="{ns}" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:v2="urn:v2" mc:Ignorable="v2"><PageContent v2:Source="http://localhost/" v2:Cursor="1" Source="../Pages/1.fpage"><v2:Cursor Cursor="1" /></PageContent></FixedDocument>""", 1)]
+    public async Task Converter_ConvertsValidDocument(string? sequence, string? document, int pageCount)
+    {
+        using var folder = new TempFolder();
+
+        folder.Sequence = sequence;
+        folder.Document = document;
+
+        using var converter = Converter.Create(folder.CreateDocument("document.xps", Xps, SharedDictionaryPage));
+
+        converter.Convert(CreateParameters(converter, folder.Path));
+
+        await Assert.That(Directory.GetFiles(folder.Path, "*.png").Length).IsEqualTo(pageCount);
+    }
+
+    [Test]
+    [Arguments(null, """<FixedPage xmlns="{ns}" Width="100" Height="100"><Canvas Cursor="{cursor}" /></FixedPage>""")]
+    [Arguments("""<FixedDocument xmlns="{ns}" Unknown="1"><PageContent Source="../Pages/1.fpage" /><PageContent Source="../Pages/2.fpage" /><PageContent Source="../Pages/3.fpage" /></FixedDocument>""", CompatibilityPage)]
+    public async Task Converter_ConvertsDocumentOnceIfItIsInvalid(string? document, string firstPage)
+    {
+        using var folder = new TempFolder();
+
+        folder.Document = document;
+
+        var fileName = folder.CreateDocument("document.oxps", Oxps,
+            AddCursor(firstPage),
+            CompatibilityPage,
+            SharedDictionaryPage);
+
+        using var converter = Converter.Create(fileName);
+
+        List<ConversionFailedException> exceptions = [];
+        converter.OnError += (_, args) => exceptions.Add((ConversionFailedException)args.Exception);
+
+        var parameters = CreateParameters(converter, folder.Path);
+        parameters.IgnoreErrors = true;
+
+        converter.Convert(parameters);
+
+        await Assert.That(string.Join(',', exceptions.ConvertAll(static ex => ex.Page))).IsEqualTo("1,2");
+        await Assert.That(exceptions[1].InnerException).IsSameReferenceAs(exceptions[0].InnerException);
+        await Assert.That(Directory.GetFiles(folder.Path, "*.png").Length).IsEqualTo(1);
+    }
+
+    [Test]
+    public async Task Converter_IgnoresInvalidPageWhichIsNotRequested()
+    {
+        using var folder = new TempFolder();
+
+        // The whole document is converted because of the first page.
+        var fileName = folder.CreateDocument("document.oxps", Oxps, CompatibilityPage, "<FixedPage");
+
+        using var converter = Converter.Create(fileName);
+
+        var parameters = CreateParameters(converter, folder.Path);
+        parameters.EndPage = 1;
+
+        converter.Convert(parameters);
+
+        await Assert.That(Directory.GetFiles(folder.Path, "*.png").Length).IsEqualTo(1);
+    }
+
+    [Test]
+    [Arguments("""<Canvas Name="Canvas" />""", true)]
+    [Arguments("""<Canvas Cursor="1.cur" />""", false)]
+    [Arguments("""<Canvas><Canvas.Cursor>1.cur</Canvas.Cursor></Canvas>""", false)]
+    [Arguments("""<Glyphs FontUri="\\localhost\1.odttf" />""", false)]
+    [Arguments("""<Glyphs xml:base="http://localhost/" FontUri="1.odttf" />""", false)]
+    public async Task IsSafe_AcceptsXpsMarkupOnly(string content, bool isSafe) =>
+        await Assert.That(OxpsMarkup.IsSafe(XDocument.Parse($"""<FixedPage xmlns="{Xps}">{content}</FixedPage>"""))).IsEqualTo(isSafe);
+
+    [Test]
+    [Arguments("en-US", "Page markup is invalid.", "Unexpected: Unknown PageCrop value '42'.", "Document is already closed.")]
+    [Arguments("uk-UA", "Розмітка сторінки некоректна.", "Неочікувана помилка: Невідоме значення PageCrop '42'.", "Документ уже закрито.")]
+    public async Task Converter_LocalizesExceptions(string culture, string invalidPage, string unknownPageCrop, string closedDocument)
+    {
+        const string page =
+            """
+            <FixedPage xmlns="{ns}" Width="100" Height="100" xml:lang="en-US">
+              <ObjectDataProvider xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" />
+            </FixedPage>
+            """;
+
+        CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo(culture);
+
+        using var folder = new TempFolder();
+
+        var invalidFile = folder.CreateDocument("invalid.oxps", Oxps, page);
+        var validFile   = folder.CreateDocument("valid.oxps", Oxps, SharedDictionaryPage);
+
+        await Assert.That(GetMessage(invalidFile, PageCrop.None)).IsEqualTo(invalidPage);
+        await Assert.That(GetMessage(validFile, (PageCrop)42)).StartsWith(unknownPageCrop);
+        await Assert.That(GetMessage(validFile, PageCrop.None, true)).IsEqualTo(closedDocument);
+
+        string? GetMessage(string fileName, PageCrop pageCrop, bool close = false)
+        {
+            using var converter = Converter.Create(fileName);
+
+            var parameters = CreateParameters(converter, folder.Path);
+            parameters.PageCrop = pageCrop;
+
+            if (close)
+            {
+                converter.Dispose();
+            }
+
+            try
+            {
+                converter.Convert(parameters);
+                return null;
+            }
+            catch (Exception ex)
+            {
+                return ex.Message;
+            }
+        }
     }
 
     [Test]
@@ -163,6 +352,14 @@ public sealed class OxpsTests
     {
         public string Path { get; } = Directory.CreateTempSubdirectory("xps2img").FullName;
 
+        public string SharedDictionary { get; set; } = OxpsTests.SharedDictionary;
+
+        // Refers to the only document by default.
+        public string? Sequence { get; set; }
+
+        // Refers to all the pages by default.
+        public string? Document { get; set; }
+
         public void Dispose() =>
             Directory.Delete(Path, true);
 
@@ -185,7 +382,7 @@ public sealed class OxpsTests
                 """);
 
             AddRelationships("_rels/.rels", "fixedrepresentation", "/FixedDocumentSequence.fdseq");
-            AddText("FixedDocumentSequence.fdseq", """<FixedDocumentSequence xmlns="{ns}"><DocumentReference Source="Documents/1.fdoc" /></FixedDocumentSequence>""");
+            AddText("FixedDocumentSequence.fdseq", Sequence ?? """<FixedDocumentSequence xmlns="{ns}"><DocumentReference Source="Documents/1.fdoc" /></FixedDocumentSequence>""");
 
             List<string> pageContents = [];
 
@@ -196,7 +393,7 @@ public sealed class OxpsTests
                 AddRelationships($"Pages/_rels/{i}.fpage.rels", "required-resource", "/Resources/Shared.dict", "/Resources/Images/1.png");
             }
 
-            AddText("Documents/1.fdoc", $$"""<FixedDocument xmlns="{ns}">{{string.Concat(pageContents)}}</FixedDocument>""");
+            AddText("Documents/1.fdoc", Document ?? $$"""<FixedDocument xmlns="{ns}">{{string.Concat(pageContents)}}</FixedDocument>""");
             AddText("Resources/Shared.dict", SharedDictionary);
 
             var encoder = new PngBitmapEncoder();

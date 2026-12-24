@@ -40,7 +40,7 @@ internal static partial class OxpsConverter
 
         if (!parts.TryGetValue(ContentTypesPart, out var contentTypesPart))
         {
-            throw new InvalidDataException($"{ContentTypesPart} is missing.");
+            throw new InvalidDataException(string.Format(Resources.Strings.DocumentPartIsMissingFormat, ContentTypesPart));
         }
 
         var contentTypes = Load(contentTypesPart);
@@ -62,7 +62,19 @@ internal static partial class OxpsConverter
                 continue;
             }
 
-            var document = Load(content);
+            XDocument document;
+
+            try
+            {
+                document = Load(content);
+            }
+            // Invalid page should not affect the other ones.
+            catch (XmlException)
+            {
+                stream.Write(content);
+                continue;
+            }
+
             convert(document);
             Save(document, stream);
         }

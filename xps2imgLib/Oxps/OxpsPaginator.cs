@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.IO.Packaging;
 using System.Linq;
+using System.Runtime.ExceptionServices;
 using System.Windows;
 using System.Windows.Documents;
 using System.Windows.Markup;
@@ -25,6 +26,9 @@ internal sealed class OxpsPaginator : DocumentPaginator, IDisposable
     private readonly Dictionary<Uri, XDocument?> _sharedDictionaries = [];
 
     private OxpsConvertedDocument? _convertedDocument;
+
+    // The document is not converted again if it is invalid.
+    private ExceptionDispatchInfo? _convertedDocumentError;
 
     // The same page is requested several times if it is cropped.
     private FixedPage? _lastPage;
@@ -99,7 +103,7 @@ internal sealed class OxpsPaginator : DocumentPaginator, IDisposable
             return new DocumentPage(_lastPage, size, box, box);
         }
         // Page markup or package is invalid.
-        catch (Exception ex) when (ex is XmlException or InvalidDataException or FormatException or ArgumentException or InvalidOperationException)
+        catch (Exception ex) when (IsInvalidContent(ex))
         {
             throw new ConversionFailedException(ex.Message, pageNumber + 1, ex);
         }
@@ -143,13 +147,26 @@ internal sealed class OxpsPaginator : DocumentPaginator, IDisposable
 
     private DocumentPage GetConvertedPage(int pageNumber)
     {
-        _convertedDocument ??= new OxpsConvertedDocument(_oxpsFileName);
+        _convertedDocumentError?.Throw();
+
+        try
+        {
+            _convertedDocument ??= new OxpsConvertedDocument(_oxpsFileName);
+        }
+        catch (Exception ex) when (IsInvalidContent(ex))
+        {
+            _convertedDocumentError = ExceptionDispatchInfo.Capture(ex);
+            throw;
+        }
 
         var page = _convertedDocument.DocumentPaginator.GetPage(pageNumber);
 
         // WPF returns empty page if its markup is invalid.
-        return page.Size.IsEmpty ? throw new InvalidDataException("Page markup is invalid.") : page;
+        return page.Size.IsEmpty ? throw new InvalidDataException(Resources.Strings.PageMarkupIsInvalid) : page;
     }
+
+    private static bool IsInvalidContent(Exception ex) =>
+        ex is XamlParseException or XmlException or InvalidDataException or FormatException or ArgumentException or InvalidOperationException;
 
     private XDocument? LoadSharedDictionary(Uri dictionaryPart)
     {
@@ -166,7 +183,7 @@ internal sealed class OxpsPaginator : DocumentPaginator, IDisposable
         LoadMarkup(part).Root!
             .Elements(OxpsMarkup.Xps + element)
             .Select(reference => PackUriHelper.ResolvePartUri(part, new Uri(
-                reference.Attribute("Source")?.Value ?? throw new InvalidDataException($"{element} has no Source."), UriKind.Relative)));
+                reference.Attribute("Source")?.Value ?? throw new InvalidDataException(string.Format(Resources.Strings.ElementAttributeIsMissingFormat, element, "Source")), UriKind.Relative)));
 
     private XDocument LoadMarkup(Uri part)
     {
