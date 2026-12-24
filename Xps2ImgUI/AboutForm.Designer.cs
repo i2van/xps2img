@@ -62,7 +62,7 @@
             // copyrightLabel
             // 
             this.copyrightLabel.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.copyrightLabel.ForeColor = System.Drawing.SystemColors.ControlDark;
+            this.copyrightLabel.ForeColor = System.Drawing.SystemColors.GrayText;
             this.copyrightLabel.Location = new System.Drawing.Point(0, 0);
             this.copyrightLabel.Name = "copyrightLabel";
             this.copyrightLabel.Size = new System.Drawing.Size(255, 23);
@@ -104,6 +104,7 @@
             // checkForUpdatesLinkLabel
             // 
             this.checkForUpdatesLinkLabel.AutoSize = true;
+            this.checkForUpdatesLinkLabel.DisabledLinkColor = System.Drawing.SystemColors.GrayText;
             this.checkForUpdatesLinkLabel.Location = new System.Drawing.Point(76, 75);
             this.checkForUpdatesLinkLabel.Name = "checkForUpdatesLinkLabel";
             this.checkForUpdatesLinkLabel.Size = new System.Drawing.Size(138, 13);

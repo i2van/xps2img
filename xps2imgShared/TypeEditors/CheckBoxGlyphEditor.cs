@@ -21,9 +21,6 @@ public sealed class CheckBoxGlyphEditor : UITypeEditor
 
     private static readonly PointF[] DesignTick = [new(1.95f, 6.15f), new(4.95f, 9.15f), new(11.05f, 3.05f)];
 
-    private static readonly Color BorderColor         = Color.FromArgb(0x33, 0x33, 0x33);
-    private static readonly Color DisabledBorderColor = Color.FromArgb(0xCC, 0xCC, 0xCC);
-
     public override bool GetPaintValueSupported(ITypeDescriptorContext? context) =>
         true;
 
@@ -51,7 +48,7 @@ public sealed class CheckBoxGlyphEditor : UITypeEditor
         var scale = box.Width / DesignSize;
         var borderWidth = Math.Max(1, (int)Math.Round(scale));
 
-        using var foreBrush = new SolidBrush(GetForeColor(disabled));
+        var foreBrush = disabled ? SystemBrushes.GrayText : SystemBrushes.WindowText;
 
         graphics.FillRectangle(foreBrush, box);
         graphics.FillRectangle(SystemBrushes.Window, Rectangle.Inflate(box, -borderWidth, -borderWidth));
@@ -75,11 +72,6 @@ public sealed class CheckBoxGlyphEditor : UITypeEditor
         graphics.SmoothingMode = smoothingMode;
         graphics.PixelOffsetMode = pixelOffsetMode;
     }
-
-    private static Color GetForeColor(bool disabled) =>
-        SystemInformation.HighContrast
-            ? disabled ? SystemColors.GrayText : SystemColors.WindowText
-            : disabled ? DisabledBorderColor : BorderColor;
 
     private static bool IsReadOnly(ITypeDescriptorContext? context) =>
         context is { PropertyDescriptor.IsReadOnly: true } ||

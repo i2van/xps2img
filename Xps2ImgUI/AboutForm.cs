@@ -29,7 +29,9 @@ internal sealed partial class AboutForm : Form, IFormLocalization
             iconPictureBox.Image = IconExtractor.SplitIcon(iconExtractor.GetIcon(0))[0].ToBitmap();
         }
 
-        checkForUpdatesLinkLabel.Enabled = CheckForUpdatesEnabled;
+        // Disabled link color is not used if the whole label is disabled.
+        checkForUpdatesLinkLabel.Links[0].Enabled = CheckForUpdatesEnabled;
+        checkForUpdatesLinkLabel.TabStop = CheckForUpdatesEnabled;
 
         base.OnLoad(e);
     }
@@ -71,6 +73,12 @@ internal sealed partial class AboutForm : Form, IFormLocalization
 
     private void CheckForUpdatesLinkLabelLinkClicked(object? sender, LinkLabelLinkClickedEventArgs e)
     {
+        // Disabled link still might be activated by assistive technology.
+        if (!CheckForUpdatesEnabled)
+        {
+            return;
+        }
+
         CheckForUpdates = true;
         Close();
     }

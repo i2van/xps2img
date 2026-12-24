@@ -155,7 +155,7 @@ internal sealed class SplitButton : Button
         }
         else if (e.KeyCode.Equals(Keys.Apps))
         {
-            if (MouseButtons == MouseButtons.None && !_isSplitMenuVisible)
+            if (_showSplit && MouseButtons == MouseButtons.None && !_isSplitMenuVisible)
             {
                 ShowContextMenuStrip();
             }
@@ -267,7 +267,11 @@ internal sealed class SplitButton : Button
         var bounds = ClientRectangle;
 
         // draw the button background as according to the current state.
-        if (State != PushButtonState.Pressed && IsDefault && !Application.RenderWithVisualStyles)
+        if (Application.IsDarkModeEnabled)
+        {
+            DrawDarkButton(g, bounds);
+        }
+        else if (State != PushButtonState.Pressed && IsDefault && !Application.RenderWithVisualStyles)
         {
             var backgroundBounds = bounds;
             backgroundBounds.Inflate(-1, -1);
@@ -291,6 +295,9 @@ internal sealed class SplitButton : Button
                           bounds.Width - /*_dropDownRectangle.Width -*/ internalBorder - 2,
                           bounds.Height - internalBorder * 2 + 2);
 
+        // Button shadow is barely visible on the dark button.
+        var splitPen = Application.IsDarkModeEnabled && Enabled ? SystemPens.GrayText : SystemPens.ButtonShadow;
+
         //bool drawSplitLine = (State == PushButtonState.Hot || State == PushButtonState.Pressed || !Application.RenderWithVisualStyles);
 
 
@@ -302,8 +309,9 @@ internal sealed class SplitButton : Button
             //if (drawSplitLine)
             {
                 // draw two lines at the edge of the dropdown button
-                g.DrawLine(SystemPens.ButtonShadow, bounds.Left + SplitSectionWidth, BorderSize, bounds.Left + SplitSectionWidth, bounds.Bottom - BorderSize);
-                g.DrawLine(SystemPens.ButtonFace, bounds.Left + SplitSectionWidth + 1, BorderSize, bounds.Left + SplitSectionWidth + 1, bounds.Bottom - BorderSize);
+                g.DrawLine(splitPen, bounds.Left + SplitSectionWidth, BorderSize, bounds.Left + SplitSectionWidth, bounds.Bottom - BorderSize);
+                if (!Application.IsDarkModeEnabled)
+                    g.DrawLine(SystemPens.ButtonFace, bounds.Left + SplitSectionWidth + 1, BorderSize, bounds.Left + SplitSectionWidth + 1, bounds.Bottom - BorderSize);
             }
         }
         else
@@ -311,8 +319,9 @@ internal sealed class SplitButton : Button
             //if (drawSplitLine)
             {
                 // draw two lines at the edge of the dropdown button
-                g.DrawLine(SystemPens.ButtonShadow, bounds.Right - SplitSectionWidth, BorderSize, bounds.Right - SplitSectionWidth, bounds.Bottom - BorderSize);
-                g.DrawLine(SystemPens.ButtonFace, bounds.Right - SplitSectionWidth - 1, BorderSize, bounds.Right - SplitSectionWidth - 1, bounds.Bottom - BorderSize);
+                g.DrawLine(splitPen, bounds.Right - SplitSectionWidth, BorderSize, bounds.Right - SplitSectionWidth, bounds.Bottom - BorderSize);
+                if (!Application.IsDarkModeEnabled)
+                    g.DrawLine(SystemPens.ButtonFace, bounds.Right - SplitSectionWidth - 1, BorderSize, bounds.Right - SplitSectionWidth - 1, bounds.Bottom - BorderSize);
             }
         }
 
@@ -327,6 +336,29 @@ internal sealed class SplitButton : Button
         {
             ControlPaint.DrawFocusRectangle(g, focusRect);
         }
+    }
+
+    // Button renderer supports light theme only.
+    private void DrawDarkButton(Graphics g, Rectangle bounds)
+    {
+        const string darkButtonClass = "DarkMode_Explorer::Button";
+        const int pushButtonPart = 1;
+
+        // Text drawn by the base class is not aligned with the split button one, so it has to be painted over.
+        if (!Application.RenderWithVisualStyles || !VisualStyleRenderer.IsElementDefined(VisualStyleElement.CreateElement(darkButtonClass, pushButtonPart, (int)State)))
+        {
+            g.FillRectangle(State == PushButtonState.Pressed ? SystemBrushes.ControlDark : SystemBrushes.Control, bounds);
+            g.DrawRectangle(SystemPens.GrayText, 0, 0, bounds.Width - 1, bounds.Height - 1);
+            return;
+        }
+
+        ButtonRenderer.DrawParentBackground(g, bounds, this);
+
+        // Standard dark button has no transparent right and bottom edges unlike the themed one.
+        bounds.Width++;
+        bounds.Height++;
+
+        new VisualStyleRenderer(darkButtonClass, pushButtonPart, (int)State).DrawBackground(g, bounds);
     }
 
     private void PaintTextAndImage(Graphics g, Rectangle bounds)
@@ -358,6 +390,8 @@ internal sealed class SplitButton : Button
         {
             if (Enabled)
                 TextRenderer.DrawText(g, Text, Font, textRectangle, ForeColor, _textFormatFlags);
+            else if (Application.IsDarkModeEnabled)
+                TextRenderer.DrawText(g, Text, Font, textRectangle, SystemColors.GrayText, _textFormatFlags);
             else
                 ControlPaint.DrawStringDisabled(g, Text, Font, BackColor, textRectangle, _textFormatFlags);
         }
@@ -372,7 +406,7 @@ internal sealed class SplitButton : Button
 
         var arrow = new[] { new Point(middle.X - 4, middle.Y - 1), new Point(middle.X + 1, middle.Y - 1), new Point(middle.X-2, middle.Y + 2) };
 
-        g.FillPolygon(Enabled ? SystemBrushes.ControlText : SystemBrushes.ButtonShadow, arrow);
+        g.FillPolygon(Enabled ? SystemBrushes.ControlText : Application.IsDarkModeEnabled ? SystemBrushes.GrayText : SystemBrushes.ButtonShadow, arrow);
     }
 
     public override Size GetPreferredSize(Size proposedSize)
@@ -669,12 +703,12 @@ internal sealed class SplitButton : Button
             return;
         }
 
-        State = PushButtonState.Pressed;
-
         if (SplitMenuStrip is null)
         {
             return;
         }
+
+        State = PushButtonState.Pressed;
 
         SplitMenuShowing?.Invoke(this, EventArgs.Empty);
 
