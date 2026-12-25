@@ -551,7 +551,7 @@ namespace Xps2Img.Shared.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Ignore conversion errors. No by default..
+        ///   Looks up a localized string similar to Ignore conversion errors. Off by default..
         /// </summary>
         public static string Options_IgnoreErrorsDescription {
             get {
@@ -578,7 +578,7 @@ namespace Xps2Img.Shared.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Do not overwrite existing images. No by default. Will be reset if any image-related option is changed..
+        ///   Looks up a localized string similar to Do not overwrite existing images. Off by default. Will be reset if any image-related option is changed..
         /// </summary>
         public static string Options_IgnoreExistingDescription {
             get {
@@ -882,7 +882,7 @@ namespace Xps2Img.Shared.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Use image DPI instead of size. Yes by default..
+        ///   Looks up a localized string similar to Use image DPI instead of size. On by default..
         /// </summary>
         public static string Options_PreferDpiOverSizeDescription {
             get {
@@ -1097,7 +1097,7 @@ namespace Xps2Img.Shared.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Test mode: write no files. No by default..
+        ///   Looks up a localized string similar to Test mode: write no files. Off by default..
         /// </summary>
         public static string Options_TestDescription {
             get {
@@ -1152,7 +1152,7 @@ namespace Xps2Img.Shared.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Use the document name as the image prefix, e.g. MyDocument-01.png. No by default..
+        ///   Looks up a localized string similar to Use the document name as the image prefix, e.g. MyDocument-01.png. Off by default..
         /// </summary>
         public static string Options_UseFileNameAsImageNameDescription {
             get {

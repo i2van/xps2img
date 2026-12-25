@@ -335,8 +335,8 @@
     <comment>Image DPI Instead of Size</comment>
   </data>
   <data name="Options_PreferDpiOverSizeDescription" xml:space="preserve">
-    <value>Використовувати DPI зображення замість розміру. Так, якщо не задано.</value>
-    <comment>Use image DPI instead of size. Yes by default.</comment>
+    <value>Використовувати DPI зображення замість розміру. За замовчуванням увімкнено.</value>
+    <comment>Use image DPI instead of size. On by default.</comment>
   </data>
   <data name="Options_RequiredSizeName" xml:space="preserve">
     <value>Розмір зображення</value>
@@ -487,8 +487,8 @@
     <comment>Image Prefix Includes Document Name</comment>
   </data>
   <data name="Options_UseFileNameAsImageNameDescription" xml:space="preserve">
-    <value>Використовувати ім'я документа як префікс імені зображення: MyDocument-01.png. Ні, якщо не задано.</value>
-    <comment>Use the document name as the image prefix, e.g. MyDocument-01.png. No by default.</comment>
+    <value>Використовувати ім'я документа як префікс імені зображення: MyDocument-01.png. За замовчуванням вимкнено.</value>
+    <comment>Use the document name as the image prefix, e.g. MyDocument-01.png. Off by default.</comment>
   </data>
   <data name="Options_UseFileNameAsImageNameCmdDescription" xml:space="preserve">
     <value>Використовувати ім'я документа як префікс імені зображення: MyDocument-01.png</value>
@@ -571,8 +571,8 @@
     <comment>Ignore Existing Images</comment>
   </data>
   <data name="Options_IgnoreExistingDescription" xml:space="preserve">
-    <value>Не перезаписувати наявні зображення. Ні, якщо не задано. Опцію буде повернуто в початковий стан у випадку зміни будь-якої опції зображення.</value>
-    <comment>Do not overwrite existing images. No by default. Will be reset if any image-related option is changed.</comment>
+    <value>Не перезаписувати наявні зображення. За замовчуванням вимкнено. Опцію буде повернуто в початковий стан у випадку зміни будь-якої опції зображення.</value>
+    <comment>Do not overwrite existing images. Off by default. Will be reset if any image-related option is changed.</comment>
   </data>
   <data name="Options_IgnoreExistingCmdDescription" xml:space="preserve">
     <value>Не перезаписувати наявні зображення</value>
@@ -583,8 +583,8 @@
     <comment>Ignore Conversion Errors</comment>
   </data>
   <data name="Options_IgnoreErrorsDescription" xml:space="preserve">
-    <value>Ігнорувати всі можливі помилки, які можуть виникнути під час перетворення. Ні, якщо не задано.</value>
-    <comment>Ignore conversion errors. No by default.</comment>
+    <value>Ігнорувати всі можливі помилки, які можуть виникнути під час перетворення. За замовчуванням вимкнено.</value>
+    <comment>Ignore conversion errors. Off by default.</comment>
   </data>
   <data name="Options_IgnoreErrorsCmdDescription" xml:space="preserve">
     <value>Ігнорувати всі можливі помилки, які можуть виникнути під час перетворення</value>
@@ -603,8 +603,8 @@
     <comment>Test Mode</comment>
   </data>
   <data name="Options_TestDescription" xml:space="preserve">
-    <value>Тестовий режим - без створення файлів. Ні, якщо не задано.</value>
-    <comment>Test mode: write no files. No by default.</comment>
+    <value>Тестовий режим - без створення файлів. За замовчуванням вимкнено.</value>
+    <comment>Test mode: write no files. Off by default.</comment>
   </data>
   <data name="Options_TestCmdDescription" xml:space="preserve">
     <value>Тестовий режим - без створення файлів</value>

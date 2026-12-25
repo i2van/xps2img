@@ -434,27 +434,27 @@ User interface language. Selected via the language name drop-down at the top-rig
 
 ##### Auto Complete Filenames
 
-Auto complete filenames in edit boxes. No by default.
+Auto complete filenames in edit boxes. Off by default.
 
 ##### Auto Save Parameters and Options
 
-Auto save parameters and options on exit. Yes by default. If not set, default parameters and options will be used next time.
+Auto save parameters and options on exit. On by default. If not set, default parameters and options will be used next time.
 
 ##### Classic Look
 
-Use the system look for the application. No by default.
+Use the system look for the application. Off by default.
 
 ##### Flash When Completed
 
-Flash the application window when the conversion is completed. Yes by default.
+Flash the application window when the conversion is completed. On by default.
 
 ##### Show Elapsed Time and Statistics
 
-Show the elapsed time of the last operation and conversion statistics in the application title. Yes by default.
+Show the elapsed time of the last operation and conversion statistics in the application title. On by default.
 
 ##### Use Full Executable Path at Command Line
 
-Use the full executable path in the command line. Yes by default.
+Use the full executable path in the command line. On by default.
 
 #### Conversion
 
@@ -463,33 +463,33 @@ Use the full executable path in the command line. Yes by default.
 
 ##### Always Resume
 
-Always resume the last conversion, if applicable, instead of starting a new one. No by default.
+Always resume the last conversion, if applicable, instead of starting a new one. Off by default.
 
 ##### Shorten Image Extension
 
-Shorten image extension down to three characters. No by default.
+Shorten image extension down to three characters. Off by default.
 
 ##### Suggest Resume
 
-Suggest resuming the last conversion, if applicable, instead of starting a new one. Yes by default.
+Suggest resuming the last conversion, if applicable, instead of starting a new one. On by default.
 
 #### Confirmations
 
 ##### Confirm After Conversion
 
-Ask for confirmation before the after-conversion action. Yes by default.
+Ask for confirmation before the after-conversion action. On by default.
 
 ##### Confirm Delete
 
-Ask for confirmation before deleting images. Yes by default.
+Ask for confirmation before deleting images. On by default.
 
 ##### Confirm Exit
 
-Ask for confirmation on application exit if a conversion is in progress. Yes by default. Never asked in [batch mode](#batch-mode).
+Ask for confirmation on application exit if a conversion is in progress. On by default. Never asked in [batch mode](#batch-mode).
 
 ##### Confirm Stop Conversion
 
-Ask for confirmation before stopping a conversion. No by default.
+Ask for confirmation before stopping a conversion. Off by default.
 
 #### Updates
 

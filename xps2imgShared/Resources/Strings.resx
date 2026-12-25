@@ -336,8 +336,8 @@
     <comment>Image DPI Instead of Size</comment>
   </data>
   <data name="Options_PreferDpiOverSizeDescription" xml:space="preserve">
-    <value>Use image DPI instead of size. Yes by default.</value>
-    <comment>Use image DPI instead of size. Yes by default.</comment>
+    <value>Use image DPI instead of size. On by default.</value>
+    <comment>Use image DPI instead of size. On by default.</comment>
   </data>
   <data name="Options_RequiredSizeName" xml:space="preserve">
     <value>Image Size</value>
@@ -488,8 +488,8 @@
     <comment>Image Prefix Includes Document Name</comment>
   </data>
   <data name="Options_UseFileNameAsImageNameDescription" xml:space="preserve">
-    <value>Use the document name as the image prefix, e.g. MyDocument-01.png. No by default.</value>
-    <comment>Use the document name as the image prefix, e.g. MyDocument-01.png. No by default.</comment>
+    <value>Use the document name as the image prefix, e.g. MyDocument-01.png. Off by default.</value>
+    <comment>Use the document name as the image prefix, e.g. MyDocument-01.png. Off by default.</comment>
   </data>
   <data name="Options_UseFileNameAsImageNameCmdDescription" xml:space="preserve">
     <value>Use the document name as the image prefix, e.g. MyDocument-01.png</value>
@@ -572,8 +572,8 @@
     <comment>Ignore Existing Images</comment>
   </data>
   <data name="Options_IgnoreExistingDescription" xml:space="preserve">
-    <value>Do not overwrite existing images. No by default. Will be reset if any image-related option is changed.</value>
-    <comment>Do not overwrite existing images. No by default. Will be reset if any image-related option is changed.</comment>
+    <value>Do not overwrite existing images. Off by default. Will be reset if any image-related option is changed.</value>
+    <comment>Do not overwrite existing images. Off by default. Will be reset if any image-related option is changed.</comment>
   </data>
   <data name="Options_IgnoreExistingCmdDescription" xml:space="preserve">
     <value>Do not overwrite existing images</value>
@@ -584,8 +584,8 @@
     <comment>Ignore Conversion Errors</comment>
   </data>
   <data name="Options_IgnoreErrorsDescription" xml:space="preserve">
-    <value>Ignore conversion errors. No by default.</value>
-    <comment>Ignore conversion errors. No by default.</comment>
+    <value>Ignore conversion errors. Off by default.</value>
+    <comment>Ignore conversion errors. Off by default.</comment>
   </data>
   <data name="Options_IgnoreErrorsCmdDescription" xml:space="preserve">
     <value>Ignore conversion errors</value>
@@ -604,8 +604,8 @@
     <comment>Test Mode</comment>
   </data>
   <data name="Options_TestDescription" xml:space="preserve">
-    <value>Test mode: write no files. No by default.</value>
-    <comment>Test mode: write no files. No by default.</comment>
+    <value>Test mode: write no files. Off by default.</value>
+    <comment>Test mode: write no files. Off by default.</comment>
   </data>
   <data name="Options_TestCmdDescription" xml:space="preserve">
     <value>Test mode: write no files</value>

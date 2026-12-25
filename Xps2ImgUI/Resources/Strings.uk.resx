@@ -580,104 +580,104 @@
     <comment>Auto Complete Filenames</comment>
   </data>
   <data name="Preferences_AutoCompleteFilenamesDescription" xml:space="preserve">
-    <value>Підказувати імена файлів у полях введення. Ні, якщо не задано.</value>
-    <comment>Auto complete filenames in edit boxes. No by default.</comment>
+    <value>Підказувати імена файлів у полях введення. За замовчуванням вимкнено.</value>
+    <comment>Auto complete filenames in edit boxes. Off by default.</comment>
   </data>
   <data name="Preferences_AutoSaveSettingsName" xml:space="preserve">
     <value>Автоматично зберігати параметри та опції</value>
     <comment>Auto Save Parameters and Options</comment>
   </data>
   <data name="Preferences_AutoSaveSettingsDescription" xml:space="preserve">
-    <value>Автоматично зберігати параметри та опції після завершення програми; в іншому випадку наступного разу будуть використані початкові значення. Так, якщо не задано.</value>
-    <comment>Auto save parameters and options on exit. Yes by default. If not set, default parameters and options will be used next time.</comment>
+    <value>Автоматично зберігати параметри та опції після завершення програми; в іншому випадку наступного разу будуть використані початкові значення. За замовчуванням увімкнено.</value>
+    <comment>Auto save parameters and options on exit. On by default. If not set, default parameters and options will be used next time.</comment>
   </data>
   <data name="Preferences_ClassicLookName" xml:space="preserve">
     <value>Класичний вигляд</value>
     <comment>Classic Look</comment>
   </data>
   <data name="Preferences_ClassicLookDescription" xml:space="preserve">
-    <value>Використовувати системний вигляд для програми. Ні, якщо не задано.</value>
-    <comment>Use the system look for the application. No by default.</comment>
+    <value>Використовувати системний вигляд для програми. За замовчуванням вимкнено.</value>
+    <comment>Use the system look for the application. Off by default.</comment>
   </data>
   <data name="Preferences_ShowElapsedTimeAndStatisticsName" xml:space="preserve">
     <value>Показувати статистику перетворення</value>
     <comment>Show Elapsed Time and Statistics</comment>
   </data>
   <data name="Preferences_ShowElapsedTimeAndStatisticsDescription" xml:space="preserve">
-    <value>Показувати статистику останнього перетворення у заголовку програми. Так, якщо не задано.</value>
-    <comment>Show the elapsed time of the last operation and conversion statistics in the application title. Yes by default.</comment>
+    <value>Показувати статистику останнього перетворення у заголовку програми. За замовчуванням увімкнено.</value>
+    <comment>Show the elapsed time of the last operation and conversion statistics in the application title. On by default.</comment>
   </data>
   <data name="Preferences_FlashWhenCompletedName" xml:space="preserve">
     <value>Візуальна індикація після перетворення</value>
     <comment>Flash When Completed</comment>
   </data>
   <data name="Preferences_FlashWhenCompletedDescription" xml:space="preserve">
-    <value>Візуальна індикація вікна програми після завершення перетворення. Так, якщо не задано.</value>
-    <comment>Flash the application window when the conversion is completed. Yes by default.</comment>
+    <value>Візуальна індикація вікна програми після завершення перетворення. За замовчуванням увімкнено.</value>
+    <comment>Flash the application window when the conversion is completed. On by default.</comment>
   </data>
   <data name="Preferences_UseFullExePathName" xml:space="preserve">
     <value>Повний шлях у командному рядку</value>
     <comment>Use Full Executable Path at Command Line</comment>
   </data>
   <data name="Preferences_UseFullExePathDescription" xml:space="preserve">
-    <value>Використовувати повний шлях у командному рядку. Так, якщо не задано.</value>
-    <comment>Use the full executable path in the command line. Yes by default.</comment>
+    <value>Використовувати повний шлях у командному рядку. За замовчуванням увімкнено.</value>
+    <comment>Use the full executable path in the command line. On by default.</comment>
   </data>
   <data name="Preferences_ConfirmOnAfterConversionName" xml:space="preserve">
     <value>Підтвердження дії після перетворення</value>
     <comment>Confirm After Conversion</comment>
   </data>
   <data name="Preferences_ConfirmOnAfterConversionDescription" xml:space="preserve">
-    <value>Запитувати підтвердження дії після перетворення. Так, якщо не задано.</value>
-    <comment>Ask for confirmation before the after-conversion action. Yes by default.</comment>
+    <value>Запитувати підтвердження дії після перетворення. За замовчуванням увімкнено.</value>
+    <comment>Ask for confirmation before the after-conversion action. On by default.</comment>
   </data>
   <data name="Preferences_ConfirmOnDeleteName" xml:space="preserve">
     <value>Підтвердження видалення зображень</value>
     <comment>Confirm Delete</comment>
   </data>
   <data name="Preferences_ConfirmOnDeleteDescription" xml:space="preserve">
-    <value>Запитувати підтвердження видалення зображень. Так, якщо не задано.</value>
-    <comment>Ask for confirmation before deleting images. Yes by default.</comment>
+    <value>Запитувати підтвердження видалення зображень. За замовчуванням увімкнено.</value>
+    <comment>Ask for confirmation before deleting images. On by default.</comment>
   </data>
   <data name="Preferences_ConfirmOnExitName" xml:space="preserve">
     <value>Підтвердження виходу з програми</value>
     <comment>Confirm Exit</comment>
   </data>
   <data name="Preferences_ConfirmOnExitDescription" xml:space="preserve">
-    <value>Запитувати підтвердження виходу з програми, якщо перетворення ще не завершено. Так, якщо не задано.</value>
-    <comment>Ask for confirmation on application exit if a conversion is in progress. Yes by default.</comment>
+    <value>Запитувати підтвердження виходу з програми, якщо перетворення ще не завершено. За замовчуванням увімкнено.</value>
+    <comment>Ask for confirmation on application exit if a conversion is in progress. On by default.</comment>
   </data>
   <data name="Preferences_ConfirmOnStopName" xml:space="preserve">
     <value>Підтвердження зупинки перетворення</value>
     <comment>Confirm Stop Conversion</comment>
   </data>
   <data name="Preferences_ConfirmOnStopDescription" xml:space="preserve">
-    <value>Запитувати підтвердження зупинки перетворення. Ні, якщо не задано.</value>
-    <comment>Ask for confirmation before stopping a conversion. No by default.</comment>
+    <value>Запитувати підтвердження зупинки перетворення. За замовчуванням вимкнено.</value>
+    <comment>Ask for confirmation before stopping a conversion. Off by default.</comment>
   </data>
   <data name="Preferences_AlwaysResumeName" xml:space="preserve">
     <value>Завжди продовжувати перетворення</value>
     <comment>Always Resume</comment>
   </data>
   <data name="Preferences_AlwaysResumeDescription" xml:space="preserve">
-    <value>Завжди продовжувати поточне перетворення замість початку нового, якщо це можливо. Ні, якщо не задано.</value>
-    <comment>Always resume the last conversion, if applicable, instead of starting a new one. No by default.</comment>
+    <value>Завжди продовжувати поточне перетворення замість початку нового, якщо це можливо. За замовчуванням вимкнено.</value>
+    <comment>Always resume the last conversion, if applicable, instead of starting a new one. Off by default.</comment>
   </data>
   <data name="Preferences_SuggestResumeName" xml:space="preserve">
     <value>Пропонувати продовження перетворення</value>
     <comment>Suggest Resume</comment>
   </data>
   <data name="Preferences_SuggestResumeDescription" xml:space="preserve">
-    <value>Пропонувати продовжувати поточне перетворення замість початку нового, якщо це можливо. Так, якщо не задано.</value>
-    <comment>Suggest resuming the last conversion, if applicable, instead of starting a new one. Yes by default.</comment>
+    <value>Пропонувати продовжувати поточне перетворення замість початку нового, якщо це можливо. За замовчуванням увімкнено.</value>
+    <comment>Suggest resuming the last conversion, if applicable, instead of starting a new one. On by default.</comment>
   </data>
   <data name="Preferences_ShortenExtensionName" xml:space="preserve">
     <value>Короткі розширення файлів зображень</value>
     <comment>Shorten Image Extension</comment>
   </data>
   <data name="Preferences_ShortenExtensionDescription" xml:space="preserve">
-    <value>Використовувати короткі розширення файлів зображень довжиною не більше трьох символів. Ні, якщо не задано.</value>
-    <comment>Shorten image extension down to three characters. No by default.</comment>
+    <value>Використовувати короткі розширення файлів зображень довжиною не більше трьох символів. За замовчуванням вимкнено.</value>
+    <comment>Shorten image extension down to three characters. Off by default.</comment>
   </data>
   <data name="Preferences_CheckForUpdatesName" xml:space="preserve">
     <value>Перевіряти наявність оновлень</value>

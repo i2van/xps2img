@@ -684,7 +684,7 @@ namespace Xps2ImgUI.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Always resume the last conversion, if applicable, instead of starting a new one. No by default..
+        ///   Looks up a localized string similar to Always resume the last conversion, if applicable, instead of starting a new one. Off by default..
         /// </summary>
         internal static string Preferences_AlwaysResumeDescription {
             get {
@@ -720,7 +720,7 @@ namespace Xps2ImgUI.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Auto complete filenames in edit boxes. No by default..
+        ///   Looks up a localized string similar to Auto complete filenames in edit boxes. Off by default..
         /// </summary>
         internal static string Preferences_AutoCompleteFilenamesDescription {
             get {
@@ -738,7 +738,7 @@ namespace Xps2ImgUI.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Auto save parameters and options on exit. Yes by default. If not set, default parameters and options will be used next time..
+        ///   Looks up a localized string similar to Auto save parameters and options on exit. On by default. If not set, default parameters and options will be used next time..
         /// </summary>
         internal static string Preferences_AutoSaveSettingsDescription {
             get {
@@ -774,7 +774,7 @@ namespace Xps2ImgUI.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Use the system look for the application. No by default..
+        ///   Looks up a localized string similar to Use the system look for the application. Off by default..
         /// </summary>
         internal static string Preferences_ClassicLookDescription {
             get {
@@ -801,7 +801,7 @@ namespace Xps2ImgUI.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Ask for confirmation before the after-conversion action. Yes by default..
+        ///   Looks up a localized string similar to Ask for confirmation before the after-conversion action. On by default..
         /// </summary>
         internal static string Preferences_ConfirmOnAfterConversionDescription {
             get {
@@ -819,7 +819,7 @@ namespace Xps2ImgUI.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Ask for confirmation before deleting images. Yes by default..
+        ///   Looks up a localized string similar to Ask for confirmation before deleting images. On by default..
         /// </summary>
         internal static string Preferences_ConfirmOnDeleteDescription {
             get {
@@ -837,7 +837,7 @@ namespace Xps2ImgUI.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Ask for confirmation on application exit if a conversion is in progress. Yes by default..
+        ///   Looks up a localized string similar to Ask for confirmation on application exit if a conversion is in progress. On by default..
         /// </summary>
         internal static string Preferences_ConfirmOnExitDescription {
             get {
@@ -855,7 +855,7 @@ namespace Xps2ImgUI.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Ask for confirmation before stopping a conversion. No by default..
+        ///   Looks up a localized string similar to Ask for confirmation before stopping a conversion. Off by default..
         /// </summary>
         internal static string Preferences_ConfirmOnStopDescription {
             get {
@@ -882,7 +882,7 @@ namespace Xps2ImgUI.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Flash the application window when the conversion is completed. Yes by default..
+        ///   Looks up a localized string similar to Flash the application window when the conversion is completed. On by default..
         /// </summary>
         internal static string Preferences_FlashWhenCompletedDescription {
             get {
@@ -909,7 +909,7 @@ namespace Xps2ImgUI.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Shorten image extension down to three characters. No by default..
+        ///   Looks up a localized string similar to Shorten image extension down to three characters. Off by default..
         /// </summary>
         internal static string Preferences_ShortenExtensionDescription {
             get {
@@ -927,7 +927,7 @@ namespace Xps2ImgUI.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Show the elapsed time of the last operation and conversion statistics in the application title. Yes by default..
+        ///   Looks up a localized string similar to Show the elapsed time of the last operation and conversion statistics in the application title. On by default..
         /// </summary>
         internal static string Preferences_ShowElapsedTimeAndStatisticsDescription {
             get {
@@ -945,7 +945,7 @@ namespace Xps2ImgUI.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Suggest resuming the last conversion, if applicable, instead of starting a new one. Yes by default..
+        ///   Looks up a localized string similar to Suggest resuming the last conversion, if applicable, instead of starting a new one. On by default..
         /// </summary>
         internal static string Preferences_SuggestResumeDescription {
             get {
@@ -981,7 +981,7 @@ namespace Xps2ImgUI.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Use the full executable path in the command line. Yes by default..
+        ///   Looks up a localized string similar to Use the full executable path in the command line. On by default..
         /// </summary>
         internal static string Preferences_UseFullExePathDescription {
             get {
