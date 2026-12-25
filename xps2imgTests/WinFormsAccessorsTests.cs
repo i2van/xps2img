@@ -6,6 +6,7 @@ using System.Linq;
 using System.Reflection;
 using System.Runtime.InteropServices;
 using System.Windows.Forms;
+using System.Windows.Forms.Design;
 
 using System.Threading.Tasks;
 
@@ -376,6 +377,20 @@ public sealed class WinFormsAccessorsTests
         });
 
         await Assert.That(details).IsEqualTo("error");
+    }
+
+    [Test]
+    public async Task GridView_UsesCustomErrorDialog()
+    {
+        // The grid view calls this method to find out who shows the error dialog.
+        var service = WithGrid(static form =>
+        {
+            var arguments = new object?[1];
+            typeof(Control).GetMethod("TryGetService", InstanceMembers)!.MakeGenericMethod(typeof(IUIService)).Invoke(form.View, arguments);
+            return arguments[0];
+        });
+
+        await Assert.That(service).IsTypeOf<PropertyGridExUIService>();
     }
 
     private readonly record struct ResetResult(string Text, object? OldValue);

@@ -58,7 +58,9 @@ internal sealed partial class PropertyGridEx : PropertyGrid, IMessageFilter
         };
 
         // Add a custom service provider to give us control over the property value error dialog shown to the user.
-        WinFormsAccessors.SetServiceProvider(_propertyGridView, new PropertyGridExServiceProvider(this));
+        var serviceProvider = new PropertyGridExServiceProvider(this, _propertyGridView);
+        WinFormsAccessors.SetServiceProvider(_propertyGridView, serviceProvider);
+        _propertyGridView.Site = serviceProvider;
 
         InitGlyphs();
     }
