@@ -58,6 +58,14 @@ internal static class TaskDialogUtils
         page.LinkClicked += TaskDialogLinkClicked;
     }
 
+    // Dialog text might have links as well, so the action does not depend on the link clicked.
+    public static void AddFooterLink(TaskDialogPage page, string text, Action linkClicked)
+    {
+        page.EnableLinks = true;
+        page.Footnote = new TaskDialogFootnote($"<a href=\"#\">{text}</a>");
+        page.LinkClicked += delegate { linkClicked(); };
+    }
+
     public static void AddDetails(TaskDialogPage page, string? message, string showLess, string showMore)
     {
         if (string.IsNullOrWhiteSpace(message))

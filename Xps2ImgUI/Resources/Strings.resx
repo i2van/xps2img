@@ -285,6 +285,10 @@
     <value>&amp;Revert Value</value>
     <comment>&amp;Revert Value</comment>
   </data>
+  <data name="OpenHelp" xml:space="preserve">
+    <value>Open help</value>
+    <comment>Open help</comment>
+  </data>
   <data name="DeleteImagesConfirmation" xml:space="preserve">
     <value>Delete Images Confirmation</value>
     <comment>Delete Images Confirmation</comment>

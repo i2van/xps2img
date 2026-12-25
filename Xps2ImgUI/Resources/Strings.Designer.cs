@@ -621,6 +621,15 @@ namespace Xps2ImgUI.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Open help.
+        /// </summary>
+        internal static string OpenHelp {
+            get {
+                return ResourceManager.GetString("OpenHelp", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to option cannot be used in a settings file; specify it on the command line.
         /// </summary>
         internal static string OptionIsNotAllowedInSettingsFile {

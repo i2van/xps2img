@@ -38,7 +38,7 @@ internal sealed class PropertyGridExUIService : IUIService
                                 displayName,
                                 message,
                                 TaskDialogIcon.Error,
-                                null,
+                                AddHelpLink,
                                 new TaskDialogCommandInfo(DialogResult.OK, Resources.Strings.ValueEdit),
                                 new TaskDialogCommandInfo(DialogResult.Cancel, Resources.Strings.ValueRevert));
 
@@ -54,6 +54,14 @@ internal sealed class PropertyGridExUIService : IUIService
             _propertyGrid.HasErrors = dialogResult == DialogResult.OK;
 
             return dialogResult;
+
+            void AddHelpLink(TaskDialogPage taskDialog)
+            {
+                if (HelpUtils.GetPropertyTopic(propertyDescriptor?.Name) is { } topic)
+                {
+                    TaskDialogUtils.AddFooterLink(taskDialog, Resources.Strings.OpenHelp, () => HelpUtils.ShowHelpTopic(topic));
+                }
+            }
         }
     }
 

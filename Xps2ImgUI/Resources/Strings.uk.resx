@@ -286,6 +286,10 @@
     <value>&amp;Попереднє значення</value>
     <comment>&amp;Revert Value</comment>
   </data>
+  <data name="OpenHelp" xml:space="preserve">
+    <value>Відкрити довідку (англійською)</value>
+    <comment>Open help</comment>
+  </data>
   <data name="DeleteImagesConfirmation" xml:space="preserve">
     <value>Підтвердження видалення зображень</value>
     <comment>Delete Images Confirmation</comment>

@@ -14,6 +14,11 @@ internal static partial class HelpUtils
     public static void ShowReleases() =>
         Explorer.ShellExecute(ReleasesUrl);
 
+    public static string? GetPropertyTopic(string? propertyName) =>
+        propertyName is not null && PropertyToTopicMap.TryGetValue(propertyName, out var topicId)
+            ? topicId
+            : null;
+
     private static bool ShowPropertyHelp(string? text, string? fallbackTopicId = null)
     {
         if (string.IsNullOrWhiteSpace(text))
@@ -21,14 +26,11 @@ internal static partial class HelpUtils
             return false;
         }
 
-        if (!PropertyToTopicMap.TryGetValue(text, out var topicId))
-        {
-            topicId = CategoryToTopicMap.FirstOrDefault(kvp => kvp.Key == text).Value ?? fallbackTopicId;
+        var topicId = GetPropertyTopic(text) ?? CategoryToTopicMap.FirstOrDefault(kvp => kvp.Key == text).Value ?? fallbackTopicId;
 
-            if (topicId is null)
-            {
-                return false;
-            }
+        if (topicId is null)
+        {
+            return false;
         }
 
         ShowHelpTopic(topicId);
