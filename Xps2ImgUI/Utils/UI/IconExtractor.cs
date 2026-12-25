@@ -34,7 +34,6 @@ internal sealed partial class IconExtractor : IDisposable
     private const int RT_ICON = 3;
     private const int RT_GROUP_ICON = 14;
 
-    private const int ERROR_SUCCESS = 0;
     private const int ERROR_FILE_NOT_FOUND = 2;
     private const int ERROR_BAD_EXE_FORMAT = 193;
 
@@ -152,24 +151,16 @@ internal sealed partial class IconExtractor : IDisposable
             throw new ArgumentNullException(nameof(filename));
         }
 
-        int lastError;
-
         _hModule = LoadLibraryEx(filename, IntPtr.Zero, LOAD_LIBRARY_AS_DATAFILE);
         if (_hModule == IntPtr.Zero)
         {
-            lastError = Marshal.GetLastWin32Error();
+            var lastError = Marshal.GetLastWin32Error();
             throw lastError switch
             {
                 ERROR_FILE_NOT_FOUND => new FileNotFoundException($"Specified file '{filename}' is not found."),
                 ERROR_BAD_EXE_FORMAT => new ArgumentException($"Specified file '{filename}' is not an executable file or DLL."),
                 _ => (Exception)new Win32Exception(lastError)
             };
-        }
-
-        lastError = Marshal.GetLastWin32Error();
-        if (lastError != ERROR_SUCCESS)
-        {
-                throw new Win32Exception(lastError);
         }
 
         FileName = filename;

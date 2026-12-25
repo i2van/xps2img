@@ -1,5 +1,6 @@
 ﻿using System;
 using System.ComponentModel;
+using System.Linq;
 using System.Windows.Forms;
 
 using TKageyu.Utils;
@@ -13,6 +14,8 @@ namespace Xps2ImgUI;
 
 internal sealed partial class AboutForm : Form, IFormLocalization
 {
+    private const int IconSize = 48;
+
     public AboutForm()
     {
         InitializeComponent();
@@ -26,7 +29,7 @@ internal sealed partial class AboutForm : Form, IFormLocalization
 
         using (var iconExtractor = new IconExtractor(Application.ExecutablePath))
         {
-            iconPictureBox.Image = IconExtractor.SplitIcon(iconExtractor.GetIcon(0))[0].ToBitmap();
+            iconPictureBox.Image = IconExtractor.SplitIcon(iconExtractor.GetIcon(0)).First(static icon => icon.Width == IconSize).ToBitmap();
         }
 
         // Disabled link color is not used if the whole label is disabled.

@@ -9,6 +9,8 @@ using System.Windows.Forms;
 
 using CommandLine;
 
+using TKageyu.Utils;
+
 using Xps2Img.Shared.CommandLine;
 using Xps2Img.Shared.Diagnostics;
 using Xps2Img.Shared.Enums;
@@ -90,7 +92,7 @@ static partial class Program
 
         var options = Parser.IsUsageRequested(args) ? null : Parser.Parse<UIOptions>(args, Parser.ApplicationName, true, InvalidOptionAction, name => commandLineOptionNames.Add(name));
 
-        var mainForm = new MainForm { Icon = Icon.ExtractAssociatedIcon(Application.ExecutablePath) };
+        var mainForm = new MainForm { Icon = GetApplicationIcon() };
 
         SettingsManager.DeserializeSettings(mainForm);
 
@@ -181,6 +183,13 @@ static partial class Program
                 InvalidOptionAction(name, Resources.Strings.OptionIsNotAllowedInSettingsFile);
             }
         }
+    }
+
+    // Icon.ExtractAssociatedIcon returns 32x32 image only.
+    private static Icon GetApplicationIcon()
+    {
+        using var iconExtractor = new IconExtractor(Application.ExecutablePath);
+        return iconExtractor.GetIcon(0);
     }
 
     // Batch option might be taken as a value of the preceding option if that value is missing, or be rejected if value is specified for it.
