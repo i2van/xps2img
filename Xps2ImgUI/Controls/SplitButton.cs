@@ -358,6 +358,10 @@ internal sealed class SplitButton : Button
         bounds.Width++;
         bounds.Height++;
 
+        // Top edge is moved out as well to align button border with the progress bar.
+        bounds.Y--;
+        bounds.Height++;
+
         new VisualStyleRenderer(darkButtonClass, pushButtonPart, (int)State).DrawBackground(g, bounds);
     }
 

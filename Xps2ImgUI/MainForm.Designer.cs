@@ -164,10 +164,11 @@
             // 
             // convertButton
             // 
-            this.convertButton.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
+            this.convertButton.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
+            | System.Windows.Forms.AnchorStyles.Right)));
             this.convertButton.AutoSize = true;
             this.convertButton.Location = new System.Drawing.Point(630, 3);
-            this.convertButton.Margin = new System.Windows.Forms.Padding(0, 0, 0, 3);
+            this.convertButton.Margin = new System.Windows.Forms.Padding(0, 3, 0, 3);
             this.convertButton.MinimumSize = new System.Drawing.Size(75, 23);
             this.convertButton.Name = "convertButton";
             this.convertButton.Size = new System.Drawing.Size(75, 23);
