@@ -381,6 +381,14 @@
     <value>Show &amp;Details</value>
     <comment>Show &amp;Details</comment>
   </data>
+  <data name="HideReleaseDetails" xml:space="preserve">
+    <value>Hide &amp;Details</value>
+    <comment>Hide &amp;Details</comment>
+  </data>
+  <data name="ShowReleaseDetails" xml:space="preserve">
+    <value>Show &amp;Details</value>
+    <comment>Show &amp;Details</comment>
+  </data>
   <data name="NoExceptionDetailsPresent" xml:space="preserve">
     <value>No exception details present.</value>
     <comment>No exception details present.</comment>
@@ -462,17 +470,8 @@
     <comment>&amp;Yes, Download and Update</comment>
   </data>
   <data name="VisitDownloadPage" xml:space="preserve">
-    <value>&lt;a href="https://github.com/i2van/xps2img/releases"&gt;Visit download page&lt;/a&gt;</value>
-    <comment>&lt;a href="https://github.com/i2van/xps2img/releases"&gt;Visit download page&lt;/a&gt;</comment>
-  </data>
-  <data name="WhatsNewFormat" xml:space="preserve">
-    <value>
-
-What's new:
-
-{0}
-</value>
-    <comment>What's new: {0}</comment>
+    <value>Visit download page</value>
+    <comment>Visit download page</comment>
   </data>
   <!-- ReSharper disable MarkupTextTypo -->
   <data name="ShortenImageExtension" xml:space="preserve">

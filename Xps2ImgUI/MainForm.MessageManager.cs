@@ -92,7 +92,10 @@ public partial class MainForm
             out var taskDialogStandardIcon,
             out var footerCheckBoxChecked,
             out var noConfirmation,
-            out var footerText,
+            out var footerLinkText,
+            out var footerLinkClicked,
+            out var hideDetails,
+            out var showDetails,
             out var okCommand);
 
         if (!string.IsNullOrWhiteSpace(messageToAppend))
@@ -141,9 +144,13 @@ public partial class MainForm
 
         void InitializeTaskDialog(TaskDialogPage taskDialog)
         {
-            AddDetails(taskDialog, messageToAppend);
+            TaskDialogUtils.AddDetails(taskDialog, messageToAppend, hideDetails, showDetails);
             AddExceptionDetails(taskDialog, exception);
-            TaskDialogUtils.AddFooterText(taskDialog, footerText);
+
+            if (footerLinkText is not null && footerLinkClicked is not null)
+            {
+                TaskDialogUtils.AddFooterLink(taskDialog, footerLinkText, footerLinkClicked);
+            }
         }
     }
 
@@ -154,10 +161,17 @@ public partial class MainForm
         out TaskDialogIcon taskDialogStandardIcon,
         out bool footerCheckBoxChecked,
         out Action? noConfirmation,
-        out string? footerText,
+        out string? footerLinkText,
+        out Action? footerLinkClicked,
+        out string hideDetails,
+        out string showDetails,
         out string? okCommand)
     {
-        footerText = null;
+        footerLinkText = null;
+        footerLinkClicked = null;
+
+        hideDetails = Resources.Strings.HideDetails;
+        showDetails = Resources.Strings.ShowDetails;
 
         taskDialogStandardIcon = TaskDialogIcon.Warning;
 
@@ -212,7 +226,10 @@ public partial class MainForm
         {
             taskInstruction = Resources.Strings.NewUpdateAvailable;
             taskText = Resources.Strings.WouldYouLikeToDownloadItAndUpdateApplication;
-            footerText = Resources.Strings.VisitDownloadPage;
+            footerLinkText = Resources.Strings.VisitDownloadPage;
+            footerLinkClicked = OpenDownloadPage;
+            hideDetails = Resources.Strings.HideReleaseDetails;
+            showDetails = Resources.Strings.ShowReleaseDetails;
             okCommand = Resources.Strings.YesDownloadAndUpdate;
             taskDialogStandardIcon = TaskDialogIcon.Information;
         }

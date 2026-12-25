@@ -9,6 +9,7 @@ internal interface IUpdateManager
 {
     bool HasUpdate { get; }
     string? WhatsNew { get; }
+    string DownloadPageUrl { get; }
     bool Failed { get; }
     bool Silent { get; }
 

@@ -16,6 +16,8 @@ internal sealed class UpdateManager : IUpdateManager
 
     public string? WhatsNew => "New update is here!";
 
+    public string DownloadPageUrl => Utils.UpdateManager.ReleasesUrl;
+
     public bool Failed => _exception is not null;
 
     public bool Silent { get; private set; }

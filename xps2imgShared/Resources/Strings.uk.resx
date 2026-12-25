@@ -152,15 +152,15 @@
   </data>
   <data name="SelectXpsFile" xml:space="preserve">
     <value>Оберіть XPS-документ</value>
-    <comment>Select XPS Document</comment>
+    <comment>Select XPS document</comment>
   </data>
   <data name="SelectExecutableFile" xml:space="preserve">
     <value>Оберіть виконуваний файл</value>
     <comment>Select Executable File</comment>
   </data>
   <data name="SpecifyImagesFolder" xml:space="preserve">
-    <value>Оберіть папку, у якій потрібно зберігати зображення. Інакше папка буде створена за місцем знаходження документа та матиме його ім'я.</value>
-    <comment>Specify a folder to store images in. If not set, a new folder named after the document will be created next to it.</comment>
+    <value>Оберіть папку для зображень. Інакше поруч із документом буде створено папку з його ім'ям</value>
+    <comment>Select folder for images. If not set, a folder named after the document will be created next to it</comment>
   </data>
   <data name="Auto" xml:space="preserve">
     <value>Автоматично</value>

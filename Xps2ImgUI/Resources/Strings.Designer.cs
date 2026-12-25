@@ -529,6 +529,15 @@ namespace Xps2ImgUI.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Hide &amp;Details.
+        /// </summary>
+        internal static string HideReleaseDetails {
+            get {
+                return ResourceManager.GetString("HideReleaseDetails", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to &amp;Convert.
         /// </summary>
         internal static string Launch {
@@ -1242,6 +1251,15 @@ namespace Xps2ImgUI.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Show &amp;Details.
+        /// </summary>
+        internal static string ShowReleaseDetails {
+            get {
+                return ResourceManager.GetString("ShowReleaseDetails", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to {0} parameter is required..
         /// </summary>
         internal static string SpecifyValueFormat {
@@ -1424,7 +1442,7 @@ namespace Xps2ImgUI.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to &lt;a href=&quot;https://github.com/i2van/xps2img/releases&quot;&gt;Visit download page&lt;/a&gt;.
+        ///   Looks up a localized string similar to Visit download page.
         /// </summary>
         internal static string VisitDownloadPage {
             get {
@@ -1447,20 +1465,6 @@ namespace Xps2ImgUI.Resources {
         internal static string WhatsNewDateFormat {
             get {
                 return ResourceManager.GetString("WhatsNewDateFormat", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to 
-        ///
-        ///What&apos;s new:
-        ///
-        ///{0}
-        ///.
-        /// </summary>
-        internal static string WhatsNewFormat {
-            get {
-                return ResourceManager.GetString("WhatsNewFormat", resourceCulture);
             }
         }
         

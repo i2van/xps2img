@@ -81,6 +81,44 @@ public sealed class UpdateManagerTests
         }
     }
 
+    [Test]
+    public async Task DownloadPageUrl_IsLatestReleasePage()
+    {
+        using var server = new UpdateServer();
+
+        var updateManager = new UpdateManager(server.ReleasesUrl, canUseProxy: false);
+
+        var checkCompleted = NewCompletionSource<bool>();
+        updateManager.CheckCompleted += delegate { checkCompleted.TrySetResult(true); };
+
+        await Assert.That(updateManager.DownloadPageUrl).IsEqualTo(UpdateManager.ReleasesUrl);
+
+        updateManager.CheckAsync("1.0.0.0");
+        await checkCompleted.Task.WaitAsync(Timeout);
+
+        await Assert.That(updateManager.CheckException).IsNull();
+        await Assert.That(updateManager.DownloadPageUrl).IsEqualTo(server.GetReleasePageUrl("99.0.0.0"));
+    }
+
+    [Test]
+    public async Task WhatsNew_KeepsEmptyLinesAndSkipsFullChangelog()
+    {
+        using var server = new UpdateServer("Intro\n\n- First\n- Second\n\n  * Third\n\nOutro\n\n\n**Full Changelog**: https://github.com/i2van/xps2img/compare/98.0.0.0...99.0.0.0");
+
+        var updateManager = new UpdateManager(server.ReleasesUrl, canUseProxy: false);
+
+        var checkCompleted = NewCompletionSource<bool>();
+        updateManager.CheckCompleted += delegate { checkCompleted.TrySetResult(true); };
+
+        updateManager.CheckAsync("98.0.0.0");
+        await checkCompleted.Task.WaitAsync(Timeout);
+
+        var bullet = Xps2ImgUI.Resources.Strings.WhatsNewBullet;
+
+        await Assert.That(updateManager.CheckException).IsNull();
+        await Assert.That(updateManager.WhatsNew!.ReplaceLineEndings("\n")).EndsWith($")\n\nIntro\n\n{bullet}First\n{bullet}Second\n\n{bullet}Third\n\nOutro");
+    }
+
     private static async Task DeleteFolderAsync(string folder)
     {
         for (var attempt = 0; attempt < 50 && Directory.Exists(folder); attempt++)
@@ -102,12 +140,13 @@ public sealed class UpdateManagerTests
 
     private sealed class UpdateServer : IDisposable
     {
-        public static readonly string FileName = string.Format(UpdateManager.SetupDownload, UpdateManager.Architecture, "99.0.0.0");
+        public static readonly string FileName = GetFileName("99.0.0.0");
         public static readonly byte[] Content = [.. Encoding.ASCII.GetBytes(new string('x', 200_000))];
 
         private readonly HttpListener _listener = new();
         private readonly CancellationTokenSource _stopped = new();
         private readonly string _url;
+        private readonly string _notes;
 
         private volatile bool _isStalled;
 
@@ -118,8 +157,11 @@ public sealed class UpdateManagerTests
 
         public string ReleasesUrl => _url + "releases";
 
-        public UpdateServer()
+        public string GetReleasePageUrl(string version) => $"{ReleasesUrl}/tag/{version}";
+
+        public UpdateServer(string notes = "")
         {
+            _notes = notes;
             _url = $"http://localhost:{GetFreePort()}/";
             _listener.Prefixes.Add(_url);
             _listener.Start();
@@ -131,6 +173,12 @@ public sealed class UpdateManagerTests
             _stopped.Cancel();
             _listener.Close();
         }
+
+        private static string GetFileName(string version) =>
+            string.Format(UpdateManager.SetupDownload, UpdateManager.Architecture, version);
+
+        private object NewRelease(string version) =>
+            new { draft = false, prerelease = false, html_url = GetReleasePageUrl(version), body = _notes, assets = new[] { new { name = GetFileName(version), browser_download_url = _url + GetFileName(version) } } };
 
         private static int GetFreePort()
         {
@@ -166,7 +214,8 @@ public sealed class UpdateManagerTests
                 var content = context.Request.Url!.AbsolutePath == "/releases"
                                 ? JsonSerializer.SerializeToUtf8Bytes(new[]
                                   {
-                                      new { draft = false, prerelease = false, body = "", assets = new[] { new { name = FileName, browser_download_url = _url + FileName } } }
+                                      NewRelease("98.0.0.0"),
+                                      NewRelease("99.0.0.0")
                                   })
                                 : Content;
 

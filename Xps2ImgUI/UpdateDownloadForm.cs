@@ -13,7 +13,6 @@ internal sealed partial class UpdateDownloadForm : Form, IFormLocalization
 {
     private string _textFormat = null!;
 
-    private readonly ProgressBarStyle _progressBarStyle;
     private readonly IUpdateManager _updateManager;
 
     public UpdateDownloadForm(IUpdateManager updateManager)
@@ -21,7 +20,6 @@ internal sealed partial class UpdateDownloadForm : Form, IFormLocalization
         InitializeComponent();
 
         _updateManager = updateManager;
-        _progressBarStyle = downloadProgressBar.Style;
 
         this.EnableFormLocalization();
     }
@@ -29,8 +27,6 @@ internal sealed partial class UpdateDownloadForm : Form, IFormLocalization
     protected override void OnLoad(EventArgs e)
     {
         this.RemoveSystemMenuDisabledItems();
-
-        downloadProgressBar.Style = ProgressBarStyle.Marquee;
 
         _updateManager.DownloadFileCompleted += DownloadFileCompleted;
         _updateManager.DownloadProgressChanged += DownloadProgressChanged;
@@ -46,7 +42,6 @@ internal sealed partial class UpdateDownloadForm : Form, IFormLocalization
 
         void DownloadProgress()
         {
-            downloadProgressBar.Style = _progressBarStyle;
             var progressPercentage = e.ProgressPercentage;
             SetTitle(progressPercentage);
             downloadProgressBar.Value = progressPercentage;

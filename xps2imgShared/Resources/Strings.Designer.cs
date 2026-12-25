@@ -1377,7 +1377,7 @@ namespace Xps2Img.Shared.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Select XPS Document.
+        ///   Looks up a localized string similar to Select XPS document.
         /// </summary>
         public static string SelectXpsFile {
             get {
@@ -1386,7 +1386,7 @@ namespace Xps2Img.Shared.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Specify a folder to store images in. If not set, a new folder named after the document will be created next to it..
+        ///   Looks up a localized string similar to Select folder for images. If not set, a folder named after the document will be created next to it.
         /// </summary>
         public static string SpecifyImagesFolder {
             get {

@@ -382,6 +382,14 @@
     <value>Показати &amp;подробиці</value>
     <comment>Show &amp;Details</comment>
   </data>
+  <data name="HideReleaseDetails" xml:space="preserve">
+    <value>Сховати &amp;подробиці (англійською)</value>
+    <comment>Hide &amp;Details</comment>
+  </data>
+  <data name="ShowReleaseDetails" xml:space="preserve">
+    <value>Показати &amp;подробиці (англійською)</value>
+    <comment>Show &amp;Details</comment>
+  </data>
   <data name="NoExceptionDetailsPresent" xml:space="preserve">
     <value>Виняток не має додаткової інформації.</value>
     <comment>No exception details present.</comment>
@@ -463,17 +471,8 @@
     <comment>&amp;Yes, Download and Update</comment>
   </data>
   <data name="VisitDownloadPage" xml:space="preserve">
-    <value>&lt;a href="https://github.com/i2van/xps2img/releases"&gt;Відкрити сторінку завантаження&lt;/a&gt;</value>
-    <comment>&lt;a href="https://github.com/i2van/xps2img/releases"&gt;Visit download page&lt;/a&gt;</comment>
-  </data>
-  <data name="WhatsNewFormat" xml:space="preserve">
-    <value>
-
-Що нового (англійською):
-
-{0}
-</value>
-    <comment>What's new: {0}</comment>
+    <value>Відкрити сторінку завантаження (англійською)</value>
+    <comment>Visit download page</comment>
   </data>
   <data name="ShortenImageExtension" xml:space="preserve">
     <value>&amp;Використовувати короткі розширення файлів зображень</value>

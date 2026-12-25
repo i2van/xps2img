@@ -36,6 +36,7 @@ public class SelectFolderEditor : SelectFileFolderEditorBase
                 if (!string.IsNullOrWhiteSpace(Description))
                 {
                     dialog.Description = Description;
+                    dialog.UseDescriptionForTitle = true;
                 }
 
                 if (dialog.ShowDialog() == DialogResult.OK)

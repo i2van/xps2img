@@ -28,16 +28,17 @@ internal sealed partial class UpdateManager : IUpdateManager
     [GeneratedRegex(@"^xps2imgsetup-(?<architecture>[a-z0-9]+)-(?<version>(?:\d+\.){3}\d+)\.exe$", RegexOptions.IgnoreCase)]
     private static partial Regex SetupRegex();
 
-    [GeneratedRegex(@"^\s*[-*+]\s+", RegexOptions.Multiline)]
+    [GeneratedRegex(@"^[ \t]*[-*+][ \t]+", RegexOptions.Multiline)]
     private static partial Regex WhatsNewBulletRegex();
 
-    public const string ManualCheckUrl      = ReleasesUrl;
-    public const string ManualDownloadUrl   = ReleasesUrl;
+    // Added by GitHub to the generated release notes.
+    [GeneratedRegex(@"^[ \t]*\**Full Changelog\**[ \t]*:.*\n?", RegexOptions.Multiline | RegexOptions.IgnoreCase)]
+    private static partial Regex FullChangelogRegex();
 
-    private const string ReleasesUrl        = "https://github.com/i2van/xps2img/releases";
-    private const string ReleasesApiUrl     = "https://api.github.com/repos/i2van/xps2img/releases?per_page=100";
+    public const string ReleasesUrl     = "https://github.com/i2van/xps2img/releases";
+    private const string ReleasesApiUrl = "https://api.github.com/repos/i2van/xps2img/releases?per_page=100";
 
-    internal const string SetupDownload     = "Xps2ImgSetup-{0}-{1}.exe";
+    internal const string SetupDownload = "Xps2ImgSetup-{0}-{1}.exe";
 
     // Setup matching OS, e.g. x64 for x86 application on 64-bit Windows.
     internal static readonly string Architecture = RuntimeInformation.OSArchitecture.ToString().ToLowerInvariant();
@@ -52,11 +53,13 @@ internal sealed partial class UpdateManager : IUpdateManager
     private static string GetPortableArguments(params string[] arguments) =>
         string.Join(" ", arguments.Select(static s => SettingsManager.IsPortable ? s : string.Empty)).Trim();
 
-    private readonly record struct Release(Version Version, DateTime Published, string Notes, string? DownloadUrl, string FileName);
+    private readonly record struct Release(Version Version, DateTime Published, string Notes, string? DownloadUrl, string FileName, string? PageUrl);
 
     public bool HasUpdate => _hasUpdate;
 
     public string? WhatsNew => _whatsNew;
+
+    public string DownloadPageUrl => _downloadPageUrl ?? ReleasesUrl;
 
     public bool Failed => _exception is not null;
 
@@ -148,6 +151,7 @@ internal sealed partial class UpdateManager : IUpdateManager
     {
         _hasUpdate = false;
         _downloadUrl = null;
+        _downloadPageUrl = null;
         _checkException = null;
         _whatsNew = null;
 
@@ -171,6 +175,7 @@ internal sealed partial class UpdateManager : IUpdateManager
 
             _downloadFileName = latestRelease.FileName;
             _downloadUrl = latestRelease.DownloadUrl;
+            _downloadPageUrl = latestRelease.PageUrl;
             _whatsNew = GetWhatsNew(newReleases);
             _hasUpdate = true;
         }
@@ -204,7 +209,8 @@ internal sealed partial class UpdateManager : IUpdateManager
                     release.TryGetProperty("published_at", out var published) && published.ValueKind == JsonValueKind.String ? published.GetDateTime() : default,
                     release.TryGetProperty("body", out var body) && body.ValueKind == JsonValueKind.String ? body.GetString()! : string.Empty,
                     asset.GetProperty("browser_download_url").GetString(),
-                    fileName);
+                    fileName,
+                    release.TryGetProperty("html_url", out var pageUrl) ? pageUrl.GetString() : null);
 
                 break;
             }
@@ -214,8 +220,8 @@ internal sealed partial class UpdateManager : IUpdateManager
     private static string GetWhatsNew(IEnumerable<Release> releases) =>
         string.Join(Environment.NewLine + Environment.NewLine, releases.Select(static release =>
             string.Format(CultureInfo.InvariantCulture, Resources.Strings.WhatsNewDateFormat, release.Version, release.Published) +
-            Environment.NewLine +
-            WhatsNewBulletRegex().Replace(release.Notes.ReplaceLineEndings().Trim(), Resources.Strings.WhatsNewBullet)));
+            Environment.NewLine + Environment.NewLine +
+            WhatsNewBulletRegex().Replace(FullChangelogRegex().Replace(release.Notes, string.Empty).ReplaceLineEndings().Trim(), Resources.Strings.WhatsNewBullet)));
 
     private HttpClient CreateHttpClient()
     {
@@ -406,6 +412,7 @@ internal sealed partial class UpdateManager : IUpdateManager
     private volatile Exception? _checkException;
 
     private volatile string? _downloadUrl;
+    private volatile string? _downloadPageUrl;
     private volatile string? _downloadFileName;
     private volatile string? _downloadedFile;
 

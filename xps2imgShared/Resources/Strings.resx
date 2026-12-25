@@ -150,16 +150,16 @@
     <comment>Executable Files (*.exe)|*.exe|</comment>
   </data>
   <data name="SelectXpsFile" xml:space="preserve">
-    <value>Select XPS Document</value>
-    <comment>Select XPS Document</comment>
+    <value>Select XPS document</value>
+    <comment>Select XPS document</comment>
   </data>
   <data name="SelectExecutableFile" xml:space="preserve">
     <value>Select Executable File</value>
     <comment>Select Executable File</comment>
   </data>
   <data name="SpecifyImagesFolder" xml:space="preserve">
-    <value>Specify a folder to store images in. If not set, a new folder named after the document will be created next to it.</value>
-    <comment>Specify a folder to store images in. If not set, a new folder named after the document will be created next to it.</comment>
+    <value>Select folder for images. If not set, a folder named after the document will be created next to it</value>
+    <comment>Select folder for images. If not set, a folder named after the document will be created next to it</comment>
   </data>
   <data name="Auto" xml:space="preserve">
     <value>Auto</value>

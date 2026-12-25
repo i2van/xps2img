@@ -46,18 +46,6 @@ internal static class TaskDialogUtils
         }
     }
 
-    public static void AddFooterText(TaskDialogPage page, string? footerText)
-    {
-        if (string.IsNullOrWhiteSpace(footerText))
-        {
-            return;
-        }
-
-        page.EnableLinks = true;
-        page.Footnote = new TaskDialogFootnote(footerText);
-        page.LinkClicked += TaskDialogLinkClicked;
-    }
-
     // Dialog text might have links as well, so the action does not depend on the link clicked.
     public static void AddFooterLink(TaskDialogPage page, string text, Action linkClicked)
     {
@@ -90,7 +78,4 @@ internal static class TaskDialogUtils
 
         AddDetails(page, ex.ToString(), showLess, showMore);
     }
-
-    private static void TaskDialogLinkClicked(object? sender, TaskDialogLinkClickedEventArgs args) =>
-        Explorer.ShellExecute(args.LinkHref);
 }

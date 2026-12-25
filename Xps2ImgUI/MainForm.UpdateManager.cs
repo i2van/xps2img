@@ -58,14 +58,14 @@ public partial class MainForm
             {
                 if (!_updateManager.Silent && ShowConfirmationMessageBox(Resources.Strings.UpdatesCheckFailedWarning, exception: checkException))
                 {
-                    Explorer.ShellExecute(UpdateManager.ManualCheckUrl);
+                    Explorer.ShellExecute(UpdateManager.ReleasesUrl);
                 }
                 return;
             }
 
             if (_updateManager.HasUpdate)
             {
-                if (ShowConfirmationMessageBox(Resources.Strings.NewUpdateIsAvailable, string.Format(Resources.Strings.WhatsNewFormat, _updateManager.WhatsNew), MessageBoxDefaultButton.Button1, MessageBoxIcon.Information))
+                if (ShowConfirmationMessageBox(Resources.Strings.NewUpdateIsAvailable, $"{Environment.NewLine}{Environment.NewLine}{_updateManager.WhatsNew}{Environment.NewLine}", MessageBoxDefaultButton.Button1, MessageBoxIcon.Information))
                 {
                     if (BeginUpdateInstallation())
                     {
@@ -131,11 +131,14 @@ public partial class MainForm
 
         if (ShowConfirmationMessageBox(message, exception: _updateManager.Exception))
         {
-            Explorer.ShellExecute(UpdateManager.ManualDownloadUrl);
+            OpenDownloadPage();
         }
 
         return true;
     }
+
+    private void OpenDownloadPage() =>
+        Explorer.ShellExecute(_updateManager.DownloadPageUrl);
 
     private bool WaitIdle(EventHandler eventHandler)
     {
