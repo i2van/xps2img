@@ -482,6 +482,10 @@
     <value>Перетворення було зупинено користувачем.</value>
     <comment>Conversion was aborted by the user.</comment>
   </data>
+  <data name="BrowseConfigurationFile" xml:space="preserve">
+    <value>Перейти до файлу &amp;конфігурації</value>
+    <comment>Browse &amp;Configuration File</comment>
+  </data>
   <data name="BrowseImagesFolder" xml:space="preserve">
     <value>Перейти до папки &amp;зображень</value>
     <comment>Browse I&amp;mages Folder</comment>

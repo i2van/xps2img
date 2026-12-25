@@ -111,9 +111,14 @@ public partial class MainForm
             _preferences.AutoSaveSettings = autoSaveSettingsToolStripMenuItem.Checked;
         };
 
+        var browseConfigurationFileToolStripMenuItem = new ToolStripMenuItemEx(() => Resources.Strings.BrowseConfigurationFile);
+        browseConfigurationFileToolStripMenuItem.Click += delegate { SettingsManager.BrowseSettingsFile(); };
+
         preferencesToolStripSplitButton.DropDownItems.Add(_shortenExtensionToolStripMenuItem);
         preferencesToolStripSplitButton.DropDownItems.Add(new ToolStripSeparator());
         preferencesToolStripSplitButton.DropDownItems.Add(autoSaveSettingsToolStripMenuItem);
+        preferencesToolStripSplitButton.DropDownItems.Add(new ToolStripSeparator());
+        preferencesToolStripSplitButton.DropDownItems.Add(browseConfigurationFileToolStripMenuItem);
 
         preferencesToolStripSplitButton.DropDownOpening += delegate
         {

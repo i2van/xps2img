@@ -426,6 +426,8 @@ One of:
 
 ### Preferences
 
+Preferences, as well as parameters and options if [auto save](#auto-save-parameters-and-options) is on, are saved to the `xps2imgUI.settings` file on exit. Use the **Preferences** drop-down menu **Browse Configuration File** item to show it in Windows Explorer.
+
 #### Application Language
 
 User interface language. Selected via the language name drop-down at the top-right corner of the Preferences dialog.

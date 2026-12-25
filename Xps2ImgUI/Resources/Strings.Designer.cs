@@ -106,6 +106,15 @@ namespace Xps2ImgUI.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Browse &amp;Configuration File.
+        /// </summary>
+        internal static string BrowseConfigurationFile {
+            get {
+                return ResourceManager.GetString("BrowseConfigurationFile", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Browse Images.
         /// </summary>
         internal static string BrowseImages {

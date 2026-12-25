@@ -17,6 +17,7 @@ using Xps2Img.Shared.Utils;
 using Xps2Img.Shared.Utils.UI;
 
 using Xps2ImgUI.Model;
+using Xps2ImgUI.Utils.UI;
 
 namespace Xps2ImgUI.Settings;
 
@@ -184,6 +185,20 @@ internal static class SettingsManager
         catch
         {
             // Ignored.
+        }
+    }
+
+    public static void BrowseSettingsFile()
+    {
+        var settingsFile = EnsureSettingsFile();
+
+        if (File.Exists(settingsFile))
+        {
+            Explorer.Browse(settingsFile);
+        }
+        else
+        {
+            Explorer.OpenFolder(DataFolder);
         }
     }
 

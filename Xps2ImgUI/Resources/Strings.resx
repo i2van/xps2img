@@ -483,6 +483,10 @@
     <value>Conversion was aborted by the user.</value>
     <comment>Conversion was aborted by the user.</comment>
   </data>
+  <data name="BrowseConfigurationFile" xml:space="preserve">
+    <value>Browse &amp;Configuration File</value>
+    <comment>Browse &amp;Configuration File</comment>
+  </data>
   <data name="BrowseImagesFolder" xml:space="preserve">
     <value>Browse I&amp;mages Folder</value>
     <comment>Browse I&amp;mages Folder</comment>

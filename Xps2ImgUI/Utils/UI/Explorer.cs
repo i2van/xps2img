@@ -15,6 +15,10 @@ internal static partial class Explorer
         SelectInOpened(pathOrFile);
     }
 
+    // Trailing separator prevents the executable with the same name from being run.
+    public static void OpenFolder(string folder) =>
+        ShellExecute(Path.TrimEndingDirectorySeparator(folder) + Path.DirectorySeparatorChar);
+
     public static void ShellExecute(string command, bool useShellExecute = true, string? arguments = null, string? verb = null)
     {
         Process.Start(new ProcessStartInfo
