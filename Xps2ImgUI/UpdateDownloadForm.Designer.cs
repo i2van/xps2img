@@ -30,7 +30,7 @@
         {
             this.downloadProgressBar = new System.Windows.Forms.ProgressBar();
             this.cancelButton = new System.Windows.Forms.Button();
-            this.bottomPanel = new System.Windows.Forms.Panel();
+            this.bottomPanel = new Xps2ImgUI.Controls.ButtonsPanel();
             this.bottomPanel.SuspendLayout();
             this.SuspendLayout();
             // 
@@ -86,7 +86,7 @@
         #endregion
 
         private System.Windows.Forms.ProgressBar downloadProgressBar;
-        private System.Windows.Forms.Panel bottomPanel;
+        private Xps2ImgUI.Controls.ButtonsPanel bottomPanel;
         private System.Windows.Forms.Button cancelButton;
     }
 }
