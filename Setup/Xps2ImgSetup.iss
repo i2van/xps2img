@@ -28,16 +28,21 @@
 
 #define MinVersion              Windows10_1607
 
-#define PrivilegesRequired      none
+; Setup restarts itself with /allusers if administrator rights are required, see Code/Elevation.iss
+#define PrivilegesRequired      lowest
+#define PrivilegesRequiredOverridesAllowed  commandline
 
 #define AppMutex                "Xps2ImgInnoSetupGuard"
+; See Xps2ImgUI\Utils\UpdateManager.cs
+#define UpdateMutex             "Xps2ImgSetupUpdateStarted"
 
 #define AppName                 "XPS to Images Converter"
 
 #define AppNamePart             "{app}\xps2img"
 #define AppExe                  AppNamePart + "UI.exe"
 #define AppExeFileName          ExtractFileName(AppExe)
-#define AppSettingsFile         "{code:AppSettingsFilePath}\" + ChangeFileExt(AppExeFileName, "settings")
+#define AppSettingsFileName     ChangeFileExt(AppExeFileName, "settings")
+#define PortableMarkFile        AppExeFileName + ".portable"
 
 #define AppFileVersion          GetFileVersion(BinariesPath + AppExeFileName)
 #define AppVersion              Copy(AppFileVersion, 1, RPos(".", AppFileVersion) - 1)
@@ -67,6 +72,7 @@
 #define AppPublisher            Owner + " (" + VersionInfoCompany + ")"
 #define AppReadmeFile           "https://github.com/i2van/xps2img#readme"
 
+#define Task_DesktopIcon        "desktopicon"
 #define Task_RegisterExtension  "registerextension"
 
 #define ChangesAssociations     "WizardIsTaskSelected('" + Task_RegisterExtension + "')"
@@ -96,6 +102,7 @@
 #include "Include/Extra/Code/ArchitectureCheck.isi"
 
 #include "Code/Params.iss"
+#include "Code/Elevation.iss"
 #include "Code/Code.iss"
 #include "Code/Events.iss"
 
@@ -104,8 +111,6 @@
 #define Common_RunFlags     RunFlag_NoWait + RunFlag_PostInstall + RunFlag_SkipIfSilent
 
 #define ApplicationFile(name, indexing=false)  Local[0]=BinariesPath + name, FileExists(Local[0]) ? File(source=Local[0], flags=FileFlag_Defaults, attribs=(indexing ? '' : FileAttr_NotContentIndexed)) : InstallDelete("{app}\" + name)
-
-#define PortableMarkFile    "xps2imgUI.exe.portable"
 
 #include "Lang/en/Messages.iss"
 #include "Lang/uk/Messages.iss"
@@ -121,15 +126,18 @@
     <ApplicationFile(PortableMarkFile)>
 <Reset_ActiveCheck>
 
-#define Active_Check     "ManageAppSettingsFile('" + AppSettingsFile + "')"
-    <FileStub(AppSettingsFile)>
+; Application is portable while the file exists.
+#define Active_Check    "IsInstallable"
+    <InstallDelete(AddBackslash("{app}") + PortableMarkFile)>
 <Reset_ActiveCheck>
 
 <UninstallDelete(AddBackslash("{app}") + PortableMarkFile)>
+; Folder created by Setup of the other architecture is not deleted otherwise.
+<UninstallDelete("{app}", DeleteFlag_DirIfEmpty)>
 
-#define Active_Tasks    "desktopicon"
+#define Active_Tasks    Task_DesktopIcon
     <Task(Active_Tasks, "{cm:CreateDesktopIcon}", "{cm:AdditionalIcons}")>
-    <IconRun(AddBackslash("{commondesktop}") + AppName, AppExe)>
+    <IconRun(AddBackslash("{autodesktop}") + AppName, AppExe)>
 <Reset_ActiveTasks>
 
 #define Active_Tasks    Task_RegisterExtension
@@ -145,6 +153,7 @@
 
 #define Active_Check    "not WizardNoIcons"
     <AppUrlGeneric("{group}")>
+    <Url("{group}\{cm:Help}", "{group}\{cm:Help}", AppReadmeFile)>
 <Reset_ActiveCheck>
 
 #define Active_Check    "IsInstallable"
@@ -154,12 +163,8 @@
 <Icon("{group}\{cm:License}", "{app}\license.rtf")>
 
 <IconRun(AddBackslash("{group}") + AppName, AppExe)>
-<Url("{group}\{cm:Help}", "{group}\{cm:Help}", AppReadmeFile)>
 
 <Run(filename=AppExe, flags=Utils_RemoveFlag(RunFlag_SkipIfSilent, Common_RunFlags), description=Utils_CmFormat("LaunchProgram", AppName))>
 <Run(filename=AppReadmeFile, flags=Common_RunFlags + RunFlag_ShellExec + RunFlag_Unchecked, description=Utils_CmFormat("ViewHelp", AppName))>
-
-<InstallDelete("{app}\*.url")>
-<InstallDelete("{group}", DeleteFlag_FilesAndOrDirs)>
 
 <Debug_ViewTranslation>

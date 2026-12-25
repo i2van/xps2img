@@ -19,16 +19,8 @@ internal static partial class Explorer
     public static void OpenFolder(string folder) =>
         ShellExecute(Path.TrimEndingDirectorySeparator(folder) + Path.DirectorySeparatorChar);
 
-    public static void ShellExecute(string command, bool useShellExecute = true, string? arguments = null, string? verb = null)
-    {
-        Process.Start(new ProcessStartInfo
-        {
-            FileName = command,
-            UseShellExecute = useShellExecute || !string.IsNullOrWhiteSpace(verb),
-            Verb = verb,
-            Arguments = arguments ?? string.Empty
-        });
-    }
+    public static void ShellExecute(string command) =>
+        Process.Start(new ProcessStartInfo(command) { UseShellExecute = true });
 
     // ReSharper disable IdentifierTypo
     [DllImport("shell32.dll")]

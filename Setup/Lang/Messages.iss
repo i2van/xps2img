@@ -6,7 +6,16 @@
 
 #define public LanguageSelector LanguageSelector + "    '" + ActiveLanguage + "': Result := '" + ActiveLanguageName + "';" + NewLine
 
+#ifndef DeleteGroupIconsCalls
+  #define public DeleteGroupIconsCalls
+#endif
+
+#define public DeleteGroupIconsCalls DeleteGroupIconsCalls + "  DeleteGroupIcons('" + ActiveLanguage + "', '" + Help + "', '" + License + "', '" + StringChange(Menu_WebSite, "%1", AppName) + "', '" + UninstallGroup + "', '" + UninstallProgram + "');" + NewLine
+
 <Language(ActiveLanguage, MessagesFile, LicenseFileLocalized)>
+
+; Previous installation language might be different.
+<InstallDelete("{app}\" + StringChange(Menu_WebSite, "%1", AppName) + ".url")>
 
 <LocalizedCustomMessage(ActiveLanguage, "Help",               Help)>
 <LocalizedCustomMessage(ActiveLanguage, "License",            License)>
@@ -29,8 +38,12 @@
 <LocalizedCustomMessage(ActiveLanguage, "Msg_SetupModeQuestion",           Msg_SetupModeQuestion)>
 <LocalizedCustomMessage(ActiveLanguage, "Msg_SetupModeGroupTitle",         Msg_SetupModeGroupTitle)>
 <LocalizedCustomMessage(ActiveLanguage, "Msg_SetupModeInstall",            Msg_SetupModeInstall)>
+<LocalizedCustomMessage(ActiveLanguage, "Msg_SetupModeInstallElevated",    Msg_SetupModeInstallElevated)>
 <LocalizedCustomMessage(ActiveLanguage, "Msg_SetupModeInstallUserOnly",    Msg_SetupModeInstallUserOnly)>
 <LocalizedCustomMessage(ActiveLanguage, "Msg_SetupModePortable",           Msg_SetupModePortable)>
+
+<LocalizedCustomMessage(ActiveLanguage, "Msg_ElevationRequired",           Msg_ElevationRequired)>
+<LocalizedCustomMessage(ActiveLanguage, "Msg_PortableDirNotWritable",      Msg_PortableDirNotWritable)>
 
 #define Active_Languages ActiveLanguage
     <File(LicenseFileLocalized)>

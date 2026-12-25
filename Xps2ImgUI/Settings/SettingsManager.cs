@@ -24,7 +24,7 @@ namespace Xps2ImgUI.Settings;
 internal static class SettingsManager
 {
     // Must not be localized and must match AppName of the setup.
-    private const string DataFolderName   = "XPS to Images Converter";
+    internal const string DataFolderName  = "XPS to Images Converter";
 
     private const string SettingsFolder   = "Settings";
     private const string SettingsFileName = Program.ProductName + "UI.settings";

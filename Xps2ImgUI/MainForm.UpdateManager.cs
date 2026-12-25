@@ -47,7 +47,10 @@ public partial class MainForm
             _preferences.LastCheckedForUpdates = DateTime.UtcNow;
         }
 
-        using (new DisposableAction(() => CheckForUpdatesEnabled = true))
+        // Stays disabled till the application exits or setup launch fails.
+        var isInstalling = false;
+
+        using (new DisposableAction(() => CheckForUpdatesEnabled = !isInstalling))
         {
             if (Model.IsBatchMode || Model.ShutdownRequested)
             {
@@ -67,7 +70,8 @@ public partial class MainForm
             {
                 if (ConfirmUpdate())
                 {
-                    if (BeginUpdateInstallation())
+                    isInstalling = BeginUpdateInstallation();
+                    if (isInstalling)
                     {
                         return;
                     }
@@ -123,12 +127,18 @@ public partial class MainForm
             return;
         }
 
-        if (OpenSiteOnError(Resources.Strings.UpdateFailedWarning, SetupGuard.Enter))
+        if (OpenSiteOnError(Resources.Strings.UpdateFailedWarning, UpdateFailed))
         {
             return;
         }
 
         Application.Exit();
+
+        void UpdateFailed()
+        {
+            SetupGuard.Enter();
+            CheckForUpdatesEnabled = true;
+        }
     }
 
     private bool OpenSiteOnError(string message, Action? beforeAction = null)

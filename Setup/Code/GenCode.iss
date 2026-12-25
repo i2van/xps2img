@@ -8,4 +8,9 @@ begin
   end;
 end;
 
+procedure DeleteLocalizedGroupIcons;
+begin
+  #emit DeleteGroupIconsCalls
+end;
+
 [/Code]

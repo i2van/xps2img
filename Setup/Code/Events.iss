@@ -2,6 +2,9 @@
 
 function InitializeSetup: Boolean;
 begin
+  // Application exits when Setup has been started, i.e. elevation has not been cancelled.
+  if IsUpdate then CreateMutex('{#UpdateMutex}');
+
   Result := ArchitectureCheck_InitializeSetup;
   if Result then
     Result := IsUpdate or SingleSetupInstance_InitializeSetup;
@@ -11,31 +14,27 @@ procedure InitializeWizard;
 begin
   SingleSetupInstance_InitializeWizard;
 
+  Elevation_InitializeWizard;
+
   ArchitectureCheck_InitializeWizard;
 
   AddUseCurrentDirCheckBox;
 
-  DirValues[IndexOfPortable] := ApplicationData;
+  DirValues[IndexOfPortable]        := ApplicationData;
+  DirValues[IndexOfInstall]         := InstallDir(True);
+  DirValues[IndexOfInstallUserOnly] := InstallDir(False);
 
-  case IsAdminInstallMode of
-    True:
-    begin
-      InstallModeCM := 'Msg_SetupModeInstall';
-      DirValues[IndexOfInstall] := WizardForm.DirEdit.Text;
-    end;
+  if IsPortable and CmdLine_HasParam('dir') then DirValues[IndexOfPortable] := WizardForm.DirEdit.Text;
 
-    False:
-    begin
-      InstallModeCM := 'Msg_SetupModeInstallUserOnly';
-      DirValues[IndexOfInstall] := DirValues[IndexOfPortable];
-    end;
-  end;
-
-  if IsUpdate then
+  if IsUpdate or IsRestarted then
   begin
-    DirValues[IndexOfPortable] := WizardForm.DirEdit.Text;
-    DirValues[IndexOfInstall]  := DirValues[IndexOfPortable];
+    DirValues[IndexOfPortable]        := WizardForm.DirEdit.Text;
+    DirValues[IndexOfInstall]         := WizardForm.DirEdit.Text;
+    DirValues[IndexOfInstallUserOnly] := WizardForm.DirEdit.Text;
   end;
+
+  // Selected by user, so the previous installation value should not be used.
+  if IsRestarted then WizardForm.NoIconsCheck.Checked := CmdLine_HasParam('noicons');
 
   SetupModePage := CreateInputOptionPage(wpLicense,
     CustomMessage('Msg_SetupMode'),
@@ -43,10 +42,17 @@ begin
     CustomMessage('Msg_SetupModeGroupTitle'),
     True, False);
 
-  SetupModePage.Add(CustomMessage(InstallModeCM));
-  SetupModePage.Add(CustomMessage('Msg_SetupModePortable'));
+  SetupModePage.Add(SetupModeMessage(IndexOfInstall));
+  SetupModePage.Add(SetupModeMessage(IndexOfInstallUserOnly));
+  SetupModePage.Add(SetupModeMessage(IndexOfPortable));
 
-  SetupModePage.SelectedValueIndex := Convert_BooleanToInteger(IsPortable);
+  if IsPortable then
+    SetupModePage.SelectedValueIndex := 2
+  else
+    // Silent Setup installs for all users only if it is run with /allusers.
+    SetupModePage.SelectedValueIndex := Convert_BooleanToInteger((WizardSilent or IsRestarted or IsInstalledForUserOnly) and not IsAdminInstallMode);
+
+  UpdateSetupMode;
 end;
 
 procedure DeinitializeSetup;
@@ -56,7 +62,7 @@ end;
 
 function ShouldSkipPage(PageID: Integer): Boolean;
 begin
-  Result := ArchitectureCheck_ShouldSkipPage(PageID);
+  Result := ArchitectureCheck_ShouldSkipPage(PageID) or Elevation_ShouldSkipPage(PageID);
 end;
 
 #if !defined(DEBUG) && !defined(ISM_ExitSetupWithoutUserConfirmation)
@@ -69,11 +75,12 @@ end;
 procedure CurPageChanged(CurPageID: Integer);
 begin
   ArchitectureCheck_CurPageChanged(CurPageID);
+  Elevation_CurPageChanged(CurPageID);
 
   case CurPageID of
     wpSelectDir:
     begin
-      WizardForm.DirEdit.Text := DirValues[IsInstallableIndex];
+      WizardForm.DirEdit.Text := DirValues[SetupModeIndex];
       UseCurrentDirCheckBox.Visible := IsUserPortable;
       UpdateUseCurrentDir;
     end;
@@ -82,11 +89,12 @@ begin
     begin
       if not TaskValuesInit then
       begin
-        UpdateTaskValues(True);
+        InitTaskValues(IndexOfInstall);
+        InitTaskValues(IndexOfInstallUserOnly);
         TaskValuesInit := True;
       end;
-      TasksList.Checked[TaskDesktopIndex]   := TaskDesktopValues[IsInstallableIndex];
-      TasksList.Checked[TaskExtensionIndex] := TaskExtensionValues[IsInstallableIndex];
+      TasksList.Checked[TaskDesktopIndex]   := TaskDesktopValues[SetupModeIndex];
+      TasksList.Checked[TaskExtensionIndex] := TaskExtensionValues[SetupModeIndex];
     end;
 
     wpSelectProgramGroup:
@@ -94,13 +102,13 @@ begin
       if not NoIconsCheckValuesInit then
       begin
         NoIconsCheckValues[IndexOfPortable] := true;
-        NoIconsCheckValues[IndexOfInstall]  := WizardForm.NoIconsCheck.Checked;
         GroupEditValues[IndexOfPortable]    := WizardForm.GroupEdit.Text;
-        GroupEditValues[IndexOfInstall]     := WizardForm.GroupEdit.Text;
+        InitGroupValues(IndexOfInstall);
+        InitGroupValues(IndexOfInstallUserOnly);
         NoIconsCheckValuesInit:= true;
       end;
-      WizardForm.NoIconsCheck.Checked := NoIconsCheckValues[IsInstallableIndex];
-      WizardForm.GroupEdit.Text := GroupEditValues[IsInstallableIndex];
+      WizardForm.NoIconsCheck.Checked := NoIconsCheckValues[SetupModeIndex];
+      WizardForm.GroupEdit.Text := GroupEditValues[SetupModeIndex];
     end;
   end;
 end;
@@ -108,8 +116,23 @@ end;
 procedure CurStepChanged(CurStep: TSetupStep);
 begin
   case CurStep of
+    ssInstall:
+    begin
+      Elevation_BeforeInstall;
+
+      if IsInstallable then FindObsoleteUninstaller;
+    end;
+
     ssPostInstall:
     begin
+      UpdateAppSettingsLanguage;
+
+      if IsInstallable then
+      begin
+        DeleteObsoleteGroupIcons;
+        DeleteObsoleteUninstaller;
+      end;
+
       if WizardIsTaskSelected('{#Task_RegisterExtension}') then
       begin
         MRU_Append('{#XPSFileExtension}', '{#AppExe}');
@@ -131,6 +154,8 @@ begin
     usUninstall:
     begin
       if DirExists(ApplicationData) and
+         // Settings are used by the portable application.
+         not FileExists(ApplicationData + '\{#PortableMarkFile}') and
          (
             UninstallSilent or
             (
@@ -140,7 +165,7 @@ begin
                     mbConfirmation,
                     MB_YESNO, [CustomMessage('Msg_KeepSettingsYes'), CustomMessage('Msg_KeepSettingsNo')], 0) = idNo
             )
-         ) then DelTree(ApplicationData, True, True, True);
+         ) then DeleteAppSettings;
     end;
   end;
 end;
@@ -157,7 +182,15 @@ begin
 
   if CurPageID = SetupModePage.ID then
   begin
-    IsUserPortable := SetupModePage.SelectedValueIndex <> 0;
+    UpdateSetupMode;
+    Exit;
+  end;
+
+  // Portable application keeps settings in its folder.
+  if (CurPageID = wpSelectDir) and IsPortable and not (WizardSilent or IsAdmin or IsDirWritable(WizardDirValue)) then
+  begin
+    MsgBox(CustomMessage('Msg_PortableDirNotWritable'), mbError, MB_OK);
+    Result := False;
     Exit;
   end;
 
@@ -168,18 +201,12 @@ function UpdateReadyMemo(Space, NewLine, MemoUserInfoInfo, MemoDirInfo, MemoType
 var
   S: String;
   CR: String;
-  InstallMode: String;
 begin
   CR := NewLine + NewLine;
 
   S := CustomMessage('Msg_SetupModeReadyPage') + NewLine + Space;
 
-  case IsPortable of
-    True:   InstallMode := 'Msg_SetupModePortable';
-    False:  InstallMode := InstallModeCM;
-  end;
-
-  S := S + CustomMessage(InstallMode);
+  S := S + SetupModeMessage(SetupModeIndex);
 
   StringChangeEx(S, '&', '', True);
 

@@ -9,6 +9,10 @@
 #define protected ViewHelp                              "Показати довідку " + AppName + " (англійською)"
 #define protected Menu_WebSite                          "%1 в Інтернеті"
 
+; See UninstallAppTitle and UninstallProgram in MessagesFile
+#define protected UninstallGroup                        "Видалення"
+#define protected UninstallProgram                      "Видалити " + AppName
+
 #define protected Task_RegisterFileAssociations         "Р&еєструвати файлові асоціації"
 #define protected Task_SystemIntegrationTitle           "Системна інтеграція:"
 
@@ -24,8 +28,12 @@
 #define protected Msg_SetupModeQuestion                 "Як ви бажаєте встановити програму – звичайно або портативно?"
 #define protected Msg_SetupModeGroupTitle               "Встановити програму:"
 #define protected Msg_SetupModeInstall                  "&Звичайно"
-#define protected Msg_SetupModeInstallUserOnly          "Тільки для &мене. Для звичайного встановлення запустіть програму з правами адміністратора."
+#define protected Msg_SetupModeInstallElevated          "&Звичайно (потрібні права адміністратора)"
+#define protected Msg_SetupModeInstallUserOnly          "Тільки для &мене"
 #define protected Msg_SetupModePortable                 "&Портативно"
+
+#define protected Msg_ElevationRequired                 "Для продовження встановлення потрібні права адміністратора."
+#define protected Msg_PortableDirNotWritable            "Ця папка захищена від запису. Портативна програма зберігає в ній свої налаштування, тому виберіть іншу папку."
 
 #include "../Messages.iss"
 

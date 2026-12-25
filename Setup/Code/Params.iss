@@ -9,10 +9,16 @@ end;
 
 var
   IsUserPortable: Boolean;
+  IsUserOnly: Boolean;
+  IsSetupModeInit: Boolean;
 
+// Mode selected in the wizard takes precedence over the command line.
 function IsPortable : Boolean;
 begin
-    Result := IsUserPortable or CmdLine_HasParam('portable');
+    if IsSetupModeInit then
+      Result := IsUserPortable
+    else
+      Result := CmdLine_HasParam('portable');
 end;
 
 function IsInstallable : Boolean;

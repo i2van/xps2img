@@ -1,13 +1,18 @@
 ﻿using System;
 using System.Collections.Concurrent;
 using System.ComponentModel;
+using System.Diagnostics;
 using System.IO;
 using System.Net;
 using System.Net.Sockets;
+using System.Security.AccessControl;
+using System.Security.Principal;
 using System.Text;
 using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
+
+using Microsoft.Win32;
 
 using Xps2ImgUI.Utils;
 
@@ -156,6 +161,99 @@ public sealed class UpdateManagerTests
 
         await Assert.That(updateManager.CheckException).IsNull();
         await Assert.That(updateManager.WhatsNew!.ReplaceLineEndings("\n")).EndsWith($")\n\nIntro\n\n{bullet}First\n{bullet}Second\n\n{bullet}Third\n\nOutro");
+    }
+
+    [Test]
+    public async Task IsDirectoryWritableForCurrentUser_IgnoresAccessOfOtherAccounts()
+    {
+        var folder = Directory.CreateTempSubdirectory("xps2img-");
+
+        try
+        {
+            await Assert.That(UpdateManager.IsDirectoryWritableForCurrentUser(folder.FullName)).IsTrue();
+            await Assert.That(folder.EnumerateFileSystemInfos()).IsEmpty();
+
+            var security = new DirectorySecurity();
+            security.SetAccessRuleProtection(isProtected: true, preserveInheritance: false);
+            security.AddAccessRule(new FileSystemAccessRule(new SecurityIdentifier(WellKnownSidType.LocalSystemSid, null), FileSystemRights.FullControl, AccessControlType.Allow));
+            security.AddAccessRule(new FileSystemAccessRule(WindowsIdentity.GetCurrent().User!, FileSystemRights.ReadAndExecute | FileSystemRights.Delete, AccessControlType.Allow));
+            folder.SetAccessControl(security);
+
+            await Assert.That(UpdateManager.IsDirectoryWritableForCurrentUser(folder.FullName)).IsFalse();
+        }
+        finally
+        {
+            await DeleteFolderAsync(folder.FullName);
+        }
+    }
+
+    [Test]
+    public async Task WaitForSetup_ReturnsWhenSetupIsStarted()
+    {
+        var mutexName = $"xps2img-tests-{Guid.NewGuid():N}";
+
+        using var setup = StartCommand("pause");
+
+        try
+        {
+            var wait = Task.Run(() => UpdateManager.WaitForSetup(setup, mutexName));
+
+            await Task.Delay(500);
+            await Assert.That(wait.IsCompleted).IsFalse();
+
+            using var mutex = new Mutex(false, mutexName);
+
+            await wait.WaitAsync(Timeout);
+            await Assert.That(setup.HasExited).IsFalse();
+        }
+        finally
+        {
+            setup.Kill();
+        }
+    }
+
+    [Test]
+    public async Task WaitForSetup_FailsWhenSetupIsNotStarted()
+    {
+        var mutexName = $"xps2img-tests-{Guid.NewGuid():N}";
+
+        using var cancelled = StartCommand("exit 2");
+        var exception = await Assert.That(() => UpdateManager.WaitForSetup(cancelled, mutexName)).Throws<Win32Exception>();
+        await Assert.That(exception!.NativeErrorCode).IsEqualTo(1223);
+
+        using var failed = StartCommand("exit 1");
+        await Assert.That(() => UpdateManager.WaitForSetup(failed, mutexName)).Throws<InvalidOperationException>();
+    }
+
+    private static Process StartCommand(string command) =>
+        Process.Start(new ProcessStartInfo("cmd.exe", $"/c {command}") { CreateNoWindow = true, RedirectStandardInput = true })!;
+
+    [Test]
+    [Arguments(@"C:\Apps\Converter", true)]
+    [Arguments(@"c:\apps\converter\", true)]
+    [Arguments(@"C:\Apps\Converter 2", false)]
+    public async Task IsInstalled_ChecksInstallationFolder(string folder, bool expected)
+    {
+        var testKey = $@"Software\xps2img-tests-{Guid.NewGuid():N}";
+
+        using var root = Registry.CurrentUser.CreateSubKey(testKey);
+
+        try
+        {
+            await Assert.That(UpdateManager.IsInstalled(root, folder)).IsFalse();
+
+            // Must match AppName of the setup.
+            using (var key = root.CreateSubKey(@"Software\Microsoft\Windows\CurrentVersion\Uninstall\XPS to Images Converter_is1"))
+            {
+                key.SetValue("Inno Setup: App Path", @"C:\Apps\Converter");
+            }
+
+            await Assert.That(UpdateManager.IsInstalled(root, folder)).IsEqualTo(expected);
+        }
+        finally
+        {
+            Registry.CurrentUser.DeleteSubKeyTree(testKey);
+        }
     }
 
     private static async Task DeleteFolderAsync(string folder)

@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.ComponentModel;
+using System.Diagnostics;
 using System.Diagnostics.CodeAnalysis;
 using System.Globalization;
 using System.IO;
@@ -9,11 +10,12 @@ using System.Net;
 using System.Net.Http;
 using System.Net.Http.Headers;
 using System.Runtime.InteropServices;
-using System.Security.AccessControl;
 using System.Text.Json;
 using System.Text.RegularExpressions;
 using System.Threading;
 using System.Threading.Tasks;
+
+using Microsoft.Win32;
 
 using Xps2Img.Shared.Localization;
 using Xps2Img.Shared.Utils.System;
@@ -40,6 +42,12 @@ internal sealed partial class UpdateManager : IUpdateManager
     private const string ReleasesApiUrl = "https://api.github.com/repos/i2van/xps2img/releases?per_page=100";
 
     internal const string SetupDownload = "Xps2ImgSetup-{0}-{1}.exe";
+
+    // Created by the setup when it's started with /update, see Setup\Xps2ImgSetup.iss.
+    private const string SetupMutex = "Xps2ImgSetupUpdateStarted";
+
+    private const int SetupCancelledExitCode = 2;
+    private const int ErrorCancelled         = 1223;
 
     // Setup matching OS, e.g. x64 for x86 application on 64-bit Windows.
     internal static readonly string Architecture = RuntimeInformation.OSArchitecture.ToString().ToLowerInvariant();
@@ -379,34 +387,93 @@ internal sealed partial class UpdateManager : IUpdateManager
 
     internal static void CheckAccessAndInstall(string setup)
     {
-        var requireAdmin = !IsDirectoryWritableForCurrentUser(AssemblyInfo.ApplicationFolder);
-        // ReSharper disable once StringLiteralTypo
-        Explorer.ShellExecute(setup, requireAdmin, string.Format(SetupCommandLineArguments, LocalizationManager.CurrentUICulture.Name), requireAdmin ? "runas" : null);
+        // Setup languages are named en and uk, i.e. without the region.
+        var arguments = string.Format(SetupCommandLineArguments, LocalizationManager.CurrentUICulture.TwoLetterISOLanguageName);
+
+        // Setup installs for the current user only by default and elevates itself for all users, so the application is launched as the original user.
+        if (!SettingsManager.IsPortable && IsInstalledForAllUsers(AssemblyInfo.ApplicationFolder) || !IsDirectoryWritableForCurrentUser(AssemblyInfo.ApplicationFolder))
+        {
+            // ReSharper disable once StringLiteralTypo
+            arguments += " /allusers";
+        }
+
+        using var process = Process.Start(new ProcessStartInfo(setup, arguments) { UseShellExecute = false })!;
+
+        WaitForSetup(process, SetupMutex);
     }
 
-    private static bool IsDirectoryWritableForCurrentUser(string path)
+    // Elevation is requested by the setup process, so it has to be waited for.
+    internal static void WaitForSetup(Process process, string setupMutex)
+    {
+        while (!process.WaitForExit(100))
+        {
+            if (MutexExists(setupMutex))
+            {
+                return;
+            }
+        }
+
+        switch (process.ExitCode)
+        {
+            case 0:
+                return;
+            case SetupCancelledExitCode:
+                throw new Win32Exception(ErrorCancelled);
+            default:
+                throw new InvalidOperationException($"{Path.GetFileName(process.StartInfo.FileName)}: {process.ExitCode}");
+        }
+    }
+
+    private static bool MutexExists(string name)
     {
         try
         {
-            var writeAllow = false;
-            var writeDeny = false;
-
-            var accessRules = new DirectoryInfo(path).GetAccessControl().GetAccessRules(true, true, typeof(System.Security.Principal.NTAccount));
-
-            foreach (var rule in accessRules.Cast<FileSystemAccessRule>().Where(static rule => (FileSystemRights.Write & rule.FileSystemRights) == FileSystemRights.Write))
+            if (!Mutex.TryOpenExisting(name, out var mutex))
             {
-                switch (rule.AccessControlType)
-                {
-                    case AccessControlType.Allow:
-                        writeAllow = true;
-                        break;
-                    case AccessControlType.Deny:
-                        writeDeny = true;
-                        break;
-                }
+                return false;
             }
 
-            return writeAllow && !writeDeny;
+            mutex.Dispose();
+        }
+        catch (UnauthorizedAccessException)
+        {
+            // Created by the elevated setup.
+        }
+
+        return true;
+    }
+
+    private static bool IsInstalledForAllUsers(string folder)
+    {
+        // Setup architecture might differ from the application one.
+        foreach (var registryView in (RegistryView[])[RegistryView.Registry64, RegistryView.Registry32])
+        {
+            using var localMachine = RegistryKey.OpenBaseKey(RegistryHive.LocalMachine, registryView);
+            if (IsInstalled(localMachine, folder))
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    internal static bool IsInstalled(RegistryKey root, string folder)
+    {
+        using var key = root.OpenSubKey($@"Software\Microsoft\Windows\CurrentVersion\Uninstall\{SettingsManager.DataFolderName}_is1");
+
+        return key?.GetValue("Inno Setup: App Path") is string path &&
+               string.Equals(Path.TrimEndingDirectorySeparator(path), Path.TrimEndingDirectorySeparator(folder), StringComparison.OrdinalIgnoreCase);
+    }
+
+    // Effective access depends on the process token, so it's checked by creating a file.
+    internal static bool IsDirectoryWritableForCurrentUser(string path)
+    {
+        try
+        {
+            using var _ = new FileStream(Path.Combine(path, Path.GetRandomFileName()), FileMode.CreateNew, FileAccess.Write, FileShare.None, 1, FileOptions.DeleteOnClose);
+
+            return true;
         }
         catch
         {

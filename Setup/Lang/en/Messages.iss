@@ -9,6 +9,10 @@
 #define protected ViewHelp                              "View " + AppName + " Help"
 #define protected Menu_WebSite                          "%1 Website"
 
+; See UninstallAppTitle and UninstallProgram in MessagesFile
+#define protected UninstallGroup                        "Uninstall"
+#define protected UninstallProgram                      "Uninstall " + AppName
+
 #define protected Task_RegisterFileAssociations         "&Register file associations"
 #define protected Task_SystemIntegrationTitle           "System integration:"
 
@@ -24,7 +28,11 @@
 #define protected Msg_SetupModeQuestion                 "Would you like to install the application or set it up as a portable one?"
 #define protected Msg_SetupModeGroupTitle               "Please specify the setup mode:"
 #define protected Msg_SetupModeInstall                  "&Standard installation"
-#define protected Msg_SetupModeInstallUserOnly          "In&stall for me only. Run Setup as Administrator for standard installation."
+#define protected Msg_SetupModeInstallElevated          "&Standard installation (requires administrator rights)"
+#define protected Msg_SetupModeInstallUserOnly          "&Install for me only"
 #define protected Msg_SetupModePortable                 "P&ortable"
+
+#define protected Msg_ElevationRequired                 "Administrator rights are required to continue the installation."
+#define protected Msg_PortableDirNotWritable            "This folder is write-protected. The portable application saves its settings there, so please select another folder."
 
 #include "../Messages.iss"
