@@ -104,6 +104,14 @@ jobs:
     - name: Restore ${{env.NAME}}.slnx
       run: dotnet restore ${{env.NAME}}.slnx
 
+    # Version for the artifact names
+
+    - name: Get ${{env.NAME}} version
+      run: |
+        $version = dotnet msbuild ${{env.NAME}}/${{env.NAME}}.csproj -getProperty:Version -nologo
+        if ($LASTEXITCODE -or -not $version) { throw 'Getting version failed.' }
+        "VERSION=$version" >> $env:GITHUB_ENV
+
     # Publish single-file executables to _bin/<Config>/publish/<Arch>
 
     - name: Publish ${{env.NAME}} ${{env.CONFIG}}
@@ -115,21 +123,21 @@ jobs:
     # Both executables bundle the same runtime, so a solid archive with a dictionary larger than the input (~323 MB) stores it once.
     # LZMA without BCJ/BCJ2 filters compresses best: the bundles are mostly managed code (~49 MB vs ~63 MB for -mx=9).
     - name: Compress ${{env.NAME}} ${{env.CONFIG}}
-      run: 7z a -t7z _bin/${{env.CONFIG}}/${{env.NAME}}-${{env.ARCH}}.7z ./_bin/${{env.CONFIG}}/publish/${{env.ARCH}}/${{env.NAME}}.exe ./_bin/${{env.CONFIG}}/publish/${{env.ARCH}}/${{env.NAME_UI}}.exe ./_bin/${{env.CONFIG}}/publish/${{env.ARCH}}/${{env.NAME_UI}}.exe.portable -mx=9 -m0=LZMA -md=512m -mfb=273 -mmc=1000000 -ms=on -mf=off -bsp0
+      run: 7z a -t7z _bin/${{env.CONFIG}}/${{env.NAME}}-${{env.ARCH}}-${{env.VERSION}}.7z ./_bin/${{env.CONFIG}}/publish/${{env.ARCH}}/${{env.NAME}}.exe ./_bin/${{env.CONFIG}}/publish/${{env.ARCH}}/${{env.NAME_UI}}.exe ./_bin/${{env.CONFIG}}/publish/${{env.ARCH}}/${{env.NAME_UI}}.exe.portable -mx=9 -m0=LZMA -md=512m -mfb=273 -mmc=1000000 -ms=on -mf=off -bsp0
 
     # Upload artifacts
 
     - name: Upload ${{env.NAME}} ${{env.CONFIG}} 7z
       uses: actions/upload-artifact@v7.0.2
       with:
-        path: _bin/${{env.CONFIG}}/${{env.NAME}}-${{env.ARCH}}.7z
+        path: _bin/${{env.CONFIG}}/${{env.NAME}}-${{env.ARCH}}-${{env.VERSION}}.7z
         archive: false
         retention-days: ${{env.RETENTION_DAYS}}
 
     - name: Upload ${{env.NAME}} ${{env.CONFIG}} zip
       uses: actions/upload-artifact@v7.0.2
       with:
-        name: ${{env.NAME}}-${{env.ARCH}}
+        name: ${{env.NAME}}-${{env.ARCH}}-${{env.VERSION}}
         path: |
           _bin/${{env.CONFIG}}/publish/${{env.ARCH}}/${{env.NAME}}.exe
           _bin/${{env.CONFIG}}/publish/${{env.ARCH}}/${{env.NAME_UI}}.exe

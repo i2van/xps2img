@@ -35,7 +35,7 @@ public static class AssemblyInfo
         GetCustomAttribute<GuidAttribute>().Value;
 
     public static string AssemblyVersion =>
-        GetEntryAssembly().GetName().Version!.ToString();
+        GetEntryAssembly().GetName().Version!.ToString(3);
 
     public static string? FileVersion =>
         FileVersionInfo.GetVersionInfo(EntryAssemblyLocation).FileVersion;

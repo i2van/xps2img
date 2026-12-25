@@ -25,7 +25,7 @@ namespace Xps2ImgUI.Utils;
 
 internal sealed partial class UpdateManager : IUpdateManager
 {
-    [GeneratedRegex(@"^xps2imgsetup-(?<architecture>[a-z0-9]+)-(?<version>(?:\d+\.){3}\d+)\.exe$", RegexOptions.IgnoreCase)]
+    [GeneratedRegex(@"^xps2imgsetup-(?<architecture>[a-z0-9]+)-(?<version>\d+\.\d+\.\d+)(?:\.\d+)?\.exe$", RegexOptions.IgnoreCase)]
     private static partial Regex SetupRegex();
 
     [GeneratedRegex(@"^[ \t]*[-*+][ \t]+", RegexOptions.Multiline)]
@@ -199,13 +199,15 @@ internal sealed partial class UpdateManager : IUpdateManager
                 var fileName = asset.GetProperty("name").GetString() ?? string.Empty;
 
                 var setupMatch = SetupRegex().Match(fileName);
-                if (!setupMatch.Success || !string.Equals(setupMatch.Groups["architecture"].Value, Architecture, StringComparison.OrdinalIgnoreCase))
+                if (!setupMatch.Success ||
+                    !string.Equals(setupMatch.Groups["architecture"].Value, Architecture, StringComparison.OrdinalIgnoreCase) ||
+                    !Version.TryParse(setupMatch.Groups["version"].Value, out var version))
                 {
                     continue;
                 }
 
                 yield return new Release(
-                    Version.Parse(setupMatch.Groups["version"].Value),
+                    version,
                     release.TryGetProperty("published_at", out var published) && published.ValueKind == JsonValueKind.String ? published.GetDateTime() : default,
                     release.TryGetProperty("body", out var body) && body.ValueKind == JsonValueKind.String ? body.GetString()! : string.Empty,
                     asset.GetProperty("browser_download_url").GetString(),

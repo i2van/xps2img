@@ -42,7 +42,7 @@ public sealed class UpdateManagerTests
             downloadCompleted.TrySetResult(true);
         };
 
-        updateManager.CheckAsync("1.0.0.0");
+        updateManager.CheckAsync("1.0.0");
         await checkCompleted.Task.WaitAsync(Timeout);
 
         await Assert.That(updateManager.CheckException).IsNull();
@@ -93,24 +93,63 @@ public sealed class UpdateManagerTests
 
         await Assert.That(updateManager.DownloadPageUrl).IsEqualTo(UpdateManager.ReleasesUrl);
 
-        updateManager.CheckAsync("1.0.0.0");
+        updateManager.CheckAsync("1.0.0");
         await checkCompleted.Task.WaitAsync(Timeout);
 
         await Assert.That(updateManager.CheckException).IsNull();
-        await Assert.That(updateManager.DownloadPageUrl).IsEqualTo(server.GetReleasePageUrl("99.0.0.0"));
+        await Assert.That(updateManager.DownloadPageUrl).IsEqualTo(server.GetReleasePageUrl("99.0.0"));
     }
 
     [Test]
-    public async Task WhatsNew_KeepsEmptyLinesAndSkipsFullChangelog()
+    [Arguments("99.0.0", false)]
+    [Arguments("99.0.0.0", false)]
+    [Arguments("99.0.1", true)]
+    [Arguments("99.0.1.0", true)]
+    public async Task HasUpdate_ComparesThreeVersionParts(string releaseVersion, bool hasUpdate)
     {
-        using var server = new UpdateServer("Intro\n\n- First\n- Second\n\n  * Third\n\nOutro\n\n\n**Full Changelog**: https://github.com/i2van/xps2img/compare/98.0.0.0...99.0.0.0");
+        using var server = new UpdateServer(latestVersion: releaseVersion);
 
         var updateManager = new UpdateManager(server.ReleasesUrl, canUseProxy: false);
 
         var checkCompleted = NewCompletionSource<bool>();
         updateManager.CheckCompleted += delegate { checkCompleted.TrySetResult(true); };
 
-        updateManager.CheckAsync("98.0.0.0");
+        updateManager.CheckAsync("99.0.0");
+        await checkCompleted.Task.WaitAsync(Timeout);
+
+        await Assert.That(updateManager.CheckException).IsNull();
+        await Assert.That(updateManager.HasUpdate).IsEqualTo(hasUpdate);
+    }
+
+    [Test]
+    public async Task HasUpdate_SkipsSetupWithInvalidVersion()
+    {
+        using var server = new UpdateServer(latestVersion: "99.0.99999999999");
+
+        var updateManager = new UpdateManager(server.ReleasesUrl, canUseProxy: false);
+
+        var checkCompleted = NewCompletionSource<bool>();
+        updateManager.CheckCompleted += delegate { checkCompleted.TrySetResult(true); };
+
+        updateManager.CheckAsync("1.0.0");
+        await checkCompleted.Task.WaitAsync(Timeout);
+
+        await Assert.That(updateManager.CheckException).IsNull();
+        await Assert.That(updateManager.HasUpdate).IsTrue();
+        await Assert.That(updateManager.DownloadPageUrl).IsEqualTo(server.GetReleasePageUrl("98.0.0"));
+    }
+
+    [Test]
+    public async Task WhatsNew_KeepsEmptyLinesAndSkipsFullChangelog()
+    {
+        using var server = new UpdateServer("Intro\n\n- First\n- Second\n\n  * Third\n\nOutro\n\n\n**Full Changelog**: https://github.com/i2van/xps2img/compare/98.0.0...99.0.0");
+
+        var updateManager = new UpdateManager(server.ReleasesUrl, canUseProxy: false);
+
+        var checkCompleted = NewCompletionSource<bool>();
+        updateManager.CheckCompleted += delegate { checkCompleted.TrySetResult(true); };
+
+        updateManager.CheckAsync("98.0.0");
         await checkCompleted.Task.WaitAsync(Timeout);
 
         var bullet = Xps2ImgUI.Resources.Strings.WhatsNewBullet;
@@ -140,13 +179,16 @@ public sealed class UpdateManagerTests
 
     private sealed class UpdateServer : IDisposable
     {
-        public static readonly string FileName = GetFileName("99.0.0.0");
+        private const string LatestVersion = "99.0.0";
+
+        public static readonly string FileName = GetFileName(LatestVersion);
         public static readonly byte[] Content = [.. Encoding.ASCII.GetBytes(new string('x', 200_000))];
 
         private readonly HttpListener _listener = new();
         private readonly CancellationTokenSource _stopped = new();
         private readonly string _url;
         private readonly string _notes;
+        private readonly string _latestVersion;
 
         private volatile bool _isStalled;
 
@@ -159,9 +201,10 @@ public sealed class UpdateManagerTests
 
         public string GetReleasePageUrl(string version) => $"{ReleasesUrl}/tag/{version}";
 
-        public UpdateServer(string notes = "")
+        public UpdateServer(string notes = "", string latestVersion = LatestVersion)
         {
             _notes = notes;
+            _latestVersion = latestVersion;
             _url = $"http://localhost:{GetFreePort()}/";
             _listener.Prefixes.Add(_url);
             _listener.Start();
@@ -214,8 +257,8 @@ public sealed class UpdateManagerTests
                 var content = context.Request.Url!.AbsolutePath == "/releases"
                                 ? JsonSerializer.SerializeToUtf8Bytes(new[]
                                   {
-                                      NewRelease("98.0.0.0"),
-                                      NewRelease("99.0.0.0")
+                                      NewRelease("98.0.0"),
+                                      NewRelease(_latestVersion)
                                   })
                                 : Content;
 

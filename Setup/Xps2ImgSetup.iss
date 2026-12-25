@@ -39,7 +39,8 @@
 #define AppExeFileName          ExtractFileName(AppExe)
 #define AppSettingsFile         "{code:AppSettingsFilePath}\" + ChangeFileExt(AppExeFileName, "settings")
 
-#define AppVersion              GetFileVersion(BinariesPath + AppExeFileName)
+#define AppFileVersion          GetFileVersion(BinariesPath + AppExeFileName)
+#define AppVersion              Copy(AppFileVersion, 1, RPos(".", AppFileVersion) - 1)
 
 #define AppPublisherURL         "https://github.com/i2van/xps2img"
 #define AppUpdatesURL           "https://github.com/i2van/xps2img/releases"
