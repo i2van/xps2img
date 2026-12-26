@@ -12,6 +12,8 @@ using System.Threading.Tasks;
 
 using Xps2Img.Shared.TypeEditors;
 
+using Xps2ImgLib;
+
 using Xps2ImgUI.Controls.PropertyGridEx;
 
 namespace Xps2ImgTests;
@@ -28,6 +30,8 @@ public sealed class WinFormsAccessorsTests
         public string Text { get; set; } = "value";
 
         public DayOfWeek Day { get; set; }
+
+        public ImagePixelFormat PixelFormat { get; set; }
 
         [Editor(typeof(CheckBoxGlyphEditor), typeof(UITypeEditor))]
         public bool Check { get; set; }
@@ -351,6 +355,37 @@ public sealed class WinFormsAccessorsTests
         });
 
         await Assert.That(result).IsEqualTo(new ListResult(new ListBrowsing(true, expectedIndex, DayOfWeek.Wednesday), true, expectedDay));
+    }
+
+    private readonly record struct ListRows(int Count, int Visible);
+
+    [Test]
+    public async Task DropDownList_ShowsAllPixelFormats()
+    {
+        var rows = WithGrid(static form =>
+        {
+            var list = (ListBox)WinFormsAccessors.GetDropDownListBox(form.View);
+            var listRows = new ListRows();
+
+            form.Grid.Focus();
+            form.Grid.SelectedGridItem = (GridItem)WinFormsAccessors.GetGridEntryFromRow(form.View, form.GetRow(nameof(Sample.PixelFormat)))!;
+
+            // F4Selection returns only when the list is closed.
+            using var timer = new Timer { Interval = 20 };
+            timer.Tick += delegate
+            {
+                listRows = new ListRows(list.Items.Count, list.ClientSize.Height / list.ItemHeight);
+                Invoke(form.View, "CloseDropDown");
+            };
+            timer.Start();
+
+            Invoke(form.View, "F4Selection", true);
+
+            return listRows;
+        });
+
+        await Assert.That(rows.Count).IsEqualTo(Enum.GetValues<ImagePixelFormat>().Length);
+        await Assert.That(rows.Visible).IsGreaterThanOrEqualTo(rows.Count);
     }
 
     private readonly record struct CheckBoxToggling(bool Pressed, bool Held, bool PressedAgain);

@@ -10,6 +10,9 @@ internal partial class PropertyGridEx
 {
     private static readonly Size LogicalImageSize = new(16, 16);
 
+    // Fits the longest list of the options, which is the image pixel format one, with its borders.
+    private const int MaxDropDownListRows = 13;
+
     // UnsafeAccessor does not support fields of non-public types.
     private const BindingFlags InstanceNonPublic = BindingFlags.Instance | BindingFlags.NonPublic;
 
@@ -40,8 +43,19 @@ internal partial class PropertyGridEx
         {
             ApplyDocLines();
             UpdateLayout();
+            SetMaxDropDownListHeight();
             MoveDropDownToGridDisplay();
         }
+    }
+
+    // WinForms limits the list to 200 logical pixels and restores the limit on each DPI change.
+    private void SetMaxDropDownListHeight()
+    {
+        var maxHeightFieldInfo = _propertyGridView.GetType().GetField("_maxListBoxHeight", InstanceNonPublic);
+        Debug.Assert(maxHeightFieldInfo is not null);
+
+        // The list row might be higher than the grid one by 2 pixels.
+        maxHeightFieldInfo?.SetValue(_propertyGridView, MaxDropDownListRows * (WinFormsAccessors.GetRowHeight(_propertyGridView) + 2));
     }
 
     // Drop-down window is reused and gets the grid font, which is already scaled. If window DPI differs from the grid one its content scales the font again.

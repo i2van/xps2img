@@ -59,6 +59,9 @@ internal static class WinFormsAccessors
     [UnsafeAccessor(UnsafeAccessorKind.Method, Name = "get_ValuePaintIndent")]
     public static extern int GetValuePaintIndent([UnsafeAccessorType(PropertyGridView)] object propertyGridView);
 
+    [UnsafeAccessor(UnsafeAccessorKind.Method, Name = "get_RowHeight")]
+    public static extern int GetRowHeight([UnsafeAccessorType(PropertyGridView)] object propertyGridView);
+
     [UnsafeAccessor(UnsafeAccessorKind.Method)]
     public static extern bool EnsurePendingChangesCommitted([UnsafeAccessorType(PropertyGridView)] object propertyGridView);
 

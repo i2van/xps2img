@@ -80,6 +80,7 @@ internal sealed partial class PropertyGridEx : PropertyGrid, IMessageFilter
         AddMessageFilter(true);
         ScheduleDocLines();
 
+        BeginInvoke(new Action(SetMaxDropDownListHeight));
         BeginInvoke(new Action(MoveDropDownToGridDisplay));
     }
 
