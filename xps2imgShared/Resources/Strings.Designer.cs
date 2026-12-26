@@ -987,6 +987,7 @@ namespace Xps2Img.Shared.Resources {
         ///Default: plain rendering.
         ///Quality: high-quality scaling of the document images.
         ///Best: more accurate small text and thin lines, but slower and needs more memory.
+        ///
         ///Use Quality or Default if the computer is short of resources..
         /// </summary>
         public static string Options_ProfileDescription {

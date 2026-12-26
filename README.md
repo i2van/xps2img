@@ -76,9 +76,9 @@ Conversion profile. `best` by default.
 
 One of:
 
-- `default`: plain rendering
-- `quality`: high-quality scaling of the document images
-- `best`: same as `quality`, but pages are rendered twice as large and scaled down to the requested size. Small text and thin lines are more accurate, though text might look lighter. Uses more memory: about two to three times as much for A4 pages, and five to six times as much for very large pages like A0
+- `default`: plain rendering.
+- `quality`: high-quality scaling of the document images.
+- `best`: same as `quality`, but pages are rendered twice as large and scaled down to the requested size. Small text and thin lines are more accurate, though text might look lighter. Uses more memory: about two to three times as much for `A4` pages, and five to six times as much for very large pages like `A0`.
 
 > [!NOTE]
 > `best` gives the highest quality, but is slower and needs more memory. Use `quality` or `default` if the computer is short of resources.
@@ -415,7 +415,7 @@ Features:
 
 #### Image Prefix Includes Document Name
 
-Use the document name as the image prefix, e.g. `MyDocument-01.png`
+Use the document name as the image prefix, e.g. `MyDocument-01.png`.
 
 #### Image DPI Instead of Size
 
