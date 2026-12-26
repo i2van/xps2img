@@ -283,6 +283,8 @@ public sealed class WinFormsAccessorsTests
     [Arguments(Keys.End,      Keys.Enter,  6, DayOfWeek.Saturday)]
     public async Task DropDownList_CommitsOnlyChosenValue(Keys browseKey, Keys closeKey, int expectedIndex, DayOfWeek expectedDay)
     {
+        const int maxTicks = 250;
+
         var result = WithGrid(form =>
         {
             var sample = (Sample)form.Grid.SelectedObject!;
@@ -290,6 +292,7 @@ public sealed class WinFormsAccessorsTests
             var browsing = new ListBrowsing();
             var isClosedByKey = true;
             var step = 0;
+            var ticks = 0;
 
             sample.Day = DayOfWeek.Wednesday;
 
@@ -300,10 +303,24 @@ public sealed class WinFormsAccessorsTests
             form.Grid.Focus();
             form.Grid.SelectedGridItem = (GridItem)WinFormsAccessors.GetGridEntryFromRow(form.View, form.GetRow(nameof(Sample.Day)))!;
 
-            // F4Selection returns only when the list is closed. Timer ticks come after the posted keys are processed.
+            // F4Selection returns only when the list is closed. Timer tick might come before the posted key is processed.
             using var timer = new Timer { Interval = 20 };
             timer.Tick += delegate
             {
+                var isReady = step switch
+                {
+                    0 => IsOpen(),
+                    1 => list.SelectedIndex != (int)DayOfWeek.Wednesday,
+                    _ => !IsOpen()
+                };
+
+                if (!isReady && ++ticks < maxTicks)
+                {
+                    return;
+                }
+
+                ticks = 0;
+
                 switch (step++)
                 {
                     case 0:
