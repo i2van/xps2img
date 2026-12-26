@@ -21,7 +21,8 @@ public static partial class StringUtils
     {
         internal string TabsToSpaces(int tabSize)
         {
-            var strings = srcString.Split('\n');
+            // Spaces between \r and \n would make two line breaks.
+            var strings = srcString.ReplaceLineEndings("\n").Split('\n');
             var stringBuilder = new StringBuilder(srcString.Length + strings.Length * 8);
 
             foreach (var parts in strings.Select(str => str.Split('\t')))

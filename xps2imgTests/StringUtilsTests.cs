@@ -17,4 +17,8 @@ public sealed class StringUtilsTests
     [Arguments(@"at jdoe.Program.Main() in D:\jdoes\Program.cs", @"at jdoe.Program.Main() in D:\jdoes\Program.cs")]
     public async Task HideUserName_Succeeded(string text, string expected) =>
         await Assert.That(text.HideUserName("jdoe")).IsEqualTo(expected);
+
+    [Test]
+    public async Task TabsToSpaces_KeepsLineBreaks() =>
+        await Assert.That("a\r\n\r\nb\tc".TabsToSpaces(4)).IsEqualTo("a   \n    \nb   c   \n");
 }
