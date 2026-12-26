@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.ComponentModel;
+using System.Diagnostics.CodeAnalysis;
 using System.Globalization;
 using System.IO;
 using System.Linq;
@@ -75,15 +76,13 @@ internal sealed partial class UpdateManager : IUpdateManager
     public event AsyncCompletedEventHandler? DownloadFileCompleted;
     public event ProgressChangedEventHandler? DownloadProgressChanged;
 
-    public static IUpdateManager Create()
-    {
-        #if STUB_UPDATEMANAGER
-           #warning *** STUB USED *** Stubs.UpdateManager
-           return new Stubs.UpdateManager();
-        #else
-            return new UpdateManager();
-        #endif
-    }
+    public static IUpdateManager Create() =>
+        new
+#if STUB_UPDATEMANAGER
+            #warning *** STUB USED ***: Stubs.UpdateManager
+            Stubs.
+#endif
+            UpdateManager();
 
     internal UpdateManager(string releasesApiUrl = ReleasesApiUrl, bool canUseProxy = true)
     {
@@ -198,10 +197,7 @@ internal sealed partial class UpdateManager : IUpdateManager
             {
                 var fileName = asset.GetProperty("name").GetString() ?? string.Empty;
 
-                var setupMatch = SetupRegex().Match(fileName);
-                if (!setupMatch.Success ||
-                    !string.Equals(setupMatch.Groups["architecture"].Value, Architecture, StringComparison.OrdinalIgnoreCase) ||
-                    !Version.TryParse(setupMatch.Groups["version"].Value, out var version))
+                if (!TryGetSetupVersion(fileName, out var version))
                 {
                     continue;
                 }
@@ -217,6 +213,17 @@ internal sealed partial class UpdateManager : IUpdateManager
                 break;
             }
         }
+    }
+
+    internal static bool TryGetSetupVersion(string fileName, [NotNullWhen(true)] out Version? version)
+    {
+        version = null;
+
+        var setupMatch = SetupRegex().Match(fileName);
+
+        return setupMatch.Success &&
+               string.Equals(setupMatch.Groups["architecture"].Value, Architecture, StringComparison.OrdinalIgnoreCase) &&
+               Version.TryParse(setupMatch.Groups["version"].Value, out version);
     }
 
     private static string GetWhatsNew(IEnumerable<Release> releases) =>

@@ -65,7 +65,7 @@ public partial class MainForm
 
             if (_updateManager.HasUpdate)
             {
-                if (ShowConfirmationMessageBox(Resources.Strings.NewUpdateIsAvailable, $"{Environment.NewLine}{Environment.NewLine}{_updateManager.WhatsNew}{Environment.NewLine}", MessageBoxDefaultButton.Button1, MessageBoxIcon.Information))
+                if (ConfirmUpdate())
                 {
                     if (BeginUpdateInstallation())
                     {
@@ -85,6 +85,17 @@ public partial class MainForm
                 ShowMessageBox(Resources.Strings.UpdateNoNewVersionAvailable, MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
         }
+    }
+
+    private bool ConfirmUpdate()
+    {
+        var confirmed = ShowConfirmationMessageBox(Resources.Strings.NewUpdateIsAvailable, $"{Environment.NewLine}{Environment.NewLine}{_updateManager.WhatsNew}{Environment.NewLine}", MessageBoxDefaultButton.Button1, MessageBoxIcon.Information);
+
+#if STUB_UPDATEMANAGER
+        confirmed = confirmed && ((Utils.Stubs.UpdateManager)_updateManager).SelectSetup(Handle);
+#endif
+
+        return confirmed;
     }
 
     private bool BeginUpdateInstallation()
