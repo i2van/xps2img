@@ -115,6 +115,15 @@ namespace Xps2ImgLib.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Preliminaries prefix is empty, so different pages would have the same image name. Specify the prefix or set the first page index to 1..
+        /// </summary>
+        internal static string PrelimsPrefixIsEmpty {
+            get {
+                return ResourceManager.GetString("PrelimsPrefixIsEmpty", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Unexpected: Unknown {0} value &apos;{1}&apos;..
         /// </summary>
         internal static string UnexpectedValueFormat {

@@ -24,7 +24,7 @@ public partial class Options
         public const int    Processors          = ProcessorsNumberTypeConverter.AutoValue;
         public const string ProcessPriority     = ValidationExpressions.AutoValue;
         public const string ImageName           = null;
-        public const string Profile             = "quality";
+        public const string Profile             = "best";
         public const string ImagePixelFormat    = "auto";
 
         public static readonly int[] DpiValues               = { 72, 96, 120, 144, 150, 192, 200, 213, 240, 288, 300, 320, 384, 480, 576, 600, 640, 672, 768, 864, 900, 960, 1056, 1152, 1200, 1248, 1344, 1440, 1536, 1600, 1632, 1728, 1800, 1824, 1920, 2000, 2016, 2112, 2208, 2304, 2350 };

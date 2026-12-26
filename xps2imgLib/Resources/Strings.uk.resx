@@ -141,6 +141,10 @@
     <value>Розмітка сторінки некоректна.</value>
     <comment>Page markup is invalid.</comment>
   </data>
+  <data name="PrelimsPrefixIsEmpty" xml:space="preserve">
+    <value>Префікс попередніх сторінок порожній, тому різні сторінки мали б однакове ім'я зображення. Вкажіть префікс або встановіть індекс першої сторінки 1.</value>
+    <comment>Preliminaries prefix is empty, so different pages would have the same image name. Specify the prefix or set the first page index to 1.</comment>
+  </data>
   <data name="UnexpectedValueFormat" xml:space="preserve">
     <value>Неочікувана помилка: Невідоме значення {0} '{1}'.</value>
     <comment>Unexpected: Unknown {0} value '{1}'.</comment>

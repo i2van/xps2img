@@ -982,7 +982,12 @@ namespace Xps2Img.Shared.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Conversion profile. Quality by default..
+        ///   Looks up a localized string similar to Conversion profile. Best by default.
+        ///
+        ///Default: plain rendering.
+        ///Quality: high-quality scaling of the document images.
+        ///Best: more accurate small text and thin lines, but slower and needs more memory.
+        ///Use Quality or Default if the computer is short of resources..
         /// </summary>
         public static string Options_ProfileDescription {
             get {
@@ -1346,6 +1351,15 @@ namespace Xps2Img.Shared.Resources {
         public static string ProcessPriorityClass_NormalValue {
             get {
                 return ResourceManager.GetString("ProcessPriorityClass_NormalValue", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Best.
+        /// </summary>
+        public static string Profile_BestValue {
+            get {
+                return ResourceManager.GetString("Profile_BestValue", resourceCulture);
             }
         }
         

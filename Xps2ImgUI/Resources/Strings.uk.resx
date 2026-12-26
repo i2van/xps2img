@@ -331,8 +331,8 @@
     <comment>&amp;Yes, Abort and Close</comment>
   </data>
   <data name="AlwaysConfirmAndDoNotAskAgain" xml:space="preserve">
-    <value>З&amp;авжди підтверджувати та більше не запитувати</value>
-    <comment>Al&amp;ways confirm and do not ask again</comment>
+    <value>&amp;Більше не запитувати</value>
+    <comment>Do not &amp;ask again</comment>
   </data>
   <data name="EditParameter" xml:space="preserve">
     <value>&amp;Редагувати</value>

@@ -44,7 +44,7 @@
             // 
             this.closeButton.DialogResult = System.Windows.Forms.DialogResult.Cancel;
             this.closeButton.Dock = System.Windows.Forms.DockStyle.Right;
-            this.closeButton.Location = new System.Drawing.Point(255, 0);
+            this.closeButton.Location = new System.Drawing.Point(229, 0);
             this.closeButton.Name = "closeButton";
             this.closeButton.Size = new System.Drawing.Size(75, 23);
             this.closeButton.TabIndex = 0;
@@ -53,7 +53,7 @@
             // 
             // iconPictureBox
             // 
-            this.iconPictureBox.Location = new System.Drawing.Point(12, 22);
+            this.iconPictureBox.Location = new System.Drawing.Point(8, 17);
             this.iconPictureBox.Name = "iconPictureBox";
             this.iconPictureBox.Size = new System.Drawing.Size(48, 48);
             this.iconPictureBox.TabIndex = 1;
@@ -65,7 +65,7 @@
             this.copyrightLabel.ForeColor = System.Drawing.SystemColors.GrayText;
             this.copyrightLabel.Location = new System.Drawing.Point(0, 0);
             this.copyrightLabel.Name = "copyrightLabel";
-            this.copyrightLabel.Size = new System.Drawing.Size(255, 23);
+            this.copyrightLabel.Size = new System.Drawing.Size(229, 23);
             this.copyrightLabel.TabIndex = 1;
             this.copyrightLabel.Text = "copyrightLabel";
             this.copyrightLabel.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -75,15 +75,15 @@
             this.bottomPanel.Controls.Add(this.copyrightLabel);
             this.bottomPanel.Controls.Add(this.closeButton);
             this.bottomPanel.Dock = System.Windows.Forms.DockStyle.Bottom;
-            this.bottomPanel.Location = new System.Drawing.Point(9, 105);
+            this.bottomPanel.Location = new System.Drawing.Point(8, 83);
             this.bottomPanel.Name = "bottomPanel";
-            this.bottomPanel.Size = new System.Drawing.Size(330, 23);
+            this.bottomPanel.Size = new System.Drawing.Size(304, 23);
             this.bottomPanel.TabIndex = 0;
             // 
             // siteLinkLabel
             // 
             this.siteLinkLabel.AutoSize = true;
-            this.siteLinkLabel.Location = new System.Drawing.Point(76, 41);
+            this.siteLinkLabel.Location = new System.Drawing.Point(64, 29);
             this.siteLinkLabel.Name = "siteLinkLabel";
             this.siteLinkLabel.Size = new System.Drawing.Size(69, 13);
             this.siteLinkLabel.TabIndex = 1;
@@ -95,7 +95,7 @@
             // aboutLabel
             // 
             this.aboutLabel.AutoSize = true;
-            this.aboutLabel.Location = new System.Drawing.Point(76, 12);
+            this.aboutLabel.Location = new System.Drawing.Point(64, 8);
             this.aboutLabel.Name = "aboutLabel";
             this.aboutLabel.Size = new System.Drawing.Size(60, 13);
             this.aboutLabel.TabIndex = 2;
@@ -105,7 +105,7 @@
             // 
             this.checkForUpdatesLinkLabel.AutoSize = true;
             this.checkForUpdatesLinkLabel.DisabledLinkColor = System.Drawing.SystemColors.GrayText;
-            this.checkForUpdatesLinkLabel.Location = new System.Drawing.Point(76, 75);
+            this.checkForUpdatesLinkLabel.Location = new System.Drawing.Point(64, 62);
             this.checkForUpdatesLinkLabel.Name = "checkForUpdatesLinkLabel";
             this.checkForUpdatesLinkLabel.Size = new System.Drawing.Size(138, 13);
             this.checkForUpdatesLinkLabel.TabIndex = 5;
@@ -116,7 +116,7 @@
             // historyLinkLabel
             // 
             this.historyLinkLabel.AutoSize = true;
-            this.historyLinkLabel.Location = new System.Drawing.Point(76, 58);
+            this.historyLinkLabel.Location = new System.Drawing.Point(64, 45);
             this.historyLinkLabel.Name = "historyLinkLabel";
             this.historyLinkLabel.Size = new System.Drawing.Size(83, 13);
             this.historyLinkLabel.TabIndex = 4;
@@ -130,7 +130,7 @@
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.CancelButton = this.closeButton;
-            this.ClientSize = new System.Drawing.Size(351, 140);
+            this.ClientSize = new System.Drawing.Size(320, 114);
             this.Controls.Add(this.checkForUpdatesLinkLabel);
             this.Controls.Add(this.historyLinkLabel);
             this.Controls.Add(this.siteLinkLabel);
@@ -142,7 +142,7 @@
             this.MaximizeBox = false;
             this.MinimizeBox = false;
             this.Name = "AboutForm";
-            this.Padding = new System.Windows.Forms.Padding(9, 0, 12, 12);
+            this.Padding = new System.Windows.Forms.Padding(8, 0, 8, 8);
             this.ShowInTaskbar = false;
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
             this.HelpButtonClicked += new System.ComponentModel.CancelEventHandler(this.AboutFormHelpButtonClicked);

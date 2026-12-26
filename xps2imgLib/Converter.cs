@@ -2,8 +2,11 @@
 using System.IO;
 using System.IO.Packaging;
 using System.Linq;
+using System.Runtime.CompilerServices;
+using System.Runtime.InteropServices;
 using System.Text;
 using System.Threading;
+using System.Windows;
 using System.Windows.Documents;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
@@ -181,6 +184,8 @@ public sealed partial class Converter : IDisposable
                 parameters.BaseImageName = Path.GetFileNameWithoutExtension(XpsFileName) + '-';
             }
 
+            CheckPrelimsPrefix(parameters);
+
             var outputDir = parameters.OutputDir = GetOutputDirFor(XpsFileName, parameters.OutputDir, parameters is { Test: false, Clean: false });
 
             if (!ConverterState.HasPageCount)
@@ -205,6 +210,15 @@ public sealed partial class Converter : IDisposable
             }
 
             PostClean(parameters, outputDir);
+        }
+    }
+
+    // Numbers of both the preliminaries and the document body start from 1. Whole document is checked, as its pages might be converted by several processes.
+    private void CheckPrelimsPrefix(Parameters parameters)
+    {
+        if (!parameters.Clean && string.IsNullOrEmpty(parameters.PrelimsPrefix) && parameters.FirstPageIndex > 1 && parameters.FirstPageIndex <= PageCount)
+        {
+            throw new ConversionFailedException(Resources.Strings.PrelimsPrefixIsEmpty);
         }
     }
 
@@ -246,7 +260,6 @@ public sealed partial class Converter : IDisposable
         }
         catch(Exception ex)
         {
-            DeleteImage(parameters, fileName);
             if (!parameters.IgnoreErrors)
             {
                 throw;
@@ -256,7 +269,7 @@ public sealed partial class Converter : IDisposable
         }
     }
 
-    private static void DeleteImage(Parameters parameters, string fileName, Action<string>? progressCallback = null)
+    private static void DeleteImage(Parameters parameters, string fileName, Action<string> progressCallback)
     {
         var fullFileName = fileName + ImageWriter.GetImageExtension(parameters.ImageType, parameters.ShortenExtension);
 
@@ -265,7 +278,7 @@ public sealed partial class Converter : IDisposable
             File.Delete(fullFileName);
         }
 
-        progressCallback?.Invoke(fullFileName);
+        progressCallback(fullFileName);
     }
 
     private static void PostClean(Parameters parameters, string activeDir)
@@ -274,6 +287,8 @@ public sealed partial class Converter : IDisposable
         {
             return;
         }
+
+        ImageWriter.DeleteTempFiles(activeDir);
 
         // ReSharper disable once EmptyGeneralCatchClause
         try
@@ -330,23 +345,44 @@ public sealed partial class Converter : IDisposable
         ((FixedPage)visual).UpdateLayout();
     }
 
+    // Is not inlined to have no references to the bitmap left in the caller.
+    [MethodImpl(MethodImplOptions.NoInlining)]
+    private RenderTargetBitmap RenderPageToBitmapOnce(DocumentPage page, Func<RenderTargetBitmap> renderTargetBitmapFactory, bool checkFreeMemory)
+    {
+        var bitmap = renderTargetBitmapFactory();
+
+        if (checkFreeMemory)
+        {
+            CheckFreeMemory(page, bitmap);
+        }
+
+        RenderPageToBitmapOnce(page, bitmap);
+
+        return bitmap;
+    }
+
     private RenderTargetBitmap RenderPageToBitmap(DocumentPage page, Func<RenderTargetBitmap> renderTargetBitmapFactory)
     {
         var triesCount = 0;
+        var isMemoryReleased = false;
 
         while (true)
         {
             try
             {
-                var bitmap = renderTargetBitmapFactory();
-
-                RenderPageToBitmapOnce(page, bitmap);
-
-                return bitmap;
+                return RenderPageToBitmapOnce(page, renderTargetBitmapFactory, isMemoryReleased);
             }
             catch (OutOfMemoryException)
             {
                 CheckIfCancelled();
+
+                ReleaseBitmaps();
+
+                if (!isMemoryReleased)
+                {
+                    isMemoryReleased = true;
+                    continue;
+                }
 
                 if (ConverterParameters.ConverterOutOfMemoryStrategy is not { } outOfMemoryStrategy || ++triesCount >= outOfMemoryStrategy.Tries)
                 {
@@ -358,8 +394,104 @@ public sealed partial class Converter : IDisposable
         }
     }
 
-    private RenderTargetBitmap RenderPageToBitmap(DocumentPage page, double dpi, int width, int height) =>
-        RenderPageToBitmap(page, () => new RenderTargetBitmap(width, height, dpi, dpi, PixelFormats.Pbgra32));
+    // Bitmaps can't be disposed and garbage collector is not aware of their size.
+    private void ReleaseBitmaps()
+    {
+        _supersampledBitmapsSize = 0;
+
+        GC.Collect();
+        GC.WaitForPendingFinalizers();
+    }
+
+    private static long GetSize(BitmapSource bitmap) =>
+        (long)bitmap.PixelWidth * bitmap.PixelHeight * bitmap.Format.BitsPerPixel / 8;
+
+    // WPF silently skips parts of the page if there is not enough memory to render it. Memory required depends on the page, so this is an estimate.
+    private static void CheckFreeMemory(DocumentPage page, BitmapSource bitmap)
+    {
+        const int minLayers = 2;
+        const int minFreeMemory = 32 * 1024 * 1024;
+
+        var size = GetSize(bitmap) * (minLayers + GetOpacityDepth(page.Visual)) + minFreeMemory;
+
+        // Might be the case for 32-bit process.
+        if (size > nint.MaxValue)
+        {
+            throw new OutOfMemoryException();
+        }
+
+        Marshal.FreeHGlobal(Marshal.AllocHGlobal((nint)size));
+    }
+
+    // Every nested opacity group is rendered to its own bitmap, which might be as large as the page.
+    private static int GetOpacityDepth(DependencyObject visual)
+    {
+        var depth = 0;
+
+        for (var i = 0; i < VisualTreeHelper.GetChildrenCount(visual); i++)
+        {
+            depth = Math.Max(depth, GetOpacityDepth(VisualTreeHelper.GetChild(visual, i)));
+        }
+
+        return visual is UIElement { Opacity: < 1 } or UIElement { OpacityMask: not null } ? depth + 1 : depth;
+    }
+
+    private long _supersampledBitmapsSize;
+
+    private BitmapSource RenderPageToBitmap(DocumentPage page, double dpi, int width, int height)
+    {
+        const int supersamplingMaxDpi = 300;
+        const int supersamplingTries = 2; // Memory might be used by the previous pages on the first try.
+        const long supersampledBitmapsMaxSize = 64 * 1024 * 1024;
+
+        if (ConverterParameters.XpsRenderOptions is { Supersampling: true } && dpi <= supersamplingMaxDpi)
+        {
+            for (var i = 0; i < supersamplingTries; i++)
+            {
+                var bitmap = RenderSupersampledPageToBitmap(page, dpi, width, height);
+
+                // Otherwise there might be not enough memory for the next bitmaps.
+                if (bitmap is null || _supersampledBitmapsSize >= supersampledBitmapsMaxSize)
+                {
+                    ReleaseBitmaps();
+                }
+
+                if (bitmap is not null)
+                {
+                    return bitmap;
+                }
+
+                CheckIfCancelled();
+            }
+        }
+
+        return RenderPageToBitmap(page, () => new RenderTargetBitmap(width, height, dpi, dpi, PixelFormats.Pbgra32));
+    }
+
+    // Returns null if page is too large to be supersampled. Is not inlined to have no references to the large bitmap left in the caller.
+    [MethodImpl(MethodImplOptions.NoInlining)]
+    private BitmapSource? RenderSupersampledPageToBitmap(DocumentPage page, double dpi, int width, int height)
+    {
+        const int scale = 2;
+        const int milErrWin32Error = unchecked((int)0x88980003); // Is thrown by WPF if there is not enough memory for WriteableBitmap.
+
+        try
+        {
+            var bitmap = new RenderTargetBitmap(width * scale, height * scale, dpi * scale, dpi * scale, PixelFormats.Pbgra32);
+
+            _supersampledBitmapsSize += GetSize(bitmap);
+
+            CheckFreeMemory(page, bitmap);
+
+            RenderPageToBitmapOnce(page, bitmap);
+
+            return bitmap.ScaleDown(width, height, dpi);
+        }
+        catch (Exception ex) when (ex is OutOfMemoryException or OverflowException or ArgumentException or COMException { HResult: milErrWin32Error })
+        {
+            return null;
+        }
+    }
 
     private bool _disposed;
 

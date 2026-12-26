@@ -106,7 +106,7 @@ namespace Xps2Img.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Please reduce one or more of the following: Processors / Image DPI / Image Size..
+        ///   Looks up a localized string similar to Please reduce one or more of the following: Processors / Image DPI / Image Size, or choose a lower quality Profile..
         /// </summary>
         internal static string Message_Memory {
             get {

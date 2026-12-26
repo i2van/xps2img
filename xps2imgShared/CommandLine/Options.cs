@@ -53,7 +53,7 @@ public partial class Options
     [Option(ShortOptions.Profile, DefaultValue = Defaults.Profile, DescriptionKey = Properties.Profile + DescriptionKeyPostfix)]
     [UIOption(ShortOptions.Profile)]
     [TypeConverter(typeof(OptionsEnumConverter<Profile>))]
-    [DefaultValue(Profile.Quality)]
+    [DefaultValue(Profile.Best)]
     public Profile Profile { get; set; }
 
     [Category(Categories.Parameters)]

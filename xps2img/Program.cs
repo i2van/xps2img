@@ -267,7 +267,7 @@ internal static class Program
             Test = options.Test,
             Silent = options.Silent,
             Clean = options.Clean,
-            XpsRenderOptions = options.Profile == Profile.Quality ? new Converter.Parameters.RenderOptions() : null,
+            XpsRenderOptions = options.Profile == Profile.Default ? null : new Converter.Parameters.RenderOptions { Supersampling = options.Profile == Profile.Best },
             ConverterOutOfMemoryStrategy = options.PageCrop == PageCrop.Fit ? Converter.Parameters.OutOfMemoryStrategy.Fit : Converter.Parameters.OutOfMemoryStrategy.Default
         };
         // ReSharper restore PossibleInvalidOperationException

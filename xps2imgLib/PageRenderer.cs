@@ -13,7 +13,7 @@ internal sealed class PageRenderer : IPageRenderer
     private readonly DocumentPaginator _documentPaginator;
     private readonly int _pageNumber;
 
-    private readonly Func<DocumentPage, double, int, int, RenderTargetBitmap> _renderToBitmapFunc;
+    private readonly Func<DocumentPage, double, int, int, BitmapSource> _renderToBitmapFunc;
 
     private readonly Action<string> _fireOnProgressAction;
     private readonly Action _checkIfCancelledAction;
@@ -22,7 +22,7 @@ internal sealed class PageRenderer : IPageRenderer
         DocumentPaginator documentPaginator,
         int pageNumber,
         Converter.Parameters parameters,
-        Func<DocumentPage, double, int, int, RenderTargetBitmap> renderToBitmapFunc,
+        Func<DocumentPage, double, int, int, BitmapSource> renderToBitmapFunc,
         Action<string> fireOnProgressAction,
         Action checkIfCancelledAction)
     {
@@ -37,10 +37,10 @@ internal sealed class PageRenderer : IPageRenderer
 
     public Converter.Parameters Parameters { get; }
 
-    public RenderTargetBitmap GetBitmap(Size? requiredSize = null) =>
+    public BitmapSource GetBitmap(Size? requiredSize = null) =>
         GetBitmap(false, requiredSize);
 
-    public RenderTargetBitmap GetDefaultBitmap() =>
+    public BitmapSource GetDefaultBitmap() =>
         GetBitmap(true);
 
     public Size GetBitmapSize()
@@ -56,7 +56,7 @@ internal sealed class PageRenderer : IPageRenderer
     public void ThrowIfCancelled() =>
         _checkIfCancelledAction();
 
-    private RenderTargetBitmap GetBitmap(bool renderDefault = false, Size? requiredSize = null) =>
+    private BitmapSource GetBitmap(bool renderDefault = false, Size? requiredSize = null) =>
         CalculateAndApplyPageSize(_documentPaginator, _pageNumber, renderDefault, Parameters, _renderToBitmapFunc, requiredSize);
 
     private static T CalculateAndApplyPageSize<T>(DocumentPaginator documentPaginator, int pageNumber, bool renderDefault, Converter.Parameters parameters, Func<DocumentPage, double, int, int, T> applyPageSizeFunc, Size? actualSize)

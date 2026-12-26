@@ -154,8 +154,8 @@
     <comment>Make sure the file is accessible and not read-only.</comment>
   </data>
   <data name="Message_Memory" xml:space="preserve">
-    <value>Please reduce one or more of the following: Processors / Image DPI / Image Size.</value>
-    <comment>Please reduce one or more of the following: Processors / Image DPI / Image Size.</comment>
+    <value>Please reduce one or more of the following: Processors / Image DPI / Image Size, or choose a lower quality Profile.</value>
+    <comment>Please reduce one or more of the following: Processors / Image DPI / Image Size, or choose a lower quality Profile.</comment>
   </data>
   <!-- ReSharper disable once NotOverriddenInSpecificCulture -->
   <data name="Template_ProgressTitle" xml:space="preserve">

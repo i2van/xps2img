@@ -70,7 +70,7 @@ namespace Xps2ImgUI.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Al&amp;ways confirm and do not ask again.
+        ///   Looks up a localized string similar to Do not &amp;ask again.
         /// </summary>
         internal static string AlwaysConfirmAndDoNotAskAgain {
             get {

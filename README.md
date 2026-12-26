@@ -72,12 +72,18 @@ A new folder named after the document will be created next to it by default.
 -j, --profile=profile
 ```
 
-Conversion profile. `quality` by default.
+Conversion profile. `best` by default.
 
 One of:
 
-- `default`
-- `quality`
+- `default`: plain rendering
+- `quality`: high-quality scaling of the document images
+- `best`: same as `quality`, but pages are rendered twice as large and scaled down to the requested size. Small text and thin lines are more accurate, though text might look lighter. Uses more memory: about two to three times as much for A4 pages, and five to six times as much for very large pages like A0
+
+> [!NOTE]
+> `best` gives the highest quality, but is slower and needs more memory. Use `quality` or `default` if the computer is short of resources.
+>
+> `best` is the same as `quality` above 300 DPI, or if there is not enough memory for the larger page.
 
 ### After Conversion
 
@@ -284,6 +290,8 @@ Document start page or desired and actual page numbers in any order. `1` by defa
 
 Preliminaries prefix. `<>:"/\|?*` characters are not allowed. `$` by default.
 
+It cannot be empty if the document has pages before the [first page index](#first-page-index): images of different pages would have the same name.
+
 ### Shorten Image Extension
 
 ```text
@@ -332,7 +340,7 @@ CPUs the process will be executed on. All by default.
 -k, --ignore-existing
 ```
 
-Do not overwrite existing images.
+Do not overwrite existing images. An image is saved under its name only when it is complete, so images interrupted by a terminated conversion are converted again.
 
 > [!NOTE]
 > Will be reset if any image-related option is changed.
@@ -368,6 +376,8 @@ Test mode: write no files.
 ```
 
 Clean: delete images.
+
+Incomplete image files of all types (for example, `1.png.xps2img.tmp`) left in the output folder by a terminated conversion are deleted too.
 
 ## GUI Frontend
 
@@ -503,12 +513,12 @@ Update check interval. Monthly by default.
 
 ### XPS Conversion
 
-- PNG [Image Type](#image-type) provides the best quality.
+- PNG [Image Type](#image-type) with `best` [Profile](#profile) provides the best quality.
 - [Image DPI](#image-dpi) and [Image Size](#image-size) are mutually exclusive; the latter has higher priority.
 - Use [Image Pixel Format](#image-pixel-format) to specify the image color depth.
 - [First Page Index](#first-page-index) is the number of the first page of the document body. Useful for synchronizing image names with book page numbers.
 - Document [Processors](#processors) speed up document processing by up to the number of CPUs.
-- If conversion could not be performed due to insufficient memory, try to reduce [Processors](#processors)/[Image DPI](#image-dpi)/[Image Size](#image-size).
+- If conversion could not be performed due to insufficient memory, try to reduce [Processors](#processors)/[Image DPI](#image-dpi)/[Image Size](#image-size), or choose a lower quality [Profile](#profile).
 - [Ignore Existing Images](#ignore-existing-images) skips page conversion if the image already exists.
 - [Ignore Conversion Errors](#ignore-conversion-errors) lets the conversion complete regardless of errors. Failed pages will be reported at the end.
 - Use the [Convert popup menu](#gui-frontend) to restart the conversion regardless of resume status.

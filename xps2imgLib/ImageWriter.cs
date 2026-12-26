@@ -70,9 +70,105 @@ internal static class ImageWriter
 
         pageRenderer.ThrowIfCancelled();
 
-        using (var fileStream = new FileStream(fullFileName, FileMode.Create, FileAccess.Write, FileShare.None))
+        Save(bitmapEncoder, fullFileName);
+    }
+
+    private const string TempExtension = ".xps2img.tmp";
+
+    // Deletes files left by the terminated processes for all the image types.
+    public static void DeleteTempFiles(string folder)
+    {
+        foreach (var file in Directory.GetFiles(folder, "*" + TempExtension))
+        {
+            try
+            {
+                DeleteUnusedFile(file);
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+            {
+                // File is in use.
+            }
+        }
+    }
+
+    // Unlike File.Delete, fails if file is being written by another process.
+    private static void DeleteUnusedFile(string file)
+    {
+        var fileInfo = new FileInfo(file);
+
+        if (fileInfo.IsReadOnly)
+        {
+            fileInfo.IsReadOnly = false;
+        }
+
+        // Target of the link would be deleted instead of the link.
+        if (fileInfo.LinkTarget is not null)
+        {
+            File.Delete(file);
+            return;
+        }
+
+        using (new FileStream(file, FileMode.Open, FileAccess.Read, FileShare.None, 1, FileOptions.DeleteOnClose))
+        {
+        }
+    }
+
+    // Name is constant, so file left by the terminated process is replaced by the next conversion or is deleted by the clean.
+    private static string GetTempFileName(string fullFileName)
+    {
+        const int maxNameLength = 255;
+
+        var name = Path.GetFileName(fullFileName);
+
+        // Page number is at the end of the name.
+        return Path.Join(Path.GetDirectoryName(fullFileName), name[Math.Max(0, name.Length + TempExtension.Length - maxNameLength)..] + TempExtension);
+    }
+
+    // Image is either complete or is not changed, even if process is terminated.
+    private static void Save(BitmapEncoder bitmapEncoder, string fullFileName)
+    {
+        if (File.Exists(fullFileName))
+        {
+            // Unlike the move, reports name of the image which can't be overwritten.
+            using (new FileStream(fullFileName, FileMode.Open, FileAccess.Write, FileShare.None))
+            {
+            }
+        }
+
+        var tempFileName = GetTempFileName(fullFileName);
+
+        // Is not overwritten, as it might be a link to another file.
+        if (File.Exists(tempFileName))
+        {
+            DeleteUnusedFile(tempFileName);
+        }
+
+        // Is kept open while being moved, so another process converting to the same folder can't overwrite it.
+        using var fileStream = new FileStream(tempFileName, FileMode.CreateNew, FileAccess.Write, FileShare.Delete);
+
+        try
         {
             bitmapEncoder.Save(fileStream);
+            fileStream.Flush(true);
+
+            File.Move(tempFileName, fullFileName, true);
+        }
+        catch
+        {
+            DeleteTempFile();
+            throw;
+        }
+
+        void DeleteTempFile()
+        {
+            try
+            {
+                File.Delete(tempFileName);
+            }
+            catch
+            {
+                // Original exception is more important.
+            }
         }
     }
 

@@ -7,8 +7,8 @@ internal interface IPageRenderer
 {
     Converter.Parameters Parameters { get; }
 
-    RenderTargetBitmap GetBitmap(Size? requiredSize = null);
-    RenderTargetBitmap GetDefaultBitmap();
+    BitmapSource GetBitmap(Size? requiredSize = null);
+    BitmapSource GetDefaultBitmap();
 
     Size GetBitmapSize();
 

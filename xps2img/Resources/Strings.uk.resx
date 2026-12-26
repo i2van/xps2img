@@ -154,7 +154,7 @@
     <comment>Make sure the file is accessible and not read-only.</comment>
   </data>
   <data name="Message_Memory" xml:space="preserve">
-    <value>Зменште один або декілька з таких параметрів: Кількість процесів / DPI зображення / Розмір зображення.</value>
-    <comment>Please reduce one or more of the following: Processors / Image DPI / Image Size.</comment>
+    <value>Зменште один або декілька з таких параметрів: Кількість процесів / DPI зображення / Розмір зображення, або оберіть Профіль нижчої якості.</value>
+    <comment>Please reduce one or more of the following: Processors / Image DPI / Image Size, or choose a lower quality Profile.</comment>
   </data>
 </root>

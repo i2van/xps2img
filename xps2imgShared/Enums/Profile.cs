@@ -3,5 +3,6 @@
 public enum Profile
 {
     Default,
-    Quality
+    Quality,
+    Best
 }

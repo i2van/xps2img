@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
 using System.IO.Compression;
+using System.Linq;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Media;
@@ -14,6 +15,8 @@ using Xps2ImgLib.Oxps;
 
 namespace Xps2ImgTests;
 
+// WPF XAML parser cache is not thread-safe: parsing of the valid page fails occasionally.
+[NotInParallel(nameof(OxpsTests))]
 public sealed class OxpsTests
 {
     private const string Oxps = OxpsConverter.OxpsNamespace;
@@ -315,6 +318,203 @@ public sealed class OxpsTests
     }
 
     [Test]
+    [Arguments(96, PageCrop.None, true)]
+    [Arguments(96, PageCrop.Crop, true)]
+    [Arguments(96, PageCrop.Fit, true)]
+    [Arguments(300, PageCrop.None, true)]
+    [Arguments(301, PageCrop.None, false)]
+    public async Task Converter_SupersamplesPage(int dpi, PageCrop pageCrop, bool isSupersampled)
+    {
+        using var folder = new TempFolder();
+
+        using var converter = Converter.Create(folder.CreateDocument("document.xps", Xps, CompatibilityPage));
+
+        var image             = ConvertPage(false);
+        var supersampledImage = ConvertPage(true);
+
+        await Assert.That(supersampledImage with { Pixels = image.Pixels }).IsEqualTo(image);
+        await Assert.That(supersampledImage.Pixels != image.Pixels).IsEqualTo(isSupersampled);
+
+        ConvertedImage ConvertPage(bool supersampling)
+        {
+            var parameters = CreateParameters(converter, Directory.CreateDirectory(System.IO.Path.Combine(folder.Path, supersampling.ToString())).FullName);
+
+            parameters.Dpi = dpi;
+            parameters.PageCrop = pageCrop;
+            parameters.XpsRenderOptions = new Converter.Parameters.RenderOptions { Supersampling = supersampling };
+
+            converter.Convert(parameters);
+
+            using var stream = File.OpenRead(Directory.GetFiles(parameters.OutputDir!)[0]);
+
+            var frame = BitmapFrame.Create(stream, BitmapCreateOptions.None, BitmapCacheOption.OnLoad);
+
+            var pixels = new byte[frame.PixelWidth * frame.PixelHeight * 4];
+            frame.CopyPixels(pixels, frame.PixelWidth * 4, 0);
+
+            return new ConvertedImage(frame.PixelWidth, frame.PixelHeight, Math.Round(frame.DpiX), Convert.ToBase64String(pixels));
+        }
+    }
+
+    private readonly record struct ConvertedImage(int Width, int Height, double Dpi, string Pixels);
+
+    // Temporary file is left by the process terminated while the second image was written.
+    [Test]
+    [Arguments(true)]
+    [Arguments(false)]
+    public async Task Converter_IgnoresExistingCompleteImagesOnly(bool ignoreExisting)
+    {
+        using var folder = new TempFolder();
+
+        using var converter = Converter.Create(folder.CreateDocument("document.xps", Xps, CompatibilityPage, CompatibilityPage));
+
+        var parameters = CreateParameters(converter, folder.CreateImages("1.png", "2.png.xps2img.tmp"));
+
+        parameters.BaseImageName = string.Empty;
+        parameters.IgnoreExisting = ignoreExisting;
+
+        File.SetAttributes(Path.Combine(parameters.OutputDir!, "2.png.xps2img.tmp"), FileAttributes.ReadOnly);
+
+        converter.Convert(parameters);
+
+        await Assert.That(folder.GetImages()).IsEqualTo("1.png,2.png");
+        await Assert.That(folder.IsImageChanged("1.png")).IsEqualTo(!ignoreExisting);
+        await Assert.That(folder.IsImageChanged("2.png")).IsTrue();
+    }
+
+    [Test]
+    [Arguments("<FixedPage", false)]
+    [Arguments(CompatibilityPage, true)]
+    public async Task Converter_KeepsExistingImageIfPageIsNotConverted(string page, bool isTempFileLocked)
+    {
+        using var folder = new TempFolder();
+
+        using var converter = Converter.Create(folder.CreateDocument("document.oxps", Oxps, page));
+
+        var parameters = CreateParameters(converter, folder.CreateImages("1.png"));
+
+        parameters.BaseImageName = string.Empty;
+
+        // Another process is writing the same image.
+        using (isTempFileLocked ? new FileStream(Path.Combine(parameters.OutputDir!, "1.png.xps2img.tmp"), FileMode.Create, FileAccess.Write, FileShare.Delete) : null)
+        {
+            await Assert.That(() => converter.Convert(parameters)).Throws<Exception>();
+        }
+
+        await Assert.That(folder.GetImages()).IsEqualTo(isTempFileLocked ? "1.png,1.png.xps2img.tmp" : "1.png");
+        await Assert.That(folder.IsImageChanged("1.png")).IsFalse();
+    }
+
+    [Test]
+    public async Task Converter_WritesImagesWithLongNames()
+    {
+        using var folder = new TempFolder();
+
+        using var converter = Converter.Create(folder.CreateDocument("document.xps", Xps, CompatibilityPage, CompatibilityPage));
+
+        var parameters = CreateParameters(converter, folder.CreateImages());
+
+        parameters.BaseImageName = new string('x', 250);
+
+        converter.Convert(parameters);
+
+        await Assert.That(folder.GetImages()).IsEqualTo($"{parameters.BaseImageName}1.png,{parameters.BaseImageName}2.png");
+    }
+
+    [Test]
+    [Arguments("", 1, "1.png,2.png,3.png")]
+    [Arguments("", 2, null)]
+    [Arguments(null, 3, null)]
+    [Arguments("", 4, "1.png,2.png,3.png")]
+    [Arguments("0", 3, "01.png,02.png,1.png")]
+    public async Task Converter_RejectsEmptyPrelimsPrefix(string? prelimsPrefix, int firstPageIndex, string? images)
+    {
+        using var folder = new TempFolder();
+
+        using var converter = Converter.Create(folder.CreateDocument("document.xps", Xps, CompatibilityPage, CompatibilityPage, CompatibilityPage));
+
+        var parameters = CreateParameters(converter, folder.CreateImages());
+
+        parameters.BaseImageName = string.Empty;
+        parameters.PrelimsPrefix = prelimsPrefix;
+        parameters.FirstPageIndex = firstPageIndex;
+        parameters.IgnoreErrors = true;
+
+        if (images is null)
+        {
+            await Assert.That(() => converter.Convert(parameters)).Throws<ConversionFailedException>();
+        }
+        else
+        {
+            converter.Convert(parameters);
+        }
+
+        await Assert.That(folder.GetImages()).IsEqualTo(images ?? string.Empty);
+    }
+
+    [Test]
+    public async Task Converter_DoesNotOverwriteLinkedFile()
+    {
+        using var folder = new TempFolder();
+
+        using var converter = Converter.Create(folder.CreateDocument("document.xps", Xps, CompatibilityPage));
+
+        var parameters = CreateParameters(converter, folder.CreateImages("linked.txt"));
+
+        parameters.BaseImageName = string.Empty;
+
+        var linkedFile = Path.Combine(parameters.OutputDir!, "linked.txt");
+        var content = await File.ReadAllBytesAsync(linkedFile);
+
+        File.CreateHardLink(Path.Combine(parameters.OutputDir!, "1.png.xps2img.tmp"), linkedFile);
+
+        converter.Convert(parameters);
+
+        await Assert.That(folder.GetImages()).IsEqualTo("1.png,linked.txt");
+        await Assert.That((await File.ReadAllBytesAsync(linkedFile)).SequenceEqual(content)).IsTrue();
+    }
+
+    [Test]
+    public async Task Converter_CleansTempFiles()
+    {
+        using var folder = new TempFolder();
+
+        using var converter = Converter.Create(folder.CreateDocument("document.xps", Xps, CompatibilityPage, CompatibilityPage));
+
+        var parameters = CreateParameters(converter, folder.CreateImages("1.png", "2.png.xps2img.tmp", "2.JPG.XPS2IMG.TMP", "document-3.tiff.xps2img.tmp"));
+
+        parameters.BaseImageName = string.Empty;
+        parameters.Clean = true;
+
+        File.SetAttributes(Path.Combine(parameters.OutputDir!, "2.png.xps2img.tmp"), FileAttributes.ReadOnly);
+
+        converter.Convert(parameters);
+
+        await Assert.That(Directory.Exists(parameters.OutputDir)).IsFalse();
+    }
+
+    [Test]
+    public async Task Converter_CleansOwnUnusedTempFilesOnly()
+    {
+        using var folder = new TempFolder();
+
+        using var converter = Converter.Create(folder.CreateDocument("document.xps", Xps, CompatibilityPage));
+
+        var parameters = CreateParameters(converter, folder.CreateImages("1.jpg", "1.tmp", "2.png.tmp", "2.png.xps2img.tmp"));
+
+        parameters.BaseImageName = string.Empty;
+        parameters.Clean = true;
+
+        // Another process is writing the image.
+        using (new FileStream(Path.Combine(parameters.OutputDir!, "1.png.xps2img.tmp"), FileMode.Create, FileAccess.Write, FileShare.Delete))
+        {
+            converter.Convert(parameters);
+        }
+
+        await Assert.That(folder.GetImages()).IsEqualTo("1.jpg,1.png.xps2img.tmp,1.tmp,2.png.tmp");
+    }
+
+    [Test]
     public async Task ConvertNamespaces_KeepsText()
     {
         var document = XDocument.Parse($"""<FixedPage xmlns="{Oxps}" xmlns:x="{Oxps}/resourcedictionary-key"><Glyphs x:Key="1" UnicodeString="{Oxps}" /></FixedPage>""");
@@ -359,6 +559,31 @@ public sealed class OxpsTests
 
         // Refers to all the pages by default.
         public string? Document { get; set; }
+
+        private const string ExistingImage = "Existing";
+
+        private string ImagesPath => System.IO.Path.Combine(Path, "Images");
+
+        public string CreateImages(params string[] names)
+        {
+            Directory.CreateDirectory(ImagesPath);
+
+            foreach (var name in names)
+            {
+                File.WriteAllText(System.IO.Path.Combine(ImagesPath, name), ExistingImage);
+            }
+
+            return ImagesPath;
+        }
+
+        public string GetImages()
+        {
+            string[] names = [.. Directory.GetFiles(ImagesPath).Select(static file => System.IO.Path.GetFileName(file)).Order()];
+            return string.Join(',', names);
+        }
+
+        public bool IsImageChanged(string name) =>
+            File.ReadAllText(System.IO.Path.Combine(ImagesPath, name)) != ExistingImage;
 
         public void Dispose() =>
             Directory.Delete(Path, true);

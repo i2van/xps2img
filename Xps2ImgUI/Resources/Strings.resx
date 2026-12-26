@@ -330,8 +330,8 @@
     <comment>&amp;Yes, Abort and Close</comment>
   </data>
   <data name="AlwaysConfirmAndDoNotAskAgain" xml:space="preserve">
-    <value>Al&amp;ways confirm and do not ask again</value>
-    <comment>Al&amp;ways confirm and do not ask again</comment>
+    <value>Do not &amp;ask again</value>
+    <comment>Do not &amp;ask again</comment>
   </data>
   <data name="EditParameter" xml:space="preserve">
     <value>&amp;Edit Parameter</value>

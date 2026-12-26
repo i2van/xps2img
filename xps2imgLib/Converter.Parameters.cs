@@ -14,6 +14,9 @@ public partial class Converter
             public bool AnimatedTextHintingMode { get; set; } = true;
 
             public bool ClearTypeTextRenderingMode { get; set; } = true;
+
+            // Renders larger page and scales it down. Ignored for high DPI.
+            public bool Supersampling { get; set; }
         }
 
         public readonly record struct OutOfMemoryStrategy(int Tries, TimeSpan SleepInterval)
