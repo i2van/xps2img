@@ -617,16 +617,41 @@ DefaultDirName={#DefaultDirName}
     WizardImageBackColor={#WizardImageBackColor}
 #endif
 
+#ifdef WizardImageBackColorDynamicDark
+    WizardImageBackColorDynamicDark={#WizardImageBackColorDynamicDark}
+#endif
+
 #ifdef WizardImageFile
     WizardImageFile={#WizardImageFile}
+#endif
+
+#ifdef WizardImageFileDynamicDark
+    WizardImageFileDynamicDark={#WizardImageFileDynamicDark}
+#elif defined(WizardImageFile)
+    ; Inno Setup uses its built-in image otherwise.
+    WizardImageFileDynamicDark={#WizardImageFile}
 #endif
 
 #ifdef WizardImageStretch
     WizardImageStretch={#WizardImageStretch}
 #endif
 
+#ifdef WizardSmallImageBackColor
+    WizardSmallImageBackColor={#WizardSmallImageBackColor}
+#endif
+
+#ifdef WizardSmallImageBackColorDynamicDark
+    WizardSmallImageBackColorDynamicDark={#WizardSmallImageBackColorDynamicDark}
+#endif
+
 #ifdef WizardSmallImageFile
     WizardSmallImageFile={#WizardSmallImageFile}
+#endif
+
+#ifdef WizardSmallImageFileDynamicDark
+    WizardSmallImageFileDynamicDark={#WizardSmallImageFileDynamicDark}
+#elif defined(WizardSmallImageFile)
+    WizardSmallImageFileDynamicDark={#WizardSmallImageFile}
 #endif
 
 #ifdef WizardResizable
