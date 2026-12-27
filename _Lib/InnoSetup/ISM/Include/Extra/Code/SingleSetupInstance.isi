@@ -6,11 +6,7 @@
 
 ; Make this somehow unique, but don't use {tmp}. The second instance would have a different {tmp}.
 
-#if VER >= EncodeVer(6,0,0)
-    #define private _SingleSetupInstance_LockFileLocation '{autoappdata}'
-#else
-    #define private _SingleSetupInstance_LockFileLocation '{userappdata}'
-#endif
+#define private _SingleSetupInstance_LockFileLocation '{autoappdata}'
 
 #define private _SingleSetupInstance_LockFile AddBackslash(_SingleSetupInstance_LockFileLocation) + AppName + '-Installer.lockfile'
 
@@ -49,11 +45,7 @@ function CreateFile(
   dwFlagsAndAttributes: Cardinal;
   hTemplateFile:Integer
 ): Integer;
-#ifdef UNICODE
 external 'CreateFileW@kernel32.dll stdcall';
-#else
-external 'CreateFileA@kernel32.dll stdcall';
-#endif
 
 function WriteFile(
   hFile: THandle;

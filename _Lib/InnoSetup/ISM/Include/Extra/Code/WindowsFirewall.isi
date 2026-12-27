@@ -76,11 +76,7 @@ end;
 
 function WindowsFirewall_IsConfigurable: Boolean;
 begin
-#if VER >= EncodeVer(6,0,0)
   Result := IsAdminInstallMode;
-#else
-  Result := IsAdminLoggedOn;
-#endif
 end;
 
 procedure WindowsFirewall_RemoveException(const AppName, FileName: String);

@@ -24,10 +24,6 @@
     #endif
 #endif
 
-#if defined(ISM_RequiredUnicode) && !defined(UNICODE)
-    #error Unicode InnoSetup required
-#endif
-
 // Debug.
 
 #ifdef DEBUG

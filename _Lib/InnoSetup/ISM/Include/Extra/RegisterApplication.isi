@@ -5,8 +5,8 @@
     #error "Sections.isi" must be included first
 #endif
 
-#define RegisterApplication(str appExe=AppExe, int forAll=True) \
-    Local[0] = AddBackslash(VER >= EncodeVer(6,0,0) ? "HKA\Software\Classes\Applications" : (forAll ? "HKLM\Software\Classes\Applications" : "HKCU\Software\Classes\Applications")) + ExtractFileName(appExe), \
+#define RegisterApplication(str appExe=AppExe) \
+    Local[0] = "HKA\Software\Classes\Applications\" + ExtractFileName(appExe), \
     Reg(key=Local[0], flags=RegFlag_UninsDeleteKey) + \
     Reg(Local[0] + "\shell\open\command", ":string", Str_Quote(appExe) + " " + Str_Quote("%1"))
 

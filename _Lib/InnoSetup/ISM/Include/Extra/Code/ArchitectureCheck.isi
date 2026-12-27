@@ -34,10 +34,6 @@
 #ifndef __ISM_EXTRA_CODE_ARCHITECTURE_CHECK__
 #define __ISM_EXTRA_CODE_ARCHITECTURE_CHECK__
 
-#if VER < EncodeVer(6,3,0)
-    #error ArchitectureCheck requires Inno Setup 6.3 or later.
-#endif
-
 #ifndef ArchitectureCheck_Architecture
     #error Define ArchitectureCheck_Architecture: x86, x64 or arm64.
 #endif

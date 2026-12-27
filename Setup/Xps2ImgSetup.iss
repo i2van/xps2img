@@ -1,6 +1,3 @@
-#define ISM_RequiredVersion       "6.0.3"
-#define ISM_RequiredUnicode
-
 #define ISM_PortableSupport
 
 #define ISM_CleanTranslationOnly

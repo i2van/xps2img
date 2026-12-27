@@ -206,13 +206,7 @@
 #define FileAttr_ReadOnly   ' readonly'
 #define FileAttr_Hidden     ' hidden'
 #define FileAttr_System     ' system'
-
-#if VER >= EncodeVer(5,5,7)
-    #define FileAttr_NotContentIndexed      ' notcontentindexed'
-#else
-    #pragma warning "File/dir attribute 'notcontentindexed' is supported by InnoSetup 5.5.7 or above"
-    #define FileAttr_NotContentIndexed      ''
-#endif
+#define FileAttr_NotContentIndexed  ' notcontentindexed'
 
 #define DirAttr_ReadOnly           FileAttr_ReadOnly
 #define DirAttr_Hidden             FileAttr_Hidden

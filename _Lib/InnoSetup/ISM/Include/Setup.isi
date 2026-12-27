@@ -31,12 +31,7 @@
     #ifdef DEBUG
         #define private ISM_DefaultDirName '{src}'
     #else
-
-    #if VER >= EncodeVer(6,0,0)
         #define private ISM_DefaultDirName '{autopf}'
-    #else
-        #define private ISM_DefaultDirName '{pf}'
-    #endif
     #endif
 #endif
 
@@ -239,9 +234,6 @@ DefaultDirName={#DefaultDirName}
 #endif
 
 #ifdef VersionInfoOriginalFileName
-    #if VER < EncodeVer(6,0,0)
-        #error [Setup] section directive VersionInfoOriginalFileName is not supported in this version. 6.0.0 is required
-    #endif
     VersionInfoOriginalFileName={#VersionInfoOriginalFileName}
 #endif
 
@@ -456,16 +448,10 @@ DefaultDirName={#DefaultDirName}
 #endif
 
 #ifdef PrivilegesRequiredOverridesAllowed
-    #if VER < EncodeVer(6,0,0)
-        #error [Setup] section directive PrivilegesRequiredOverridesAllowed is not supported in this version. 6.0.0 is required
-    #endif
     PrivilegesRequiredOverridesAllowed={#PrivilegesRequiredOverridesAllowed}
 #endif
 
 #ifdef UsePreviousPrivileges
-    #if VER < EncodeVer(6,0,0)
-        #error [Setup] section directive UsePreviousPrivileges is not supported in this version. 6.0.0 is required
-    #endif
     UsePreviousPrivileges={#UsePreviousPrivileges}
 #endif
 
@@ -502,9 +488,6 @@ DefaultDirName={#DefaultDirName}
 #endif
 
 #ifdef SignToolRunMinimized
-    #if VER < EncodeVer(6,0,3)
-        #error [Setup] section directive SignToolRunMinimized is not supported in this version. 6.0.3 is required
-    #endif
     SignToolRunMinimized={#SignToolRunMinimized}
 #endif
 
@@ -647,23 +630,14 @@ DefaultDirName={#DefaultDirName}
 #endif
 
 #ifdef WizardResizable
-    #if VER < EncodeVer(6,0,0)
-        #error [Setup] section directive WizardResizable is not supported in this version. 6.0.0 is required
-    #endif
     WizardResizable={#WizardResizable}
 #endif
 
 #ifdef WizardSizePercent
-    #if VER < EncodeVer(6,0,0)
-        #error [Setup] section directive WizardSizePercent is not supported in this version. 6.0.0 is required
-    #endif
     WizardSizePercent={#WizardSizePercent}
 #endif
 
 #ifdef WizardStyle
-    #if VER < EncodeVer(6,0,0)
-        #error [Setup] section directive WizardStyle is not supported in this version. 6.0.0 is required
-    #endif
     WizardStyle={#WizardStyle}
 #endif
 
