@@ -20,6 +20,10 @@ jobs:
     name: test (${{matrix.arch}})
     runs-on: ${{matrix.runner}}
 
+    # Each test step reports its own results only.
+    env:
+      TUNIT_AGGREGATE_REPORTS: off
+
     strategy:
       fail-fast: false
       matrix:
@@ -62,8 +66,9 @@ jobs:
     - name: Test ${{env.NAME}} ${{env.CONFIG}}
       run: dotnet test --solution ${{env.NAME}}.slnx --configuration ${{env.CONFIG}} --no-build --report-trx --results-directory TestResults/${{env.CONFIG}}
 
-    # Some checks and their tests exist in the Debug configuration only.
+    # Some checks and their tests exist in the Debug configuration only. They don't depend on the architecture.
     - name: Test ${{env.NAME}} Debug
+      if: ${{matrix.arch == 'x64'}}
       run: dotnet test --solution ${{env.NAME}}.slnx --configuration Debug --report-trx --results-directory TestResults/Debug
 
     - name: Create ${{env.NAME}} test report
