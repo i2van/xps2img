@@ -110,6 +110,7 @@ const
   BM_CLICK = $00F5;
 
 // Ready page is shown even if it should be skipped since there are no other pages before the installation.
+// Click is posted since it is ignored until the wizard is visible.
 procedure Elevation_CurPageChanged(CurPageID: Integer);
 begin
   // Restarted Setup is shown where the waiting one was. Wizard is centered after InitializeWizard and is not visible yet.
