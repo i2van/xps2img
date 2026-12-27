@@ -929,7 +929,7 @@ namespace Xps2Img.Shared.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Number of simultaneously running document processors. Number of logical CPUs by default..
+        ///   Looks up a localized string similar to Number of simultaneously running document processors. Number of selected logical CPUs by default..
         /// </summary>
         public static string Options_ProcessorsNumberDescription {
             get {

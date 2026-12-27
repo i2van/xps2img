@@ -431,7 +431,7 @@ Use image DPI instead of size.
 --processors-number=number
 ```
 
-Number of simultaneously running document processors. Number of logical CPUs by default.
+Number of simultaneously running document processors. Number of logical CPUs selected in [Processors Affinity](#processors-affinity) by default.
 
 One of:
 

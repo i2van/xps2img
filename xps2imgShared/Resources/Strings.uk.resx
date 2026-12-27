@@ -555,8 +555,8 @@ Use Quality or Default if the computer is short of resources.</comment>
     <comment>Processors</comment>
   </data>
   <data name="Options_ProcessorsNumberDescription" xml:space="preserve">
-    <value>Кількість процесів перетворення, що працюють одночасно. Кількість логічних процесорів, якщо не задано.</value>
-    <comment>Number of simultaneously running document processors. Number of logical CPUs by default.</comment>
+    <value>Кількість процесів перетворення, що працюють одночасно. Кількість обраних логічних процесорів, якщо не задано.</value>
+    <comment>Number of simultaneously running document processors. Number of selected logical CPUs by default.</comment>
   </data>
   <data name="Options_ProcessPriorityName" xml:space="preserve">
     <value>Пріоритет процесів</value>

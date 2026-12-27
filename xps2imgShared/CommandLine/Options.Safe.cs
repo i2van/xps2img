@@ -13,7 +13,11 @@ public partial class Options
     public List<Interval> SafePages =>
         Pages ?? new List<Interval> { new Interval(begin: 1) };
 
-    [Browsable(false)]       
+    [Browsable(false)]
     public int SafeProcessorsNumber =>
-        ProcessorsNumber == Defaults.Processors ? Environment.ProcessorCount : ProcessorsNumber;
+        ProcessorsNumber != Defaults.Processors
+            ? ProcessorsNumber
+            : CpuAffinity is { Length: > 0 }
+                ? Math.Min(CpuAffinity.Length, Environment.ProcessorCount)
+                : Environment.ProcessorCount;
 }

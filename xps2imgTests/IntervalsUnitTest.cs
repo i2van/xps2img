@@ -76,6 +76,12 @@ public sealed class IntervalsUnitTest
     }
 
     [Test]
+    [Arguments(0, 1)]
+    [Arguments(3, 3)]
+    public async Task ProcessorsNumber_Auto_UsesSelectedProcessors(int processorsNumber, int expectedProcessorsNumber) =>
+        await Assert.That(new Options { ProcessorsNumber = processorsNumber, CpuAffinity = [0] }.SafeProcessorsNumber).IsEqualTo(expectedProcessorsNumber);
+
+    [Test]
     public async Task Intervals_FromBitArray_Succeeded()
     {
         await IntervalsFromBitArrayAndAssert(new[] {new Interval(2), new Interval(8), new Interval(10, 13)},
