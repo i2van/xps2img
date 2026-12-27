@@ -338,6 +338,9 @@ CPUs the process will be executed on. All by default.
 | `1-7` or `-7` or `1-` | range                 |
 | `1*,-2,3-4,5-`        | combined              |
 
+> [!NOTE]
+> CPUs are numbered from 0. A number or range end greater than the last CPU means the last CPU, e.g., `20` is CPU 7 if there are 8 CPUs. This does not apply to numbers before `*`.
+
 ### Ignore Existing Images
 
 ```text
