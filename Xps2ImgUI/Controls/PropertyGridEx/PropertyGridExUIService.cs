@@ -45,7 +45,7 @@ internal sealed class PropertyGridExUIService : IUIService
             if (dialogResult == TaskDialogUtils.NotSupported)
             {
                 dialogResult = MessageBox.Show(_propertyGrid,
-                                $@"{message}{Resources.Strings.CancelToUsePreviousValidValue.Replace("\n", Environment.NewLine)}",
+                                $@"{message}{Resources.Strings.CancelToUsePreviousValidValue.ReplaceLineEndings()}",
                                 title,
                                 MessageBoxButtons.OKCancel,
                                 MessageBoxIcon.Error);

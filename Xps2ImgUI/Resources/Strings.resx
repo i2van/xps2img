@@ -118,8 +118,12 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="UserSwitchStoppedConversion" xml:space="preserve">
-    <value>A user switch was detected. It tends to produce empty images.&#xA;&#xA;Please restart the conversion.</value>
-    <comment>A user switch was detected. It tends to produce empty images.&#xA;&#xA;Please restart the conversion.</comment>
+    <value>A user switch was detected. It tends to produce empty images.
+
+Please restart the conversion.</value>
+    <comment>A user switch was detected. It tends to produce empty images.
+
+Please restart the conversion.</comment>
   </data>
   <data name="ShowCommandLine" xml:space="preserve">
     <value>Show Command Line</value>
@@ -266,8 +270,14 @@
     <comment>Would you like to resume the last conversion instead of starting a new one?</comment>
   </data>
   <data name="CancelToUsePreviousValidValue" xml:space="preserve">
-    <value>\n\n● Cancel reverts to the previous valid value.\n● OK returns to value editing.</value>
-    <comment>\n\n● Cancel reverts to the previous valid value.\n● OK returns to value editing.</comment>
+    <value>
+
+● Cancel reverts to the previous valid value.
+● OK returns to value editing.</value>
+    <comment>
+
+● Cancel reverts to the previous valid value.
+● OK returns to value editing.</comment>
   </data>
   <data name="AutoSaveSettings" xml:space="preserve">
     <value>A&amp;uto Save Parameters and Options</value>
@@ -528,8 +538,12 @@
     <comment>Unconverted page numbers: {0}.</comment>
   </data>
   <data name="NotConvertedPageNumbersConfirmToCopy" xml:space="preserve">
-    <value>Unconverted page numbers: {0}. Confirm to copy them to the clipboard.&#xA;&#xA;</value>
-    <comment>Unconverted page numbers: {0}. Confirm to copy them to the clipboard.&#xA;&#xA;</comment>
+    <value>Unconverted page numbers: {0}. Confirm to copy them to the clipboard.
+
+</value>
+    <comment>Unconverted page numbers: {0}. Confirm to copy them to the clipboard.
+
+</comment>
   </data>
   <data name="CompletedWithErrors" xml:space="preserve">
     <value>Completed with Errors</value>

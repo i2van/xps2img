@@ -119,8 +119,12 @@
   </resheader>
   <!-- ReSharper disable MarkupTextTypo -->
   <data name="UserSwitchStoppedConversion" xml:space="preserve">
-    <value>Відбулася зміна користувача, що зазвичай призводить до створення порожніх зображень.&#xA;&#xA;Розпочніть перетворення знову, будь ласка.</value>
-    <comment>A user switch was detected. It tends to produce empty images.&#xA;&#xA;Please restart the conversion.</comment>
+    <value>Відбулася зміна користувача, що зазвичай призводить до створення порожніх зображень.
+
+Розпочніть перетворення знову, будь ласка.</value>
+    <comment>A user switch was detected. It tends to produce empty images.
+
+Please restart the conversion.</comment>
   </data>
   <data name="ShowCommandLine" xml:space="preserve">
     <value>Показати командний рядок</value>
@@ -267,8 +271,14 @@
     <comment>Would you like to resume the last conversion instead of starting a new one?</comment>
   </data>
   <data name="CancelToUsePreviousValidValue" xml:space="preserve">
-    <value>\n\n● Скасувати: відновити попереднє коректне значення.\n● OK: продовжити редагування.</value>
-    <comment>\n\n● Cancel reverts to the previous valid value.\n● OK returns to value editing.</comment>
+    <value>
+
+● Скасувати: відновити попереднє коректне значення.
+● OK: продовжити редагування.</value>
+    <comment>
+
+● Cancel reverts to the previous valid value.
+● OK returns to value editing.</comment>
   </data>
   <data name="AutoSaveSettings" xml:space="preserve">
     <value>&amp;Автоматично зберігати параметри та опції</value>
@@ -527,8 +537,12 @@
     <comment>Unconverted page numbers: {0}.</comment>
   </data>
   <data name="NotConvertedPageNumbersConfirmToCopy" xml:space="preserve">
-    <value>Такі сторінки не було перетворено: {0}. Підтвердьте для копіювання номерів до буфера обміну.&#xA;&#xA;</value>
-    <comment>Unconverted page numbers: {0}. Confirm to copy them to the clipboard.&#xA;&#xA;</comment>
+    <value>Такі сторінки не було перетворено: {0}. Підтвердьте для копіювання номерів до буфера обміну.
+
+</value>
+    <comment>Unconverted page numbers: {0}. Confirm to copy them to the clipboard.
+
+</comment>
   </data>
   <data name="CompletedWithErrors" xml:space="preserve">
     <value>Завершено з помилками</value>

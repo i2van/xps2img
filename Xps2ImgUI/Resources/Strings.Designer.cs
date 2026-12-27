@@ -142,7 +142,10 @@ namespace Xps2ImgUI.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to \n\n● Cancel reverts to the previous valid value.\n● OK returns to value editing..
+        ///   Looks up a localized string similar to 
+        ///
+        ///● Cancel reverts to the previous valid value.
+        ///● OK returns to value editing..
         /// </summary>
         internal static string CancelToUsePreviousValidValue {
             get {
