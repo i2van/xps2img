@@ -66,7 +66,7 @@ jobs:
       run: dotnet test --solution ${{env.NAME}}.slnx --configuration Debug --report-trx --results-directory TestResults/Debug
 
     - name: Create ${{env.NAME}} test report
-      uses: dorny/test-reporter@v3.3.1
+      uses: dorny/test-reporter@v3.3.3
       if: ${{success() || failure()}}
       with:
         name: tests (${{matrix.arch}})
