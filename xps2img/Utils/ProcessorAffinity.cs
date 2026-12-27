@@ -32,7 +32,8 @@ internal static partial class ProcessorAffinity
         if (cpuSets.All(static c => c.Group == 0 && c.LogicalProcessorIndex < IntPtr.Size * 8))
         {
             using var process = Process.GetCurrentProcess();
-            process.ProcessorAffinity = new IntPtr(selectedCpuSets.Aggregate(0L, static (mask, c) => mask | (1L << c.LogicalProcessorIndex)));
+            // IntPtr constructor throws in 32-bit process if the highest bit is set.
+            process.ProcessorAffinity = unchecked((IntPtr)selectedCpuSets.Aggregate(0L, static (mask, c) => mask | (1L << c.LogicalProcessorIndex)));
             return;
         }
 
