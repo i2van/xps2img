@@ -392,13 +392,11 @@ Incomplete image files of all types (for example, `1.png.xps2img.tmp`) left in t
 - Fully supports xps2img [CLI](#command-line-options)/[GUI](#gui-command-line-options) command line.
 - Supports [batch mode](#batch-mode).
 - Allows resuming conversion via the **Convert** drop-down menu **Resume** item (only if no [options](#command-line-options) and/or [GUI options](#gui-command-line-options) were changed).
-
-  > [!NOTE]
-  > Use the **Convert** popup menu item to restart the conversion regardless of resume status.
-
 - Allows removing converted images via the **Convert** drop-down menu **Delete Images** item.
-
 - Supports post-conversion [actions](#after-conversion).
+
+> [!NOTE]
+> Use the **Convert** popup menu item to restart the conversion regardless of resume status.
 
 ### GUI Command-line Options
 
