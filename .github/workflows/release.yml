@@ -1,0 +1,77 @@
+name: release
+
+# Publishes the version from Directory.Build.props. Run it manually from the Actions tab.
+on: workflow_dispatch
+
+permissions:
+  contents: read
+
+env:
+  NAME: xps2img
+  GH_TOKEN: ${{github.token}}
+  GH_REPO: ${{github.repository}}
+
+jobs:
+  version:
+    runs-on: windows-latest
+
+    outputs:
+      version: ${{steps.version.outputs.version}}
+
+    steps:
+
+    - name: Check out ${{env.NAME}}
+      uses: actions/checkout@v7.0.1
+
+    - name: Get ${{env.NAME}} version
+      id: version
+      run: |
+        $PSNativeCommandUseErrorActionPreference = $true
+        $version = ([xml](Get-Content Directory.Build.props -Raw)).SelectSingleNode('/Project/PropertyGroup/Version').InnerText.Trim()
+        if ($version -notmatch '^\d+\.\d+\.\d+$') { throw "Version '$version' is not valid." }
+        $tags = @(gh api "repos/$env:GH_REPO/git/matching-refs/tags/$version" --jq '.[].ref')
+        if ($tags -contains "refs/tags/$version") { throw "Version $version is already released. Change it in Directory.Build.props." }
+        "version=$version" >> $env:GITHUB_OUTPUT
+
+  build:
+    needs: version
+    uses: ./.github/workflows/build.yml
+    permissions:
+      contents: read
+      pull-requests: write
+
+  release:
+    needs: [version, build]
+    runs-on: windows-latest
+
+    # Creates the tag and the release.
+    permissions:
+      contents: write
+
+    env:
+      VERSION: ${{needs.version.outputs.version}}
+
+    steps:
+
+    - name: Download ${{env.NAME}} ${{env.VERSION}}
+      uses: actions/download-artifact@v8.0.2
+      with:
+        pattern: '*-${{env.VERSION}}*'
+        path: artifacts
+        merge-multiple: true
+        skip-decompress: true
+
+    # Application looks for the setup by its name, see Xps2ImgUI/Utils/UpdateManager.cs
+    - name: Release ${{env.NAME}} ${{env.VERSION}}
+      run: |
+        $PSNativeCommandUseErrorActionPreference = $true
+        $assets = foreach ($arch in 'x86', 'x64', 'arm64') {
+          "artifacts/Xps2ImgSetup-$arch-$env:VERSION.exe"
+          "artifacts/$env:NAME-$arch-$env:VERSION.7z"
+          "artifacts/$env:NAME-$arch-$env:VERSION.zip"
+        }
+        $missing = @($assets | Where-Object { -not (Test-Path $_ -PathType Leaf) })
+        if ($missing) { throw "Not found: $($missing -join ', ')" }
+        $previous = gh release list --json tagName,isLatest --jq '.[] | select(.isLatest) | .tagName'
+        $notes = if ($previous) { "**Full Changelog**: https://github.com/$env:GH_REPO/compare/$previous...$env:VERSION" } else { '' }
+        gh release create $env:VERSION $assets --target $env:GITHUB_SHA --title $env:VERSION --notes $notes

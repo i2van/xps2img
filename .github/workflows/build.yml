@@ -4,7 +4,8 @@ permissions:
   contents: read
   pull-requests: write
 
-on: [push, pull_request, workflow_dispatch]
+# release.yml calls the workflow.
+on: [push, pull_request, workflow_dispatch, workflow_call]
 
 env:
   NAME: xps2img
@@ -120,10 +121,10 @@ jobs:
     - name: Publish ${{env.NAME_UI}} ${{env.CONFIG}}
       run: dotnet publish Xps2ImgUI/Xps2ImgUI.csproj --configuration ${{env.CONFIG}} -p:PublishArch=${{env.ARCH}}
 
-    # Both executables bundle the same runtime, so a solid archive with a dictionary larger than the input (~323 MB) stores it once.
+    # Both executables bundle the same runtime, so a solid archive with a dictionary larger than the first of them (up to 167 MB) stores it once, see LZMADictionarySize in Setup/Xps2ImgSetup.iss
     # LZMA without BCJ/BCJ2 filters compresses best: the bundles are mostly managed code (~49 MB vs ~63 MB for -mx=9).
     - name: Compress ${{env.NAME}} ${{env.CONFIG}}
-      run: 7z a -t7z _bin/${{env.CONFIG}}/${{env.NAME}}-${{env.ARCH}}-${{env.VERSION}}.7z ./_bin/${{env.CONFIG}}/publish/${{env.ARCH}}/${{env.NAME}}.exe ./_bin/${{env.CONFIG}}/publish/${{env.ARCH}}/${{env.NAME_UI}}.exe ./_bin/${{env.CONFIG}}/publish/${{env.ARCH}}/${{env.NAME_UI}}.exe.portable -mx=9 -m0=LZMA -md=512m -mfb=273 -mmc=1000000 -ms=on -mf=off -bsp0
+      run: 7z a -t7z _bin/${{env.CONFIG}}/${{env.NAME}}-${{env.ARCH}}-${{env.VERSION}}.7z ./_bin/${{env.CONFIG}}/publish/${{env.ARCH}}/${{env.NAME}}.exe ./_bin/${{env.CONFIG}}/publish/${{env.ARCH}}/${{env.NAME_UI}}.exe ./_bin/${{env.CONFIG}}/publish/${{env.ARCH}}/${{env.NAME_UI}}.exe.portable -mx=9 -m0=LZMA -md=192m -mfb=273 -mmc=1000000 -ms=on -mf=off -bsp0
 
     # Upload artifacts
 

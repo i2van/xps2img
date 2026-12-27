@@ -82,7 +82,10 @@
 
 #define AllowNoIcons            yes
 
-#define SetupIconFile           "Icons/Application.ico"
+; Kilobytes. Both executables bundle the same runtime, it is stored once if the dictionary is larger than the first of them (up to 167 MB).
+#define LZMADictionarySize      192 * 1024
+
+#define SetupIconFile           "../Xps2ImgUI/Resources/Ico/Application.ico"
 
 #define WizardImageFile         "Images/WizardImage.bmp"
 #define WizardSmallImageFile    "Images/WizardSmallImage.bmp"

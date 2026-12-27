@@ -150,6 +150,10 @@ DefaultDirName={#DefaultDirName}
     CompressionThreads={#CompressionThreads}
 #endif
 
+#ifdef LZMADictionarySize
+    LZMADictionarySize={#LZMADictionarySize}
+#endif
+
 #ifdef SolidCompression
     SolidCompression={#SolidCompression}
 #endif
