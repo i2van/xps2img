@@ -21,7 +21,7 @@ public static class LocalizationManager
     public static CultureInfo SetUICulture(CultureInfo cultureInfo)
     {
         // Thread UI culture is async-local: it flows with ExecutionContext and is reverted when a captured
-        // context is restored (e.g. after Control.BeginInvoke callback), so set it process-wide instead.
+        // context is restored (e.g., after Control.BeginInvoke callback), so set it process-wide instead.
         CultureInfo.DefaultThreadCurrentUICulture = cultureInfo;
 
         UICultureChanged?.Invoke(null, EventArgs.Empty);

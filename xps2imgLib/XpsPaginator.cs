@@ -12,7 +12,7 @@ using Xps2ImgLib.Oxps;
 
 namespace Xps2ImgLib;
 
-// WPF does not load external images, fonts, etc. of XPS document, but it does load external cursors, i.e. any file or URL.
+// WPF does not load external images, fonts, etc. of XPS document, but it does load external cursors, i.e., any file or URL.
 // Cursors are not defined by XPS, so markup is checked for them before it is loaded by WPF.
 internal sealed class XpsPaginator : DocumentPaginator
 {
@@ -216,7 +216,7 @@ internal sealed class XpsPaginator : DocumentPaginator
         return source;
     }
 
-    // WPF either ignores content of unknown namespace or fails. Anything else, e.g. clr-namespace, is not an extension.
+    // WPF either ignores content of unknown namespace or fails. Anything else, e.g., clr-namespace, is not an extension.
     private static bool IsExtension(string ns) =>
         (ns.StartsWith("http://", StringComparison.Ordinal) || ns.StartsWith("https://", StringComparison.Ordinal) || ns.StartsWith("urn:", StringComparison.Ordinal))
         && !ns.StartsWith(WpfNamespacePrefix, StringComparison.OrdinalIgnoreCase);

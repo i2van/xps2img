@@ -105,7 +105,7 @@ public sealed partial class Preferences
     [XmlIgnore]
     public CheckInterval CheckForUpdates { get; set; }
 
-    // Unknown value, e.g. Weekly of the previous versions, should not discard all the settings.
+    // Unknown value, e.g., Weekly of the previous versions, should not discard all the settings.
     [Browsable(false)]
     [XmlElement(nameof(CheckForUpdates))]
     public string CheckForUpdatesSerialized

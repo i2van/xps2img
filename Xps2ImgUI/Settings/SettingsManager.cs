@@ -63,7 +63,7 @@ internal static class SettingsManager
         var options = Parser.Parse<UIOptions>(args, Parser.ApplicationName, true, InvalidOptionAction, optionAction);
 
         // Batch is not possible if settings are loaded from the main window.
-        // If all options are valid then batch option is a value of another one, e.g. image prefix.
+        // If all options are valid then batch option is a value of another one, e.g., image prefix.
         if (options is not null && invalidOptionAction is not null && hasInvalidOption)
         {
             Program.CheckBatchOption(options, args, invalidOptionAction);

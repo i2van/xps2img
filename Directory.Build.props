@@ -26,7 +26,7 @@
 
   <PropertyGroup>
     <Configuration Condition="'$(Configuration)' == ''">Debug</Configuration>
-    <!-- Publish architecture: x64 (default), x86 or arm64, e.g. dotnet publish -p:PublishArch=arm64 -->
+    <!-- Publish architecture: x64 (default), x86 or arm64, e.g., dotnet publish -p:PublishArch=arm64 -->
     <PublishArch Condition="'$(PublishArch)' == ''">x64</PublishArch>
     <PublishDir>$(BaseOutputPath)$(Configuration)\publish\$(PublishArch)\</PublishDir>
   </PropertyGroup>

@@ -53,7 +53,7 @@ internal sealed partial class UpdateManager : IUpdateManager
     private const int SetupCancelledExitCode = 2;
     private const int ErrorCancelled         = 1223;
 
-    // Setup matching OS, e.g. x64 for x86 application on 64-bit Windows.
+    // Setup matching OS, e.g., x64 for x86 application on 64-bit Windows.
     internal static readonly string Architecture = RuntimeInformation.OSArchitecture.ToString().ToLowerInvariant();
 
     internal static readonly string DownloadFolder =
@@ -399,7 +399,7 @@ internal sealed partial class UpdateManager : IUpdateManager
 
     internal static void CheckAccessAndInstall(string setup)
     {
-        // Setup languages are named en and uk, i.e. without the region.
+        // Setup languages are named en and uk, i.e., without the region.
         var arguments = string.Format(SetupCommandLineArguments, LocalizationManager.CurrentUICulture.TwoLetterISOLanguageName);
 
         // Setup installs for the current user only by default and elevates itself for all users, so the application is launched as the original user.

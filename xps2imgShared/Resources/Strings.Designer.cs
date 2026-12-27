@@ -423,10 +423,10 @@ namespace Xps2Img.Shared.Resources {
         /// <summary>
         ///   Looks up a localized string similar to Space or comma-separated set of CPUs, CPU ranges or CPU parities the process will be executed on. All CPUs by default.
         ///
-        ///CPU number for a single CPU, e.g. 0 is the 1st CPU.
-        ///CPU number followed by an asterisk (*) for each odd (1*), each even (2*) or each nth CPU, e.g. 3* are CPUs 3, 6, 9...
-        ///Minus (-) character followed by a CPU number for an inclusive CPU range starting from CPU 0, e.g. -7 are CPUs from 0 to 7.
-        ///CPU number followed by a minus (-) character for an inclusive CPU range up to the last CPU, e.g. 1- [rest of string was truncated]&quot;;.
+        ///CPU number for a single CPU, e.g., 0 is the 1st CPU.
+        ///CPU number followed by an asterisk (*) for each odd (1*), each even (2*) or each nth CPU, e.g., 3* are CPUs 3, 6, 9...
+        ///Minus (-) character followed by a CPU number for an inclusive CPU range starting from CPU 0, e.g., -7 are CPUs from 0 to 7.
+        ///CPU number followed by a minus (-) character for an inclusive CPU range up to the last CPU, e.g. [rest of string was truncated]&quot;;.
         /// </summary>
         public static string Options_CpuAffinityDescription {
             get {
@@ -524,8 +524,8 @@ namespace Xps2Img.Shared.Resources {
         /// <summary>
         ///   Looks up a localized string similar to Document start page or desired and actual page numbers in any order. 1 by default.
         ///
-        ///Page number, e.g. 5.
-        ///Desired and actual page numbers separated by a space ( ) or minus (-) character in any order, e.g. &quot;96 100&quot; or 96-100..
+        ///Page number, e.g., 5.
+        ///Desired and actual page numbers separated by a space ( ) or minus (-) character in any order, e.g., &quot;96 100&quot; or 96-100..
         /// </summary>
         public static string Options_FirstPageIndexDescription {
             get {
@@ -751,9 +751,9 @@ namespace Xps2Img.Shared.Resources {
         /// <summary>
         ///   Looks up a localized string similar to Cropped margin width and height. 3x3 by default.
         ///
-        ///Margin size for left and right margins, e.g. 10.
-        ///X character (x) followed by a margin size for top and bottom margins, e.g. x10.
-        ///Margin sizes separated by an X character (x) for both, e.g. 20x10..
+        ///Margin size for left and right margins, e.g., 10.
+        ///X character (x) followed by a margin size for top and bottom margins, e.g., x10.
+        ///Margin sizes separated by an X character (x) for both, e.g., 20x10..
         /// </summary>
         public static string Options_PageCropMarginDescription {
             get {
@@ -827,10 +827,10 @@ namespace Xps2Img.Shared.Resources {
         /// <summary>
         ///   Looks up a localized string similar to Space or comma-separated set of page numbers, page ranges or page parities. All pages by default.
         ///
-        ///Page number for a single page, e.g. 3 is the 3rd page.
-        ///Page number followed by an asterisk (*) for each odd (1*), each even (2*) or each nth page, e.g. 3* are pages 3, 6, 9...
-        ///Minus (-) character followed by a page number for an inclusive page range starting from the first page, e.g. -10 are pages from 1 to 10.
-        ///Page number followed by a minus (-) character for an inclusive page range up to the last page, e.g.  [rest of string was truncated]&quot;;.
+        ///Page number for a single page, e.g., 3 is the 3rd page.
+        ///Page number followed by an asterisk (*) for each odd (1*), each even (2*) or each nth page, e.g., 3* are pages 3, 6, 9...
+        ///Minus (-) character followed by a page number for an inclusive page range starting from the first page, e.g., -10 are pages from 1 to 10.
+        ///Page number followed by a minus (-) character for an inclusive page range up to the last page, e. [rest of string was truncated]&quot;;.
         /// </summary>
         public static string Options_PagesDescription {
             get {
@@ -1023,8 +1023,8 @@ namespace Xps2Img.Shared.Resources {
         /// <summary>
         ///   Looks up a localized string similar to Image width or height.
         ///
-        ///Number for width only, e.g. 2000.
-        ///X character (x) followed by a number for height only, e.g. x1000..
+        ///Number for width only, e.g., 2000.
+        ///X character (x) followed by a number for height only, e.g., x1000..
         /// </summary>
         public static string Options_RequiredSizeDescription {
             get {
@@ -1151,7 +1151,7 @@ namespace Xps2Img.Shared.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Use the document name as the image prefix, e.g. MyDocument-01.png.
+        ///   Looks up a localized string similar to Use the document name as the image prefix, e.g., MyDocument-01.png.
         /// </summary>
         public static string Options_UseFileNameAsImageNameCmdDescription {
             get {
@@ -1160,7 +1160,7 @@ namespace Xps2Img.Shared.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Use the document name as the image prefix, e.g. MyDocument-01.png. Off by default..
+        ///   Looks up a localized string similar to Use the document name as the image prefix, e.g., MyDocument-01.png. Off by default..
         /// </summary>
         public static string Options_UseFileNameAsImageNameDescription {
             get {

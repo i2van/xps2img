@@ -316,11 +316,11 @@ Use Quality or Default if the computer is short of resources.</comment>
 Мінус (-) між номерами: від першого номера до другого включно, наприклад, 1-10 означає сторінки від 1 до 10.</value>
     <comment>Space or comma-separated set of page numbers, page ranges or page parities. All pages by default.
 
-Page number for a single page, e.g. 3 is the 3rd page.
-Page number followed by an asterisk (*) for each odd (1*), each even (2*) or each nth page, e.g. 3* are pages 3, 6, 9...
-Minus (-) character followed by a page number for an inclusive page range starting from the first page, e.g. -10 are pages from 1 to 10.
-Page number followed by a minus (-) character for an inclusive page range up to the last page, e.g. 10- are pages from 10 to the last.
-Page numbers separated by a minus (-) character for an inclusive page range, e.g. 1-10 are pages from 1 to 10.</comment>
+Page number for a single page, e.g., 3 is the 3rd page.
+Page number followed by an asterisk (*) for each odd (1*), each even (2*) or each nth page, e.g., 3* are pages 3, 6, 9...
+Minus (-) character followed by a page number for an inclusive page range starting from the first page, e.g., -10 are pages from 1 to 10.
+Page number followed by a minus (-) character for an inclusive page range up to the last page, e.g., 10- are pages from 10 to the last.
+Page numbers separated by a minus (-) character for an inclusive page range, e.g., 1-10 are pages from 1 to 10.</comment>
   </data>
   <data name="Options_PagesCmdDescription" xml:space="preserve">
     <value>Сторінки
@@ -401,8 +401,8 @@ Syntax:
 Латинська літера X (x) перед числом - для висоти, наприклад, x1000.</value>
     <comment>Image width or height.
 
-Number for width only, e.g. 2000.
-X character (x) followed by a number for height only, e.g. x1000.</comment>
+Number for width only, e.g., 2000.
+X character (x) followed by a number for height only, e.g., x1000.</comment>
   </data>
   <data name="Options_RequiredSizeCmdDescription" xml:space="preserve">
     <value>Ширина або висота зображення (не менше 10)
@@ -550,9 +550,9 @@ Syntax:
 Числа, розділені латинською літерою X (x), - для всіх полів, наприклад, 20x10.</value>
     <comment>Cropped margin width and height. 3x3 by default.
 
-Margin size for left and right margins, e.g. 10.
-X character (x) followed by a margin size for top and bottom margins, e.g. x10.
-Margin sizes separated by an X character (x) for both, e.g. 20x10.</comment>
+Margin size for left and right margins, e.g., 10.
+X character (x) followed by a margin size for top and bottom margins, e.g., x10.
+Margin sizes separated by an X character (x) for both, e.g., 20x10.</comment>
   </data>
   <data name="Options_PageCropMarginCmdDescription" xml:space="preserve">
     <value>Розмір полів після обрізання
@@ -574,11 +574,11 @@ Syntax:
   </data>
   <data name="Options_UseFileNameAsImageNameDescription" xml:space="preserve">
     <value>Використовувати ім'я документа як префікс імені зображення: MyDocument-01.png. За замовчуванням вимкнено.</value>
-    <comment>Use the document name as the image prefix, e.g. MyDocument-01.png. Off by default.</comment>
+    <comment>Use the document name as the image prefix, e.g., MyDocument-01.png. Off by default.</comment>
   </data>
   <data name="Options_UseFileNameAsImageNameCmdDescription" xml:space="preserve">
     <value>Використовувати ім'я документа як префікс імені зображення: MyDocument-01.png</value>
-    <comment>Use the document name as the image prefix, e.g. MyDocument-01.png</comment>
+    <comment>Use the document name as the image prefix, e.g., MyDocument-01.png</comment>
   </data>
   <data name="Options_ImageNameName" xml:space="preserve">
     <value>Префікс імені зображення</value>
@@ -607,8 +607,8 @@ Syntax:
 Бажаний та фактичний номери сторінок у будь-якій послідовності, розділені пробілом ( ) або мінусом (-), наприклад, &quot;96 100&quot; або 96-100.</value>
     <comment>Document start page or desired and actual page numbers in any order. 1 by default.
 
-Page number, e.g. 5.
-Desired and actual page numbers separated by a space ( ) or minus (-) character in any order, e.g. &quot;96 100&quot; or 96-100.</comment>
+Page number, e.g., 5.
+Desired and actual page numbers separated by a space ( ) or minus (-) character in any order, e.g., &quot;96 100&quot; or 96-100.</comment>
   </data>
   <data name="Options_FirstPageIndexCmdDescription" xml:space="preserve">
     <value>Номер першої сторінки документа або бажаний та фактичний номери сторінок у будь-якій послідовності
@@ -674,11 +674,11 @@ Syntax:
 Мінус (-) між номерами: від першого номера до другого включно, наприклад, 0-7 означає процесори від 0 до 7.</value>
     <comment>Space or comma-separated set of CPUs, CPU ranges or CPU parities the process will be executed on. All CPUs by default.
 
-CPU number for a single CPU, e.g. 0 is the 1st CPU.
-CPU number followed by an asterisk (*) for each odd (1*), each even (2*) or each nth CPU, e.g. 3* are CPUs 3, 6, 9...
-Minus (-) character followed by a CPU number for an inclusive CPU range starting from CPU 0, e.g. -7 are CPUs from 0 to 7.
-CPU number followed by a minus (-) character for an inclusive CPU range up to the last CPU, e.g. 1- are CPUs from 1 to the last.
-CPU numbers separated by a minus (-) character for an inclusive CPU range, e.g. 0-7 are CPUs from 0 to 7.</comment>
+CPU number for a single CPU, e.g., 0 is the 1st CPU.
+CPU number followed by an asterisk (*) for each odd (1*), each even (2*) or each nth CPU, e.g., 3* are CPUs 3, 6, 9...
+Minus (-) character followed by a CPU number for an inclusive CPU range starting from CPU 0, e.g., -7 are CPUs from 0 to 7.
+CPU number followed by a minus (-) character for an inclusive CPU range up to the last CPU, e.g., 1- are CPUs from 1 to the last.
+CPU numbers separated by a minus (-) character for an inclusive CPU range, e.g., 0-7 are CPUs from 0 to 7.</comment>
   </data>
   <data name="Options_CpuAffinityCmdDescription" xml:space="preserve">
     <value>Процесори, на яких буде виконуватися перетворення

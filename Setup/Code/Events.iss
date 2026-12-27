@@ -2,7 +2,7 @@
 
 function InitializeSetup: Boolean;
 begin
-  // Application exits when Setup has been started, i.e. elevation has not been cancelled.
+  // Application exits when Setup has been started, i.e., elevation has not been cancelled.
   if IsUpdate then CreateMutex('{#UpdateMutex}');
 
   Result := ArchitectureCheck_InitializeSetup;

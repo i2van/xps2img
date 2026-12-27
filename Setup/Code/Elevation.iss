@@ -23,7 +23,7 @@ begin
 
   TestName := GenerateUniqueName(ExistingDir, '.tmp');
 
-  // Folder might be allowed to be created where file is not, e.g. in the drive root.
+  // Folder might be allowed to be created where file is not, e.g., in the drive root.
   if DirExists(Dir) then
     Result := SaveStringToFile(TestName, '', False) and DeleteFile(TestName)
   else

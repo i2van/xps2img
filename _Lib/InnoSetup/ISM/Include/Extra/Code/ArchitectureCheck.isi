@@ -4,17 +4,17 @@
 ; which names the setup matching this computer and links to its download page:
 ;
 ; - Setup is for this computer architecture: page is not shown.
-; - Setup can run on this computer, e.g. x86 setup on 64-bit Windows or x64 setup on ARM64 Windows 11:
+; - Setup can run on this computer, e.g., x86 setup on 64-bit Windows or x64 setup on ARM64 Windows 11:
 ;   Next continues installation anyway; it is enabled ArchitectureCheck_ContinueDelay seconds after each page visit.
 ;   Silent setup continues.
-; - Setup cannot run on this computer, e.g. x64 setup on 32-bit Windows: Next is hidden.
+; - Setup cannot run on this computer, e.g., x64 setup on 32-bit Windows: Next is hidden.
 ;   Silent setup shows suppressible error message and exits.
 ;
 ; Usage (include before IncludeAll.isi):
 ;
 ;   #define ArchitectureCheck_Architecture      "x64"   ; Setup architecture: x86, x64 or arm64.
 ;   #define ArchitectureCheck_DownloadURL       "..."   ; Optional, AppUpdatesURL by default.
-;   #define ArchitectureCheck_SetupFileName     "..."   ; Optional, %1 is replaced with architecture, e.g. "MySetup-%1-1.0.exe".
+;   #define ArchitectureCheck_SetupFileName     "..."   ; Optional, %1 is replaced with architecture, e.g., "MySetup-%1-1.0.exe".
 ;   #define ArchitectureCheck_ContinueDelay     5       ; Optional, seconds Next is disabled for if setup can continue, 5 by default.
 ;
 ;   #include "Include/Extra/Code/ArchitectureCheck.isi"
@@ -29,7 +29,7 @@
 ;   CurPageChanged:     ArchitectureCheck_CurPageChanged(CurPageID);
 ;   CancelButtonClick:  ArchitectureCheck_CancelButtonClick(CurPageID, Confirm);
 ;
-; Messages ArchitectureCheck_* below are in English; override them for other languages, e.g. uk.ArchitectureCheck_Caption=...
+; Messages ArchitectureCheck_* below are in English; override them for other languages, e.g., uk.ArchitectureCheck_Caption=...
 
 #ifndef __ISM_EXTRA_CODE_ARCHITECTURE_CHECK__
 #define __ISM_EXTRA_CODE_ARCHITECTURE_CHECK__
@@ -275,7 +275,7 @@ procedure ArchitectureCheck_CurPageChanged(CurPageID: Integer);
 begin
   if not _ArchitectureCheck_IsShown then Exit;
 
-  // Page is left by Back during countdown, e.g. to Welcome page: countdown restarts on return.
+  // Page is left by Back during countdown, e.g., to Welcome page: countdown restarts on return.
   if not _ArchitectureCheck_IsPage(CurPageID) then
   begin
     if _ArchitectureCheck_TimerID = 0 then Exit;

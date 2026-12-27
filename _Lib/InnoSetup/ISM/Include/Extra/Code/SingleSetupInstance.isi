@@ -98,7 +98,7 @@ begin
     0);
   if INVALID_HANDLE_VALUE = _SingleSetupInstance_hLockFile then
   begin
-    // File is still locked, i.e. the first instance is still running.
+    // File is still locked, i.e., the first instance is still running.
     Result := True;
     Exit;
   end;
@@ -119,7 +119,7 @@ begin
     FILE_ATTRIBUTE_TEMPORARY,
     0);
   if INVALID_HANDLE_VALUE = _SingleSetupInstance_hLockFile then
-  begin // The file's disappeared, i.e. we should start up normally.
+  begin // The file's disappeared, i.e., we should start up normally.
     Result := False;
     Exit;
   end;

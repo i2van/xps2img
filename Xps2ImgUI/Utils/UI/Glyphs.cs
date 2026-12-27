@@ -18,11 +18,11 @@ internal static class Glyphs
     public const string LoadSettings    = "\uED25"; // OpenFolderHorizontal
     public const string BrowseImages    = "\uE8B9"; // Picture
     public const string ShowCommandLine = "\uE756"; // CommandPrompt
-    public const string HideCommandLine = "\uE737"; // Favicon, i.e. empty window
+    public const string HideCommandLine = "\uE737"; // Favicon, i.e., empty window
     public const string Preferences     = "\uE713"; // Settings
-    public const string Help            = "\uE9CE"; // Unknown, i.e. circled question mark
+    public const string Help            = "\uE9CE"; // Unknown, i.e., circled question mark
     public const string Play            = "\uF5B0"; // PlaySolid
-    public const string Stop            = "\uE73B"; // CheckboxFill, i.e. solid square
+    public const string Stop            = "\uE73B"; // CheckboxFill, i.e., solid square
 
     // Windows 11 and Windows 10.
     private static readonly string[] FontFamilies = ["Segoe Fluent Icons", "Segoe MDL2 Assets"];

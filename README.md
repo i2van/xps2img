@@ -422,7 +422,7 @@ Features:
 
 #### Image Prefix Includes Document Name
 
-Use the document name as the image prefix, e.g. `MyDocument-01.png`.
+Use the document name as the image prefix, e.g., `MyDocument-01.png`.
 
 #### Image DPI Instead of Size
 
