@@ -150,11 +150,11 @@
     <comment>Make sure you have sufficient drive access rights and enough storage space.</comment>
   </data>
   <data name="Message_FileAccess" xml:space="preserve">
-    <value>Недостатньо прав або файл захищено від запису.</value>
+    <value>Переконайтеся, що файл доступний і не захищений від запису.</value>
     <comment>Make sure the file is accessible and not read-only.</comment>
   </data>
   <data name="Message_Memory" xml:space="preserve">
-    <value>Зменште один або декілька з таких параметрів: Кількість процесів / DPI зображення / Розмір зображення, або оберіть Профіль нижчої якості.</value>
+    <value>Зменште значення одного або кількох параметрів ("Кількість процесів", "DPI зображення", "Розмір зображення") або оберіть профіль нижчої якості.</value>
     <comment>Please reduce one or more of the following: Processors / Image DPI / Image Size, or choose a lower quality Profile.</comment>
   </data>
 </root>

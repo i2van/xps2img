@@ -135,7 +135,7 @@
     <comment>Value is not a valid folder name</comment>
   </data>
   <data name="FilePathIsNotValid" xml:space="preserve">
-    <value>Значення не є дозволеним ім'ям файла</value>
+    <value>Значення не є дозволеним ім'ям файлу</value>
     <comment>Value is not a valid file name</comment>
   </data>
     <data name="FilterAllFiles" xml:space="preserve">
@@ -247,7 +247,7 @@
 
 Звичайний: просте відтворення.
 Якість: якісне масштабування зображень документа.
-Найвища якість: точніші дрібний текст і тонкі лінії, але повільніше та потребує більше пам'яті.
+Найвища якість: дрібний текст і тонкі лінії відтворюються точніше, але перетворення триває довше й потребує більше пам'яті.
 
 Оберіть Якість або Звичайний, якщо комп'ютеру бракує ресурсів.</value>
     <comment>Conversion profile. Best by default.
@@ -279,11 +279,11 @@ Use Quality or Default if the computer is short of resources.</comment>
     <comment>Output Folder</comment>
   </data>
   <data name="Options_OutDirDescription" xml:space="preserve">
-    <value>Папка призначення. Папка буде створена за місцем знаходження документа та матиме його ім'я, якщо не задано.</value>
+    <value>Папка призначення. Якщо не задано, поруч із документом буде створено нову папку з його ім'ям.</value>
     <comment>Folder to store images in. Empty by default. If empty, a new folder named after the document will be created next to it.</comment>
   </data>
   <data name="Options_OutDirCmdDescription" xml:space="preserve">
-    <value>Папка призначення&#xA;  папка буде створена за місцем знаходження документа та матиме його ім'я, якщо не задано</value>
+    <value>Папка призначення&#xA;  якщо не задано, поруч із документом буде створено нову папку з його ім'ям</value>
     <comment>Output folder&#xA;  a new folder named after the document will be created next to it by default</comment>
   </data>
   <data name="Options_PostActionName" xml:space="preserve">
@@ -303,12 +303,12 @@ Use Quality or Default if the computer is short of resources.</comment>
     <comment>Pages</comment>
   </data>
   <data name="Options_PagesDescription" xml:space="preserve">
-    <value>Розділений пробілами або комами набір сторінок, інтервалів сторінок або парностей сторінок. Всі сторінки, якщо не задано.&#xA;&#xA;Номер сторінки, наприклад, 3 є третьою сторінкою.&#xA;Номер сторінки із зірочкою (*) опісля - для парності сторінок, наприклад, 1* є кожною непарною сторінкою.&#xA;Мінус (-) перед номером сторінки - для всіх сторінок включно, починаючи з першої, наприклад, -10 є сторінками з 1 по 10.&#xA;Номер сторінки із мінусом (-) опісля - для останньої сторінки включно, наприклад, 10- є сторінками з 10 по останню.&#xA;Номери сторінок, розділені мінусом, - для всіх вказаних сторінок включно, наприклад, 1-10 є сторінками з 1 по 10.</value>
-    <comment>Space or comma-separated set of page numbers, page ranges or page parities. All pages by default.&#xA;&#xA;Page number for a single page, e.g. 3 is the 3rd page.&#xA;Page number followed by an asterisk (*) character for parity pages, e.g. 1* is each odd page.&#xA;Minus (-) character followed by a page number for an inclusive page range starting from the first page, e.g. -10 are pages from 1 to 10.&#xA;Page number followed by a minus (-) character for an inclusive page range up to the last page, e.g. 10- are pages from 10 to the last.&#xA;Page numbers separated by a minus (-) character for an inclusive page range, e.g. 1-10 are pages from 1 to 10.</comment>
+    <value>Номери сторінок, діапазони сторінок, парні або непарні сторінки, розділені пробілами або комами. Всі сторінки, якщо не задано.&#xA;&#xA;Номер сторінки: одна сторінка, наприклад, 3 означає третю сторінку.&#xA;Зірочка (*) після номера: непарні (1*), парні (2*) або кожна n-та сторінка, наприклад, 3* означає сторінки 3, 6, 9 тощо.&#xA;Мінус (-) перед номером: від першої сторінки до вказаної включно, наприклад, -10 означає сторінки від 1 до 10.&#xA;Мінус (-) після номера: від вказаної сторінки до останньої включно, наприклад, 10- означає сторінки від 10 до останньої.&#xA;Мінус (-) між номерами: від першого номера до другого включно, наприклад, 1-10 означає сторінки від 1 до 10.</value>
+    <comment>Space or comma-separated set of page numbers, page ranges or page parities. All pages by default.&#xA;&#xA;Page number for a single page, e.g. 3 is the 3rd page.&#xA;Page number followed by an asterisk (*) for each odd (1*), each even (2*) or each nth page, e.g. 3* are pages 3, 6, 9...&#xA;Minus (-) character followed by a page number for an inclusive page range starting from the first page, e.g. -10 are pages from 1 to 10.&#xA;Page number followed by a minus (-) character for an inclusive page range up to the last page, e.g. 10- are pages from 10 to the last.&#xA;Page numbers separated by a minus (-) character for an inclusive page range, e.g. 1-10 are pages from 1 to 10.</comment>
   </data>
   <data name="Options_PagesCmdDescription" xml:space="preserve">
-    <value>Сторінки&#xA;  всі сторінки, якщо не задано&#xA;Синтаксис:&#xA;  всі:         1-&#xA;  одна:        3&#xA;  парність:    1*&#xA;  декілька:    1,3&#xA;  діапазон:    1-10 або -10 або 10-&#xA;  комбіновано: 2*,-3,5,7-9,15-</value>
-    <comment>Pages&#xA;  all by default&#xA;Syntax:&#xA;  all:      1-&#xA;  single:   3&#xA;  parity:   1*&#xA;  set:      1,3&#xA;  range:    1-10 or -10 or 10-&#xA;  combined: 2*,-3,5,7-9,15-</comment>
+    <value>Сторінки&#xA;  всі сторінки, якщо не задано&#xA;Синтаксис:&#xA;  всі:         1-&#xA;  одна:        3&#xA;  парність:    1*&#xA;  кожна n-та:  3*&#xA;  декілька:    1,3&#xA;  діапазон:    1-10 або -10 або 10-&#xA;  комбіновано: 2*,-3,5,7-9,15-</value>
+    <comment>Pages&#xA;  all by default&#xA;Syntax:&#xA;  all:      1-&#xA;  single:   3&#xA;  parity:   1*&#xA;  each nth: 3*&#xA;  set:      1,3&#xA;  range:    1-10 or -10 or 10-&#xA;  combined: 2*,-3,5,7-9,15-</comment>
   </data>
   <data name="Options_FileTypeName" xml:space="preserve">
     <value>Тип зображення</value>
@@ -399,7 +399,7 @@ Use Quality or Default if the computer is short of resources.</comment>
     <comment>Crop</comment>
   </data>
   <data name="PageCrop_FitValue" xml:space="preserve">
-    <value>Підігнати зміст сторінки</value>
+    <value>Підігнати вміст сторінки</value>
     <comment>Fit content</comment>
   </data>
   <data name="Options_PageCropThresholdName" xml:space="preserve">
@@ -515,11 +515,11 @@ Use Quality or Default if the computer is short of resources.</comment>
     <comment>Image Prefix</comment>
   </data>
   <data name="Options_ImageNameDescription" xml:space="preserve">
-    <value>Префікс, що буде додано до імені зображення. Ні, якщо не задано. Символи &lt;&gt;:&quot;/\|?* неприпустимі.</value>
+    <value>Префікс, що буде додано до імені зображення. Порожній, якщо не задано. Символи &lt;&gt;:&quot;/\|?* неприпустимі.</value>
     <comment>Image name prefix. Empty by default. &lt;&gt;:&quot;/\|?* characters are not allowed.</comment>
   </data>
   <data name="Options_ImageNameCmdDescription" xml:space="preserve">
-    <value>Префікс, що буде додано до імені зображення. Символи &lt;&gt;:&quot;/\|?* неприпустимі&#xA;  ні, якщо не задано: 01.png&#xA;  ім'я документа, якщо пустий рядок (-i &quot;&quot;): MyDocument-01.png</value>
+    <value>Префікс, що буде додано до імені зображення. Символи &lt;&gt;:&quot;/\|?* неприпустимі&#xA;  немає, якщо не задано: 01.png&#xA;  ім'я документа, якщо порожній рядок (-i &quot;&quot;): MyDocument-01.png</value>
     <comment>Image name prefix. &lt;&gt;:&quot;/\|?* characters are not allowed&#xA;  none if omitted: 01.png&#xA;  name of document if empty (-i &quot;&quot;): MyDocument-01.png</comment>
   </data>
   <data name="Options_FirstPageIndexName" xml:space="preserve">
@@ -527,11 +527,11 @@ Use Quality or Default if the computer is short of resources.</comment>
     <comment>First Page Index</comment>
   </data>
   <data name="Options_FirstPageIndexDescription" xml:space="preserve">
-    <value>Сторінка документа, з якої починається відлік, або бажана та фактична сторінки у будь-якій послідовності. 1, якщо не задано.&#xA;&#xA;Номер сторінки, наприклад, 5.&#xA;Бажана та фактична сторінки у будь-якій послідовності, розділені пробілом ( ) або мінусом (-), наприклад, &quot;96 100&quot; або 96-100.</value>
+    <value>Сторінка документа, з якої починається відлік, або бажаний та фактичний номери сторінок у будь-якій послідовності. 1, якщо не задано.&#xA;&#xA;Номер сторінки, наприклад, 5.&#xA;Бажаний та фактичний номери сторінок у будь-якій послідовності, розділені пробілом ( ) або мінусом (-), наприклад, &quot;96 100&quot; або 96-100.</value>
     <comment>Document start page or desired and actual page numbers in any order. 1 by default.&#xA;&#xA;Page number, e.g. 5.&#xA;Desired and actual page numbers separated by a space ( ) or minus (-) character in any order, e.g. &quot;96 100&quot; or 96-100.</comment>
   </data>
   <data name="Options_FirstPageIndexCmdDescription" xml:space="preserve">
-    <value>Номер першої сторінки документа або бажана та фактична сторінки у будь-якій послідовності&#xA;  1, якщо не задано&#xA;Синтаксис:&#xA;  сторінка: 5&#xA;  бажана та фактична номери сторінок: &quot;96 100&quot; або 96-100</value>
+    <value>Номер першої сторінки документа або бажаний та фактичний номери сторінок у будь-якій послідовності&#xA;  1, якщо не задано&#xA;Синтаксис:&#xA;  сторінка: 5&#xA;  бажаний та фактичний номери сторінок: &quot;96 100&quot; або 96-100</value>
     <comment>Document start page or desired and actual page numbers in any order&#xA;  1 by default&#xA;Syntax:&#xA;  numeric: 5&#xA;  desired and actual page numbers: &quot;96 100&quot; or 96-100</comment>
   </data>
   <data name="Options_PrelimsPrefixName" xml:space="preserve">
@@ -575,12 +575,12 @@ Use Quality or Default if the computer is short of resources.</comment>
     <comment>Processors Affinity</comment>
   </data>
   <data name="Options_CpuAffinityDescription" xml:space="preserve">
-    <value>Розділений пробілами або комами набір процесорів, інтервалів процесорів або парностей процесорів, на яких буде виконуватися перетворення. Всі, якщо не задано.&#xA;&#xA;Номер процесора, наприклад, 0 є першим процесором.&#xA;Номер процесора із зірочкою (*) опісля - для парності процесорів, наприклад, 1* є кожним непарним процесором.&#xA;Мінус (-) перед номером процесора - для всіх процесорів включно, починаючи з першого, наприклад, -7 є процесорами з 0 по 7.&#xA;Номер процесора із мінусом (-) опісля - для останнього процесора включно, наприклад, 1- є процесорами з 1 по останній.&#xA;Номери процесорів, розділені мінусом, - для всіх вказаних процесорів включно, наприклад, 0-7 є процесорами з 0 по 7.</value>
-    <comment>Space or comma-separated set of CPUs, CPU ranges or CPU parities the process will be executed on. All CPUs by default.&#xA;&#xA;CPU number for a single CPU, e.g. 0 is the 1st CPU.&#xA;CPU number followed by an asterisk (*) character for parity CPUs, e.g. 1* is each odd CPU.&#xA;Minus (-) character followed by a CPU number for an inclusive CPU range starting from CPU 0, e.g. -7 are CPUs from 0 to 7.&#xA;CPU number followed by a minus (-) character for an inclusive CPU range up to the last CPU, e.g. 1- are CPUs from 1 to the last.&#xA;CPU numbers separated by a minus (-) character for an inclusive CPU range, e.g. 0-7 are CPUs from 0 to 7.</comment>
+    <value>Процесори, на яких буде виконуватися перетворення: номери, діапазони, парні або непарні, розділені пробілами або комами. Всі, якщо не задано.&#xA;&#xA;Номер процесора: один процесор, наприклад, 0 означає перший процесор.&#xA;Зірочка (*) після номера: непарні (1*), парні (2*) або кожен n-й процесор, наприклад, 3* означає 3, 6, 9 тощо.&#xA;Мінус (-) перед номером: від процесора 0 до вказаного включно, наприклад, -7 означає процесори від 0 до 7.&#xA;Мінус (-) після номера: від вказаного процесора до останнього включно, наприклад, 1- означає процесори від 1 до останнього.&#xA;Мінус (-) між номерами: від першого номера до другого включно, наприклад, 0-7 означає процесори від 0 до 7.</value>
+    <comment>Space or comma-separated set of CPUs, CPU ranges or CPU parities the process will be executed on. All CPUs by default.&#xA;&#xA;CPU number for a single CPU, e.g. 0 is the 1st CPU.&#xA;CPU number followed by an asterisk (*) for each odd (1*), each even (2*) or each nth CPU, e.g. 3* are CPUs 3, 6, 9...&#xA;Minus (-) character followed by a CPU number for an inclusive CPU range starting from CPU 0, e.g. -7 are CPUs from 0 to 7.&#xA;CPU number followed by a minus (-) character for an inclusive CPU range up to the last CPU, e.g. 1- are CPUs from 1 to the last.&#xA;CPU numbers separated by a minus (-) character for an inclusive CPU range, e.g. 0-7 are CPUs from 0 to 7.</comment>
   </data>
   <data name="Options_CpuAffinityCmdDescription" xml:space="preserve">
-    <value>Процесори, на яких буде виконуватися перетворення&#xA;  всі, якщо не задано&#xA;Синтаксис:&#xA;  всі:         0-&#xA;  один:        0&#xA;  парність:    1*&#xA;  декілька:    0,3&#xA;  діапазон:    1-7 або -7 або 1-&#xA;  комбіновано: 1*,-2,3-4,5-</value>
-    <comment>CPUs the process will be executed on&#xA;  all by default&#xA;Syntax:&#xA;  all:      0-&#xA;  single:   0&#xA;  parity:   1*&#xA;  set:      0,3&#xA;  range:    1-7 or -7 or 1-&#xA;  combined: 1*,-2,3-4,5-</comment>
+    <value>Процесори, на яких буде виконуватися перетворення&#xA;  всі, якщо не задано&#xA;Синтаксис:&#xA;  всі:         0-&#xA;  один:        0&#xA;  парність:    1*&#xA;  кожен n-й:   3*&#xA;  декілька:    0,3&#xA;  діапазон:    1-7 або -7 або 1-&#xA;  комбіновано: 1*,-2,3-4,5-</value>
+    <comment>CPUs the process will be executed on&#xA;  all by default&#xA;Syntax:&#xA;  all:      0-&#xA;  single:   0&#xA;  parity:   1*&#xA;  each nth: 3*&#xA;  set:      0,3&#xA;  range:    1-7 or -7 or 1-&#xA;  combined: 1*,-2,3-4,5-</comment>
   </data>
   <data name="Options_IgnoreExistingName" xml:space="preserve">
     <value>Ігнорувати наявні зображення</value>
@@ -599,11 +599,11 @@ Use Quality or Default if the computer is short of resources.</comment>
     <comment>Ignore Conversion Errors</comment>
   </data>
   <data name="Options_IgnoreErrorsDescription" xml:space="preserve">
-    <value>Ігнорувати всі можливі помилки, які можуть виникнути під час перетворення. За замовчуванням вимкнено.</value>
+    <value>Ігнорувати помилки перетворення. За замовчуванням вимкнено.</value>
     <comment>Ignore conversion errors. Off by default.</comment>
   </data>
   <data name="Options_IgnoreErrorsCmdDescription" xml:space="preserve">
-    <value>Ігнорувати всі можливі помилки, які можуть виникнути під час перетворення</value>
+    <value>Ігнорувати помилки перетворення</value>
     <comment>Ignore conversion errors</comment>
   </data>
   <data name="Options_SilentName" xml:space="preserve">

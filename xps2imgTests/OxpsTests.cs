@@ -272,7 +272,7 @@ public sealed class OxpsTests
 
     [Test]
     [Arguments("en-US", "Page markup is invalid.", "Unexpected: Unknown PageCrop value '42'.", "Document is already closed.")]
-    [Arguments("uk-UA", "Розмітка сторінки некоректна.", "Неочікувана помилка: Невідоме значення PageCrop '42'.", "Документ уже закрито.")]
+    [Arguments("uk-UA", "Розмітка сторінки некоректна.", "Неочікувана помилка: невідоме значення PageCrop '42'.", "Документ уже закрито.")]
     public async Task Converter_LocalizesExceptions(string culture, string invalidPage, string unknownPageCrop, string closedDocument)
     {
         const string page =

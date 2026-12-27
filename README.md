@@ -116,14 +116,15 @@ One of:
 
 Pages. All pages by default.
 
-| Pages                    | Description |
-|--------------------------|-------------|
-| `1-`                     | all         |
-| `1`                      | single      |
-| `1*`                     | parity      |
-| `1,3`                    | set         |
-| `1-10` or `-10` or `10-` | range       |
-| `2*,-3,5,7-9,15-`        | combined    |
+| Pages                    | Description           |
+|--------------------------|-----------------------|
+| `1-`                     | all                   |
+| `1`                      | single                |
+| `1*`                     | parity                |
+| `3*`                     | each nth (3, 6, 9...) |
+| `1,3`                    | set                   |
+| `1-10` or `-10` or `10-` | range                 |
+| `2*,-3,5,7-9,15-`        | combined              |
 
 ### Image Type
 
@@ -327,14 +328,15 @@ One of:
 
 CPUs the process will be executed on. All by default.
 
-| Affinity              | Description |
-|-----------------------|-------------|
-| `0-`                  | all         |
-| `0`                   | single      |
-| `1*`                  | parity      |
-| `0,3`                 | set         |
-| `1-7` or `-7` or `1-` | range       |
-| `1*,-2,3-4,5-`        | combined    |
+| Affinity              | Description           |
+|-----------------------|-----------------------|
+| `0-`                  | all                   |
+| `0`                   | single                |
+| `1*`                  | parity                |
+| `3*`                  | each nth (3, 6, 9...) |
+| `0,3`                 | set                   |
+| `1-7` or `-7` or `1-` | range                 |
+| `1*,-2,3-4,5-`        | combined              |
 
 ### Ignore Existing Images
 

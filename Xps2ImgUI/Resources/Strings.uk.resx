@@ -119,7 +119,7 @@
   </resheader>
   <!-- ReSharper disable MarkupTextTypo -->
   <data name="UserSwitchStoppedConversion" xml:space="preserve">
-    <value>Відбулася зміна користувача, що зазвичай призводить до створення пустих зображень.&#xA;&#xA;Розпочніть перетворення знову, будь ласка.</value>
+    <value>Відбулася зміна користувача, що зазвичай призводить до створення порожніх зображень.&#xA;&#xA;Розпочніть перетворення знову, будь ласка.</value>
     <comment>A user switch was detected. It tends to produce empty images.&#xA;&#xA;Please restart the conversion.</comment>
   </data>
   <data name="ShowCommandLine" xml:space="preserve">
@@ -187,11 +187,11 @@
     <comment>C&amp;opy Command Line to Clipboard</comment>
   </data>
   <data name="CopyCommandUseFullExePathName" xml:space="preserve">
-    <value>Використовувати повний &amp;шлях у командному рядку</value>
+    <value>Використовувати повний &amp;шлях до виконуваного файлу у командному рядку</value>
     <comment>Use &amp;Full Executable Path at Command Line</comment>
   </data>
   <data name="CopyXPSFilePathToClipboard" xml:space="preserve">
-    <value>К&amp;опіювати шлях XPS-документа до буфера обміну</value>
+    <value>К&amp;опіювати шлях до XPS-документа до буфера обміну</value>
     <comment>Copy XP&amp;S Document Path to Clipboard</comment>
   </data>
   <data name="CopyImagesFolderPathToClipboard" xml:space="preserve">
@@ -267,7 +267,7 @@
     <comment>Would you like to resume the last conversion instead of starting a new one?</comment>
   </data>
   <data name="CancelToUsePreviousValidValue" xml:space="preserve">
-    <value>\n\n● Скасувати - встановить попереднє значення.\n● OK - продовжить редагування.</value>
+    <value>\n\n● Скасувати: відновити попереднє коректне значення.\n● OK: продовжити редагування.</value>
     <comment>\n\n● Cancel reverts to the previous valid value.\n● OK returns to value editing.</comment>
   </data>
   <data name="AutoSaveSettings" xml:space="preserve">
@@ -343,7 +343,7 @@
     <comment>&amp;Edit Parameter</comment>
   </data>
   <data name="ParameterIsRequired" xml:space="preserve">
-    <value>Цей параметер є обов'язковим та має бути задано.</value>
+    <value>Цей параметр є обов'язковим і не може бути порожнім.</value>
     <comment>This parameter is required and cannot be empty.</comment>
   </data>
   <data name="ConversionFailed" xml:space="preserve">
@@ -351,7 +351,7 @@
     <comment>Conversion Failed</comment>
   </data>
   <data name="BackToApplication" xml:space="preserve">
-    <value>&amp;Повернутися до програми</value>
+    <value>Пове&amp;рнутися до програми</value>
     <comment>&amp;Back to Application</comment>
   </data>
   <data name="ResumeConversionConfirmation" xml:space="preserve">
@@ -367,11 +367,11 @@
     <comment>&amp;No, Start Conversion Over</comment>
   </data>
   <data name="UnexpectedResumeIsNotAvailable" xml:space="preserve">
-    <value>Неочікувана помилка: Продовження перетворення недоступне.</value>
+    <value>Неочікувана помилка: продовження перетворення недоступне.</value>
     <comment>Unexpected: Resume is not available.</comment>
   </data>
   <data name="UnexpectedConversionIsInProgress" xml:space="preserve">
-    <value>Неочікувана помилка: Перетворення ще не завершено.</value>
+    <value>Неочікувана помилка: перетворення ще не завершено.</value>
     <comment>Unexpected: Conversion is in progress.</comment>
   </data>
   <data name="UnexpectedErrorOccured" xml:space="preserve">
@@ -483,7 +483,7 @@
     <comment>S&amp;horten Image Extension</comment>
   </data>
   <data name="ConversionWasAbortedByUser" xml:space="preserve">
-    <value>Перетворення було зупинено користувачем.</value>
+    <value>Користувач зупинив перетворення.</value>
     <comment>Conversion was aborted by the user.</comment>
   </data>
   <data name="BrowseConfigurationFile" xml:space="preserve">
@@ -595,7 +595,7 @@
     <comment>Auto Save Parameters and Options</comment>
   </data>
   <data name="Preferences_AutoSaveSettingsDescription" xml:space="preserve">
-    <value>Автоматично зберігати параметри та опції після завершення програми; в іншому випадку наступного разу будуть використані початкові значення. За замовчуванням увімкнено.</value>
+    <value>Автоматично зберігати параметри та опції під час виходу з програми; в іншому випадку наступного разу будуть використані початкові значення. За замовчуванням увімкнено.</value>
     <comment>Auto save parameters and options on exit. On by default. If not set, default parameters and options will be used next time.</comment>
   </data>
   <data name="Preferences_ClassicLookName" xml:space="preserve">
@@ -611,7 +611,7 @@
     <comment>Show Elapsed Time and Statistics</comment>
   </data>
   <data name="Preferences_ShowElapsedTimeAndStatisticsDescription" xml:space="preserve">
-    <value>Показувати статистику останнього перетворення у заголовку програми. За замовчуванням увімкнено.</value>
+    <value>Показувати тривалість останньої операції та статистику перетворення у заголовку програми. За замовчуванням увімкнено.</value>
     <comment>Show the elapsed time of the last operation and conversion statistics in the application title. On by default.</comment>
   </data>
   <data name="Preferences_FlashWhenCompletedName" xml:space="preserve">
@@ -619,7 +619,7 @@
     <comment>Flash When Completed</comment>
   </data>
   <data name="Preferences_FlashWhenCompletedDescription" xml:space="preserve">
-    <value>Візуальна індикація вікна програми після завершення перетворення. За замовчуванням увімкнено.</value>
+    <value>Вікно програми блиматиме після завершення перетворення. За замовчуванням увімкнено.</value>
     <comment>Flash the application window when the conversion is completed. On by default.</comment>
   </data>
   <data name="Preferences_UseFullExePathName" xml:space="preserve">
@@ -627,7 +627,7 @@
     <comment>Use Full Executable Path at Command Line</comment>
   </data>
   <data name="Preferences_UseFullExePathDescription" xml:space="preserve">
-    <value>Використовувати повний шлях у командному рядку. За замовчуванням увімкнено.</value>
+    <value>Використовувати повний шлях до виконуваного файлу у командному рядку. За замовчуванням увімкнено.</value>
     <comment>Use the full executable path in the command line. On by default.</comment>
   </data>
   <data name="Preferences_ConfirmOnAfterConversionName" xml:space="preserve">
@@ -667,7 +667,7 @@
     <comment>Always Resume</comment>
   </data>
   <data name="Preferences_AlwaysResumeDescription" xml:space="preserve">
-    <value>Завжди продовжувати поточне перетворення замість початку нового, якщо це можливо. За замовчуванням вимкнено.</value>
+    <value>Завжди продовжувати попереднє перетворення замість початку нового, якщо це можливо. За замовчуванням вимкнено.</value>
     <comment>Always resume the last conversion, if applicable, instead of starting a new one. Off by default.</comment>
   </data>
   <data name="Preferences_SuggestResumeName" xml:space="preserve">
@@ -675,7 +675,7 @@
     <comment>Suggest Resume</comment>
   </data>
   <data name="Preferences_SuggestResumeDescription" xml:space="preserve">
-    <value>Пропонувати продовжувати поточне перетворення замість початку нового, якщо це можливо. За замовчуванням увімкнено.</value>
+    <value>Пропонувати продовжити попереднє перетворення замість початку нового, якщо це можливо. За замовчуванням увімкнено.</value>
     <comment>Suggest resuming the last conversion, if applicable, instead of starting a new one. On by default.</comment>
   </data>
   <data name="Preferences_ShortenExtensionName" xml:space="preserve">

@@ -24,14 +24,14 @@
 #define protected Msg_KeepSettingsYes                   "Так, залишити налаштування"
 #define protected Msg_KeepSettingsNo                    "Ні, видалити налаштування"
 
-#define protected Msg_SetupMode                         "Встановити як"
-#define protected Msg_SetupModeReadyPage                "Встановити програму:"
-#define protected Msg_SetupModeQuestion                 "Як ви бажаєте встановити програму – звичайно або портативно?"
-#define protected Msg_SetupModeGroupTitle               "Встановити програму:"
-#define protected Msg_SetupModeInstall                  "&Звичайно"
-#define protected Msg_SetupModeInstallElevated          "&Звичайно (потрібні права адміністратора)"
+#define protected Msg_SetupMode                         "Режим встановлення"
+#define protected Msg_SetupModeReadyPage                "Режим встановлення:"
+#define protected Msg_SetupModeQuestion                 "Бажаєте встановити програму звичайним способом чи як портативну?"
+#define protected Msg_SetupModeGroupTitle               "Оберіть режим встановлення:"
+#define protected Msg_SetupModeInstall                  "&Звичайне встановлення"
+#define protected Msg_SetupModeInstallElevated          "&Звичайне встановлення (потрібні права адміністратора)"
 #define protected Msg_SetupModeInstallUserOnly          "Тільки для &мене"
-#define protected Msg_SetupModePortable                 "&Портативно"
+#define protected Msg_SetupModePortable                 "&Портативна програма"
 
 #define protected Msg_ElevationRequired                 "Для продовження встановлення потрібні права адміністратора."
 #define protected Msg_PortableDirNotWritable            "Ця папка захищена від запису. Портативна програма зберігає в ній свої налаштування, тому виберіть іншу папку."
@@ -46,6 +46,6 @@
 <LocalizedCustomMessage(ActiveLanguage, "ArchitectureCheck_DescriptionCompatible",    "Для цього комп’ютера рекомендовано іншу програму встановлення.")>
 <LocalizedCustomMessage(ActiveLanguage, "ArchitectureCheck_DescriptionIncompatible",  "Цю програму встановлення неможливо запустити на цьому комп’ютері.")>
 <LocalizedCustomMessage(ActiveLanguage, "ArchitectureCheck_Message",                  "Ця програма встановлення призначена для Windows %1, але на цьому комп’ютері встановлено Windows %2.")>
-<LocalizedCustomMessage(ActiveLanguage, "ArchitectureCheck_Download",                 "Завантажте та запустіть %1 з:")>
+<LocalizedCustomMessage(ActiveLanguage, "ArchitectureCheck_Download",                 "Завантажте та запустіть %1:")>
 <LocalizedCustomMessage(ActiveLanguage, "ArchitectureCheck_Continue",                 "Щоб усе ж встановити версію %1, натисніть «Далі».")>
 <LocalizedCustomMessage(ActiveLanguage, "ArchitectureCheck_SetupName",                "програму встановлення %1")>

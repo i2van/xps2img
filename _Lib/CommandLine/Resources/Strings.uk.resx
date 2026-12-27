@@ -146,7 +146,7 @@ One of:
     <comment>Mandatory arguments to long options are mandatory for short options too.</comment>
   </data>
   <data name="Message_OptNotSpecified" xml:space="preserve">
-    <value>повинно бути задано</value>
+    <value>потрібно задати</value>
     <comment>must be specified</comment>
   </data>
   <data name="Validation_EnumValidator" xml:space="preserve">
@@ -158,7 +158,7 @@ One of:
     <comment>value should be between {0} and {1}</comment>
   </data>
   <data name="Validation_NoValidator" xml:space="preserve">
-    <value>Неочікувана помилка: Неможливо створити валідатор для виразу</value>
+    <value>Неочікувана помилка: не знайдено валідатора для виразу перевірки</value>
     <comment>UNEXPECTED: No validator found for the validation expression</comment>
   </data>
   <data name="Validation_RegexValidator" xml:space="preserve">
