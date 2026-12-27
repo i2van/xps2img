@@ -84,8 +84,11 @@
 
 #define SetupIconFile           "../Xps2ImgUI/Resources/Ico/Application.ico"
 
-#define WizardImageFile         "Images/WizardImage.bmp"
-#define WizardSmallImageFile    "Images/WizardSmallImage.bmp"
+; Follows the Windows app mode.
+#define WizardStyle             "classic dynamic"
+
+#define WizardImageFile         "Images/WizardImage.png"
+#define WizardSmallImageFile    "Images/WizardSmallImage.png"
 
 #define X2IFileExtension        "x2i"
 #define XPSFileExtension        "xps"
