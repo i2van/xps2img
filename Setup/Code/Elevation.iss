@@ -34,6 +34,7 @@ end;
 function GetRestartParams : String;
 begin
   Result := '/restarted=' + IntToStr(WizardForm.Handle) + ' /lang=' + ExpandConstant('{language}') +
+            ' /left=' + IntToStr(WizardForm.Left) + ' /top=' + IntToStr(WizardForm.Top) +
             ' "/dir=' + WizardDirValue + '"' +
             ' "/tasks=' + WizardSelectedTasks(False) + '"';
 
@@ -111,6 +112,13 @@ const
 // Ready page is shown even if it should be skipped since there are no other pages before the installation.
 procedure Elevation_CurPageChanged(CurPageID: Integer);
 begin
+  // Restarted Setup is shown where the waiting one was. Wizard is centered after InitializeWizard and is not visible yet.
+  if IsRestarted and (CurPageID = wpWelcome) then
+  begin
+    WizardForm.Left := StrToIntDef(CmdLine_GetParam('left'), WizardForm.Left);
+    WizardForm.Top := StrToIntDef(CmdLine_GetParam('top'), WizardForm.Top);
+  end;
+
   if IsRestarted and not WizardSilent and (CurPageID = wpReady) then
     PostMessage(WizardForm.NextButton.Handle, BM_CLICK, 0, 0);
 end;
