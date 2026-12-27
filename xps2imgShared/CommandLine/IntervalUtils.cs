@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
@@ -148,27 +149,17 @@ public static class IntervalUtils
 
             var lastIndex = 1;
 
-            var intervalLength = intervals.GetTotalLength() / intervalsCount;
+            var pagesLeft = bits.GetCardinality();
 
-            if (intervalLength == 0)
+            // Empty interval means all pages, so there should be no more intervals than pages.
+            for (var intervalsLeft = Math.Min(intervalsCount, pagesLeft); intervalsLeft > 0; intervalsLeft--)
             {
-                intervalLength = 1;
-            }
+                // Lengths differ by one page at most.
+                var intervalLength = pagesLeft / intervalsLeft;
 
-            while (lastIndex < bits.Length)
-            {
-                if (--intervalsCount == 0)
-                {
-                    intervalLength = bits.Length;
-                }
+                splitIntervals.Add(FromBitArray(bits, ref lastIndex, intervalLength));
 
-                var splitInterval = FromBitArray(bits, ref lastIndex, intervalLength);
-
-                // Trailing pages might be not selected, and empty interval means all pages.
-                if (splitInterval.Count > 0)
-                {
-                    splitIntervals.Add(splitInterval);
-                }
+                pagesLeft -= intervalLength;
             }
 
             return splitIntervals;
