@@ -129,6 +129,7 @@
 ; Application is portable while the file exists.
 #define Active_Check    "IsInstallable"
     <InstallDelete(AddBackslash("{app}") + PortableMarkFile)>
+    <RegAppPaths(AppExeFileName)>
 <Reset_ActiveCheck>
 
 <UninstallDelete(AddBackslash("{app}") + PortableMarkFile)>
