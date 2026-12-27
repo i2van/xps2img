@@ -199,7 +199,7 @@
     <comment>&amp;Copy Images Folder Path to Clipboard</comment>
   </data>
   <data name="Help" xml:space="preserve">
-    <value>Довідка (англійською)</value>
+    <value>Довідка</value>
     <comment>Help</comment>
   </data>
   <data name="About" xml:space="preserve">
@@ -286,8 +286,12 @@
     <value>&amp;Попереднє значення</value>
     <comment>&amp;Revert Value</comment>
   </data>
+  <data name="HelpUrl" xml:space="preserve">
+    <value>https://github.com/i2van/xps2img/blob/main/README.uk.md#</value>
+    <comment>README in the application language. Topic is appended</comment>
+  </data>
   <data name="OpenHelp" xml:space="preserve">
-    <value>Відкрити довідку (англійською)</value>
+    <value>Відкрити довідку</value>
     <comment>Open help</comment>
   </data>
   <data name="DeleteImagesConfirmation" xml:space="preserve">
@@ -383,11 +387,11 @@
     <comment>Show &amp;Details</comment>
   </data>
   <data name="HideReleaseDetails" xml:space="preserve">
-    <value>Сховати &amp;подробиці (англійською)</value>
+    <value>Сховати &amp;подробиці</value>
     <comment>Hide &amp;Details</comment>
   </data>
   <data name="ShowReleaseDetails" xml:space="preserve">
-    <value>Показати &amp;подробиці (англійською)</value>
+    <value>Показати &amp;подробиці</value>
     <comment>Show &amp;Details</comment>
   </data>
   <data name="NoExceptionDetailsPresent" xml:space="preserve">

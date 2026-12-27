@@ -520,6 +520,15 @@ namespace Xps2ImgUI.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to https://github.com/i2van/xps2img#.
+        /// </summary>
+        internal static string HelpUrl {
+            get {
+                return ResourceManager.GetString("HelpUrl", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Hide Command Line.
         /// </summary>
         internal static string HideCommandLine {

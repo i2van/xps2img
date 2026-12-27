@@ -7,7 +7,6 @@ namespace Xps2ImgUI.Utils.UI;
 
 internal static partial class HelpUtils
 {
-    private const string HelpUrl = "https://github.com/i2van/xps2img#";
     private const string ReleasesUrl = "https://github.com/i2van/xps2img/releases";
 
     private const string HelpTopicContents      = "readme";
@@ -18,7 +17,7 @@ internal static partial class HelpUtils
     private const string HelpTopicXpsFile       = "xps-document";
     private const string HelpTopicPageNumbers   = "pages";
 
-    private static readonly Dictionary<string, string> CategoryToTopicMap = new Dictionary<string, string>
+    internal static readonly Dictionary<string, string> CategoryToTopicMap = new Dictionary<string, string>
     {
         // Options.
         [Options.Categories.Parameters]         = HelpTopicXpsFile,
@@ -31,7 +30,7 @@ internal static partial class HelpUtils
         [Preferences.Categories.Updates]        = "updates"
     };
 
-    private static readonly Dictionary<string, string> PropertyToTopicMap = new Dictionary<string, string>
+    internal static readonly Dictionary<string, string> PropertyToTopicMap = new Dictionary<string, string>
     { 
         // Options.
         [Options.Properties.SrcFile]                = HelpTopicXpsFile, 

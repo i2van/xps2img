@@ -18,6 +18,7 @@
 <InstallDelete("{app}\" + StringChange(Menu_WebSite, "%1", AppName) + ".url")>
 
 <LocalizedCustomMessage(ActiveLanguage, "Help",               Help)>
+<LocalizedCustomMessage(ActiveLanguage, "HelpUrl",            HelpUrl)>
 <LocalizedCustomMessage(ActiveLanguage, "License",            License)>
 <LocalizedCustomMessage(ActiveLanguage, "ViewHelp",           ViewHelp)>
 <LocalizedCustomMessage(ActiveLanguage, "Menu_WebSite",       Menu_WebSite)>

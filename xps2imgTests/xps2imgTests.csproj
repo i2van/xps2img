@@ -20,6 +20,11 @@
     <None Include="..\Xps2ImgUI\xps2imgUI.exe.portable" Link="Xps2ImgTests.exe.portable" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
+  <!-- Help topics are checked against README files. -->
+  <ItemGroup>
+    <None Include="..\README*.md" LinkBase="Help" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
   <ItemGroup>
     <ProjectReference Include="..\_Lib\CommandLine\CommandLine.csproj" />
     <ProjectReference Include="..\xps2img\xps2img.csproj" />

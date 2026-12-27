@@ -5,6 +5,7 @@
 #define protected MessagesFile                          "compiler:Default.isl"
 
 #define protected Help                                  AppName + " Help"
+#define protected HelpUrl                               "https://github.com/i2van/xps2img#readme"
 #define protected License                               AppName + " License"
 #define protected ViewHelp                              "View " + AppName + " Help"
 #define protected Menu_WebSite                          "%1 Website"

@@ -2,6 +2,7 @@
 using System.Collections.Concurrent;
 using System.ComponentModel;
 using System.Diagnostics;
+using System.Globalization;
 using System.IO;
 using System.Net;
 using System.Net.Sockets;
@@ -161,6 +162,35 @@ public sealed class UpdateManagerTests
 
         await Assert.That(updateManager.CheckException).IsNull();
         await Assert.That(updateManager.WhatsNew!.ReplaceLineEndings("\n")).EndsWith($")\n\nIntro\n\n{bullet}First\n{bullet}Second\n\n{bullet}Third\n\nOutro");
+    }
+
+    [Test]
+    [Arguments("English\n\n- First\n\n<details>\n<summary>Українська</summary>\n\nУкраїнською\n\n- Перше\n\n</details>\n\n**Full Changelog**: https://github.com", "English\n\n{0}First", "Українською\n\n{0}Перше")]
+    [Arguments("Before\n\n<details><summary>Українська</summary>Українською</details>\n\nAfter", "Before\n\nAfter", "Українською")]
+    [Arguments("English\n\n- First", "English\n\n{0}First", "English\n\n{0}First")]
+    [Arguments("<details><summary>More</summary>Details</details>", "<details><summary>More</summary>Details</details>", "<details><summary>More</summary>Details</details>")]
+    public async Task WhatsNew_IsInApplicationLanguage(string notes, string expectedEnglish, string expectedUkrainian)
+    {
+        using var server = new UpdateServer(notes);
+
+        var updateManager = new UpdateManager(server.ReleasesUrl, canUseProxy: false);
+
+        var checkCompleted = NewCompletionSource<bool>();
+        updateManager.CheckCompleted += delegate { checkCompleted.TrySetResult(true); };
+
+        updateManager.CheckAsync("98.0.0");
+        await checkCompleted.Task.WaitAsync(Timeout);
+
+        // Language might be changed after the check.
+        CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo("en-US");
+        await Assert.That(GetNotes()).IsEqualTo(Format(expectedEnglish));
+
+        CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo("uk-UA");
+        await Assert.That(GetNotes()).IsEqualTo(Format(expectedUkrainian));
+
+        string GetNotes() => updateManager.WhatsNew!.ReplaceLineEndings("\n").Split(")\n\n", 2)[1];
+
+        static string Format(string expected) => string.Format(expected, Xps2ImgUI.Resources.Strings.WhatsNewBullet);
     }
 
     [Test]

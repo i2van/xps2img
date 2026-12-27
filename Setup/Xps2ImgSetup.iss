@@ -70,7 +70,7 @@
 #define AppComments             "Utility for converting XPS (XML Paper Specification) documents to sets of images."
 #define AppContact              VersionInfoCompany
 #define AppPublisher            Owner + " (" + VersionInfoCompany + ")"
-#define AppReadmeFile           "https://github.com/i2van/xps2img#readme"
+#define AppReadmeFile           "{cm:HelpUrl}"
 
 #define Task_DesktopIcon        "desktopicon"
 #define Task_RegisterExtension  "registerextension"

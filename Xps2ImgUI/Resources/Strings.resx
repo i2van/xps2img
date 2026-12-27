@@ -285,6 +285,10 @@
     <value>&amp;Revert Value</value>
     <comment>&amp;Revert Value</comment>
   </data>
+  <data name="HelpUrl" xml:space="preserve">
+    <value>https://github.com/i2van/xps2img#</value>
+    <comment>README in the application language. Topic is appended</comment>
+  </data>
   <data name="OpenHelp" xml:space="preserve">
     <value>Open help</value>
     <comment>Open help</comment>

@@ -9,7 +9,7 @@ internal static partial class HelpUtils
         ShowHelpTopic(HelpTopicContents);
 
     public static void ShowHelpTopic(string topic) =>
-        Explorer.ShellExecute(HelpUrl + topic);
+        Explorer.ShellExecute(Resources.Strings.HelpUrl + topic);
 
     public static void ShowReleases() =>
         Explorer.ShellExecute(ReleasesUrl);

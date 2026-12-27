@@ -38,6 +38,10 @@ internal sealed partial class UpdateManager : IUpdateManager
     [GeneratedRegex(@"^[ \t]*\**Full Changelog\**[ \t]*:.*\n?", RegexOptions.Multiline | RegexOptions.IgnoreCase)]
     private static partial Regex FullChangelogRegex();
 
+    // Release notes in other languages. Group name is the language code.
+    [GeneratedRegex(@"<details>\s*<summary>\s*(?<uk>Українська)\s*</summary>(?<notes>.*?)</details>\s*", RegexOptions.Singleline | RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)]
+    private static partial Regex LocalizedNotesRegex();
+
     public const string ReleasesUrl     = "https://github.com/i2van/xps2img/releases";
     private const string ReleasesApiUrl = "https://api.github.com/repos/i2van/xps2img/releases?per_page=100";
 
@@ -66,7 +70,7 @@ internal sealed partial class UpdateManager : IUpdateManager
 
     public bool HasUpdate => _hasUpdate;
 
-    public string? WhatsNew => _whatsNew;
+    public string? WhatsNew => _newReleases is { } newReleases ? GetWhatsNew(newReleases) : null;
 
     public string DownloadPageUrl => _downloadPageUrl ?? ReleasesUrl;
 
@@ -160,7 +164,7 @@ internal sealed partial class UpdateManager : IUpdateManager
         _downloadUrl = null;
         _downloadPageUrl = null;
         _checkException = null;
-        _whatsNew = null;
+        _newReleases = null;
 
         try
         {
@@ -183,7 +187,7 @@ internal sealed partial class UpdateManager : IUpdateManager
             _downloadFileName = latestRelease.FileName;
             _downloadUrl = latestRelease.DownloadUrl;
             _downloadPageUrl = latestRelease.PageUrl;
-            _whatsNew = GetWhatsNew(newReleases);
+            _newReleases = newReleases;
             _hasUpdate = true;
         }
         catch (Exception ex)
@@ -236,9 +240,17 @@ internal sealed partial class UpdateManager : IUpdateManager
 
     private static string GetWhatsNew(IEnumerable<Release> releases) =>
         string.Join(Environment.NewLine + Environment.NewLine, releases.Select(static release =>
-            string.Format(CultureInfo.InvariantCulture, Resources.Strings.WhatsNewDateFormat, release.Version, release.Published) +
+            string.Format(LocalizationManager.CurrentUICulture, Resources.Strings.WhatsNewDateFormat, release.Version, release.Published) +
             Environment.NewLine + Environment.NewLine +
-            WhatsNewBulletRegex().Replace(FullChangelogRegex().Replace(release.Notes, string.Empty).ReplaceLineEndings().Trim(), Resources.Strings.WhatsNewBullet)));
+            WhatsNewBulletRegex().Replace(FullChangelogRegex().Replace(GetLocalizedNotes(release.Notes), string.Empty).ReplaceLineEndings().Trim(), Resources.Strings.WhatsNewBullet)));
+
+    private static string GetLocalizedNotes(string notes)
+    {
+        var language = LocalizationManager.CurrentUICulture.TwoLetterISOLanguageName;
+
+        return LocalizedNotesRegex().Matches(notes).FirstOrDefault(m => m.Groups[language].Success)?.Groups["notes"].Value
+            ?? LocalizedNotesRegex().Replace(notes, string.Empty);
+    }
 
     private HttpClient CreateHttpClient()
     {
@@ -492,7 +504,7 @@ internal sealed partial class UpdateManager : IUpdateManager
     private volatile string? _downloadFileName;
     private volatile string? _downloadedFile;
 
-    private volatile string? _whatsNew;
+    private volatile Release[]? _newReleases;
 
     private volatile CancellationTokenSource? _downloadCancellation;
 

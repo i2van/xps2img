@@ -1,5 +1,7 @@
 # XPS to Images Converter
 
+**English** | [Українська](README.uk.md)
+
 [![Build](https://github.com/i2van/xps2img/actions/workflows/build.yml/badge.svg)](https://github.com/i2van/xps2img/actions/workflows/build.yml)
 [![Latest release](https://img.shields.io/github/downloads/i2van/xps2img/total.svg)](https://github.com/i2van/xps2img/releases/latest)
 [![License](https://img.shields.io/badge/license-MIT-yellow)](https://opensource.org/licenses/MIT)

@@ -4,9 +4,10 @@
 #define protected ActiveLanguageName                    "Ukrainian"
 #define protected MessagesFile                          "compiler:Languages\Ukrainian.isl"
 
-#define protected Help                                  "Довідка " + AppName + " (англійською)"
+#define protected Help                                  "Довідка " + AppName
+#define protected HelpUrl                               "https://github.com/i2van/xps2img/blob/main/README.uk.md"
 #define protected License                               "Ліцензія " + AppName + " (англійською)"
-#define protected ViewHelp                              "Показати довідку " + AppName + " (англійською)"
+#define protected ViewHelp                              "Показати довідку " + AppName
 #define protected Menu_WebSite                          "%1 в Інтернеті"
 
 ; See UninstallAppTitle and UninstallProgram in MessagesFile
@@ -36,6 +37,10 @@
 #define protected Msg_PortableDirNotWritable            "Ця папка захищена від запису. Портативна програма зберігає в ній свої налаштування, тому виберіть іншу папку."
 
 #include "../Messages.iss"
+
+; Help link names of the previous versions.
+<InstallDelete("{group}\" + AppName + " Довідка (Англійською).url")>
+<InstallDelete("{group}\Довідка " + AppName + " (англійською).url")>
 
 <LocalizedCustomMessage(ActiveLanguage, "ArchitectureCheck_Caption",                  "Архітектура програми встановлення")>
 <LocalizedCustomMessage(ActiveLanguage, "ArchitectureCheck_DescriptionCompatible",    "Для цього комп’ютера рекомендовано іншу програму встановлення.")>
