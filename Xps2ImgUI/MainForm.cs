@@ -166,6 +166,10 @@ public sealed partial class MainForm : Form, IFormLocalization, ISettings
         }
     }
 
+    // Width of OK and Cancel buttons in dialogs, scaled in the same way as designer values are.
+    private int DialogButtonWidth =>
+        (int)Math.Round(75 * CurrentAutoScaleDimensions.Width / 6);
+
     private Size CultureSpecificConvertButtonSize
     {
         get
@@ -185,7 +189,8 @@ public sealed partial class MainForm : Form, IFormLocalization, ISettings
 
         RegisterCultureSpecificConvertButtonSize();
 
-        convertButton.MinimumSize = CultureSpecificConvertButtonSize;
+        var convertButtonSize = CultureSpecificConvertButtonSize;
+        convertButton.MinimumSize = new Size(Math.Max(convertButtonSize.Width, DialogButtonWidth), convertButtonSize.Height);
 
         settingsPropertyGrid.RefreshLocalization();
 
