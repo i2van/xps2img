@@ -1,0 +1,68 @@
+; Clickable link at the left of the footer, i.e., in line with the buttons, of the Setup and Uninstall windows.
+;
+; Unlike BeveledLabel message, which shows a plain text only.
+;
+; Usage (include before IncludeAll.isi):
+;
+;   #define FooterLink_URL      "..."   ; Nothing is included if it is not defined.
+;   #define FooterLink_Caption  "..."   ; Optional, FooterLink_URL by default. Constants are supported, e.g., "{cm:WebSite}".
+;
+;   #include "Include/Extra/Code/FooterLink.isi"
+;
+; Link is added by event attributes, so nothing has to be called from event functions.
+
+#ifndef __ISM_EXTRA_CODE_FOOTER_LINK__
+#define __ISM_EXTRA_CODE_FOOTER_LINK__
+
+#ifdef FooterLink_URL
+
+#ifndef FooterLink_Caption
+    #define FooterLink_Caption FooterLink_URL
+#endif
+
+[Code]
+procedure _FooterLink_OnLinkClick(Sender: TObject; const Link: String; LinkType: TSysLinkType);
+var
+  ErrorCode: Integer;
+begin
+  // Uninstall does not support ShellExecAsOriginalUser.
+  if IsUninstaller then
+    ShellExec('open', Link, '', '', SW_SHOWNORMAL, ewNoWait, ErrorCode)
+  else
+    ShellExecAsOriginalUser('open', Link, '', '', SW_SHOWNORMAL, ewNoWait, ErrorCode);
+end;
+
+procedure _FooterLink_Add(Form: TSetupForm; RightmostButton: TNewButton);
+var
+  LinkLabel: TNewLinkLabel;
+begin
+  LinkLabel := TNewLinkLabel.Create(Form);
+  LinkLabel.Parent := Form;
+  LinkLabel.Caption := '<a href="{#FooterLink_URL}">' + ExpandConstant('{#FooterLink_Caption}') + '</a>';
+  LinkLabel.UseVisualStyle := True;
+  LinkLabel.TabStop := True;
+  // Left margin is the same as the right one of the button.
+  LinkLabel.Left := Form.ClientWidth - RightmostButton.Left - RightmostButton.Width;
+  LinkLabel.Top := RightmostButton.Top + (RightmostButton.Height - LinkLabel.Height) div 2;
+  // Form is resized after the event function.
+  LinkLabel.Anchors := [akLeft, akBottom];
+  LinkLabel.OnLinkClick := @_FooterLink_OnLinkClick;
+end;
+
+<event('InitializeWizard')>
+procedure _FooterLink_InitializeWizard;
+begin
+  _FooterLink_Add(WizardForm, WizardForm.CancelButton);
+end;
+
+<event('InitializeUninstallProgressForm')>
+procedure _FooterLink_InitializeUninstallProgressForm;
+begin
+  _FooterLink_Add(UninstallProgressForm, UninstallProgressForm.CancelButton);
+end;
+
+[/Code]
+
+#endif
+
+#endif
