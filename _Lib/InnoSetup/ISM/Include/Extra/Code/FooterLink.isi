@@ -1,4 +1,4 @@
-; Clickable link at the left of the footer, i.e., in line with the buttons, of the Setup and Uninstall windows.
+; Clickable link at the left of the footer, i.e., in line with the buttons, of the Setup welcome page.
 ;
 ; Unlike BeveledLabel message, which shows a plain text only.
 ;
@@ -21,44 +21,41 @@
 #endif
 
 [Code]
+var
+  _FooterLink_Label: TNewLinkLabel;
+
 procedure _FooterLink_OnLinkClick(Sender: TObject; const Link: String; LinkType: TSysLinkType);
 var
   ErrorCode: Integer;
 begin
-  // Uninstall does not support ShellExecAsOriginalUser.
-  if IsUninstaller then
-    ShellExec('open', Link, '', '', SW_SHOWNORMAL, ewNoWait, ErrorCode)
-  else
-    ShellExecAsOriginalUser('open', Link, '', '', SW_SHOWNORMAL, ewNoWait, ErrorCode);
-end;
-
-procedure _FooterLink_Add(Form: TSetupForm; RightmostButton: TNewButton);
-var
-  LinkLabel: TNewLinkLabel;
-begin
-  LinkLabel := TNewLinkLabel.Create(Form);
-  LinkLabel.Parent := Form;
-  LinkLabel.Caption := '<a href="{#FooterLink_URL}">' + ExpandConstant('{#FooterLink_Caption}') + '</a>';
-  LinkLabel.UseVisualStyle := True;
-  LinkLabel.TabStop := True;
-  // Left margin is the same as the right one of the button.
-  LinkLabel.Left := Form.ClientWidth - RightmostButton.Left - RightmostButton.Width;
-  LinkLabel.Top := RightmostButton.Top + (RightmostButton.Height - LinkLabel.Height) div 2;
-  // Form is resized after the event function.
-  LinkLabel.Anchors := [akLeft, akBottom];
-  LinkLabel.OnLinkClick := @_FooterLink_OnLinkClick;
+  ShellExecAsOriginalUser('open', Link, '', '', SW_SHOWNORMAL, ewNoWait, ErrorCode);
 end;
 
 <event('InitializeWizard')>
 procedure _FooterLink_InitializeWizard;
+var
+  CancelButton: TNewButton;
 begin
-  _FooterLink_Add(WizardForm, WizardForm.CancelButton);
+  CancelButton := WizardForm.CancelButton;
+
+  _FooterLink_Label := TNewLinkLabel.Create(WizardForm);
+  _FooterLink_Label.Parent := WizardForm;
+  _FooterLink_Label.Caption := '<a href="{#FooterLink_URL}">' + ExpandConstant('{#FooterLink_Caption}') + '</a>';
+  _FooterLink_Label.UseVisualStyle := True;
+  _FooterLink_Label.TabStop := True;
+  // Left margin is the same as the right one of the button.
+  _FooterLink_Label.Left := WizardForm.ClientWidth - CancelButton.Left - CancelButton.Width;
+  // Extra pixel, if any, is above the link.
+  _FooterLink_Label.Top := CancelButton.Top + (CancelButton.Height - _FooterLink_Label.Height + 1) div 2;
+  // Form is resized after the event function.
+  _FooterLink_Label.Anchors := [akLeft, akBottom];
+  _FooterLink_Label.OnLinkClick := @_FooterLink_OnLinkClick;
 end;
 
-<event('InitializeUninstallProgressForm')>
-procedure _FooterLink_InitializeUninstallProgressForm;
+<event('CurPageChanged')>
+procedure _FooterLink_CurPageChanged(CurPageID: Integer);
 begin
-  _FooterLink_Add(UninstallProgressForm, UninstallProgressForm.CancelButton);
+  _FooterLink_Label.Visible := CurPageID = wpWelcome;
 end;
 
 [/Code]
