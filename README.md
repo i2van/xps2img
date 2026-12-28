@@ -484,7 +484,7 @@ Always resume the last conversion, if applicable, instead of starting a new one.
 
 ##### Shorten Image Extension
 
-Shorten image extension down to three characters. Off by default.
+Shorten image extension down to three characters. Off by default. Turned on automatically if the command line or the loaded settings file has [this option](#shorten-image-extension) (except in batch mode).
 
 ##### Suggest Resume
 

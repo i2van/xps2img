@@ -100,6 +100,12 @@ public partial class MainForm
         _shortenExtensionToolStripMenuItem = new ToolStripMenuItemEx(() => Resources.Strings.ShortenImageExtension) { CheckOnClick = true, Checked = _preferences.ShortenExtension };
         _shortenExtensionToolStripMenuItem.CheckedChanged += delegate
         {
+            // Resume should be kept if menu is only updated on opening.
+            if (_preferences.ShortenExtension == _shortenExtensionToolStripMenuItem.Checked)
+            {
+                return;
+            }
+
             _preferences.ShortenExtension = _shortenExtensionToolStripMenuItem.Checked;
             Model.ShortenExtension = _preferences.ShortenExtension;
             UpdateCommandLine();

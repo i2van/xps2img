@@ -24,6 +24,12 @@ public partial class MainForm
 {
     private void OptionsObjectChanged(object? sender, EventArgs e)
     {
+        // Model might be replaced several times on start, so the last one is synchronized on load.
+        if (IsHandleCreated)
+        {
+            SyncShortenExtension();
+        }
+
         settingsPropertyGrid.SelectedObject = Model.OptionsObject;
         Refresh();
 

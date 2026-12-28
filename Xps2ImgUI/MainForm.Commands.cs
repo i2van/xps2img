@@ -215,15 +215,26 @@ public partial class MainForm
 
         var canResume = Model.ShortenExtension == _preferences.ShortenExtension;
 
-        if (Model.IsBatchMode)
-        {
-            _preferences.ShortenExtension = Model.ShortenExtension;
-        }
-        else
+        if (byUser)
         {
             Model.ShortenExtension = _preferences.ShortenExtension;
         }
+        else
+        {
+            SyncShortenExtension();
+        }
 
         UpdateCommandLine(byUser && canResume);
+    }
+
+    // Option is turned on if either command line (settings file) or preferences have it. Batch uses command line only.
+    private void SyncShortenExtension()
+    {
+        if (Model.IsUserMode)
+        {
+            Model.ShortenExtension |= _preferences.ShortenExtension;
+        }
+
+        _preferences.ShortenExtension = Model.ShortenExtension;
     }
 }
