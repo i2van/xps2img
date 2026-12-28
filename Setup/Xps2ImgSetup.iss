@@ -56,6 +56,9 @@
 ; Defines ArchitecturesInstallIn64BitMode.
 #define ArchitectureCheck_Architecture  AppArchitecture
 #define ArchitectureCheck_SetupFileName SetupName + "-%1-" + AppVersion + ".exe"
+#define ArchitectureCheck_DownloadURL   AppUpdatesURL + "/tag/" + AppVersion
+
+#define FooterLink_URL          AppPublisherURL
 
 #define Owner                   "Ivan Ivon"
 
@@ -103,6 +106,7 @@
 #include "Include/Extra/Code/Convert.isi"
 #include "Include/Extra/Code/MSXML.isi"
 #include "Include/Extra/Code/ArchitectureCheck.isi"
+#include "Include/Extra/Code/FooterLink.isi"
 
 #include "Code/Params.iss"
 #include "Code/Elevation.iss"
@@ -119,8 +123,6 @@
 #include "Lang/uk/Messages.iss"
 
 #include "Code/GenCode.iss"
-
-<Message("BeveledLabel", VersionInfoCompany)>
 
 <ApplicationFile("xps2img.exe", true)>
 <ApplicationFile("xps2imgUI.exe", true)>
