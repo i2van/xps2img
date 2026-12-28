@@ -205,6 +205,12 @@ public partial class MainForm
 
         commandLineTextBox.Text = FormatCommandLine(false);
         _uiCommandLine = FormatCommandLine(true);
+
+        // Stop button is shown until conversion is completed.
+        if (!_isConversionActive)
+        {
+            UpdateConvertButtons();
+        }
     }
 
     private string GetShowCommandLineToolTipText() =>

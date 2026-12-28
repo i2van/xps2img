@@ -203,7 +203,6 @@ public partial class MainForm
 
         Model.FireOptionsObjectChanged();
 
-        UpdateConvertButtons();
         UpdateCategoryReset();
     }
 

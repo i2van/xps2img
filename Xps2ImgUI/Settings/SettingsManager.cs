@@ -48,6 +48,7 @@ internal static class SettingsManager
         }
     }
 
+    // invalidOptionAction is not specified if settings are loaded from the main window.
     public static Xps2ImgModel LoadSettings(string file, Action<string?, string>? invalidOptionAction = null, Action<string>? optionAction = null)
     {
         var commandLine = string.Join(StringUtils.SpaceString, File.ReadAllLines(file));
@@ -55,7 +56,14 @@ internal static class SettingsManager
         // Everything after zero character is ignored by command line parser.
         if (commandLine.Contains(char.MinValue))
         {
-            invalidOptionAction?.Invoke(null, string.Format(Resources.Strings.SettingsFileIsDamagedFormat, file));
+            var message = string.Format(Resources.Strings.SettingsFileIsDamagedFormat, file);
+
+            if (invalidOptionAction is null)
+            {
+                throw new InvalidDataException(message.ToUpperFirst());
+            }
+
+            invalidOptionAction(null, message);
         }
 
         var args = Parser.CommandLineToArgv(commandLine);
@@ -63,8 +71,21 @@ internal static class SettingsManager
         var options = Parser.Parse<UIOptions>(args, Parser.ApplicationName, true, InvalidOptionAction, optionAction);
 
         // Batch is not possible if settings are loaded from the main window.
+        if (invalidOptionAction is null)
+        {
+            if (options is { Batch: true })
+            {
+                options.Batch = false;
+
+                // Exit is set by batch option.
+                if (options.PostAction == PostAction.Exit)
+                {
+                    options.PostAction = PostAction.DoNothing;
+                }
+            }
+        }
         // If all options are valid then batch option is a value of another one, e.g., image prefix.
-        if (options is not null && invalidOptionAction is not null && hasInvalidOption)
+        else if (options is not null && hasInvalidOption)
         {
             Program.CheckBatchOption(options, args, invalidOptionAction);
         }

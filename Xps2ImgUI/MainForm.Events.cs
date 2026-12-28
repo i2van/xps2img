@@ -46,14 +46,37 @@ public partial class MainForm
         }
     }
 
+    private bool CanDropFile =>
+        !_isConversionActive && !Model.IsRunning && !ModalGuard.IsEntered;
+
     private void MainFormDragEnter(object? sender, DragEventArgs e) =>
-        e.Effect = _isConversionActive || Model.IsRunning || string.IsNullOrWhiteSpace(GetDragFile(e.Data!))
+        e.Effect = !CanDropFile || string.IsNullOrWhiteSpace(GetDragFile(e.Data!))
                      ? DragDropEffects.None
                      : DragDropEffects.Copy;
 
     private void MainFormDragDrop(object? sender, DragEventArgs e)
     {
+        // Conversion might be started while dragging.
+        if (!CanDropFile)
+        {
+            return;
+        }
+
         var file = GetDragFile(e.Data!);
+
+        if (SettingsManager.IsSettingFile(file))
+        {
+            // Exception thrown while dropping might not be reported.
+            BeginInvoke(() =>
+            {
+                // Conversion might be started before delayed call.
+                if (CanDropFile)
+                {
+                    Model = SettingsManager.LoadSettings(file);
+                }
+            });
+            return;
+        }
 
         if (!string.IsNullOrWhiteSpace(file))
         {
@@ -109,6 +132,8 @@ public partial class MainForm
             {
                 _isConversionActive = false;
                 UpdateSettingsControls();
+                // Worker resets resume state after error is shown, e.g., if images deletion has failed.
+                UpdateConvertButtons();
                 EnableConvertControls();
             });
             return;
@@ -246,7 +271,6 @@ public partial class MainForm
         }
 
         UpdateCommandLine(canResume);
-        UpdateConvertButtons();
         UpdateCategoryReset();
 
         bool HasOneOf(IEnumerable<string> o) => o.Contains(propertyName);
