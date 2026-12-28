@@ -209,6 +209,7 @@ begin
   LinkLabel.Top := MessageLabel.Top + MessageLabel.Height + ScaleY(8);
   LinkLabel.Caption := '<a href="{#ArchitectureCheck_DownloadURL}">{#ArchitectureCheck_DownloadURL}</a>';
   LinkLabel.UseVisualStyle := True;
+  LinkLabel.TabStop := True;
   LinkLabel.OnLinkClick := @_ArchitectureCheck_OnLinkClick;
   LinkLabel.Parent := _ArchitectureCheck_Page.Surface;
 
