@@ -7,8 +7,13 @@ internal sealed class ToolStripMenuItemEx : ToolStripMenuItem, ILocalizableToolS
 {
     private readonly LocalizableToolStripItem _localizableToolStripItem;
 
-    public ToolStripMenuItemEx(Func<string>? updateText, Func<string>? updateToolTipText = null) =>
+    public ToolStripMenuItemEx(Func<string>? updateText, Func<string>? updateToolTipText = null)
+    {
+        // Menu uses image size of the toolbar, so check mark is misplaced if it is larger than the default one.
+        ImageScaling = ToolStripItemImageScaling.None;
+
         _localizableToolStripItem = new LocalizableToolStripItem(this, updateText, updateToolTipText);
+    }
 
     public void RefreshLocalization() =>
         _localizableToolStripItem.RefreshLocalization();

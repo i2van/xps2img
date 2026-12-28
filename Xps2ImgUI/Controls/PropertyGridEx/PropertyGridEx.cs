@@ -36,6 +36,9 @@ internal sealed partial class PropertyGridEx : PropertyGrid, IMessageFilter
         _toolStrip = (ToolStrip)controls.FirstOrDefault(c => c is ToolStrip)!;
         Debug.Assert(_toolStrip is not null);
 
+        // Toolbar window is created after the grid one and resets image size if window DPI differs from the system one.
+        _toolStrip.HandleCreated += delegate { ApplyImageSize(); };
+
         _docComment = controls.FirstOrDefault(c => c.GetType().Name == "HelpPane")!;
         Debug.Assert(_docComment is not null);
 
@@ -62,6 +65,7 @@ internal sealed partial class PropertyGridEx : PropertyGrid, IMessageFilter
         WinFormsAccessors.SetServiceProvider(_propertyGridView, serviceProvider);
         _propertyGridView.Site = serviceProvider;
 
+        ApplyDpi();
         InitGlyphs();
     }
 

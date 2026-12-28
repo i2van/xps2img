@@ -137,6 +137,72 @@ public sealed class WinFormsAccessorsTests
         await Assert.That(areSame).IsTrue();
     }
 
+    private readonly record struct ToolStripHeight(int Expected, int Actual);
+
+    [Test]
+    public async Task ToolStripButtonPaddingY_FitsToolStripToImages()
+    {
+        // WinForms adds it to the image height.
+        const int defaultPadding = 9;
+
+        var height = WithGrid(static form =>
+            new ToolStripHeight(form.ToolStrip.ImageScalingSize.Height + form.LogicalToDeviceUnits(defaultPadding), form.ToolStrip.Height));
+
+        await Assert.That(height.Actual).IsEqualTo(height.Expected);
+    }
+
+    [Test]
+    public async Task ToolStripHeight_DoesNotDependOnOtherGrids()
+    {
+        var height = WithGrid(static form =>
+        {
+            var expected = form.ToolStrip.Height;
+
+            // WinForms shares it between all grids, so the grid on the display with another DPI changes it.
+            typeof(PropertyGrid).GetField("s_normalButtonSize", BindingFlags.Static | BindingFlags.NonPublic)!.SetValue(null, new Size(1, 1));
+            form.Width += 50;
+
+            return new ToolStripHeight(expected, form.ToolStrip.Height);
+        });
+
+        await Assert.That(height.Actual).IsEqualTo(height.Expected);
+    }
+
+    private readonly record struct ImageSize(Size Expected, Size Actual);
+
+    [Test]
+    public async Task ImageScalingSize_IsRestoredWhenToolStripIsCreated()
+    {
+        var imageSize = StaThread.Run(static () =>
+        {
+            using var form = new GridForm();
+            var expected = form.ToolStrip.ImageScalingSize;
+
+            // WinForms does the same on toolbar creation if window DPI differs from the system one.
+            form.ToolStrip.ImageScalingSize = new Size(1, 1);
+            form.Show();
+
+            return new ImageSize(expected, form.ToolStrip.ImageScalingSize);
+        });
+
+        await Assert.That(imageSize.Actual).IsEqualTo(imageSize.Expected);
+    }
+
+    private readonly record struct ToolStripPadding(int Before, int After);
+
+    [Test]
+    public async Task ToolStripButtonPaddingY_IsKeptWhenDpiIsAppliedAgain()
+    {
+        var padding = WithGrid(static form =>
+        {
+            var before = WinFormsAccessors.ToolStripButtonPaddingY(form.Grid);
+            Invoke(form.Grid, "ApplyDpi");
+            return new ToolStripPadding(before, WinFormsAccessors.ToolStripButtonPaddingY(form.Grid));
+        });
+
+        await Assert.That(padding.After).IsEqualTo(padding.Before);
+    }
+
     [Test]
     public async Task SetLines_ChangesHelpPaneLines()
     {

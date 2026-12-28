@@ -35,6 +35,9 @@ internal static class WinFormsAccessors
     [UnsafeAccessor(UnsafeAccessorKind.Method)]
     public static extern void RescaleConstants(PropertyGrid propertyGrid);
 
+    [UnsafeAccessor(UnsafeAccessorKind.Field, Name = "_toolStripButtonPaddingY")]
+    public static extern ref int ToolStripButtonPaddingY(PropertyGrid propertyGrid);
+
     [UnsafeAccessor(UnsafeAccessorKind.Method, Name = "get_Lines")]
     public static extern int GetLines([UnsafeAccessorType(HelpPane)] object helpPane);
 

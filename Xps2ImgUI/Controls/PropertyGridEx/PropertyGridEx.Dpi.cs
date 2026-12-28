@@ -8,7 +8,10 @@ namespace Xps2ImgUI.Controls.PropertyGridEx;
 
 internal partial class PropertyGridEx
 {
-    private static readonly Size LogicalImageSize = new(16, 16);
+    private static readonly Size LogicalImageSize = new(20, 20);
+
+    // WinForms calculates toolbar height for the images of this size.
+    private const int LogicalDefaultImageHeight = 16;
 
     // Fits the longest list of the options, which is the image pixel format one, with its borders.
     private const int MaxDropDownListRows = 13;
@@ -16,11 +19,18 @@ internal partial class PropertyGridEx
     // UnsafeAccessor does not support fields of non-public types.
     private const BindingFlags InstanceNonPublic = BindingFlags.Instance | BindingFlags.NonPublic;
 
-    // Called on handle creation as well, before the first layout.
+    // Called on handle creation as well, before the first layout, but only if window DPI differs from the system one.
     protected override void RescaleConstantsForDpi(int deviceDpiOld, int deviceDpiNew)
     {
         base.RescaleConstantsForDpi(deviceDpiOld, deviceDpiNew);
         ApplyDpi();
+    }
+
+    protected override void OnResize(EventArgs e)
+    {
+        // Used by the layout below.
+        ApplyConstants();
+        base.OnResize(e);
     }
 
     protected override void OnDpiChangedBeforeParent(EventArgs e)
@@ -108,10 +118,22 @@ internal partial class PropertyGridEx
     // While original DPI differs from the current one WinForms recreates toolbar on each layout, so all custom buttons are lost.
     private void ApplyDpi()
     {
-        WinFormsAccessors.RescaleConstants(this);
         WinFormsAccessors.SetOriginalDeviceDpi(this, DeviceDpi);
 
-        _toolStrip.ImageScalingSize = LogicalToDeviceUnits(LogicalImageSize);
+        ApplyConstants();
+        ApplyImageSize();
         UpdateGlyphImages();
     }
+
+    // WinForms shares some constants between all grids, so the grid on the display with another DPI changes them.
+    private void ApplyConstants()
+    {
+        WinFormsAccessors.RescaleConstants(this);
+
+        // Padding is reset by RescaleConstants above.
+        WinFormsAccessors.ToolStripButtonPaddingY(this) += LogicalToDeviceUnits(LogicalImageSize).Height - LogicalToDeviceUnits(LogicalDefaultImageHeight);
+    }
+
+    private void ApplyImageSize() =>
+        _toolStrip.ImageScalingSize = LogicalToDeviceUnits(LogicalImageSize);
 }

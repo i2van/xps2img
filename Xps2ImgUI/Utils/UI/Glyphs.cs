@@ -35,7 +35,12 @@ internal static class Glyphs
         var bitmap = new Bitmap(size.Width, size.Height);
 
         using var graphics = Graphics.FromImage(bitmap);
-        DrawGlyph(graphics, glyph, size, Math.Min(size.Width, size.Height), color);
+        using var path = CreateGlyphPath(glyph, size, Math.Min(size.Width, size.Height));
+        using var brush = new SolidBrush(color);
+
+        graphics.SmoothingMode = SmoothingMode.AntiAlias;
+        graphics.PixelOffsetMode = PixelOffsetMode.Half;
+        graphics.FillPath(brush, path);
 
         return bitmap;
     }
@@ -67,18 +72,40 @@ internal static class Glyphs
     {
         using var font = new Font(FontFamilyName, glyphSize, FontStyle.Regular, GraphicsUnit.Pixel);
         using var brush = new SolidBrush(color);
-        // Default LineLimit flag hides glyph if line is higher than image.
-        using var format = new StringFormat(StringFormat.GenericTypographic)
-        {
-            Alignment = StringAlignment.Center,
-            LineAlignment = StringAlignment.Center,
-            FormatFlags = StringFormatFlags.NoClip | StringFormatFlags.NoWrap
-        };
+        using var format = CreateGlyphFormat();
 
         // ClearType is not supported for transparent background.
         graphics.TextRenderingHint = TextRenderingHint.AntiAliasGridFit;
         graphics.DrawString(glyph, font, brush, new RectangleF(PointF.Empty, size), format);
     }
+
+    private static GraphicsPath CreateGlyphPath(string glyph, Size size, float glyphSize)
+    {
+        // Outline of the small glyph is not precise.
+        const int outlineScale = 64;
+
+        using var path = new GraphicsPath();
+        // Unlike FontFamily falls back to the default font if there is no such one.
+        using var font = new Font(FontFamilyName, glyphSize, FontStyle.Regular, GraphicsUnit.Pixel);
+        using var format = CreateGlyphFormat();
+        using var matrix = new Matrix();
+
+        path.AddString(glyph, font.FontFamily, (int)FontStyle.Regular, glyphSize * outlineScale, new RectangleF(PointF.Empty, size * outlineScale), format);
+
+        matrix.Scale(1f / outlineScale, 1f / outlineScale);
+        path.Transform(matrix);
+
+        return GlyphHinter.Hint(path, glyphSize);
+    }
+
+    private static StringFormat CreateGlyphFormat() =>
+        // Default LineLimit flag hides glyph if line is higher than image.
+        new(StringFormat.GenericTypographic)
+        {
+            Alignment = StringAlignment.Center,
+            LineAlignment = StringAlignment.Center,
+            FormatFlags = StringFormatFlags.NoClip | StringFormatFlags.NoWrap
+        };
 
     public static Icon CreateTaskbarIcon(string glyph)
     {
