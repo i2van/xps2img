@@ -313,7 +313,7 @@ Document processors priority. `auto` by default.
 
 One of:
 
-- `auto` (priority is left unchanged)
+- `auto` (priority is left unchanged).
 - `idle`
 - `belownormal`
 - `normal`
@@ -437,7 +437,7 @@ Number of simultaneously running document processors. Number of logical CPUs sel
 One of:
 
 - `auto`
-- up to the number of logical CPUs
+- up to the number of logical CPUs.
 
 ### Preferences
 
