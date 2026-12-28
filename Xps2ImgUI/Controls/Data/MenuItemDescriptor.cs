@@ -12,13 +12,15 @@ internal readonly record struct MenuItemDescriptor
 
     private Func<bool>? CheckedGetter { get; }
     private Action<bool>? CheckedSetter { get; }
+    private Func<bool>? EnabledGetter { get; }
 
-    public MenuItemDescriptor(Func<string>? title = null, Action? command = null, Func<bool>? checkedGetter = null, Action<bool>? checkedSetter = null)
+    public MenuItemDescriptor(Func<string>? title = null, Action? command = null, Func<bool>? checkedGetter = null, Action<bool>? checkedSetter = null, Func<bool>? enabledGetter = null)
     {
         Title = title;
         Command = command is not null ? new EventHandler(delegate { command(); }) : null;
         CheckedGetter = checkedGetter;
         CheckedSetter = checkedSetter;
+        EnabledGetter = enabledGetter;
     }
 
     [MemberNotNullWhen(false, nameof(Title))]
@@ -33,7 +35,7 @@ internal readonly record struct MenuItemDescriptor
         Command is not null;
 
     public bool Enabled =>
-        IsSeparator || HasCommand || CheckedSetter is not null;
+        IsSeparator || ((HasCommand || CheckedSetter is not null) && EnabledGetter?.Invoke() != false);
 
     public void SetupChecked(ToolStripItem toolStripItem)
     {

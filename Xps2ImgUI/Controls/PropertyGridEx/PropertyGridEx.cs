@@ -245,6 +245,8 @@ internal sealed partial class PropertyGridEx : PropertyGrid, IMessageFilter
         toolStripSplitButton.DropDownOpened += delegate { SuspendToolTips(toolStripSplitButton); };
         toolStripSplitButton.DropDownClosed += delegate { ResumeToolTips(toolStripSplitButton); };
 
+        toolStripSplitButton.DropDown.KeepOpenOnCheck();
+
         _toolStrip.Items.Add(toolStripSplitButton);
         toolStripSplitButton.ButtonClick += eventHandler;
 

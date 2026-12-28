@@ -174,23 +174,32 @@ public partial class MainForm
     private ContextMenuStrip GetCommandLineTextBoxContextMenuStrip()
     {
         var contextMenuStrip = new ContextMenuStrip();
+        Action updateEnabled = delegate { };
 
         foreach (var menuItemDescriptor in GetCommandLineTextBoxMenuItems().Concat(GetCommandLineMenuItems()))
         {
             var mid = menuItemDescriptor;
             var toolStripItem = contextMenuStrip.Items.Add(mid.IsSeparator ? "-" : mid.Title(), null, mid.Command);
-            toolStripItem.Enabled = mid.Enabled;
+            updateEnabled += () => toolStripItem.Enabled = mid.Enabled;
             mid.SetupChecked(toolStripItem);
+
+            // Menu is kept open on check, which changes the command line and so clears its selection.
+            if (toolStripItem is ToolStripMenuItem toolStripMenuItem)
+            {
+                toolStripMenuItem.CheckedChanged += delegate { updateEnabled(); };
+            }
         }
+
+        updateEnabled();
 
         return contextMenuStrip;
     }
 
     private IEnumerable<MenuItemDescriptor> GetCommandLineTextBoxMenuItems()
     {
-        yield return new MenuItemDescriptor(() => Resources.Strings.ClipboardCopy, commandLineTextBox.SelectionLength > 0 ? () => ClipboardUtils.CopyToClipboard(commandLineTextBox.SelectedText) : (Action?)null);
+        yield return new MenuItemDescriptor(() => Resources.Strings.ClipboardCopy, () => ClipboardUtils.CopyToClipboard(commandLineTextBox.SelectedText), enabledGetter: () => commandLineTextBox.SelectionLength > 0);
         yield return new MenuItemDescriptor();
-        yield return new MenuItemDescriptor(() => Resources.Strings.ClipboardSelectAll, commandLineTextBox.SelectionLength != commandLineTextBox.TextLength ? () => commandLineTextBox.SelectAll() : (Action?)null);
+        yield return new MenuItemDescriptor(() => Resources.Strings.ClipboardSelectAll, () => commandLineTextBox.SelectAll(), enabledGetter: () => commandLineTextBox.SelectionLength != commandLineTextBox.TextLength);
         yield return new MenuItemDescriptor();
     }
 

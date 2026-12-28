@@ -25,6 +25,7 @@ internal sealed class RichTextBoxEx : RichTextBox
         if (ContextMenuStrip is null)
         {
             ContextMenuStrip = new ContextMenuStrip();
+            ContextMenuStrip.KeepOpenOnCheck();
         }
 
         if (ContextMenuStripGetter is not null)
