@@ -218,12 +218,13 @@ internal sealed partial class Xps2ImgModel : IDisposable
     public PostAction ShutdownType =>
         OptionsObject.PostAction;
 
-    // Successful batch is always treated as started.
+    // Conversion with ignored errors is successful. Successful batch is always treated as started.
     public bool ShutdownRequested =>
         ShutdownType != PostAction.DoNothing
         && !IsDeleteMode
         && !IsShutdownCancelled
-        && (IsProgressStarted || IsBatchMode && ExitCode == ExitOK);
+        && ExitCode == ExitOK
+        && (IsProgressStarted || IsBatchMode);
 
     public int PagesProcessedTotal =>
         _pagesProcessedDelta + _pagesProcessed;

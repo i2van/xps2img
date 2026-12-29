@@ -220,7 +220,12 @@ public sealed partial class MainForm : Form, IFormLocalization, ISettings
             // Nobody can confirm exit in batch mode.
             e.Cancel = Model.IsUserMode && _preferences.ConfirmOnExit && !ShowConfirmationMessageBox(Resources.Strings.ClosingConfirmation);
 
-            if (!e.Cancel)
+            if (e.Cancel)
+            {
+                // Conversion might be completed while confirmation was shown.
+                UnregisterIdleHandler(CloseFormHandler);
+            }
+            else
             {
                 EnableConvertControls(ControlState.Default);
                 Model.Cancel();
@@ -478,14 +483,14 @@ public sealed partial class MainForm : Form, IFormLocalization, ISettings
 
             // Completed event of the previous model will not be received.
             _isConversionActive = false;
+
+            // Statistics of the previous model.
+            UpdateElapsedTime(true);
         }
 
         _model = model;
 
         _model.OutputDataReceived += OutputDataReceived;
-
-            // Statistics of the previous model.
-            UpdateElapsedTime(true);
         _model.ErrorDataReceived += ErrorDataReceived;
         _model.Completed += Completed;
         _model.LaunchFailed += LaunchFailed;

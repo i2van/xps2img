@@ -61,8 +61,6 @@ internal static class Program
 
         Parser.RegisterStringsSource<Shared.Resources.Strings>();
 
-        var conversionStarted = false;
-
         Options? options = null;
         int exitCode;
 
@@ -124,7 +122,7 @@ internal static class Program
             _silent = options.Silent;
             _srcFile = options.SrcFile;
 
-            Convert(options, () => _cancelled, out conversionStarted);
+            Convert(options, () => _cancelled);
 
             _estimatedTimer?.Change(Timeout.Infinite, Timeout.Infinite);
             _estimatedTimer?.Dispose();
@@ -157,7 +155,7 @@ internal static class Program
             }
         }
 
-        if (conversionStarted && !_cancelledByUser && options!.PostAction != PostAction.Exit)
+        if (exitCode == ReturnCode.OK && !_cancelledByUser && options!.PostAction != PostAction.Exit)
         {
             SystemManagementUtils.Shutdown(options.PostAction);
         }
@@ -201,10 +199,8 @@ internal static class Program
         RequestCancellation();
     }
 
-    private static void Convert(Options options, Func<bool> cancelConversionFunc, out bool conversionStarted)
+    private static void Convert(Options options, Func<bool> cancelConversionFunc)
     {
-        conversionStarted = false;
-
         using (var xps2Img = Converter.Create(options.SrcFile!, cancelConversionFunc))
         {
             xps2Img.OnProgress += OnProgress;
@@ -216,8 +212,6 @@ internal static class Program
             {
                 throw new ConversionFailedException(string.Format(Resources.Strings.Error_PagesRange, xps2Img.PageCount), ReturnCode.InvalidPages);
             }
-
-            conversionStarted = true;
 
             pages.SetEndValue(xps2Img.PageCount);
             pages = pages.Normalize();

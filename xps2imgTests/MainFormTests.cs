@@ -223,6 +223,22 @@ public sealed class MainFormTests
     }
 
     [Test]
+    [Arguments(false, true, ReturnCode.InternalOK, true)]
+    [Arguments(false, true, ReturnCode.Failed, false)]
+    [Arguments(false, true, ReturnCode.UserCancelled, false)]
+    [Arguments(false, false, ReturnCode.InternalOK, false)]
+    [Arguments(true, false, ReturnCode.InternalOK, true)]
+    [Arguments(true, true, ReturnCode.Failed, false)]
+    public async Task ShutdownRequested_OnlyAfterSuccessfulConversion(bool isBatch, bool isProgressStarted, int exitCode, bool expected)
+    {
+        using var model = new Xps2ImgModel(new UIOptions { SrcFile = OldFile, Batch = isBatch, PostAction = PostAction.Shutdown });
+        SetProperty(model, "IsProgressStarted", isProgressStarted);
+        SetExitCode(model, exitCode);
+
+        await Assert.That(model.ShutdownRequested).IsEqualTo(expected);
+    }
+
+    [Test]
     public async Task ResumeFailedToOpenDocument_KeepsProcessedPages()
     {
         const int pagesProcessed = 5;

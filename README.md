@@ -106,7 +106,7 @@ One of:
 - `exit`
 
 > [!NOTE]
-> If conversion fails on startup, an error message will be shown and no action will be executed. No action is executed if the conversion is cancelled. Active only during the conversion session.
+> If the conversion fails, an error message will be shown and no action will be executed. No action is executed if the conversion is cancelled. A conversion with [ignored errors](#ignore-conversion-errors) is considered successful. Active only during the conversion session.
 
 ### Pages
 
