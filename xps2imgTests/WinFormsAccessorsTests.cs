@@ -352,6 +352,65 @@ public sealed class WinFormsAccessorsTests
     [DllImport("user32.dll", EntryPoint = "PostMessageW")]
     private static extern bool PostMessage(IntPtr hWnd, uint msg, IntPtr wParam, IntPtr lParam);
 
+    // Drop-down list is closed and its selected item is committed if another window is activated, e.g., by the user.
+    private sealed class DeactivationWatcher : NativeWindow, IDisposable
+    {
+        private const int WM_ACTIVATE = 0x0006;
+
+        private readonly GridForm _form;
+        private readonly ListBox _list;
+
+        public bool IsDeactivated { get; private set; }
+
+        public DeactivationWatcher(GridForm form, ListBox list)
+        {
+            _form = form;
+            _list = list;
+            _list.ParentChanged += delegate
+            {
+                if (Handle == IntPtr.Zero && _list.Parent is { } dropDownHolder)
+                {
+                    AssignHandle(dropDownHolder.Handle);
+                }
+            };
+        }
+
+        protected override void WndProc(ref Message m)
+        {
+            // Enter closes the list by activating the form.
+            IsDeactivated |= m.Msg == WM_ACTIVATE && m.WParam == IntPtr.Zero && m.LParam != _form.Handle && _list.Parent is { Visible: true };
+            base.WndProc(ref m);
+        }
+
+        public void Dispose() =>
+            ReleaseHandle();
+    }
+
+    private readonly record struct ListAttempt<T>(T Result, bool IsDeactivated);
+
+    // Starts over with the new grid if the list is closed by activating another window.
+    private static T WithDropDownList<T>(Func<GridForm, ListBox, T> func)
+    {
+        const int maxAttempts = 10;
+
+        for (var attempt = 0; attempt < maxAttempts; attempt++)
+        {
+            var listAttempt = WithGrid(form =>
+            {
+                var list = (ListBox)WinFormsAccessors.GetDropDownListBox(form.View);
+                using var watcher = new DeactivationWatcher(form, list);
+                return new ListAttempt<T>(func(form, list), watcher.IsDeactivated);
+            });
+
+            if (!listAttempt.IsDeactivated)
+            {
+                return listAttempt.Result;
+            }
+        }
+
+        throw new InvalidOperationException("Drop-down list is closed by activating another window on every attempt.");
+    }
+
     private readonly record struct ListBrowsing(bool IsOpen, int SelectedIndex, DayOfWeek Day);
 
     private readonly record struct ListResult(ListBrowsing Browsing, bool IsClosedByKey, DayOfWeek Day);
@@ -367,10 +426,9 @@ public sealed class WinFormsAccessorsTests
     {
         const int maxTicks = 250;
 
-        var result = WithGrid(form =>
+        var result = WithDropDownList((form, list) =>
         {
             var sample = (Sample)form.Grid.SelectedObject!;
-            var list = (ListBox)WinFormsAccessors.GetDropDownListBox(form.View);
             var browsing = new ListBrowsing();
             var isClosedByKey = true;
             var step = 0;
@@ -440,9 +498,8 @@ public sealed class WinFormsAccessorsTests
     [Test]
     public async Task DropDownList_ShowsAllPixelFormats()
     {
-        var rows = WithGrid(static form =>
+        var rows = WithDropDownList(static (form, list) =>
         {
-            var list = (ListBox)WinFormsAccessors.GetDropDownListBox(form.View);
             var listRows = new ListRows();
 
             form.Grid.Focus();
