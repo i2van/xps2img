@@ -197,9 +197,24 @@ public partial class MainForm
         }
     }
 
+    private void ResetAll()
+    {
+        UpdateElapsedTime(true);
+
+        Model.Reset();
+    }
+
     private void ResetByCategory(string category, bool isLabel = true)
     {
+        var srcFile = Model.SrcFile;
+
         settingsPropertyGrid.ResetByCategory(category, isLabel);
+
+        if (!IsSameSrcFile(srcFile, Model.SrcFile))
+        {
+            SrcFileChanged();
+            settingsPropertyGrid.Refresh();
+        }
 
         Model.FireOptionsObjectChanged();
 

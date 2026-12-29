@@ -483,6 +483,9 @@ public sealed partial class MainForm : Form, IFormLocalization, ISettings
         _model.OptionsObjectChanged += OptionsObjectChanged;
 
         _model.Init();
+
+            // Statistics of the previous model.
+            UpdateElapsedTime(true);
     }
 
     private readonly IUpdateManager _updateManager = UpdateManager.Create();

@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.ComponentModel;
 using System.Threading;
@@ -86,10 +87,52 @@ public partial class MainForm
 
         if (!string.IsNullOrWhiteSpace(file))
         {
-            Model.SrcFile = file;
-            settingsPropertyGrid.Refresh();
-            UpdateCommandLine();
+            SetSrcFile(file);
         }
+    }
+
+    private void SetSrcFile(string file)
+    {
+        var oldSrcFile = Model.SrcFile;
+
+        Model.SrcFile = file;
+
+        if (!IsSameSrcFile(oldSrcFile, file))
+        {
+            SrcFileChanged();
+        }
+
+        settingsPropertyGrid.Refresh();
+
+        UpdateCommandLine();
+        UpdateCategoryReset();
+    }
+
+    private static bool IsSameSrcFile(string? oldSrcFile, string? newSrcFile)
+    {
+        return string.Equals(GetFullPath(oldSrcFile), GetFullPath(newSrcFile), StringComparison.OrdinalIgnoreCase);
+
+        // Path specified in the command line might be relative.
+        static string? GetFullPath(string? path)
+        {
+            try
+            {
+                return string.IsNullOrEmpty(path) ? null : Path.GetFullPath(path);
+            }
+            catch (Exception ex) when (ex is ArgumentException or IOException or NotSupportedException)
+            {
+                return path;
+            }
+        }
+    }
+
+    private void SrcFileChanged()
+    {
+        // Images of the previous document might have the same names.
+        Model.IgnoreExisting = false;
+        Model.CanResume = false;
+
+        UpdateElapsedTime(true);
     }
 
     private void OutputDataReceived(object? sender, ConversionProgressEventArgs e) =>
@@ -269,11 +312,9 @@ public partial class MainForm
             settingsPropertyGrid.Refresh();
         }
 
-        if (propertyName == Options.Properties.SrcFile && !string.Equals((string?)e.OldValue, (string?)e.ChangedItem.Value, StringComparison.OrdinalIgnoreCase))
+        if (propertyName == Options.Properties.SrcFile && !IsSameSrcFile((string?)e.OldValue, (string?)e.ChangedItem.Value))
         {
-            Model.CanResume = false;
-
-            UpdateElapsedTime(true);
+            SrcFileChanged();
         }
 
         UpdateCommandLine(canResume);

@@ -46,7 +46,7 @@ public partial class MainForm
         settingsPropertyGrid.RemoveLastToolStripItem();
 
         // Reset Settings.
-        settingsPropertyGrid.ResetAllAction = () => Model.Reset();
+        settingsPropertyGrid.ResetAllAction = ResetAll;
 
         // Reset: the default click resets all options, the drop-down mirrors the grid context menu.
         _resetToolStripButton = settingsPropertyGrid.AddToolStripSplitButton(Glyphs.Reset, () => Resources.Strings.Reset, delegate { settingsPropertyGrid.ResetAllAction!(); }, settingsPropertyGrid.CreateResetToolStripButtonItems(ResetCategoryItems()));
