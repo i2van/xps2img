@@ -81,38 +81,9 @@ public sealed class CommandLineReflectionTests
         await Assert.That(withoutDefault.FirstOrNewAttribute(static () => new DefaultValueAttribute(1)).Value).IsEqualTo(1);
     }
 
-    public class NodeBase
+    public sealed class Node
     {
-        private readonly List<string> _names = [];
-
-        public List<string> Names => _names;
-    }
-
-    public sealed class Node : NodeBase
-    {
-        public int Id { get; set; }
         public Node? Next { get; set; }
-        public Node[] Children { get; set; } = [];
-    }
-
-    [Test]
-    public async Task DeepClone_CopiesObjectGraph()
-    {
-        var node = new Node { Id = 1, Children = [new Node { Id = 2 }] };
-        node.Names.Add("name");
-        node.Next = node;
-
-        var clone = node.DeepClone();
-
-        await Assert.That(clone).IsNotSameReferenceAs(node);
-        await Assert.That(clone.Id).IsEqualTo(1);
-        await Assert.That(clone.Next).IsSameReferenceAs(clone);
-        await Assert.That(clone.Children[0]).IsNotSameReferenceAs(node.Children[0]);
-        await Assert.That(clone.Children[0].Id).IsEqualTo(2);
-
-        // Private field of the base class.
-        await Assert.That(clone.Names).IsNotSameReferenceAs(node.Names);
-        await Assert.That(clone.Names[0]).IsEqualTo("name");
     }
 
     public sealed class ReadOnlySample

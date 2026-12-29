@@ -90,6 +90,9 @@ public sealed class Interval : IEquatable<Interval>
         ActualMaxValue = endValue;
     }
 
+    public Interval Clone() =>
+        (Interval)MemberwiseClone();
+
     public bool Equals(Interval? other) =>
         other?.Begin == Begin && other.End == End;
 

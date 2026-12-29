@@ -6,8 +6,6 @@ using System.Linq;
 using System.Text;
 using System.Threading;
 
-using CommandLine.Utils;
-
 using Xps2Img.Shared.CommandLine;
 using Xps2Img.Shared.Utils;
 
@@ -201,7 +199,7 @@ internal partial class Xps2ImgModel
 
     private List<Interval> GetDocumentIntervals()
     {
-        var intervals = Pages.DeepClone();
+        List<Interval> intervals = [.. Pages.Select(static interval => interval.Clone())];
 
         var pageCount = GetDocumentPageCount();
 

@@ -314,7 +314,7 @@ internal sealed partial class PreferencesForm : Form, IFormLocalization
     public Preferences Preferences
     {
         get => (Preferences)preferencesPropertyGrid.SelectedObject!;
-        private set => preferencesPropertyGrid.SelectedObject = value.DeepClone();
+        private set => preferencesPropertyGrid.SelectedObject = value.Clone();
     }
 
     private PropertySort _preferencesPropertySort;

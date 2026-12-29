@@ -152,6 +152,9 @@ public sealed partial class Preferences
         LastCheckedForUpdates = lastCheckedForUpdates;
     }
 
+    public Preferences Clone() =>
+        (Preferences)MemberwiseClone();
+
     public bool Equals(Preferences? preferences, bool mask) =>
         preferences is not null &&
         ((GetHashCode() ^ preferences.GetHashCode()) & (mask ? FieldsMask : -1)) == 0;

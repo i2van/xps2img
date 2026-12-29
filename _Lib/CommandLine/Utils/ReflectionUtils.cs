@@ -1,5 +1,4 @@
 ﻿using System;
-using System.Collections;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Linq;
@@ -95,65 +94,6 @@ public static class ReflectionUtils
             ? (MemberExpression) unaryExpression.Operand
             : (MemberExpression) propertyExpression.Body
         ).Member.Name;
-
-    extension<T>(T obj)
-    {
-        public T DeepClone() =>
-            (T)DeepCloneObject(obj, new Dictionary<object, object>(ReferenceEqualityComparer.Instance))!;
-    }
-
-    [UnsafeAccessor(UnsafeAccessorKind.Method)]
-    private static extern object MemberwiseClone(object obj);
-
-    private static object? DeepCloneObject(object? obj, IDictionary<object, object> clones)
-    {
-        if (obj is null || obj is string || obj.GetType().IsValueType)
-        {
-            return obj;
-        }
-
-        if (clones.TryGetValue(obj, out var existingClone))
-        {
-            return existingClone;
-        }
-
-        switch (obj)
-        {
-            case Array array:
-                var clonedArray = Array.CreateInstance(array.GetType().GetElementType()!, array.Length);
-                clones[obj] = clonedArray;
-                for (var i = 0; i < array.Length; i++)
-                {
-                    clonedArray.SetValue(DeepCloneObject(array.GetValue(i), clones), i);
-                }
-                return clonedArray;
-
-            case IList list:
-                var clonedList = (IList)Activator.CreateInstance(obj.GetType())!;
-                clones[obj] = clonedList;
-                foreach (var item in list)
-                {
-                    clonedList.Add(DeepCloneObject(item, clones));
-                }
-                return clonedList;
-        }
-
-        var clone = MemberwiseClone(obj);
-        clones[obj] = clone;
-
-        for (var type = obj.GetType(); type is not null && type != typeof(object); type = type.BaseType)
-        {
-            foreach (var field in type.GetFields(BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.DeclaredOnly))
-            {
-                if (!field.FieldType.IsValueType)
-                {
-                    field.SetValue(clone, DeepCloneObject(field.GetValue(obj), clones));
-                }
-            }
-        }
-
-        return clone;
-    }
 
     // ReSharper restore UnusedMember.Global
 
