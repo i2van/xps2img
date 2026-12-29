@@ -1,7 +1,6 @@
 ﻿using System;
 using System.Drawing;
 using System.Drawing.Drawing2D;
-using System.Drawing.Text;
 using System.Linq;
 using System.Windows.Forms;
 
@@ -30,17 +29,13 @@ internal static class Glyphs
     private static readonly string FontFamilyName =
         FontFamilies.FirstOrDefault(static name => FontFamily.Families.Any(family => family.Name.Equals(name, StringComparison.OrdinalIgnoreCase))) ?? FontFamilies[^1];
 
-    public static Bitmap CreateImage(string glyph, Size size, Color color)
+    public static Bitmap CreateImage(string glyph, Size size, int margin, Color color)
     {
         var bitmap = new Bitmap(size.Width, size.Height);
 
         using var graphics = Graphics.FromImage(bitmap);
-        using var path = CreateGlyphPath(glyph, size, Math.Min(size.Width, size.Height));
-        using var brush = new SolidBrush(color);
 
-        graphics.SmoothingMode = SmoothingMode.AntiAlias;
-        graphics.PixelOffsetMode = PixelOffsetMode.Half;
-        graphics.FillPath(brush, path);
+        DrawGlyph(graphics, glyph, size, Math.Min(size.Width, size.Height) - 2 * margin, color);
 
         return bitmap;
     }
@@ -60,9 +55,6 @@ internal static class Glyphs
         graphics.PixelOffsetMode = PixelOffsetMode.Half;
         graphics.FillRoundedRectangle(backBrush, new Rectangle(Point.Empty, size), new Size(side / cornerScale, side / cornerScale));
 
-        // Half offset is for tile only as it shifts glyph from the center.
-        graphics.PixelOffsetMode = PixelOffsetMode.Default;
-
         DrawGlyph(graphics, glyph, size, MathF.Round(side * glyphScale), color);
 
         return bitmap;
@@ -70,13 +62,15 @@ internal static class Glyphs
 
     private static void DrawGlyph(Graphics graphics, string glyph, Size size, float glyphSize, Color color)
     {
-        using var font = new Font(FontFamilyName, glyphSize, FontStyle.Regular, GraphicsUnit.Pixel);
+        using var path = CreateGlyphPath(glyph, size, glyphSize);
         using var brush = new SolidBrush(color);
-        using var format = CreateGlyphFormat();
 
-        // ClearType is not supported for transparent background.
-        graphics.TextRenderingHint = TextRenderingHint.AntiAliasGridFit;
-        graphics.DrawString(glyph, font, brush, new RectangleF(PointF.Empty, size), format);
+        graphics.SmoothingMode = SmoothingMode.AntiAlias;
+        graphics.PixelOffsetMode = PixelOffsetMode.Half;
+
+        // GDI+ checks 8x4 points of each pixel starting from its corner. Without half of the step the curves are lighter at the top and left.
+        graphics.TranslateTransform(-1f / 16, -1f / 8);
+        graphics.FillPath(brush, path);
     }
 
     private static GraphicsPath CreateGlyphPath(string glyph, Size size, float glyphSize)
@@ -93,6 +87,13 @@ internal static class Glyphs
         path.AddString(glyph, font.FontFamily, (int)FontStyle.Regular, glyphSize * outlineScale, new RectangleF(PointF.Empty, size * outlineScale), format);
 
         matrix.Scale(1f / outlineScale, 1f / outlineScale);
+        path.Transform(matrix);
+
+        // Some glyphs are not centered by the font, e.g., help one.
+        var bounds = GlyphHinter.GetBounds(path);
+
+        matrix.Reset();
+        matrix.Translate((size.Width - bounds.Left - bounds.Right) / 2, (size.Height - bounds.Top - bounds.Bottom) / 2);
         path.Transform(matrix);
 
         return GlyphHinter.Hint(path, glyphSize);

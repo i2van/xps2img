@@ -10,6 +10,9 @@ internal partial class PropertyGridEx
 {
     private static readonly Size LogicalImageSize = new(20, 20);
 
+    // Glyph is 18x18.
+    private const int LogicalGlyphMargin = 1;
+
     // WinForms calculates toolbar height for the images of this size.
     private const int LogicalDefaultImageHeight = 16;
 

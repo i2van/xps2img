@@ -37,7 +37,7 @@ internal partial class PropertyGridEx
     {
         var oldImage = toolStripItem.Image;
 
-        toolStripItem.Image = Glyphs.CreateImage(glyph, _toolStrip.ImageScalingSize, _toolStrip.ForeColor);
+        toolStripItem.Image = Glyphs.CreateImage(glyph, _toolStrip.ImageScalingSize, LogicalToDeviceUnits(LogicalGlyphMargin), _toolStrip.ForeColor);
 
         oldImage?.Dispose();
     }
