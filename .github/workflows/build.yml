@@ -64,10 +64,12 @@ jobs:
     # Test
 
     - name: Test ${{env.NAME}} ${{env.CONFIG}}
+      timeout-minutes: 15
       run: dotnet test --solution ${{env.NAME}}.slnx --configuration ${{env.CONFIG}} --no-build --report-trx --results-directory TestResults/${{env.CONFIG}}
 
     # Some checks and their tests exist in the Debug configuration only. They don't depend on the architecture.
     - name: Test ${{env.NAME}} Debug
+      timeout-minutes: 15
       if: ${{matrix.arch == 'x64'}}
       run: dotnet test --solution ${{env.NAME}}.slnx --configuration Debug --report-trx --results-directory TestResults/Debug
 
