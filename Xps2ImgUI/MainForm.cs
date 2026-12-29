@@ -288,8 +288,15 @@ public sealed partial class MainForm : Form, IFormLocalization, ISettings
 
         if (m.Msg == WmProgress)
         {
-            _conversionProgressEventArgs = m.GetPostMessageData<ConversionProgressEventArgs>();
-            UpdateProgress();
+            // Message should be always read to release its data.
+            var conversionProgressEventArgs = m.GetPostMessageData<ConversionProgressEventArgs>();
+
+            // Message might be received after conversion is completed or failed.
+            if (_elapsedTimer.Enabled)
+            {
+                _conversionProgressEventArgs = conversionProgressEventArgs;
+                UpdateProgress();
+            }
         }
 
         if (m.Msg == Win32Utils.Messages.WM_NCLBUTTONDBLCLK && m.WParam.GetInt() == Win32Utils.Consts.HTCAPTION)
@@ -476,6 +483,9 @@ public sealed partial class MainForm : Form, IFormLocalization, ISettings
         _model = model;
 
         _model.OutputDataReceived += OutputDataReceived;
+
+            // Statistics of the previous model.
+            UpdateElapsedTime(true);
         _model.ErrorDataReceived += ErrorDataReceived;
         _model.Completed += Completed;
         _model.LaunchFailed += LaunchFailed;
@@ -483,9 +493,6 @@ public sealed partial class MainForm : Form, IFormLocalization, ISettings
         _model.OptionsObjectChanged += OptionsObjectChanged;
 
         _model.Init();
-
-            // Statistics of the previous model.
-            UpdateElapsedTime(true);
     }
 
     private readonly IUpdateManager _updateManager = UpdateManager.Create();

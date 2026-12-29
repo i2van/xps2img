@@ -36,6 +36,9 @@ internal partial class Xps2ImgModel
 
         RegisterLastProcessedPage(sender, args.Page);
 
+        // Process continues, so its last error was not a fatal one.
+        _ignoredErrors.TryRemove((Process) sender!, out _);
+
         IsProgressStarted = true;
 
         OutputDataReceived?.Invoke(this, args);
@@ -51,7 +54,11 @@ internal partial class Xps2ImgModel
         var lastConvertedPage = _processLastConvertedPage.First(p => ReferenceEquals(p.Process, sender));
         if (lastConvertedPage.Page != 0)
         {
-            _processedIntervals.Set(lastConvertedPage.Page, false);
+            // Called from the threads of all processes.
+            lock (_processedIntervals.SyncRoot)
+            {
+                _processedIntervals.Set(lastConvertedPage.Page, false);
+            }
         }
 
         lastConvertedPage.Page = page;
@@ -93,8 +100,12 @@ internal partial class Xps2ImgModel
         // Ignored page errors are not reported, so they should not hide this one.
         var isErrorReported = InterlockedUtils.GetAndSet(ref _isErrorReported, true);
 
-        // Errors are never ignored on clean.
-        if (!IgnoreErrors || IsDeleteMode)
+        if (AreErrorsIgnored)
+        {
+            // Message box is not shown if application should be closed after conversion.
+            _ignoredErrors[(Process) sender!] = new IgnoredError(args, !isErrorReported && (IsBatchMode || !ShutdownRequested));
+        }
+        else
         {
             // Process has not exited yet, but closing application from now on is not a cancellation.
             SetErrorExitCode(ReturnCode.Failed);
@@ -147,6 +158,11 @@ internal partial class Xps2ImgModel
 
             if (process.ExitCode != ExitOK)
             {
+                if (_ignoredErrors.TryGetValue(process, out var ignoredError))
+                {
+                    Interlocked.CompareExchange(ref _fatalError, ignoredError, null);
+                }
+
                 // Process launched internally might return failed page number, which is not a valid exit code.
                 SetErrorExitCode(ReturnCode.Failed);
             }

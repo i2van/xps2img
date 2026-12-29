@@ -35,8 +35,17 @@ public partial class MainForm
     private void ResumeToolStripMenuItemClick(object? sender, EventArgs e) =>
         ExecuteConversion(ExecuteFlags.Resume);
 
+    // Stop button might be still enabled.
+    private bool IsConversionStopping =>
+        _isConversionActive && !Model.IsRunning;
+
     private void ExecuteConversion(ExecuteFlags executeFlags)
     {
+        if (IsConversionStopping)
+        {
+            return;
+        }
+
         if (!Model.IsRunning && !settingsPropertyGrid.Validate())
         {
             return;
@@ -133,8 +142,7 @@ public partial class MainForm
             return;
         }
 
-        // Previous conversion is still stopping.
-        if (_isConversionActive)
+        if (IsConversionStopping)
         {
             return;
         }

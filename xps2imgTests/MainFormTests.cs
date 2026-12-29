@@ -142,4 +142,102 @@ public sealed class MainFormTests
     public async Task LoadSettings_KeepsLoadedOptionsAndResetsStatistics() =>
         await Assert.That(GetStateAfter(static form => form.Model = new Xps2ImgModel(new UIOptions { SrcFile = NewFile, IgnoreExisting = true })))
             .IsEqualTo(new State(NewFile, IgnoreExisting: true, CanResume: false, IsOldTitle: false, HasElapsedTime: false, IsResetEnabled: true));
+
+    private readonly record struct Progress(bool IsInTitle, int Percent);
+
+    private readonly record struct ProgressState(Progress OnIgnoredError, Progress AfterIgnoredError, Progress OnCompletion, Progress AfterCompletion, Progress AfterFailure);
+
+    [Test]
+    public async Task Progress_IsShownOnlyWhileConversionIsRunning()
+    {
+        // Taskbar COM object belongs to the thread, so the same form is used.
+        var progressState = WithForm(static form =>
+        {
+            // Error message box is not shown if application should be closed after successful conversion.
+            form.Model = new Xps2ImgModel(new UIOptions { SrcFile = OldFile, PostAction = PostAction.Exit });
+            SetProperty(form.Model, "IsProgressStarted", true);
+
+            StartConversion(form);
+            ReportProgress(form, 50);
+            ReportError(form);
+            var onIgnoredError = GetProgress(form);
+
+            ReportProgress(form, 60);
+            var afterIgnoredError = GetProgress(form);
+
+            Complete(form, ReturnCode.InternalOK);
+            var onCompletion = GetProgress(form);
+
+            ReportProgress(form, 70);
+            var afterCompletion = GetProgress(form);
+
+            StartConversion(form);
+            ReportProgress(form, 50);
+            SetProperty(form.Model, nameof(Xps2ImgModel.IsRunning), false);
+            ReportError(form); // Exit code is set on completion here, so message box is not shown.
+            ReportProgress(form, 60);
+            Complete(form, ReturnCode.Failed);
+            var afterFailure = GetProgress(form);
+
+            return form.IsDisposed
+                    ? throw new InvalidOperationException("Form is closed.")
+                    : new ProgressState(onIgnoredError, afterIgnoredError, onCompletion, afterCompletion, afterFailure);
+        });
+
+        await Assert.That(progressState).IsEqualTo(new ProgressState(
+            OnIgnoredError: new Progress(true, 50),
+            AfterIgnoredError: new Progress(true, 60),
+            OnCompletion: new Progress(false, 0),
+            AfterCompletion: new Progress(false, 0),
+            AfterFailure: new Progress(false, 0)));
+
+        static void StartConversion(MainForm form)
+        {
+            SetProperty(form.Model, nameof(Xps2ImgModel.IsRunning), true);
+            SetExitCode(form.Model, ReturnCode.InternalOK);
+            typeof(Xps2ImgModel).GetField("_errorPages", InstanceMembers)!.SetValue(form.Model, new BitArray(1));
+            typeof(MainForm).GetField("_isConversionActive", InstanceMembers)!.SetValue(form, true);
+            GetField<Timer>(form, "_elapsedTimer").Start();
+        }
+
+        static void ReportError(MainForm form) =>
+            Invoke(form, "ErrorDataReceived", form.Model, new ConversionErrorEventArgs("Image is in use."));
+
+        static void ReportProgress(MainForm form, int percent)
+        {
+            var wmProgress = (uint)typeof(MainForm).GetField("WmProgress", BindingFlags.Static | BindingFlags.NonPublic)!.GetValue(null)!;
+
+            form.Handle.PostMessage(wmProgress, new ConversionProgressEventArgs(percent, 1, "1/2", "1.png"));
+            Application.DoEvents();
+        }
+
+        static void Complete(MainForm form, int exitCode)
+        {
+            SetExitCode(form.Model, exitCode);
+            SetProperty(form.Model, nameof(Xps2ImgModel.IsRunning), false);
+            Invoke(form, "Completed", form.Model, EventArgs.Empty);
+        }
+
+        static Progress GetProgress(MainForm form) =>
+            new Progress(form.Text.Contains("1.png"), GetField<ProgressBar>(form, "progressBar").Value);
+    }
+
+    [Test]
+    public async Task ResumeFailedToOpenDocument_KeepsProcessedPages()
+    {
+        const int pagesProcessed = 5;
+
+        using var model = new Xps2ImgModel(new UIOptions { SrcFile = OldFile + ".missing", ProcessorsNumber = 1 });
+        InterruptConversion(model);
+        typeof(Xps2ImgModel).GetField("_pagesProcessed", InstanceMembers)!.SetValue(model, pagesProcessed);
+
+        var completed = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        model.Completed += delegate { completed.SetResult(); };
+
+        model.Launch(ConversionType.Resume);
+        await completed.Task.WaitAsync(TimeSpan.FromSeconds(30));
+
+        await Assert.That(model.PagesProcessedTotal).IsEqualTo(pagesProcessed);
+        await Assert.That(model.CanResume).IsTrue();
+    }
 }

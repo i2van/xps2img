@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections;
+using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Linq;
@@ -36,6 +37,9 @@ internal partial class Xps2ImgModel
 
         _processExitCode = ExitOK;
 
+        _ignoredErrors.Clear();
+        _fatalError = null;
+
         IsRunning = true;
 
         ThreadPool.QueueUserWorkItem(_ => WorkerThread());
@@ -44,7 +48,13 @@ internal partial class Xps2ImgModel
     private void WorkerInit()
     {
         _threadsLeft = 0;
-        _pagesProcessed = 0;
+
+        // Statistics are kept if document can't be opened on resume.
+        if (!IsResumeMode)
+        {
+            _pagesProcessed = 0;
+            _pagesProcessedDelta = 0;
+        }
 
         _threadsCount = IsCreationMode ? ProcessorsNumber : 1;
 
@@ -62,11 +72,14 @@ internal partial class Xps2ImgModel
 
         _appMutex = new Mutex(true, _optionsHolder.OptionsObject.InternalParentAppMutexName);
 
-        _processLastConvertedPage = null;
+        List<Process> processes = [.. intervals.Select(CreateProcess)];
 
-        var processLastConvertedPage = new List<ProcessLastPage>();
+        // Pages might be converted before all processes are started.
+        _processLastConvertedPage = _processedIntervals is not null
+                                        ? [.. processes.Select(static process => new ProcessLastPage(process))]
+                                        : null;
 
-        foreach (var interval in intervals)
+        foreach (var process in processes)
         {
             // Conversion might be cancelled while document was being opened.
             if (IsStopPending)
@@ -74,18 +87,9 @@ internal partial class Xps2ImgModel
                 break;
             }
 
-            var processCommandLine = string.Format("{0} -" + Options.ShortOptions.Pages + " \"{1}\" {2}",
-                                        FormatCommandLine(Options.ExcludedOnLaunch),
-                                        IntervalUtils.ToString(interval),
-                                        IsCreationMode ? string.Empty : Options.Names.Clean);
-            var process = StartProcess(processCommandLine);
+            StartProcess(process);
             Interlocked.Increment(ref _threadsLeft);
-            processLastConvertedPage.Add(new ProcessLastPage(process));
         }
-
-        _processLastConvertedPage = _processedIntervals is not null
-                                        ? processLastConvertedPage.ToArray()
-                                        : null;
     }
 
     private void WorkerCleanup()
@@ -122,9 +126,14 @@ internal partial class Xps2ImgModel
 
         WaitAllWorkers(false);
 
-        if (!IsErrorReported)
+        // Errors ignored before do not explain the failure.
+        if (AreErrorsIgnored ? _fatalError is null : !IsErrorReported)
         {
             LaunchFailed?.Invoke(this, new ThreadExceptionEventArgs(ex));
+        }
+        else if (_fatalError is { IsShown: false })
+        {
+            ErrorDataReceived?.Invoke(this, _fatalError.Args);
         }
     }
 
@@ -223,14 +232,16 @@ internal partial class Xps2ImgModel
 
     private IEnumerable<List<Interval>> SplitIntervals()
     {
-        _pagesProcessedDelta = 0;
-
         if (!IsSingleProcessor)
         {
             BoostProcessPriority(true);
         }
 
         var totalIntervals = GetDocumentIntervals();
+
+        _pagesProcessed = 0;
+        _pagesProcessedDelta = 0;
+
         var intervals = CanResume ? _processedIntervals.FromBitArray() : totalIntervals;
 
         if (intervals.Any())
@@ -288,8 +299,13 @@ internal partial class Xps2ImgModel
         }
     }
 
-    private Process StartProcess(string commandLine)
+    private Process CreateProcess(List<Interval> intervals)
     {
+        var commandLine = string.Format("{0} -" + Options.ShortOptions.Pages + " \"{1}\" {2}",
+                            FormatCommandLine(Options.ExcludedOnLaunch),
+                            IntervalUtils.ToString(intervals),
+                            IsCreationMode ? string.Empty : Options.Names.Clean);
+
         var consoleEncoding = Encoding.UTF8;
 
         var processStartInfo = new ProcessStartInfo(Program.Xps2ImgExecutable, commandLine)
@@ -302,8 +318,11 @@ internal partial class Xps2ImgModel
             StandardErrorEncoding = consoleEncoding
         };
 
-        var process = new Process { StartInfo = processStartInfo };
+        return new Process { StartInfo = processStartInfo };
+    }
 
+    private void StartProcess(Process process)
+    {
         process.OutputDataReceived += OutputDataReceivedHandler;
         process.ErrorDataReceived += ErrorDataReceivedHandler;
         process.Exited += ExitedHandler;
@@ -315,8 +334,6 @@ internal partial class Xps2ImgModel
 
         // ExitedHandler waits for the output, so it should be called after reading has been started. Event is raised even if process has exited already.
         process.EnableRaisingEvents = true;
-
-        return process;
     }
 
     private void FreeProcessResources(Process process)
@@ -354,6 +371,12 @@ internal partial class Xps2ImgModel
         set => InterlockedUtils.Set(ref _isErrorReported, value);
     }
 
+    // Last errors of the processes which have not continued yet.
+    private readonly ConcurrentDictionary<Process, IgnoredError> _ignoredErrors = [];
+
+    // Error reported as ignored by the process which has failed after it.
+    private IgnoredError? _fatalError;
+
     private int _isUserCancelled;
 
     private bool IsUserCancelled
@@ -374,6 +397,8 @@ internal partial class Xps2ImgModel
     private Mutex? _appMutex;
 
     private ProcessPriorityClass _originalProcessPriorityClass;
+
+    private sealed record IgnoredError(ConversionErrorEventArgs Args, bool IsShown);
 
     private sealed class ProcessLastPage
     {

@@ -185,7 +185,13 @@ public partial class MainForm
     {
         _conversionFailed = true;
 
-        this.SetProgressState(TaskbarProgressState.Error);
+        // Conversion continues if error is ignored, so its status is updated on completion.
+        var isRunning = Model.IsRunning;
+
+        if (!isRunning)
+        {
+            this.SetProgressState(TaskbarProgressState.Error);
+        }
 
         FlashForm();
 
@@ -194,9 +200,22 @@ public partial class MainForm
             message = string.Format(CultureInfo.InvariantCulture, Resources.Strings.UpdatePageFailedStatus, page, message);
         }
 
-        UpdateRunningStatus(false);
+        if (!isRunning)
+        {
+            UpdateRunningStatus(false);
+        }
+
+        _isErrorMessageShown = true;
 
         ShowErrorMessageBox(message, details, true, Resources.Strings.ConversionFailed, message, Resources.Strings.BackToApplication);
+
+        _isErrorMessageShown = false;
+
+        // Conversion with ignored errors has been completed while message was shown.
+        if (IsCompletedWithIgnoredErrors)
+        {
+            HandleErrorPages();
+        }
     }
 
     private void UpdateCommandLine(bool canResume = false)
@@ -264,7 +283,8 @@ public partial class MainForm
 
     private volatile ConversionProgressEventArgs? _conversionProgressEventArgs;
 
-    private volatile bool _conversionFailed;
+    private bool _conversionFailed;
+    private bool _isErrorMessageShown;
 
     // Unlike Model.IsRunning it is reset after worker has finished and exit code is known. UI thread only.
     private bool _isConversionActive;

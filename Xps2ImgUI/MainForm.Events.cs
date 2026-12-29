@@ -175,28 +175,39 @@ public partial class MainForm
 
     private void Completed(object? sender, EventArgs e)
     {
-        if (_conversionFailed)
+        this.InvokeIfNeeded(() =>
         {
-            this.InvokeIfNeeded(() =>
+            _isConversionActive = false;
+
+            if (_conversionFailed && !IsCompletedWithIgnoredErrors)
             {
-                _isConversionActive = false;
+                // Status is not updated yet if process has failed after ignored error.
+                if (_elapsedTimer.Enabled)
+                {
+                    UpdateRunningStatus(false);
+                }
                 UpdateSettingsControls();
                 // Worker resets resume state after error is shown, e.g., if images deletion has failed.
                 UpdateConvertButtons();
                 EnableConvertControls();
-            });
-            return;
-        }
+                return;
+            }
 
-        this.InvokeIfNeeded(() =>
-        {
-            _isConversionActive = false;
             UpdateRunningStatus(false);
             EnableConvertControls();
             FlashForm();
-            HandleErrorPages();
+
+            // Reported after error message is closed otherwise.
+            if (!_isErrorMessageShown)
+            {
+                HandleErrorPages();
+            }
         });
     }
+
+    // Exit code is always set if conversion has failed.
+    private bool IsCompletedWithIgnoredErrors =>
+        !_isConversionActive && Model.PublicExitCode is (ReturnCode.OK or ReturnCode.UserCancelled);
 
     private void LaunchFailed(object? sender, ThreadExceptionEventArgs e)
     {

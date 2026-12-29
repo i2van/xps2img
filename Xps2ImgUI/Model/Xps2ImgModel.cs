@@ -151,6 +151,10 @@ internal sealed partial class Xps2ImgModel : IDisposable
     private bool IgnoreErrors =>
         OptionsObject.IgnoreErrors;
 
+    // Errors are never ignored on clean.
+    private bool AreErrorsIgnored =>
+        IgnoreErrors && !IsDeleteMode;
+
     public string FirstRequiredPropertyName =>
         _optionsHolder.FirstRequiredPropertyName;
 

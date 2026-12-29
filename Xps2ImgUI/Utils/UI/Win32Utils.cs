@@ -300,8 +300,16 @@ internal static partial class Win32Utils
 
     extension(IntPtr handle)
     {
-        public void PostMessage(uint msg, object data) =>
-            PostMessage(handle, msg, IntPtr.Zero, GCHandle.ToIntPtr(GCHandle.Alloc(data)));
+        public void PostMessage(uint msg, object data)
+        {
+            var gcHandle = GCHandle.Alloc(data);
+
+            // Released by GetPostMessageData otherwise.
+            if (!PostMessage(handle, msg, IntPtr.Zero, GCHandle.ToIntPtr(gcHandle)))
+            {
+                gcHandle.Free();
+            }
+        }
     }
 
     extension(Message msg)
