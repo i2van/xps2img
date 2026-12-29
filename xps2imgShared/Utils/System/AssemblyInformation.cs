@@ -53,7 +53,7 @@ public static class AssemblyInfo
     private static FileVersionInfo VersionInfo =>
         FileVersionInfo.GetVersionInfo(EntryAssemblyLocation);
 
-    // Environment.ProcessPath is the real exe; with self-extracting single-file publishes Assembly.Location points into the extraction folder.
+    // Environment.ProcessPath is the real exe; Assembly.Location is empty in the single-file publish.
     private static string EntryAssemblyLocation =>
         Environment.ProcessPath ?? GetEntryAssembly().Location;
 

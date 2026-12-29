@@ -127,6 +127,13 @@
 <ApplicationFile("xps2img.exe", true)>
 <ApplicationFile("xps2imgUI.exe", true)>
 
+; Shared by both executables, see KeepMixedModeAssembliesOutOfBundle in Directory.Build.targets.
+; Workaround for https://github.com/i2van/xps2img/issues/4
+; Keep the lines when it is fixed: files which are not published anymore are deleted on update.
+<ApplicationFile("DirectWriteForwarder.dll")>
+<ApplicationFile("ijwhost.dll")>
+<ApplicationFile("vcruntime140_cor3.dll")>
+
 #define Active_Check    "IsPortable"
     <ApplicationFile(PortableMarkFile)>
 <Reset_ActiveCheck>

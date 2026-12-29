@@ -43,9 +43,7 @@
   </PropertyGroup>
 
   <PropertyGroup Condition="'$(_IsPublishing)' == 'true'">
-    <!-- .NET 11 WPF's DirectWriteForwarder.dll is mixed-mode and can't load from the in-memory bundle (BadImageFormatException):
-         https://github.com/dotnet/wpf/issues/11842, https://github.com/dotnet/sdk/issues/57465 -->
-    <IncludeAllContentForSelfExtract>true</IncludeAllContentForSelfExtract>
-    <NoWarn>$(NoWarn);NETSDK1244</NoWarn>
+    <!-- Except the ones listed in KeepMixedModeAssembliesOutOfBundle, see Directory.Build.targets. -->
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
   </PropertyGroup>
 </Project>
