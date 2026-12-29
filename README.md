@@ -350,7 +350,7 @@ CPUs the process will be executed on. All by default.
 Do not overwrite existing images. An image is saved under its name only when it is complete, so images interrupted by a terminated conversion are converted again.
 
 > [!NOTE]
-> Will be reset if any image-related option is changed.
+> Will be reset if any image-related option other than [Profile](#profile) and [Shorten Image Extension](#shorten-image-extension) is changed.
 
 ### Ignore Conversion Errors
 
@@ -391,7 +391,7 @@ Incomplete image files of all types (for example, `1.png.xps2img.tmp`) left in t
 - Serves as a frontend for the `xps2img` [command-line](#command-line-options) utility.
 - Fully supports xps2img [CLI](#command-line-options)/[GUI](#gui-command-line-options) command line.
 - Supports [batch mode](#batch-mode).
-- Allows resuming conversion via the **Convert** drop-down menu **Resume** item (only if no [options](#command-line-options) and/or [GUI options](#gui-command-line-options) were changed).
+- Allows resuming conversion via the **Convert** drop-down menu **Resume** item (if [applicable](#conversion)).
 - Allows removing converted images via the **Convert** drop-down menu **Delete Images** item.
 - Supports post-conversion [actions](#after-conversion).
 
@@ -476,7 +476,9 @@ Use the full executable path in the command line. On by default.
 #### Conversion
 
 > [!NOTE]
-> Resume is applicable only if no [parameters/options](#command-line-options) and/or [GUI options](#gui-command-line-options) were changed.
+> Resume is applicable only if no [parameters/options](#command-line-options) and/or [GUI options](#gui-command-line-options) were changed, except for [Profile](#profile), [After Conversion](#after-conversion), [Processors](#processors), [Processors Priority](#processors-priority), [Ignore Existing Images](#ignore-existing-images) and [Ignore Conversion Errors](#ignore-conversion-errors).
+>
+> If [Profile](#profile) was changed, only the pages converted after resuming use the new profile, so image quality might differ between pages. To convert all pages with the new profile, turn off [Ignore Existing Images](#ignore-existing-images) and use the **Convert** popup menu item.
 
 ##### Always Resume
 
@@ -523,7 +525,7 @@ Update check interval. Monthly by default.
 - Use [Image Pixel Format](#image-pixel-format) to specify the image color depth.
 - [First Page Index](#first-page-index) is the number of the first page of the document body. Useful for synchronizing image names with book page numbers.
 - Document [Processors](#processors) speed up document processing by up to the number of CPUs.
-- If conversion could not be performed due to insufficient memory, try to reduce [Processors](#processors)/[Image DPI](#image-dpi)/[Image Size](#image-size), or choose a lower quality [Profile](#profile).
+- If conversion could not be performed due to insufficient memory, try to reduce [Processors](#processors)/[Image DPI](#image-dpi)/[Image Size](#image-size), or choose a lower quality [Profile](#profile). Changing Processors and/or Profile does not prevent [resuming](#conversion) the conversion.
 - [Ignore Existing Images](#ignore-existing-images) skips page conversion if the image already exists.
 - [Ignore Conversion Errors](#ignore-conversion-errors) lets the conversion complete regardless of errors. Failed pages will be reported at the end.
 - Use the [Convert popup menu](#gui-frontend) to restart the conversion regardless of resume status.

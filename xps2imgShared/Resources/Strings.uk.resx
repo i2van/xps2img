@@ -707,8 +707,8 @@ Syntax:
     <comment>Ignore Existing Images</comment>
   </data>
   <data name="Options_IgnoreExistingDescription" xml:space="preserve">
-    <value>Не перезаписувати наявні зображення. За замовчуванням вимкнено. Опцію буде повернуто в початковий стан у випадку зміни будь-якої опції зображення.</value>
-    <comment>Do not overwrite existing images. Off by default. Will be reset if any image-related option is changed.</comment>
+    <value>Не перезаписувати наявні зображення. За замовчуванням вимкнено. Опцію буде повернуто в початковий стан у випадку зміни будь-якої опції зображення, крім профілю та коротких розширень файлів зображень.</value>
+    <comment>Do not overwrite existing images. Off by default. Will be reset if any image-related option other than Profile and Shorten Image Extension is changed.</comment>
   </data>
   <data name="Options_IgnoreExistingCmdDescription" xml:space="preserve">
     <value>Не перезаписувати наявні зображення</value>

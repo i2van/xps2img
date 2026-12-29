@@ -708,8 +708,8 @@ Syntax:
     <comment>Ignore Existing Images</comment>
   </data>
   <data name="Options_IgnoreExistingDescription" xml:space="preserve">
-    <value>Do not overwrite existing images. Off by default. Will be reset if any image-related option is changed.</value>
-    <comment>Do not overwrite existing images. Off by default. Will be reset if any image-related option is changed.</comment>
+    <value>Do not overwrite existing images. Off by default. Will be reset if any image-related option other than Profile and Shorten Image Extension is changed.</value>
+    <comment>Do not overwrite existing images. Off by default. Will be reset if any image-related option other than Profile and Shorten Image Extension is changed.</comment>
   </data>
   <data name="Options_IgnoreExistingCmdDescription" xml:space="preserve">
     <value>Do not overwrite existing images</value>

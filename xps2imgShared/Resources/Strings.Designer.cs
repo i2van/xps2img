@@ -579,7 +579,7 @@ namespace Xps2Img.Shared.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Do not overwrite existing images. Off by default. Will be reset if any image-related option is changed..
+        ///   Looks up a localized string similar to Do not overwrite existing images. Off by default. Will be reset if any image-related option other than Profile and Shorten Image Extension is changed..
         /// </summary>
         public static string Options_IgnoreExistingDescription {
             get {
