@@ -38,6 +38,17 @@ public sealed partial class Converter : IDisposable
         {
             throw new ConversionCancelledException();
         }
+
+        CheckIfDisposed();
+    }
+
+    // Converter might be disposed by the callback.
+    private void CheckIfDisposed()
+    {
+        if (_disposed)
+        {
+            throw new ConversionCancelledException();
+        }
     }
 
     private Converter(string xpsFileName, Func<bool>? cancelConversionFunc, bool useWorkerThread)
@@ -128,20 +139,41 @@ public sealed partial class Converter : IDisposable
         ConverterState.ActivePageIndex++;
 
         _mediator.FireOnProgress(new ProgressEventArgs(fileName, ConverterState));
+
+        CheckIfDisposed();
     }
+
+    private volatile bool _isConverting;
+
+    // Pages of the failed conversions are not counted.
+    private int _convertedPages;
 
     public void Convert(Parameters parameters)
     {
-        if (_disposed)
+        // Might be called by event handler.
+        if (Interlocked.Exchange(ref _isConverting, true))
         {
-            throw new ObjectDisposedException(null, Resources.Strings.DocumentIsClosed);
+            throw new InvalidOperationException();
         }
 
-        _mediator.Convert(
-            () => ConvertInternal(parameters),
-            args => OnProgress?.Invoke(this, args),
-            args => OnError?.Invoke(this, args)
-        );
+        try
+        {
+            // Previous conversion might be finished by disposing the converter, so should be checked after it.
+            if (_disposed)
+            {
+                throw new ObjectDisposedException(null, Resources.Strings.DocumentIsClosed);
+            }
+
+            _mediator.Convert(
+                () => ConvertInternal(parameters),
+                args => OnProgress?.Invoke(this, args),
+                args => OnError?.Invoke(this, args)
+            );
+        }
+        finally
+        {
+            _isConverting = false;
+        }
     }
 
     // ReSharper disable once MemberCanBePrivate.Global
@@ -176,6 +208,7 @@ public sealed partial class Converter : IDisposable
         using (new DisposableAction(() => _mediator.RequestStop()))
         {
             ConverterParameters = parameters;
+            ConverterState.ActivePageIndex = _convertedPages;
 
             CheckIfCancelled();
 
@@ -210,6 +243,8 @@ public sealed partial class Converter : IDisposable
             }
 
             PostClean(parameters, outputDir);
+
+            _convertedPages = ConverterState.ActivePageIndex;
         }
     }
 
@@ -266,6 +301,8 @@ public sealed partial class Converter : IDisposable
             }
 
             _mediator.FireOnError(new ErrorEventArgs(ex));
+
+            CheckIfDisposed();
         }
     }
 
@@ -493,7 +530,7 @@ public sealed partial class Converter : IDisposable
         }
     }
 
-    private bool _disposed;
+    private volatile bool _disposed;
 
     private void DisposeInternal()
     {

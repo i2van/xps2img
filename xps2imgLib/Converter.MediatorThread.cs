@@ -16,10 +16,12 @@ public partial class Converter
         private Action _actionDispose = null!;
         private Thread _converterThread = null!;
 
-        private Action? _currentAction;
+        private volatile Action? _currentAction;
         private Exception? _exception;
 
-        private bool _isDisposing;
+        private volatile bool _isDisposing;
+        private volatile bool _isCompleted;
+        private bool _isEventHandlerFailed;
 
         public void Init(Action actionCreate, Action actionDispose)
         {
@@ -36,20 +38,26 @@ public partial class Converter
 
         private void WorkerThread()
         {
-            while (true)
+            var isDisposed = false;
+
+            while (!isDisposed)
             {
                 try
                 {
                     _exception = null;
 
-                    if (IsStopRequested)
+                    // Stop request might be overwritten by the conversion being started by another thread.
+                    if (_isDisposing || IsStopRequested)
                     {
+                        // Dispose action fails as well if WPF can't be loaded, it should not be repeated.
+                        isDisposed = true;
                         _actionDispose();
                         Dispatcher.CurrentDispatcher.InvokeShutdown();
-                        return;
+                        continue;
                     }
 
                     _currentAction();
+                    _isCompleted = true;
                     SwitchToMainAndWait();
                 }
                 catch (Exception ex)
@@ -57,12 +65,15 @@ public partial class Converter
                     _exception = ex;
 
                     // Main thread waits for this thread to finish.
-                    if (!_isDisposing)
+                    if (!_isDisposing && !isDisposed)
                     {
                         SwitchToMainAndWait();
                     }
                 }
             }
+
+            // Conversion might still wait for this thread if converter is disposed by event handler.
+            SwitchToMain();
         }
 
         private void WaitForWorker()
@@ -72,15 +83,10 @@ public partial class Converter
             var ex = _exception;
             _exception = null;
 
-            if (ex is null)
+            if (ex is not null)
             {
-                return;
+                throw ex;
             }
-
-            RequestStop();
-            SwitchToWorker();
-
-            throw ex;
         }
 
         private void SwitchToWorker() =>
@@ -98,6 +104,7 @@ public partial class Converter
         public void Convert(Action convertAction, Action<ProgressEventArgs> fireProgress, Action<ErrorEventArgs> fireError)
         {
             _exception = null;
+            _isCompleted = false;
             _currentAction = convertAction;
 
             while (true)
@@ -105,14 +112,39 @@ public partial class Converter
                 SwitchToWorker();
                 WaitForWorker();
 
-                if (IsStopRequested)
+                // Completed conversion is not cancelled if converter is disposed by another thread right after it.
+                if (_isCompleted)
                 {
                     break;
                 }
 
-                FireIfNotNull(_progressEventArgs, fireProgress);
-                FireIfNotNull(_errorEventArgs, fireError);
+                if (_isDisposing)
+                {
+                    throw new ConversionCancelledException();
+                }
+
+                try
+                {
+                    FireIfNotNull(_progressEventArgs, fireProgress);
+                    FireIfNotNull(_errorEventArgs, fireError);
+                }
+                catch
+                {
+                    CancelConversion();
+                    throw;
+                }
             }
+        }
+
+        // Otherwise the next conversion would continue this one.
+        private void CancelConversion()
+        {
+            _isEventHandlerFailed = true;
+
+            SwitchToWorker();
+            _workerEvent.WaitOne();
+
+            _isEventHandlerFailed = false;
         }
 
         public void RequestStop() =>
@@ -155,7 +187,7 @@ public partial class Converter
         {
             SwitchToMainAndWait();
 
-            if (_isDisposing)
+            if (_isDisposing || _isEventHandlerFailed)
             {
                 throw new ConversionCancelledException();
             }
@@ -176,13 +208,17 @@ public partial class Converter
             RequestStop();
             SwitchToWorker();
 
-            try
+            // Thread can't wait for itself if converter is disposed by cancellation callback, it finishes on its own then.
+            if (Thread.CurrentThread != _converterThread)
             {
-                _converterThread.Join();
-            }
-            catch
-            {
-                // ignored
+                try
+                {
+                    _converterThread.Join();
+                }
+                catch
+                {
+                    // ignored
+                }
             }
 
             GC.SuppressFinalize(this);

@@ -406,6 +406,154 @@ public sealed class OxpsTests
     }
 
     [Test]
+    [Arguments(false, false)]
+    [Arguments(false, true)]
+    [Arguments(true, false)]
+    [Arguments(true, true)]
+    public async Task Converter_CancelsConversionIfDisposedByCallback(bool isCancelConversionFunc, bool useWorkerThread)
+    {
+        using var folder = new TempFolder();
+
+        var fileName = folder.CreateDocument("document.xps", Xps, CompatibilityPage, CompatibilityPage);
+        var outputDir = folder.CreateImages("1.png", "2.png");
+
+        // Without the worker thread document is opened and converted by the calling thread, which should be STA.
+        await Assert.That(() => Task.Run(() => StaThread.Run(ConvertAndDispose)).WaitAsync(TimeSpan.FromSeconds(30))).Throws<ConversionCancelledException>();
+
+        // Progress is reported after the image is deleted.
+        await Assert.That(folder.GetImages()).IsEqualTo(isCancelConversionFunc ? "1.png,2.png" : "2.png");
+
+        bool ConvertAndDispose()
+        {
+            Converter? disposedConverter = null;
+
+            using var converter = Converter.Create(fileName, () =>
+            {
+                DisposeIf(isCancelConversionFunc);
+                return false;
+            }, useWorkerThread);
+
+            disposedConverter = converter;
+
+            converter.OnProgress += delegate { DisposeIf(!isCancelConversionFunc); };
+
+            var parameters = CreateParameters(converter, outputDir);
+
+            parameters.BaseImageName = string.Empty;
+            parameters.Clean = true;
+
+            converter.Convert(parameters);
+
+            return true;
+
+            void DisposeIf(bool condition)
+            {
+                if (condition)
+                {
+                    disposedConverter?.Dispose();
+                }
+            }
+        }
+    }
+
+    [Test]
+    public async Task Converter_RejectsConversionStartedByEventHandler()
+    {
+        using var folder = new TempFolder();
+
+        using var converter = Converter.Create(folder.CreateDocument("document.xps", Xps, CompatibilityPage));
+
+        var parameters = CreateParameters(converter, folder.CreateImages());
+
+        parameters.BaseImageName = string.Empty;
+
+        var isNested = true;
+
+        converter.OnProgress += delegate
+        {
+            if (isNested)
+            {
+                isNested = false;
+                converter.Convert(parameters);
+            }
+        };
+
+        await Assert.That(() => ConvertAsync(converter, parameters)).Throws<InvalidOperationException>();
+        await Assert.That(folder.GetImages()).IsEqualTo(string.Empty);
+
+        await ConvertAsync(converter, parameters);
+
+        await Assert.That(folder.GetImages()).IsEqualTo("1.png");
+    }
+
+    [Test]
+    public async Task Converter_ConvertsAfterFailure()
+    {
+        using var folder = new TempFolder();
+
+        using var converter = Converter.Create(folder.CreateDocument("document.xps", Xps, CompatibilityPage));
+
+        var parameters = CreateParameters(converter, folder.CreateImages());
+
+        parameters.BaseImageName = string.Empty;
+        parameters.PageCrop = (PageCrop)42;
+
+        // Timeout should not be taken for the failure.
+        var exception = await Assert.That(() => ConvertAsync(converter, parameters)).Throws<Exception>();
+
+        await Assert.That(exception is TimeoutException).IsFalse();
+
+        parameters.PageCrop = PageCrop.None;
+
+        await ConvertAsync(converter, parameters);
+
+        await Assert.That(folder.GetImages()).IsEqualTo("1.png");
+        await Assert.That(converter.ConverterState.ActivePageIndex).IsEqualTo(1);
+    }
+
+    [Test]
+    [Arguments(false)]
+    [Arguments(true)]
+    public async Task Converter_ConvertsAfterEventHandlerFailure(bool isErrorHandler)
+    {
+        using var folder = new TempFolder();
+
+        using var converter = Converter.Create(folder.CreateDocument("document.xps", Xps, CompatibilityPage, CompatibilityPage));
+
+        var isFailing = true;
+
+        converter.OnProgress += delegate { ThrowIf(!isErrorHandler); };
+        converter.OnError    += delegate { ThrowIf(isErrorHandler); };
+
+        var parameters = CreateParameters(converter, folder.CreateImages());
+
+        parameters.BaseImageName = "old";
+        parameters.IgnoreErrors = true;
+        parameters.PageCrop = isErrorHandler ? (PageCrop)42 : PageCrop.None;
+
+        await Assert.That(() => ConvertAsync(converter, parameters)).Throws<InvalidOperationException>();
+
+        isFailing = false;
+
+        var newParameters = CreateParameters(converter, parameters.OutputDir!);
+
+        newParameters.BaseImageName = "new";
+
+        await ConvertAsync(converter, newParameters);
+
+        await Assert.That(folder.GetImages()).IsEqualTo("new1.png,new2.png");
+        await Assert.That(converter.ConverterState.ActivePageIndex).IsEqualTo(2);
+
+        void ThrowIf(bool condition)
+        {
+            if (isFailing && condition)
+            {
+                throw new InvalidOperationException();
+            }
+        }
+    }
+
+    [Test]
     public async Task Converter_WritesImagesWithLongNames()
     {
         using var folder = new TempFolder();
@@ -524,6 +672,10 @@ public sealed class OxpsTests
         await Assert.That(document.ToString(SaveOptions.DisableFormatting))
             .IsEqualTo($"""<FixedPage xmlns="{Xps}" xmlns:x="{Xps}/resourcedictionary-key"><Glyphs x:Key="1" UnicodeString="{Oxps}" /></FixedPage>""");
     }
+
+    // Fails instead of waiting forever if converter threads are deadlocked.
+    private static Task ConvertAsync(Converter converter, Converter.Parameters parameters) =>
+        Task.Run(() => converter.Convert(parameters)).WaitAsync(TimeSpan.FromSeconds(30));
 
     private static Converter.Parameters CreateParameters(Converter converter, string outputDir) => new Converter.Parameters
     {
