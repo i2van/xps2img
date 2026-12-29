@@ -340,9 +340,6 @@ public partial class MainForm
         UpdateCategoryReset();
     }
 
-    private void ClassicLookChanged(Preferences preferences) =>
-        settingsPropertyGrid.ModernLook = !preferences.ClassicLook;
-
     private void AlwaysResumeChanged(Preferences preferences)
     {
         _activeAlwaysResume = preferences.AlwaysResume;
@@ -364,7 +361,7 @@ public partial class MainForm
         {
             using (new DisposableActions(() => _activeAlwaysResume = null, () => _useFullExePath = null))
             {
-                using (var preferencesForm = new PreferencesForm(_preferences, Model, ClassicLookChanged, AlwaysResumeChanged, UseFullExePathChanged) { PreferencesPropertySort = _preferencesPropertySort })
+                using (var preferencesForm = new PreferencesForm(_preferences, Model, ApplyClassicLook, AlwaysResumeChanged, UseFullExePathChanged) { PreferencesPropertySort = _preferencesPropertySort })
                 {
                     var dialogResult = preferencesForm.ShowDialog(this);
 

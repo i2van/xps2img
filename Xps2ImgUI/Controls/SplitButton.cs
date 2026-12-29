@@ -14,6 +14,9 @@ internal sealed class SplitButton : Button
     private static readonly int BorderSize = SystemInformation.Border3DSize.Width*2;
     private static readonly int SplitSectionWidth = BorderSize*3 + 2 | 1;
 
+    // Never shown: describes the bar for the toolbar renderer.
+    private readonly ToolStripSeparator _splitBar = new() { AutoSize = false };
+
     private bool _skipNextOpen;
     private Rectangle _dropDownRectangle;
     private bool _showSplit;
@@ -74,6 +77,16 @@ internal sealed class SplitButton : Button
         }
     }
 
+    /// <summary>
+    /// Toolbar renderer to draw the vertical bar and the arrow like.
+    /// </summary>
+    [Browsable(false)]
+    [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
+    public Func<ToolStripRenderer?>? ToolStripRendererGetter { get; set; }
+
+    private ToolStripRenderer ToolStripRenderer =>
+        ToolStripRendererGetter?.Invoke() ?? ToolStripManager.Renderer;
+
     [DefaultValue(false)]
     public bool ShowSplit
     {
@@ -103,6 +116,16 @@ internal sealed class SplitButton : Button
     }
 
     #endregion Properties
+
+    protected override void Dispose(bool disposing)
+    {
+        if (disposing)
+        {
+            _splitBar.Dispose();
+        }
+
+        base.Dispose(disposing);
+    }
 
     protected override bool IsInputKey(Keys keyData)
     {
@@ -295,34 +318,16 @@ internal sealed class SplitButton : Button
                           bounds.Width - /*_dropDownRectangle.Width -*/ internalBorder - 2,
                           bounds.Height - internalBorder * 2 + 2);
 
-        // Button shadow is barely visible on the dark button.
-        var splitPen = Application.IsDarkModeEnabled && Enabled ? SystemPens.GrayText : SystemPens.ButtonShadow;
-
-        //bool drawSplitLine = (State == PushButtonState.Hot || State == PushButtonState.Pressed || !Application.RenderWithVisualStyles);
-
-
         if (RightToLeft == RightToLeft.Yes)
         {
             _dropDownRectangle.X = bounds.Left + 1;
             focusRect.X = _dropDownRectangle.Right;
 
-            //if (drawSplitLine)
-            {
-                // draw two lines at the edge of the dropdown button
-                g.DrawLine(splitPen, bounds.Left + SplitSectionWidth, BorderSize, bounds.Left + SplitSectionWidth, bounds.Bottom - BorderSize);
-                if (!Application.IsDarkModeEnabled)
-                    g.DrawLine(SystemPens.ButtonFace, bounds.Left + SplitSectionWidth + 1, BorderSize, bounds.Left + SplitSectionWidth + 1, bounds.Bottom - BorderSize);
-            }
+            DrawSplitBar(g, bounds.Left + SplitSectionWidth);
         }
         else
         {
-            //if (drawSplitLine)
-            {
-                // draw two lines at the edge of the dropdown button
-                g.DrawLine(splitPen, bounds.Right - SplitSectionWidth, BorderSize, bounds.Right - SplitSectionWidth, bounds.Bottom - BorderSize);
-                if (!Application.IsDarkModeEnabled)
-                    g.DrawLine(SystemPens.ButtonFace, bounds.Right - SplitSectionWidth - 1, BorderSize, bounds.Right - SplitSectionWidth - 1, bounds.Bottom - BorderSize);
-            }
+            DrawSplitBar(g, bounds.Right - SplitSectionWidth);
         }
 
         // Draw an arrow in the correct location
@@ -336,6 +341,30 @@ internal sealed class SplitButton : Button
         {
             ControlPaint.DrawFocusRectangle(g, focusRect);
         }
+    }
+
+    private void DrawSplitBar(Graphics g, int x)
+    {
+        const int barWidth = 6;
+
+        _splitBar.Size = new Size(barWidth, Height);
+        _splitBar.RightToLeft = RightToLeft;
+
+        var renderer = ToolStripRenderer;
+
+        // The line next to the arrow is barely visible on the light button only, so the dark bar is moved away from the arrow.
+        if (Application.IsDarkModeEnabled && renderer is ToolStripProfessionalRenderer)
+        {
+            x += RightToLeft == RightToLeft.Yes ? 1 : -1;
+        }
+
+        var graphicsState = g.Save();
+
+        // Renderer draws the bar in the middle of the separator located at the origin.
+        g.TranslateTransform(x - barWidth / 2, 0);
+        renderer.DrawSeparator(new ToolStripSeparatorRenderEventArgs(g, _splitBar, vertical: true));
+
+        g.Restore(graphicsState);
     }
 
     // Button renderer supports light theme only.
@@ -403,6 +432,19 @@ internal sealed class SplitButton : Button
 
     private void PaintArrow(Graphics g, Rectangle dropDownRect)
     {
+        // Classic toolbar has the arrow drawn by the theme, except for dark mode and right-to-left layout.
+        if (ToolStripRenderer is ToolStripSystemRenderer && Application.RenderWithVisualStyles && !Application.IsDarkModeEnabled && RightToLeft != RightToLeft.Yes)
+        {
+            var arrowElement = Enabled ? VisualStyleElement.ToolBar.SplitButtonDropDown.Normal : VisualStyleElement.ToolBar.SplitButtonDropDown.Disabled;
+            if (VisualStyleRenderer.IsElementDefined(arrowElement))
+            {
+                // Center the arrow between the bar and the button border.
+                dropDownRect.X--;
+                new VisualStyleRenderer(arrowElement).DrawBackground(g, dropDownRect);
+                return;
+            }
+        }
+
         var middle = new Point(dropDownRect.Left + dropDownRect.Width / 2, dropDownRect.Top + dropDownRect.Height / 2);
 
         //if the width is odd - favor pushing it over one pixel right.

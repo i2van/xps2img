@@ -4,6 +4,7 @@ using System.Windows.Forms;
 using Xps2Img.Shared.Utils.UI;
 
 using Xps2ImgUI.Model;
+using Xps2ImgUI.Settings;
 using Xps2ImgUI.Utils.UI;
 using Xps2ImgUI.Utils.UI.Taskbar;
 
@@ -231,7 +232,8 @@ public partial class MainForm
 
     private void ApplyPreferences(bool byUser = false)
     {
-        settingsPropertyGrid.ModernLook = !_preferences.ClassicLook;
+        ApplyClassicLook(_preferences);
+
         settingsPropertyGrid.AllowAutoComplete = _preferences.AutoCompleteFilenames;
 
         convertContextMenuStrip.RenderMode = settingsPropertyGrid.ContextMenuStripRenderMode;
@@ -248,6 +250,14 @@ public partial class MainForm
         }
 
         UpdateCommandLine(byUser && canResume);
+    }
+
+    private void ApplyClassicLook(Preferences preferences)
+    {
+        settingsPropertyGrid.ModernLook = !preferences.ClassicLook;
+
+        // Its vertical bar is drawn by the property grid toolbar renderer.
+        convertButton.Invalidate();
     }
 
     // Option is turned on if either command line (settings file) or preferences have it. Batch uses command line only.
