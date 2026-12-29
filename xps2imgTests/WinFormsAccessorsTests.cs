@@ -254,6 +254,18 @@ public sealed class WinFormsAccessorsTests
         await Assert.That(indent).IsGreaterThan(0);
     }
 
+    private readonly record struct RowHeight(int Expected, int Actual);
+
+    [Test]
+    public async Task GetRowHeight_ReturnsHeightOfTheCell()
+    {
+        var height = WithGrid(static form =>
+            new RowHeight(WinFormsAccessors.GetRectangle(form.View, 1, ValueColumn).Height, WinFormsAccessors.GetRowHeight(form.View)));
+
+        await Assert.That(height.Actual).IsGreaterThan(0);
+        await Assert.That(height.Actual).IsEqualTo(height.Expected);
+    }
+
     [Test]
     public async Task EnsurePendingChangesCommitted_SucceedsWithoutChanges()
     {

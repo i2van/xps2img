@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Runtime.ExceptionServices;
 using System.Threading;
+using System.Windows.Forms;
 
 namespace Xps2ImgTests;
 
@@ -13,14 +14,20 @@ internal static class StaThread
 
         var thread = new Thread(() =>
         {
+            // Otherwise WinForms shows the error dialog for exceptions in window messages, so the test never ends.
+            Application.ThreadException += (_, e) => SetException(e.Exception);
+
             try
             {
                 result = func();
             }
             catch (Exception ex)
             {
-                exception = ExceptionDispatchInfo.Capture(ex);
+                SetException(ex);
             }
+
+            void SetException(Exception ex) =>
+                exception ??= ExceptionDispatchInfo.Capture(ex);
         });
 
         thread.SetApartmentState(ApartmentState.STA);
