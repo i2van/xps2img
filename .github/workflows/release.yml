@@ -72,6 +72,4 @@ jobs:
         }
         $missing = @($assets | Where-Object { -not (Test-Path $_ -PathType Leaf) })
         if ($missing) { throw "Not found: $($missing -join ', ')" }
-        $previous = gh release list --json tagName,isLatest --jq '.[] | select(.isLatest) | .tagName'
-        $notes = if ($previous) { "**Full Changelog**: https://github.com/$env:GH_REPO/compare/$previous...$env:VERSION" } else { '' }
-        gh release create $env:VERSION $assets --target $env:GITHUB_SHA --title $env:VERSION --notes $notes
+        gh release create $env:VERSION $assets --target $env:GITHUB_SHA --title $env:VERSION --generate-notes
