@@ -30,6 +30,12 @@ namespace Xps2ImgUI;
 
 public sealed partial class MainForm : Form, IFormLocalization, ISettings
 {
+    // All rows are shown without scroll bar.
+    private const int GridRows = 25;
+
+    // Client and auto scale widths from the designer. Actual client width might be limited by the screen on start.
+    private const float ClientWidthInFontUnits = 720f / 6;
+
     public MainForm()
     {
         InitializeComponent();
@@ -49,7 +55,7 @@ public sealed partial class MainForm : Form, IFormLocalization, ISettings
         settingsPropertyGrid.ResetGroupCallback = PropertyGridResetGroupCallback;
 
         this.EnableFormLocalization();
-        settingsPropertyGrid.AdjustHeight(this, 25);
+        settingsPropertyGrid.DpiLayoutRestored += delegate { FitSize(); };
     }
 
     private void OnSessionSwitch(object? sender, SessionSwitchEventArgs e)
@@ -210,6 +216,9 @@ public sealed partial class MainForm : Form, IFormLocalization, ISettings
         }
         this.StopFlashing();
         base.OnActivated(e);
+
+        // Size is not adjusted while the window is minimized.
+        BeginInvoke(FitSize);
     }
 
     protected override void OnFormClosing(FormClosingEventArgs e)
@@ -279,6 +288,25 @@ public sealed partial class MainForm : Form, IFormLocalization, ISettings
             RegisterIdleHandler(BatchLaunchIdle);
         }
         base.OnShown(e);
+
+        _isShown = true;
+        FitSize();
+    }
+
+    private bool _isShown;
+    private bool _isMoving;
+
+    protected override void OnResizeBegin(EventArgs e)
+    {
+        _isMoving = true;
+        base.OnResizeBegin(e);
+    }
+
+    protected override void OnResizeEnd(EventArgs e)
+    {
+        base.OnResizeEnd(e);
+        _isMoving = false;
+        FitSize();
     }
 
     private const uint WmProgress = Win32Utils.Messages.WM_APP + 1;
@@ -319,7 +347,7 @@ public sealed partial class MainForm : Form, IFormLocalization, ISettings
         // Low-order four bits are used by the system.
         if (m.Msg == Win32Utils.Messages.WM_SYSCOMMAND && (m.WParam.GetInt() & 0xFFF0) == Win32Utils.Consts.SC_RESTORE && WindowState == FormWindowState.Normal)
         {
-            CenterToCurrentScreen();
+            RestoreSizeAndCenter();
             return;
         }
 
@@ -333,14 +361,56 @@ public sealed partial class MainForm : Form, IFormLocalization, ISettings
         }
     }
 
+    // All grid rows are shown if there is enough room, otherwise grid is reduced to keep the buttons visible.
+    private Size GetIntendedSize(Rectangle workingArea)
+    {
+        var clientWidth = (int)Math.Round(ClientWidthInFontUnits * CurrentAutoScaleDimensions.Width);
+
+        return new Size(
+            Math.Min(Width - ClientSize.Width + clientWidth, workingArea.Width),
+            Math.Min(settingsPropertyGrid.GetFormHeight(this, GridRows), workingArea.Height));
+    }
+
+    // Size depends on DPI and working area of the current display.
+    private void FitSize()
+    {
+        // Size set while the window is being dragged is reset by the system.
+        if (!_isShown || _isMoving || WindowState != FormWindowState.Normal)
+        {
+            return;
+        }
+
+        var workingArea = Screen.FromControl(this).WorkingArea;
+        var size = GetIntendedSize(workingArea);
+
+        if (size != Size)
+        {
+            Bounds = new Rectangle(
+                new Point(
+                    Math.Max(workingArea.Left, Math.Min(Left, workingArea.Right - size.Width)),
+                    Math.Max(workingArea.Top, Math.Min(Top, workingArea.Bottom - size.Height))),
+                size);
+        }
+    }
+
     // CenterToParent uses the screen with the mouse pointer, which might be another one if system menu is used from keyboard.
-    private void CenterToCurrentScreen()
+    private void RestoreSizeAndCenter()
     {
         var workingArea = Screen.FromControl(this).WorkingArea;
+        var size = GetIntendedSize(workingArea);
+        var dpi = DeviceDpi;
 
-        Location = new Point(
-            Math.Max(workingArea.X, workingArea.X + (workingArea.Width - Width) / 2),
-            Math.Max(workingArea.Y, workingArea.Y + (workingArea.Height - Height) / 2));
+        Bounds = new Rectangle(
+            new Point(
+                workingArea.X + (workingArea.Width - size.Width) / 2,
+                workingArea.Y + (workingArea.Height - size.Height) / 2),
+            size);
+
+        // Window across the screens might have had DPI of another one. Grid layout is restored asynchronously.
+        if (DeviceDpi != dpi)
+        {
+            BeginInvoke(RestoreSizeAndCenter);
+        }
     }
 
     private bool IsShutdownConfirmed()
@@ -446,10 +516,7 @@ public sealed partial class MainForm : Form, IFormLocalization, ISettings
             }
 
             settingsSplitContainer.Panel2Collapsed = !value;
-            if (WindowState == FormWindowState.Normal)
-            {
-                Height += (commandLineTextBorder.Height + settingsSplitContainer.SplitterWidth)*(value ? 1 : -1);
-            }
+            FitSize();
         }
     }
 

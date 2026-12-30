@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections;
+using System.Drawing;
 using System.IO;
 using System.Linq;
 using System.Reflection;
@@ -12,6 +13,7 @@ using Xps2Img.Shared.Progress;
 
 using Xps2ImgUI;
 using Xps2ImgUI.Model;
+using Xps2ImgUI.Settings;
 using Xps2ImgUI.Utils.UI;
 
 using ReturnCode = Xps2Img.Shared.CommandLine.CommandLine.ReturnCode;
@@ -143,8 +145,101 @@ public sealed class MainFormTests
         await Assert.That(GetStateAfter(static form => form.Model = new Xps2ImgModel(new UIOptions { SrcFile = NewFile, IgnoreExisting = true })))
             .IsEqualTo(new State(NewFile, IgnoreExisting: true, CanResume: false, IsOldTitle: false, HasElapsedTime: false, IsResetEnabled: true));
 
-    private readonly record struct Progress(bool IsInTitle, int Percent);
+    private static T WithShownForm<T>(FormWindowState windowState, Func<MainForm, T> func) =>
+        StaThread.Run(() =>
+        {
+            // Required option is not focused and updates are not checked.
+            using var form = new MainForm { Opacity = 0, ShowInTaskbar = false, WindowState = windowState };
+            form.Model = new Xps2ImgModel(new UIOptions { SrcFile = OldFile });
+            GetField<Preferences>(form, "_preferences").CheckForUpdates = Preferences.CheckInterval.Never;
 
+            form.Show();
+            Application.DoEvents(); // Size is adjusted when the form is shown.
+
+            var result = func(form);
+            form.Close();
+            return result;
+        });
+
+    private static Rectangle GetWorkingArea(Form form) =>
+        Screen.FromControl(form).WorkingArea;
+
+    private static void Restore(MainForm form) =>
+        Invoke(form, "WndProc", Message.Create(form.Handle, (int)Win32Utils.Messages.WM_SYSCOMMAND, Win32Utils.Consts.SC_RESTORE, IntPtr.Zero));
+
+    private static void EndMove(MainForm form) =>
+        Invoke(form, "OnResizeEnd", EventArgs.Empty);
+
+    private readonly record struct AdjustedSize(Size Expected, Size Actual, bool IsInWorkingArea);
+
+    [Test]
+    [Arguments(-100, -200, true)]
+    [Arguments(50, 50, true)]
+    [Arguments(-100, -200, false)]
+    [Arguments(50, 50, false)]
+    public async Task Size_IsAdjustedToDisplay(int widthDelta, int heightDelta, bool isRestored)
+    {
+        var size = WithShownForm(FormWindowState.Normal, form =>
+        {
+            var expected = form.Size;
+            form.Size += new Size(widthDelta, heightDelta);
+            (isRestored ? (Action<MainForm>)Restore : EndMove)(form);
+            return new AdjustedSize(expected, form.Size, GetWorkingArea(form).Contains(form.Bounds));
+        });
+
+        await Assert.That(size.Actual).IsEqualTo(size.Expected);
+        await Assert.That(size.IsInWorkingArea).IsTrue();
+    }
+
+    [Test]
+    public async Task Size_IsAdjustedAfterMinimizedStart()
+    {
+        var size = WithShownForm(FormWindowState.Minimized, static form =>
+        {
+            form.WindowState = FormWindowState.Normal;
+            form.Activate();
+            Application.DoEvents();
+
+            var actual = form.Size;
+            Restore(form);
+            return new AdjustedSize(form.Size, actual, GetWorkingArea(form).Contains(form.Bounds));
+        });
+
+        await Assert.That(size.Actual).IsEqualTo(size.Expected);
+    }
+
+    [Test]
+    [Arguments(true)]
+    [Arguments(false)]
+    public async Task AdjustedWindow_IsMovedInsideWorkingArea(bool isAtTopLeft)
+    {
+        const int offset = 50;
+
+        await Assert.That(WithShownForm(FormWindowState.Normal, form =>
+        {
+            var workingArea = GetWorkingArea(form);
+            form.Size -= new Size(100, 200);
+            form.Location = isAtTopLeft
+                ? new Point(workingArea.Left - offset, workingArea.Top - offset)
+                : new Point(workingArea.Right - form.Width + offset, workingArea.Bottom - form.Height + offset);
+            EndMove(form);
+            return workingArea.Contains(form.Bounds);
+        })).IsTrue();
+    }
+
+    [Test]
+    public async Task ShowCommandLine_KeepsWindowInWorkingArea() =>
+        await Assert.That(WithShownForm(FormWindowState.Normal, static form =>
+        {
+            Invoke(form, "set_IsCommandLineVisible", false);
+
+            var workingArea = GetWorkingArea(form);
+            form.Top = workingArea.Bottom - form.Height;
+            Invoke(form, "set_IsCommandLineVisible", true);
+            return workingArea.Contains(form.Bounds);
+        })).IsTrue();
+
+    private readonly record struct Progress(bool IsInTitle, int Percent);
     private readonly record struct ProgressState(Progress OnIgnoredError, Progress AfterIgnoredError, Progress OnCompletion, Progress AfterCompletion, Progress AfterFailure);
 
     [Test]

@@ -159,8 +159,11 @@ internal static class PropertyGridUtils
             void OnShown(object? sender, EventArgs e)
             {
                 form.Shown -= OnShown;
-                form.Height = form.Height - propertyGridEx.PropertyViewHeight + rows * (form.Font.Height + 3) + 2;
+                form.Height = propertyGridEx.GetFormHeight(form, rows);
             }
         }
+
+        public int GetFormHeight(Form form, int rows) =>
+            form.Height - propertyGridEx.PropertyViewHeight + rows * (form.Font.Height + 3) + 2;
     }
 }

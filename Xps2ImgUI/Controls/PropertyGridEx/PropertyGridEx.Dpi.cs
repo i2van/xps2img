@@ -22,6 +22,9 @@ internal partial class PropertyGridEx
     // UnsafeAccessor does not support fields of non-public types.
     private const BindingFlags InstanceNonPublic = BindingFlags.Instance | BindingFlags.NonPublic;
 
+    // Raised after DPI change when the grid and its parents have their final sizes.
+    public event EventHandler? DpiLayoutRestored;
+
     // Called on handle creation as well, before the first layout, but only if window DPI differs from the system one.
     protected override void RescaleConstantsForDpi(int deviceDpiOld, int deviceDpiNew)
     {
@@ -58,6 +61,8 @@ internal partial class PropertyGridEx
             UpdateLayout();
             SetMaxDropDownListHeight();
             MoveDropDownToGridDisplay();
+
+            DpiLayoutRestored?.Invoke(this, EventArgs.Empty);
         }
     }
 
