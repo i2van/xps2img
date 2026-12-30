@@ -35,7 +35,7 @@ Utility for converting [XPS](http://en.wikipedia.org/wiki/XML_Paper_Specificatio
 
 ## System Requirements
 
-- Windows 10 or later, x86, x64, or ARM64. Both [CLI](#command-line-options) and [GUI Frontend](#gui-frontend) are **Windows only**: they are built on WPF and Windows Forms.
+- Windows 10 or later, x86, x64, or ARM64. Both [CLI](#command-line-options) and [GUI Frontend](#gui-frontend) are **Windows only**.
 - No .NET installation is required: executables are self-contained. Keep the DLL files next to them.
 
 ## Command-line Options

@@ -35,7 +35,7 @@
 
 ## <a id="system-requirements"></a>Системні вимоги
 
-- Windows 10 або новіша, x86, x64 або ARM64. [Командний рядок](#command-line-options) та [графічний інтерфейс](#gui-frontend) працюють **тільки у Windows**, бо їх створено на основі WPF та Windows Forms.
+- Windows 10 або новіша, x86, x64 або ARM64. [Командний рядок](#command-line-options) та [графічний інтерфейс](#gui-frontend) працюють **тільки у Windows**.
 - Встановлювати .NET не потрібно: виконувані файли містять усе необхідне. Тримайте файли DLL поруч із ними.
 
 ## <a id="command-line-options"></a>Опції командного рядка
