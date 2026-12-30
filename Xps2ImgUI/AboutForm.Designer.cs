@@ -44,7 +44,7 @@
             // 
             this.closeButton.DialogResult = System.Windows.Forms.DialogResult.Cancel;
             this.closeButton.Dock = System.Windows.Forms.DockStyle.Right;
-            this.closeButton.Location = new System.Drawing.Point(229, 0);
+            this.closeButton.Location = new System.Drawing.Point(249, 0);
             this.closeButton.Name = "closeButton";
             this.closeButton.Size = new System.Drawing.Size(75, 23);
             this.closeButton.TabIndex = 0;
@@ -53,7 +53,7 @@
             // 
             // iconPictureBox
             // 
-            this.iconPictureBox.Location = new System.Drawing.Point(8, 17);
+            this.iconPictureBox.Location = new System.Drawing.Point(9, 17);
             this.iconPictureBox.Name = "iconPictureBox";
             this.iconPictureBox.Size = new System.Drawing.Size(48, 48);
             this.iconPictureBox.TabIndex = 1;
@@ -61,11 +61,13 @@
             // 
             // copyrightLabel
             // 
-            this.copyrightLabel.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.copyrightLabel.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
             this.copyrightLabel.ForeColor = System.Drawing.SystemColors.GrayText;
-            this.copyrightLabel.Location = new System.Drawing.Point(0, 0);
+            this.copyrightLabel.Location = new System.Drawing.Point(-1, 0);
             this.copyrightLabel.Name = "copyrightLabel";
-            this.copyrightLabel.Size = new System.Drawing.Size(229, 23);
+            this.copyrightLabel.Size = new System.Drawing.Size(246, 23);
             this.copyrightLabel.TabIndex = 1;
             this.copyrightLabel.Text = "copyrightLabel";
             this.copyrightLabel.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -77,7 +79,7 @@
             this.bottomPanel.Dock = System.Windows.Forms.DockStyle.Bottom;
             this.bottomPanel.Location = new System.Drawing.Point(8, 83);
             this.bottomPanel.Name = "bottomPanel";
-            this.bottomPanel.Size = new System.Drawing.Size(304, 23);
+            this.bottomPanel.Size = new System.Drawing.Size(324, 23);
             this.bottomPanel.TabIndex = 0;
             // 
             // siteLinkLabel
@@ -130,7 +132,7 @@
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.CancelButton = this.closeButton;
-            this.ClientSize = new System.Drawing.Size(320, 114);
+            this.ClientSize = new System.Drawing.Size(340, 114);
             this.Controls.Add(this.checkForUpdatesLinkLabel);
             this.Controls.Add(this.historyLinkLabel);
             this.Controls.Add(this.siteLinkLabel);
