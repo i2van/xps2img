@@ -8,6 +8,7 @@ using TKageyu.Utils;
 using Xps2Img.Shared.Localization.Forms;
 using Xps2Img.Shared.Utils.System;
 
+using Xps2ImgUI.Settings;
 using Xps2ImgUI.Utils.UI;
 
 namespace Xps2ImgUI;
@@ -42,7 +43,7 @@ internal sealed partial class AboutForm : Form, IFormLocalization
     public void UICultureChanged()
     {
         copyrightLabel.Text = AssemblyInfo.Copyright;
-        aboutLabel.Text = Resources.Strings.HelpAbout_Description;
+        aboutLabel.Text = SettingsManager.IsPortable ? Resources.Strings.HelpAbout_DescriptionPortable : Resources.Strings.HelpAbout_Description;
 
         Text = string.Format(Resources.Strings.HelpAbout_Title, Resources.Strings.WindowTitle, AssemblyInfo.AssemblyVersion);
 

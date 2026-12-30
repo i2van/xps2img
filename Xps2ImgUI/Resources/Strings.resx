@@ -805,6 +805,10 @@ Please restart the conversion.</comment>
     <value>XPS to Images Converter.</value>
     <comment>XPS to Images Converter.</comment>
   </data>
+  <data name="HelpAbout_DescriptionPortable" xml:space="preserve">
+    <value>XPS to Images Converter (portable).</value>
+    <comment>XPS to Images Converter (portable).</comment>
+  </data>
   <!-- ReSharper disable NotOverriddenInSpecificCulture -->
   <data name="SettingsManager_NamePartDpi" xml:space="preserve">
     <value>Dpi</value>

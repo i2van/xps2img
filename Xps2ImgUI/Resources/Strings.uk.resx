@@ -804,6 +804,10 @@ Please restart the conversion.</comment>
     <value>Перетворювач XPS у зображення.</value>
     <comment>XPS to Images Converter.</comment>
   </data>
+  <data name="HelpAbout_DescriptionPortable" xml:space="preserve">
+    <value>Перетворювач XPS у зображення (портативний).</value>
+    <comment>XPS to Images Converter (portable).</comment>
+  </data>
   <!-- ReSharper disable NotDeclaredInParentCulture -->
   <data name="PropertyGrid_ResetUIOptions_OutDir" xml:space="preserve">
     <value>папку призначення</value>

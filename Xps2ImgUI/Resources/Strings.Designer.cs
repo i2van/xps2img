@@ -496,6 +496,15 @@ namespace Xps2ImgUI.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to XPS to Images Converter (portable)..
+        /// </summary>
+        internal static string HelpAbout_DescriptionPortable {
+            get {
+                return ResourceManager.GetString("HelpAbout_DescriptionPortable", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to View Releases.
         /// </summary>
         internal static string HelpAbout_HistoryLinkLabel {
