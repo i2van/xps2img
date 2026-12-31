@@ -62,7 +62,7 @@ public partial class MainForm
             ShowCommandLine = IsCommandLineVisible,
             CommandLine = _preferences.AutoSaveSettings ? Model.FormatCommandLineForSave() : null,
             Preferences = _preferences,
-            MainFormState = GetFormState(this)
+            MainFormState = _isCenteringPending ? null : GetFormState(this)
         };
 
     public void SetSettings(object? serialized)

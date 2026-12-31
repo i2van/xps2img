@@ -145,11 +145,12 @@ public sealed class MainFormTests
         await Assert.That(GetStateAfter(static form => form.Model = new Xps2ImgModel(new UIOptions { SrcFile = NewFile, IgnoreExisting = true })))
             .IsEqualTo(new State(NewFile, IgnoreExisting: true, CanResume: false, IsOldTitle: false, HasElapsedTime: false, IsResetEnabled: true));
 
-    private static T WithShownForm<T>(FormWindowState windowState, Func<MainForm, T> func) =>
+    private static T WithShownForm<T>(FormWindowState windowState, Func<MainForm, T> func, Size sizeDelta = default) =>
         StaThread.Run(() =>
         {
             // Required option is not focused and updates are not checked.
             using var form = new MainForm { Opacity = 0, ShowInTaskbar = false, WindowState = windowState };
+            form.Size += sizeDelta;
             form.Model = new Xps2ImgModel(new UIOptions { SrcFile = OldFile });
             GetField<Preferences>(form, "_preferences").CheckForUpdates = Preferences.CheckInterval.Never;
 
@@ -207,6 +208,48 @@ public sealed class MainFormTests
 
         await Assert.That(size.Actual).IsEqualTo(size.Expected);
     }
+
+    private readonly record struct RestoredBounds(Rectangle Expected, Rectangle Actual);
+
+    [Test]
+    [Arguments(FormWindowState.Normal)]
+    [Arguments(FormWindowState.Minimized)]
+    public async Task WindowWithoutSavedLocation_IsCenteredOnStart(FormWindowState windowState)
+    {
+        var bounds = WithShownForm(windowState, static form =>
+        {
+            form.WindowState = FormWindowState.Normal;
+            form.Activate();
+            Application.DoEvents();
+
+            var actual = form.Bounds;
+            Restore(form);
+            return new RestoredBounds(form.Bounds, actual);
+        }, sizeDelta: new Size(-100, -200)); // Height might be limited by the small display, so width is adjusted as well.
+
+        await Assert.That(bounds.Actual).IsEqualTo(bounds.Expected);
+    }
+
+    [Test]
+    public async Task WindowMovedAfterMinimizedStart_IsNotCentered() =>
+        await Assert.That(WithShownForm(FormWindowState.Minimized, static form =>
+        {
+            // Messages are not processed, so the window is not centered before it is moved.
+            form.WindowState = FormWindowState.Normal;
+            Invoke(form, "OnResizeBegin", EventArgs.Empty);
+            var location = GetWorkingArea(form).Location;
+            form.Location = location;
+            EndMove(form);
+            Application.DoEvents();
+            return form.Location == location;
+        })).IsTrue();
+
+    [Test]
+    [Arguments(FormWindowState.Normal, true)]
+    [Arguments(FormWindowState.Minimized, false)]
+    public async Task WindowLocation_IsSavedOnlyAfterCentering(FormWindowState windowState, bool expected) =>
+        await Assert.That(WithShownForm(windowState, static form => ((MainForm.Settings)form.GetSettings()).MainFormState is not null))
+            .IsEqualTo(expected);
 
     [Test]
     [Arguments(true)]

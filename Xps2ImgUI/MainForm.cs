@@ -290,15 +290,18 @@ public sealed partial class MainForm : Form, IFormLocalization, ISettings
         base.OnShown(e);
 
         _isShown = true;
+        _isCenteringPending = StartPosition == FormStartPosition.CenterScreen;
         FitSize();
     }
 
     private bool _isShown;
+    private bool _isCenteringPending;
     private bool _isMoving;
 
     protected override void OnResizeBegin(EventArgs e)
     {
         _isMoving = true;
+        _isCenteringPending = false;
         base.OnResizeBegin(e);
     }
 
@@ -377,6 +380,14 @@ public sealed partial class MainForm : Form, IFormLocalization, ISettings
         // Size set while the window is being dragged is reset by the system.
         if (!_isShown || _isMoving || WindowState != FormWindowState.Normal)
         {
+            return;
+        }
+
+        // Window without saved location is centered by the system before its size is adjusted.
+        if (_isCenteringPending)
+        {
+            _isCenteringPending = false;
+            RestoreSizeAndCenter();
             return;
         }
 
