@@ -31,7 +31,7 @@ Utility for converting [XPS](http://en.wikipedia.org/wiki/XML_Paper_Specificatio
 - [Crops](#crop-white-margins) or [fits](#crop-white-margins) images.
 - Supports conversion [profiles](#profile).
 - Speeds up conversion by using multiple [document processors](#processors).
-- Adjusts the [GUI Frontend](#gui-frontend) window size to the current display. Use the window menu **Restore** item to center the window.
+- Adjusts the [GUI Frontend](#gui-frontend) window size to the current display. Use the window menu **Restore** item or double-click the window title to correct the window size and center the window.
 - Runs on [Windows](#system-requirements) only.
 
 ## System Requirements

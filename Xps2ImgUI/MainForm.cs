@@ -335,7 +335,7 @@ public sealed partial class MainForm : Form, IFormLocalization, ISettings
 
         if (m.Msg == Win32Utils.Messages.WM_NCLBUTTONDBLCLK && m.WParam.GetInt() == Win32Utils.Consts.HTCAPTION)
         {
-            CenterToParent();
+            RestoreSizeAndCenter();
         }
 
         // System disables Restore for the normal window each time system menu is shown.
