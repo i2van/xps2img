@@ -145,14 +145,14 @@ public sealed class MainFormTests
         await Assert.That(GetStateAfter(static form => form.Model = new Xps2ImgModel(new UIOptions { SrcFile = NewFile, IgnoreExisting = true })))
             .IsEqualTo(new State(NewFile, IgnoreExisting: true, CanResume: false, IsOldTitle: false, HasElapsedTime: false, IsResetEnabled: true));
 
-    private static T WithShownForm<T>(FormWindowState windowState, Func<MainForm, T> func, Size sizeDelta = default) =>
+    private static T WithShownForm<T>(FormWindowState windowState, Func<MainForm, T> func, Action<MainForm>? prepare = null) =>
         StaThread.Run(() =>
         {
             // Required option is not focused and updates are not checked.
             using var form = new MainForm { Opacity = 0, ShowInTaskbar = false, WindowState = windowState };
-            form.Size += sizeDelta;
             form.Model = new Xps2ImgModel(new UIOptions { SrcFile = OldFile });
             GetField<Preferences>(form, "_preferences").CheckForUpdates = Preferences.CheckInterval.Never;
+            prepare?.Invoke(form);
 
             form.Show();
             Application.DoEvents(); // Size is adjusted when the form is shown.
@@ -225,7 +225,128 @@ public sealed class MainFormTests
             var actual = form.Bounds;
             Restore(form);
             return new RestoredBounds(form.Bounds, actual);
-        }, sizeDelta: new Size(-100, -200)); // Height might be limited by the small display, so width is adjusted as well.
+        }, prepare: static form => form.Size -= new Size(100, 200)); // Height might be limited by the small display, so width is adjusted as well.
+
+        await Assert.That(bounds.Actual).IsEqualTo(bounds.Expected);
+    }
+
+    private const uint SW_SHOWNOACTIVATE = 4;
+    private const uint SW_MINIMIZE = 6;
+    private const uint SW_RESTORE = 9;
+
+    private static void ShowWindow(MainForm form, uint command)
+    {
+        ShowWindow(form.Handle, command);
+        Application.DoEvents();
+    }
+
+    private static void ShowWindowFromAnotherThread(MainForm form, uint command)
+    {
+        var handle = form.Handle;
+        var task = Task.Run(() => ShowWindow(handle, command));
+
+        while (!task.IsCompleted)
+        {
+            Application.DoEvents();
+        }
+
+        task.GetAwaiter().GetResult();
+        Application.DoEvents();
+    }
+
+    private static void ShowWindow(IntPtr handle, uint command) =>
+        typeof(Win32Utils).GetMethod("ShowWindow", BindingFlags.Static | BindingFlags.NonPublic)!.Invoke(null, [handle, command]);
+
+    [Test]
+    [MatrixDataSource]
+    public async Task MinimizedWindow_IsRestoredToIntendedBounds(
+        [Matrix(FormWindowState.Normal, FormWindowState.Minimized)] FormWindowState startState,
+        [Matrix(true, false)] bool hasSavedLocation,
+        [Matrix(true, false)] bool isCommandLineVisible,
+        [Matrix(SW_RESTORE, SW_SHOWNOACTIVATE)] uint showCommand)
+    {
+        var actual = WithShownForm(startState, form =>
+        {
+            ShowWindow(form, SW_MINIMIZE);
+            ShowWindow(form, showCommand);
+            return form.Bounds;
+        }, Prepare);
+
+        var expected = WithShownForm(FormWindowState.Normal, form =>
+        {
+            // Window is centered on the display with the mouse pointer, which might be moved to another one.
+            form.Location = Screen.FromRectangle(actual).WorkingArea.Location;
+            Application.DoEvents();
+            Restore(form);
+            Application.DoEvents();
+            return hasSavedLocation ? new Rectangle(GetWorkingArea(form).Location, form.Size) : form.Bounds;
+        }, Prepare);
+
+        await Assert.That(actual).IsEqualTo(expected);
+
+        void Prepare(MainForm form)
+        {
+            Invoke(form, "set_IsCommandLineVisible", isCommandLineVisible);
+
+            if (hasSavedLocation)
+            {
+                Invoke(form, "SetFormState", form, new FormState { Location = Screen.PrimaryScreen!.WorkingArea.Location });
+            }
+        }
+    }
+
+    [Test]
+    public async Task Window_IsNotAdjustedBeforeItsBoundsAreRestored() =>
+        await Assert.That(WithShownForm(FormWindowState.Normal, static form =>
+        {
+            var size = form.Size;
+            ShowWindow(form, SW_MINIMIZE);
+            var minimizedSize = form.Size;
+            var isPostponed = true;
+
+            // Window restored by another thread might be in the normal state before its bounds are updated.
+            form.SizeChanged += delegate
+            {
+                if (form.WindowState == FormWindowState.Normal && form.Size == minimizedSize)
+                {
+                    Invoke(form, "FitSize");
+                    isPostponed &= GetField<bool>(form, "_isGridLayoutPending");
+                }
+            };
+            ShowWindowFromAnotherThread(form, SW_RESTORE);
+            return isPostponed && form.Size == size;
+        })).IsTrue();
+
+    [Test]
+    public async Task WindowMinimizedBeforeCentering_IsCenteredWhenRestored()
+    {
+        var bounds = WithShownForm(FormWindowState.Normal, static form =>
+        {
+            Restore(form);
+            var expected = form.Bounds;
+
+            form.Location = GetWorkingArea(form).Location;
+            ShowWindow(form, SW_MINIMIZE);
+            Invoke(form, "RestoreSizeAndCenter");
+            ShowWindow(form, SW_RESTORE);
+            return new RestoredBounds(expected, form.Bounds);
+        });
+
+        await Assert.That(bounds.Actual).IsEqualTo(bounds.Expected);
+    }
+
+    [Test]
+    public async Task TitleDoubleClick_IsSameAsRestore()
+    {
+        var bounds = WithShownForm(FormWindowState.Normal, static form =>
+        {
+            Restore(form);
+            var expected = form.Bounds;
+
+            form.Bounds = new Rectangle(GetWorkingArea(form).Location, form.Size - new Size(100, 200));
+            Invoke(form, "WndProc", Message.Create(form.Handle, (int)Win32Utils.Messages.WM_NCLBUTTONDBLCLK, (IntPtr)Win32Utils.Consts.HTCAPTION, IntPtr.Zero));
+            return new RestoredBounds(expected, form.Bounds);
+        });
 
         await Assert.That(bounds.Actual).IsEqualTo(bounds.Expected);
     }

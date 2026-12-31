@@ -205,20 +205,34 @@ public sealed partial class MainForm : Form, IFormLocalization, ISettings
         UpdateConvertButtons();
     }
 
-    private bool _minimizedChecked;
-
     protected override void OnActivated(EventArgs e)
     {
-        if (WindowState != FormWindowState.Normal && !_minimizedChecked)
-        {
-            settingsPropertyGrid.UpdateLayout();
-            _minimizedChecked = true;
-        }
         this.StopFlashing();
         base.OnActivated(e);
 
-        // Size is not adjusted while the window is minimized.
+        // Working area might be changed while the window is inactive.
         BeginInvoke(FitSize);
+    }
+
+    private bool _isGridLayoutPending;
+
+    // Window restored by another process, e.g. by the taskbar, is in the normal state before its bounds are updated. Minimized window has no client height.
+    private bool HasNormalBounds =>
+        WindowState == FormWindowState.Normal && ClientSize.Height > 0;
+
+    protected override void OnResize(EventArgs e)
+    {
+        base.OnResize(e);
+
+        // Neither grid layout nor window size is updated while the window is minimized. Window might be restored without activation.
+        if (!HasNormalBounds)
+        {
+            _isGridLayoutPending = true;
+        }
+        else if (_isGridLayoutPending && IsHandleCreated)
+        {
+            BeginInvoke(FitSize);
+        }
     }
 
     protected override void OnFormClosing(FormClosingEventArgs e)
@@ -348,7 +362,7 @@ public sealed partial class MainForm : Form, IFormLocalization, ISettings
         }
 
         // Low-order four bits are used by the system.
-        if (m.Msg == Win32Utils.Messages.WM_SYSCOMMAND && (m.WParam.GetInt() & 0xFFF0) == Win32Utils.Consts.SC_RESTORE && WindowState == FormWindowState.Normal)
+        if (m.Msg == Win32Utils.Messages.WM_SYSCOMMAND && (m.WParam.GetInt() & 0xFFF0) == Win32Utils.Consts.SC_RESTORE && HasNormalBounds)
         {
             RestoreSizeAndCenter();
             return;
@@ -367,6 +381,12 @@ public sealed partial class MainForm : Form, IFormLocalization, ISettings
     // All grid rows are shown if there is enough room, otherwise grid is reduced to keep the buttons visible.
     private Size GetIntendedSize(Rectangle workingArea)
     {
+        if (_isGridLayoutPending)
+        {
+            _isGridLayoutPending = false;
+            settingsPropertyGrid.UpdateLayout();
+        }
+
         var clientWidth = (int)Math.Round(ClientWidthInFontUnits * CurrentAutoScaleDimensions.Width);
 
         return new Size(
@@ -378,7 +398,7 @@ public sealed partial class MainForm : Form, IFormLocalization, ISettings
     private void FitSize()
     {
         // Size set while the window is being dragged is reset by the system.
-        if (!_isShown || _isMoving || WindowState != FormWindowState.Normal)
+        if (!_isShown || _isMoving || !HasNormalBounds)
         {
             return;
         }
@@ -407,6 +427,13 @@ public sealed partial class MainForm : Form, IFormLocalization, ISettings
     // CenterToParent uses the screen with the mouse pointer, which might be another one if system menu is used from keyboard.
     private void RestoreSizeAndCenter()
     {
+        // Window might be minimized before the asynchronous call below.
+        if (!HasNormalBounds)
+        {
+            _isCenteringPending = true;
+            return;
+        }
+
         var workingArea = Screen.FromControl(this).WorkingArea;
         var size = GetIntendedSize(workingArea);
         var dpi = DeviceDpi;
