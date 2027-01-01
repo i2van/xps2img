@@ -1,6 +1,7 @@
 using System;
 using System.Runtime.InteropServices;
 using System.Security;
+using System.Threading;
 using System.Windows.Forms;
 
 using Xps2ImgUI.Utils.UI.Taskbar.Interop;
@@ -23,7 +24,7 @@ internal static partial class TaskbarUtils
         {
             if (_taskbarList is null)
             {
-                lock (_syncRoot)
+                lock (_taskbarListLock)
                 {
                     if (_taskbarList is null)
                     {
@@ -72,7 +73,7 @@ internal static partial class TaskbarUtils
     private const uint MSGFLT_ADD = 1;
     private const int  WM_COMMAND = 0x111;
 
-    private static readonly object _syncRoot = new object();
+    private static readonly Lock _taskbarListLock = new();
     private static volatile uint _uTBBCMsg;
 
     private static volatile ITaskbarList3? _taskbarList;

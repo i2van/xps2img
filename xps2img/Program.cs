@@ -51,7 +51,7 @@ internal static class Program
     private static Estimated? _estimated;
     private static Timer? _estimatedTimer;
 
-    private static readonly object ProgressLock = new object();
+    private static readonly Lock ProgressLock = new();
 
     // ReSharper disable once FunctionComplexityOverflow
     [STAThread]

@@ -352,6 +352,7 @@ internal partial class Xps2ImgModel
 
     private ProcessLastPage[]? _processLastConvertedPage;
     private BitArray? _processedIntervals;
+    private readonly Lock _processedIntervalsLock = new();
 
     private int _pagesProcessed;
     private int _pagesProcessedDelta;

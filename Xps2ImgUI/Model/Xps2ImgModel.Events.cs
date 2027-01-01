@@ -55,7 +55,7 @@ internal partial class Xps2ImgModel
         if (lastConvertedPage.Page != 0)
         {
             // Called from the threads of all processes.
-            lock (_processedIntervals.SyncRoot)
+            lock (_processedIntervalsLock)
             {
                 _processedIntervals.Set(lastConvertedPage.Page, false);
             }
@@ -125,7 +125,7 @@ internal partial class Xps2ImgModel
             return false;
         }
 
-        lock (_errorPages.SyncRoot)
+        lock (_errorPagesLock)
         {
             _errorPages.Set(page, true);
         }

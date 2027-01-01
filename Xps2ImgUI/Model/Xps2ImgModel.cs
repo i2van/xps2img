@@ -237,6 +237,7 @@ internal sealed partial class Xps2ImgModel : IDisposable
 
     // Indexed by document page number.
     private BitArray _errorPages = null!;
+    private readonly Lock _errorPagesLock = new();
 
     public List<Interval> ErrorPages =>
         _errorPages.FromBitArray();
