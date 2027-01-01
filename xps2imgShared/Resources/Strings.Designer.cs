@@ -424,7 +424,7 @@ namespace Xps2Img.Shared.Resources {
         ///   Looks up a localized string similar to Space or comma-separated set of CPUs, CPU ranges or CPU parities the process will be executed on. All CPUs by default.
         ///
         ///CPU number for a single CPU, e.g., 0 is the 1st CPU.
-        ///CPU number followed by an asterisk (*) for each odd (1*), each even (2*) or each nth CPU, e.g., 3* are CPUs 3, 6, 9...
+        ///CPU number followed by an asterisk (*) for each odd (1*), each even (2*) or each nth CPU, e.g., 3* are CPUs 3, 6, 9, etc.
         ///Minus (-) character followed by a CPU number for an inclusive CPU range starting from CPU 0, e.g., -7 are CPUs from 0 to 7.
         ///CPU number followed by a minus (-) character for an inclusive CPU range up to the last CPU, e.g. [rest of string was truncated]&quot;;.
         /// </summary>
@@ -828,7 +828,7 @@ namespace Xps2Img.Shared.Resources {
         ///   Looks up a localized string similar to Space or comma-separated set of page numbers, page ranges or page parities. All pages by default.
         ///
         ///Page number for a single page, e.g., 3 is the 3rd page.
-        ///Page number followed by an asterisk (*) for each odd (1*), each even (2*) or each nth page, e.g., 3* are pages 3, 6, 9...
+        ///Page number followed by an asterisk (*) for each odd (1*), each even (2*) or each nth page, e.g., 3* are pages 3, 6, 9, etc.
         ///Minus (-) character followed by a page number for an inclusive page range starting from the first page, e.g., -10 are pages from 1 to 10.
         ///Page number followed by a minus (-) character for an inclusive page range up to the last page, e. [rest of string was truncated]&quot;;.
         /// </summary>
