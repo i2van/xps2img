@@ -1,20 +1,9 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <TargetFramework>net11.0-windows</TargetFramework>
-    <OutputType>Library</OutputType>
     <RootNamespace>Xps2ImgLib</RootNamespace>
     <AssemblyName>Xps2ImgLib</AssemblyName>
     <UseWPF>true</UseWPF>
   </PropertyGroup>
-
-  <ItemGroup>
-    <EmbeddedResource Update="Resources\Strings.resx" />
-    <EmbeddedResource Update="Resources\Strings.uk.resx" />
-  </ItemGroup>
-
-  <ItemGroup>
-    <InternalsVisibleTo Include="Xps2ImgTests" />
-  </ItemGroup>
 
 </Project>

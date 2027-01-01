@@ -1,16 +1,10 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <TargetFramework>net11.0-windows</TargetFramework>
-    <OutputType>Library</OutputType>
     <RootNamespace>Xps2Img.Shared</RootNamespace>
     <AssemblyName>xps2imgShared</AssemblyName>
     <UseWindowsForms>true</UseWindowsForms>
   </PropertyGroup>
-
-  <ItemGroup>
-    <InternalsVisibleTo Include="Xps2ImgTests" />
-  </ItemGroup>
 
   <ItemGroup>
     <PackageReference Include="Grammatica" />
@@ -23,8 +17,6 @@
   </ItemGroup>
 
   <ItemGroup>
-    <EmbeddedResource Update="Resources\Strings.resx" />
-    <EmbeddedResource Update="Resources\Strings.uk.resx" />
     <None Remove="CommandLine\Generated\interval.grammar" />
     <None Include="CommandLine\Generated\interval.grammar" />
   </ItemGroup>

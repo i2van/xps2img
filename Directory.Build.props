@@ -1,9 +1,10 @@
 <Project>
   <PropertyGroup>
-    <TargetFramework>net11.0</TargetFramework>
+    <NetVersion>net11.0</NetVersion>
+    <TargetFramework>$(NetVersion)-windows</TargetFramework>
     <!-- Allows restore on Linux, needed by GitHub automatic dependency submission. -->
     <EnableWindowsTargeting>true</EnableWindowsTargeting>
-    <LangVersion>latest</LangVersion>
+    <LangVersion>preview</LangVersion>
     <Nullable>enable</Nullable>
     <ImplicitUsings>disable</ImplicitUsings>
     <Deterministic>true</Deterministic>
@@ -31,6 +32,15 @@
     <PublishDir>$(BaseOutputPath)$(Configuration)\publish\$(PublishArch)\</PublishDir>
   </PropertyGroup>
 
+  <!-- Applications. -->
+  <PropertyGroup Condition="'$(MSBuildProjectName)' == 'xps2img' or '$(MSBuildProjectName)' == 'Xps2ImgUI'">
+    <ApplicationIcon>Resources\Ico\Application.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <PublishSingleFile>true</PublishSingleFile>
+    <PublishSelfContained>true</PublishSelfContained>
+    <PublishRuntimeIdentifier>win-$(PublishArch)</PublishRuntimeIdentifier>
+  </PropertyGroup>
+
   <!-- _IsPublishing is set by dotnet publish and flows to referenced projects. -->
   <PropertyGroup Condition="'$(_IsPublishing)' == 'true' and '$(Configuration)' == 'Release'">
     <DebugType>none</DebugType>
@@ -46,4 +56,9 @@
     <!-- Except the ones listed in KeepMixedModeAssembliesOutOfBundle, see Directory.Build.targets. -->
     <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
   </PropertyGroup>
+
+  <!-- Item conditions see the properties set by projects. -->
+  <ItemGroup Condition="'$(IsTestProject)' != 'true' and '$(GenerateAssemblyInfo)' == 'true'">
+    <InternalsVisibleTo Include="Xps2ImgTests" />
+  </ItemGroup>
 </Project>

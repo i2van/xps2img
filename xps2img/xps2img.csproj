@@ -1,26 +1,14 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <TargetFramework>net11.0-windows</TargetFramework>
     <OutputType>Exe</OutputType>
     <RootNamespace>Xps2Img</RootNamespace>
     <AssemblyName>xps2img</AssemblyName>
     <UseWPF>true</UseWPF>
-    <ApplicationIcon>Resources\Ico\Application.ico</ApplicationIcon>
-    <ApplicationManifest>app.manifest</ApplicationManifest>
-    <PublishSingleFile>true</PublishSingleFile>
-    <PublishSelfContained>true</PublishSelfContained>
-    <PublishRuntimeIdentifier>win-$(PublishArch)</PublishRuntimeIdentifier>
   </PropertyGroup>
 
   <ItemGroup>
-    <EmbeddedResource Update="Resources\Strings.resx" />
-    <EmbeddedResource Update="Resources\Strings.uk.resx" />
     <Content Include="Resources\Ico\Application.ico" />
-  </ItemGroup>
-
-  <ItemGroup>
-    <InternalsVisibleTo Include="Xps2ImgTests" />
   </ItemGroup>
 
   <ItemGroup>
