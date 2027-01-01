@@ -62,7 +62,7 @@
 
 #define Owner                   "Ivan Ivon"
 
-#define VersionInfoCopyright    "Copyright © 2010-" + GetDateTimeString("yyyy", "", "") + " " + Owner
+#define VersionInfoCopyright    "Copyright © 2010-2020, 2026-" + GetDateTimeString("yyyy", "", "") + " " + Owner
 #define VersionInfoCompany      AppPublisherURL
 #define VersionInfoDescription  AppName + " Setup"
 #define VersionInfoOriginalFileName OutputBaseFilename + ".exe"

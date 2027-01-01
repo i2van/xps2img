@@ -5,7 +5,7 @@ Gets project version from Directory.Build.props and updates it for dependent fil
 
 .DESCRIPTION
 
-Gets project version from Directory.Build.props and updates it for application manifests. Updates the end year of the copyright in license files to the current one.
+Gets project version from Directory.Build.props and updates it for application manifests. Updates the end year of the copyright in license files to the current one, e.g., 2010-2020, 2026-2027.
 The installer gets the version from the application, the build and the installer get the current year by themselves.
 
 .EXAMPLE
@@ -49,7 +49,7 @@ function Main
 
     # Manifest version must have four parts.
     $manifestFiles | ForEach-Object { Update-Content $_ '(?<=name="Ivan\.Ivon\.\w+"\s+version=")[^"]+',"$version.0" }
-    $licenseFiles  | ForEach-Object { Update-Content $_ '(?<=Copyright .+ \d{4}-)\d{4}',$year }
+    $licenseFiles  | ForEach-Object { Update-Content $_ '(?<=Copyright .+ \d{4}-\d{4}, \d{4}-)\d{4}',$year }
 }
 
 function Update-Content($file, $replace)
