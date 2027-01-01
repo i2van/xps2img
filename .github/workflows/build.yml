@@ -11,7 +11,6 @@ env:
   NAME: xps2img
   NAME_UI: xps2imgUI
   CONFIG: Release
-  COMPRESSION_LEVEL: 9
   RETENTION_DAYS: 30
   INNO_SETUP_VERSION: 7.1.1
 
@@ -131,8 +130,12 @@ jobs:
 
     # Both executables bundle the same runtime, so a solid archive with a dictionary larger than the first of them (up to 167 MB) stores it once, see LZMADictionarySize in Setup/Xps2ImgSetup.iss
     # LZMA without BCJ/BCJ2 filters compresses best: the bundles are mostly managed code (~49 MB vs ~63 MB for -mx=9).
+    # 7-Zip makes smaller zip archives than upload-artifact does.
     - name: Compress ${{env.NAME}} ${{env.CONFIG}}
-      run: 7z a -t7z _bin/${{env.CONFIG}}/${{env.NAME}}-${{env.ARCH}}-${{env.VERSION}}.7z ./_bin/${{env.CONFIG}}/publish/${{env.ARCH}}/* -mx=9 -m0=LZMA -md=192m -mfb=273 -mmc=1000000 -ms=on -mf=off -bsp0
+      run: |
+        $PSNativeCommandUseErrorActionPreference = $true
+        7z a -t7z _bin/${{env.CONFIG}}/${{env.NAME}}-${{env.ARCH}}-${{env.VERSION}}.7z ./_bin/${{env.CONFIG}}/publish/${{env.ARCH}}/* -mx=9 -m0=LZMA -md=192m -mfb=273 -mmc=1000000 -ms=on -mf=off -bsp0
+        7z a -tzip _bin/${{env.CONFIG}}/${{env.NAME}}-${{env.ARCH}}-${{env.VERSION}}.zip ./_bin/${{env.CONFIG}}/publish/${{env.ARCH}}/* -mx=9 -mm=Deflate -bsp0
 
     # Upload artifacts
 
@@ -146,9 +149,8 @@ jobs:
     - name: Upload ${{env.NAME}} ${{env.CONFIG}} zip
       uses: actions/upload-artifact@v7.0.2
       with:
-        name: ${{env.NAME}}-${{env.ARCH}}-${{env.VERSION}}
-        path: _bin/${{env.CONFIG}}/publish/${{env.ARCH}}/*
-        compression-level: ${{env.COMPRESSION_LEVEL}}
+        path: _bin/${{env.CONFIG}}/${{env.NAME}}-${{env.ARCH}}-${{env.VERSION}}.zip
+        archive: false
         retention-days: ${{env.RETENTION_DAYS}}
 
     # Installer
