@@ -726,7 +726,11 @@ namespace Xps2Img.Shared.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Crop white margins. No by default..
+        ///   Looks up a localized string similar to Crop white margins. No by default.
+        ///
+        ///No: keep the page as is.
+        ///Crop: cut off white margins. Content is not scaled, so the image might get smaller.
+        ///Fit content: cut off white margins and scale the content to fit the image width, or the image height if only the height is set, allowing for the cropped margins. Pale content at the page edges might be cut off..
         /// </summary>
         public static string Options_PageCropDescription {
             get {
@@ -789,7 +793,13 @@ namespace Xps2Img.Shared.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Crop white color threshold. Normal by default..
+        ///   Looks up a localized string similar to Crop white color threshold. Normal by default.
+        ///
+        ///Exact: only pure white is treated as white.
+        ///Normal: light colors are treated as white too.
+        ///Aggressive: medium colors are treated as white too.
+        ///
+        ///Pale content at the page edges might be cut off unless exact is used..
         /// </summary>
         public static string Options_PageCropThresholdDescription {
             get {

@@ -436,8 +436,16 @@ Syntax:
     <comment>Crop White Margins</comment>
   </data>
   <data name="Options_PageCropDescription" xml:space="preserve">
-    <value>Crop white margins. No by default.</value>
-    <comment>Crop white margins. No by default.</comment>
+    <value>Crop white margins. No by default.
+
+No: keep the page as is.
+Crop: cut off white margins. Content is not scaled, so the image might get smaller.
+Fit content: cut off white margins and scale the content to fit the image width, or the image height if only the height is set, allowing for the cropped margins. Pale content at the page edges might be cut off.</value>
+    <comment>Crop white margins. No by default.
+
+No: keep the page as is.
+Crop: cut off white margins. Content is not scaled, so the image might get smaller.
+Fit content: cut off white margins and scale the content to fit the image width, or the image height if only the height is set, allowing for the cropped margins. Pale content at the page edges might be cut off.</comment>
   </data>
   <data name="Options_PageCropCmdDescription" xml:space="preserve">
     <value>Crop white margins</value>
@@ -460,8 +468,20 @@ Syntax:
     <comment>Crop White Threshold</comment>
   </data>
   <data name="Options_PageCropThresholdDescription" xml:space="preserve">
-    <value>Crop white color threshold. Normal by default.</value>
-    <comment>Crop white color threshold. Normal by default.</comment>
+    <value>Crop white color threshold. Normal by default.
+
+Exact: only pure white is treated as white.
+Normal: light colors are treated as white too.
+Aggressive: medium colors are treated as white too.
+
+Pale content at the page edges might be cut off unless exact is used.</value>
+    <comment>Crop white color threshold. Normal by default.
+
+Exact: only pure white is treated as white.
+Normal: light colors are treated as white too.
+Aggressive: medium colors are treated as white too.
+
+Pale content at the page edges might be cut off unless exact is used.</comment>
   </data>
   <data name="Options_PageCropThresholdCmdDescription" xml:space="preserve">
     <value>Crop white color threshold</value>

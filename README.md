@@ -203,11 +203,16 @@ Image DPI (16-2350). `120` by default. Ignored when [image size](#image-size) is
 
 Crop white margins. `none` by default.
 
-| Crop   | Description        |
-|--------|--------------------|
-| `none` | no crop            |
-| `crop` | crop white margins |
-| `fit`  | fit content        |
+One of:
+
+- `none`: keep the page as is.
+- `crop`: cut off white margins. Content is not scaled, so the image might get smaller than the one the requested [size](#image-size) or [DPI](#image-dpi) would produce.
+- `fit`: cut off white margins and scale the content to fit the image width, or the image height if the [image size](#image-size) is set by height, allowing for the [cropped margins](#cropped-margins).
+
+> [!NOTE]
+> [Cropped margins](#cropped-margins) are used by both `crop` and `fit`. They might be smaller if the content is close to the page edge.
+>
+> [Crop white threshold](#crop-white-threshold) is used by `crop` only. `fit` uses its own fixed threshold, so pale content at the page edges might be cut off.
 
 ### Cropped Margins
 
@@ -233,9 +238,12 @@ Crop white color threshold. `normal` by default.
 
 One of:
 
-- `exact`
-- `normal`
-- `aggressive`
+- `exact`: only pure white is treated as white.
+- `normal`: light colors are treated as white too.
+- `aggressive`: medium colors are treated as white too.
+
+> [!NOTE]
+> Pale content at the page edges might be cut off unless `exact` is used. Active only if [crop](#crop-white-margins) is `crop`.
 
 ### Image Pixel Format
 
